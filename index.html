@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Truck Atlas</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <style>
+    html, body { margin: 0; height: 100%; }
+    #map { height: 100%; }
+    #status {
+      position: absolute; top: 10px; left: 10px; z-index: 1;
+      background: white; padding: 6px 10px; border-radius: 6px;
+      font: 14px sans-serif; box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+    #status:empty { display: none; }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <div id="status"></div>
+  <script>
+    const ROUTES_URL = 'https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/NTAD_National_Network/FeatureServer/0/query';
+    const MIN_ZOOM = 8;
+    let latestRequest = 0;
+
+    const map = new maplibregl.Map({
+      container: 'map',
+      style: 'https://tiles.openfreemap.org/styles/liberty',
+      center: [-98.5, 39.5],
+      zoom: 3.5
+    });
+    map.addControl(new maplibregl.NavigationControl());
+    map.addControl(new maplibregl.ScaleControl({ unit: 'imperial' }));
+
+    function showStatus(text) {
+      document.getElementById('status').textContent = text;
+    }
+
+    map.on('load', () => {
+      map.addSource('staa', {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: [] },
+        attribution: 'STAA routes: USDOT/FHWA, not for enforcement'
+      });
+      map.addLayer({
+        id: 'staa-lines',
+        type: 'line',
+        source: 'staa',
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: {
+          'line-color': '#ff7a00',
+          'line-width': ['interpolate', ['linear'], ['zoom'], 8, 3, 14, 7],
+          'line-opacity': 0.85
+        }
+      });
+      map.addLayer({
+        id: 'staa-tap',
+        type: 'line',
+        source: 'staa',
+        paint: { 'line-width': 24, 'line-opacity': 0 }
+      });
+      loadRoutes();
+    });
+
+    map.on('moveend', loadRoutes);
+
+    function routeLabel(sign, name) {
+      sign = (sign || '').trim();
+      name = (name || '').trim();
+      const types = { I: 'I-', U: 'US ', S: 'State Route ' };
+      const prefix = types[sign.charAt(0)];
+      if (prefix) sign = prefix + sign.slice(1);
+      if (sign && name) return sign + ' (' + name + ')';
+      return sign || name || 'Unnamed STAA route';
+    }
+
+    map.on('click', 'staa-tap', (e) => {
+      const road = e.features[0].properties;
+      new maplibregl.Popup()
+        .setLngLat(e.lngLat)
+        .setText(routeLabel(road.SIGN1, road.LNAME))
+        .addTo(map);
+    });
+
+    async function loadRoutes() {
+      const source = map.getSource('staa');
+      if (!source) return;
+      if (map.getZoom() < MIN_ZOOM) {
+        showStatus('Zoom in to see STAA routes');
+        return;
+      }
+
+      const thisRequest = ++latestRequest;
+      const b = map.getBounds();
+      const features = [];
+      showStatus('Loading routes…');
+
+      try {
+        for (let page = 0; page < 15; page++) {
+          const params = new URLSearchParams({
+            where: 'NN > 0',
+            geometry: [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()].join(','),
+            geometryType: 'esriGeometryEnvelope',
+            inSR: '4326',
+            spatialRel: 'esriSpatialRelIntersects',
+            outFields: 'SIGN1,LNAME',
+            outSR: '4326',
+            geometryPrecision: '5',
+            orderByFields: 'OBJECTID',
+            resultOffset: page * 2000,
+            resultRecordCount: 2000,
+            f: 'geojson'
+          });
+          const response = await fetch(ROUTES_URL + '?' + params);
+          const data = await response.json();
+          if (thisRequest !== latestRequest) return;
+
+          features.push(...data.features);
+          source.setData({ type: 'FeatureCollection', features: features });
+
+          const more = data.properties && data.properties.exceededTransferLimit;
+          if (!more) break;
+        }
+        showStatus(features.length ? '' : 'No STAA routes in this area');
+      } catch (err) {
+        if (thisRequest === latestRequest) showStatus('Could not load routes. Check your signal.');
+      }
+    }
+  </script>
+</body>
+</html>
