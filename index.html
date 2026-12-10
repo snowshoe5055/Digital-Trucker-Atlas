@@ -15,6 +15,46 @@
       font: 14px sans-serif; box-shadow: 0 1px 4px rgba(0,0,0,0.3);
     }
     #status:empty { display: none; }
+
+    /* Popup box */
+    .maplibregl-popup-content {
+      border-radius: 12px; padding: 12px 34px 12px 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+      font: 15px sans-serif;
+    }
+    .maplibregl-popup-close-button { font-size: 22px; padding: 4px 10px; }
+    .route-popup {
+      display: flex; align-items: center; gap: 12px;
+      animation: pop-in 0.2s ease-out;
+    }
+    @keyframes pop-in {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .route-title { font-weight: bold; font-size: 17px; }
+    .route-name { color: #333; }
+    .route-note { color: #888; font-size: 13px; }
+
+    /* Road-sign badges */
+    .badge {
+      min-width: 40px; padding: 6px 6px 8px; text-align: center;
+      font: bold 16px sans-serif;
+    }
+    .badge.interstate {
+      background: #1f4fa8; color: white; border-top: 6px solid #c8102e;
+      border-radius: 6px 6px 16px 16px;
+    }
+    .badge.us {
+      background: white; color: black; border: 2px solid black;
+      border-radius: 6px 6px 16px 16px;
+    }
+    .badge.state {
+      background: white; color: black; border: 2px solid black;
+      border-radius: 50%;
+    }
+    .badge.other {
+      background: #ff7a00; color: white; border-radius: 6px; font-size: 12px;
+    }
   </style>
 </head>
 <body>
@@ -23,7 +63,9 @@
   <script>
     const ROUTES_URL = 'https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/NTAD_National_Network/FeatureServer/0/query';
     const MIN_ZOOM = 8;
+    const EMPTY = { type: 'FeatureCollection', features: [] };
     let latestRequest = 0;
+    let currentPopup = null;
 
     const map = new maplibregl.Map({
       container: 'map',
@@ -41,7 +83,7 @@
     map.on('load', () => {
       map.addSource('staa', {
         type: 'geojson',
-        data: { type: 'FeatureCollection', features: [] },
+        data: EMPTY,
         attribution: 'STAA routes: USDOT/FHWA, not for enforcement'
       });
       map.addLayer({
@@ -61,27 +103,70 @@
         source: 'staa',
         paint: { 'line-width': 24, 'line-opacity': 0 }
       });
+
+      // Yellow glow under the road you tapped
+      map.addSource('selected', { type: 'geojson', data: EMPTY });
+      map.addLayer({
+        id: 'selected-glow',
+        type: 'line',
+        source: 'selected',
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': '#ffd400', 'line-width': 16, 'line-blur': 3, 'line-opacity': 0.8 }
+      }, 'staa-lines');
+
       loadRoutes();
     });
 
     map.on('moveend', loadRoutes);
 
-    function routeLabel(sign, name) {
+    function routeInfo(sign, name) {
       sign = (sign || '').trim();
       name = (name || '').trim();
-      const types = { I: 'I-', U: 'US ', S: 'State Route ' };
-      const prefix = types[sign.charAt(0)];
-      if (prefix) sign = prefix + sign.slice(1);
-      if (sign && name) return sign + ' (' + name + ')';
-      return sign || name || 'Unnamed STAA route';
+      const types = {
+        I: { kind: 'interstate', word: 'Interstate' },
+        U: { kind: 'us', word: 'US Highway' },
+        S: { kind: 'state', word: 'State Route' }
+      };
+      const type = types[sign.charAt(0)];
+      if (type) {
+        const number = sign.slice(1);
+        return { kind: type.kind, badge: number, title: type.word + ' ' + number, name: name };
+      }
+      return { kind: 'other', badge: 'STAA', title: sign || name || 'Unnamed STAA route', name: sign ? name : '' };
+    }
+
+    function make(tag, className, text) {
+      const el = document.createElement(tag);
+      el.className = className;
+      el.textContent = text;
+      return el;
+    }
+
+    function popupContent(info) {
+      const box = make('div', 'route-popup', '');
+      const words = make('div', 'route-words', '');
+      words.append(make('div', 'route-title', info.title));
+      if (info.name) words.append(make('div', 'route-name', info.name));
+      words.append(make('div', 'route-note', 'STAA truck route'));
+      box.append(make('div', 'badge ' + info.kind, info.badge), words);
+      return box;
     }
 
     map.on('click', 'staa-tap', (e) => {
-      const road = e.features[0].properties;
-      new maplibregl.Popup()
+      const road = e.features[0];
+      const info = routeInfo(road.properties.SIGN1, road.properties.LNAME);
+
+      map.getSource('selected').setData({ type: 'Feature', geometry: road.geometry, properties: {} });
+
+      const popup = new maplibregl.Popup({ maxWidth: '300px' })
         .setLngLat(e.lngLat)
-        .setText(routeLabel(road.SIGN1, road.LNAME))
+        .setDOMContent(popupContent(info))
         .addTo(map);
+      currentPopup = popup;
+
+      popup.on('close', () => {
+        if (currentPopup === popup) map.getSource('selected').setData(EMPTY);
+      });
     });
 
     async function loadRoutes() {
