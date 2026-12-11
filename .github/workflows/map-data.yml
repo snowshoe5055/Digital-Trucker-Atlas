@@ -22,6 +22,7 @@ on:
 
 permissions:
   contents: write
+  issues: write   # to open an issue when a download step fails
 
 # One run at a time: a new run waits for the one in progress, so their saves don't collide
 concurrency:
@@ -37,20 +38,27 @@ jobs:
         with:
           python-version: '3.12'
       - name: Download FMCSA hazmat maps
+        id: hazmat
+        continue-on-error: true
         run: python scripts/fetch_hazmat.py
       - name: Download Virginia truck routes (VDOT)
+        id: virginia
         continue-on-error: true   # VDOT sometimes asks for a login; keep the old file then
         run: python scripts/fetch_virginia.py
       - name: Download Pennsylvania posted roads (PennDOT) and DC truck restrictions (DDOT)
+        id: pa_dc
         continue-on-error: true
         run: python scripts/fetch_pa_dc.py
       - name: Download posted and closed bridges, all states (FHWA National Bridge Inventory)
+        id: bridges
         continue-on-error: true
         run: python scripts/fetch_bridges.py
       - name: Hand-added restrictions (road shapes from OpenStreetMap)
+        id: manual
         continue-on-error: true
         run: python scripts/fetch_manual.py
       - name: Indiana bridge clearances and extra heavy duty highways (INDOT)
+        id: indiana
         continue-on-error: true
         run: python scripts/fetch_indiana.py
       # OpenStreetMap for New York, from Geofabrik: downloaded at most once a month, then reused
@@ -63,6 +71,7 @@ jobs:
           path: osm-cache
           key: osm-new-york-${{ steps.month.outputs.m }}
       - name: New York OpenStreetMap file (Geofabrik) and parkway shapes
+        id: ny_osm
         continue-on-error: true
         run: |
           sudo apt-get update -qq > /dev/null && sudo apt-get install -y -qq osmium-tool > /dev/null
@@ -71,17 +80,26 @@ jobs:
           osmium export --overwrite -f geojsonseq -x print_record_separator=false --geometry-types=linestring -a type,id /tmp/ny-parkways.osm.pbf -o /tmp/ny-parkways.geojsonseq
           wc -l /tmp/ny-parkways.geojsonseq
       - name: NYC truck routes (NYC Open Data) and NY parkway truck bans (shapes from OpenStreetMap)
+        id: ny
         continue-on-error: true
         run: python scripts/fetch_ny.py | tee data/raw/ny-report.txt
       - name: Illinois designated truck routes (IDOT)
+        id: illinois
         continue-on-error: true
         run: python scripts/fetch_illinois.py | tee data/raw/il-report.txt
       - name: Big-city truck data
+        id: cities
         continue-on-error: true
         run: python scripts/fetch_cities.py | tee data/raw/cities-report.txt
       - name: Source documents for hand work (PDF maps)
+        id: docs
         continue-on-error: true
         run: python scripts/fetch_docs.py
+      - name: Record when the data was refreshed
+        # Only when every download worked, so a broken source makes the date go stale and the app warns
+        if: ${{ !contains(join(steps.*.outcome, ','), 'failure') }}
+        run: |
+          echo "{\"updated\": \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\"}" > data/updated.json
       - name: Save the data to the repo
         run: |
           git config user.name "github-actions[bot]"
@@ -92,8 +110,22 @@ jobs:
           if git diff --cached --quiet; then echo "No data changes"; exit 0; fi
           git stash
           git pull --rebase origin main
+          # Clear data/ first, so files this run deleted (like a map square with no posted bridges left)
+          # stay deleted instead of coming back from the older copy
+          git rm -r -q data
           git checkout stash@{0} -- data
           git stash drop
           git add -A data
           git diff --cached --quiet || git commit -m "Update map data"
           git push
+      - name: Open an issue if any download failed
+        if: always() && contains(join(steps.*.outcome, ','), 'failure')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Map data update had failures ($(date -u +%Y-%m-%d))"
+          body="One or more download steps failed, so that data was NOT refreshed and the old copy is still in use.
+
+          Open the run and look for the steps marked with a red X: $RUN_URL"
+          gh issue create --repo "${{ github.repository }}" --title "$title" --body "$body"
