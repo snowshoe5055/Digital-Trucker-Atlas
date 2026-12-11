@@ -88,6 +88,24 @@ jobs:
         id: illinois
         continue-on-error: true
         run: python scripts/fetch_illinois.py | tee data/raw/il-report.txt
+      # OpenStreetMap no-truck streets for small Northeast states with no state truck data (Geofabrik,
+      # downloaded at most once a month, then reused)
+      - name: Saved OpenStreetMap copies (Northeast)
+        uses: actions/cache@v4
+        with:
+          path: osm-cache-ne
+          key: osm-northeast-${{ steps.month.outputs.m }}
+      - name: Northeast OpenStreetMap files (Geofabrik) and no-truck streets
+        continue-on-error: true
+        run: |
+          which osmium || (sudo apt-get update -qq > /dev/null && sudo apt-get install -y -qq osmium-tool > /dev/null)
+          for st in new-hampshire vermont maine delaware rhode-island; do
+            scripts/osm/get-osm.sh north-america/us/$st osm-cache-ne/$st.osm.pbf || continue
+            osmium tags-filter --overwrite osm-cache-ne/$st.osm.pbf 'w/hgv=no,destination,delivery' -o /tmp/ne-$st.osm.pbf
+            osmium export --overwrite -f geojsonseq -x print_record_separator=false \
+              --geometry-types=linestring /tmp/ne-$st.osm.pbf -o /tmp/ne-osm-$st.geojsonseq
+            echo "$st: $(wc -l < /tmp/ne-osm-$st.geojsonseq) ways"
+          done
       - name: Northeast truck restrictions (MA, CT, Baltimore)
         continue-on-error: true
         run: python scripts/fetch_northeast.py | tee data/raw/ne-report.txt

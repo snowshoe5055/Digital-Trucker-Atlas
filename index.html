@@ -1290,9 +1290,9 @@
           : p.k === 'time' ? 'Trucks banned some hours'
           : p.k === 'local' ? 'Local trucks only'
           : p.s === 'ct' ? 'No thru trucks' : 'No trucks',
-        name: name + (p.w ? ' — ' + p.w : ''),
+        name: name + (p.w ? ' — ' + p.w : ''),   // OpenStreetMap pieces: w is the state
         desc: p.d || '',
-        note: 'Source: ' + (NE_SOURCES[p.s] || 'state DOT') + '. Obey posted signs.'
+        note: 'Source: ' + (NE_SOURCES[p.s] || (String(p.s).startsWith('osm') ? 'OpenStreetMap contributors (from posted signs)' : 'state DOT')) + '. Obey posted signs.'
       };
     }
 
@@ -1306,7 +1306,7 @@
         return;
       }
       if (!data.features || !data.features.length) return;
-      map.addSource('ne', { type: 'geojson', data: data, attribution: 'MassDOT/MassGIS, CTDOT, Baltimore City DOT' });
+      map.addSource('ne', { type: 'geojson', data: data, attribution: 'MassDOT/MassGIS, CTDOT, Baltimore City DOT, © OpenStreetMap contributors' });
       map.addLayer({
         id: 'ne-routes',
         type: 'line',

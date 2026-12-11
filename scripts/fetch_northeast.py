@@ -7,7 +7,7 @@
 
 Writes data/raw/northeast/*.json (raw downloads + layer info) and data/ne-restrictions.geojson,
 one line per road piece with short keys:
-  s source (ma, ct, ctpk, bal), k kind (no, time, local, route), n road name, w where (town, from/to),
+  s source (ma, ct, ctpk, bal, osm-NH and other osm-<state>), k kind (no, time, local, route), n road name, w where (town, from/to),
   d what the rule says.
 A thin download keeps the pieces saved last time for that source.
 """
@@ -21,9 +21,15 @@ CT_OSTA = 'https://gisportal.dot.ct.gov/server/rest/services/OpenData/CTDOT_Offi
 CT_SERVICES = [CT_OSTA, CT_OSTA.replace('/FeatureServer', '/MapServer')]
 BALTIMORE = 'https://mdgeodata.md.gov/imap/rest/services/Transportation/MD_FreightNetwork/MapServer/0'
 OUT = 'data/ne-restrictions.geojson'
+# OpenStreetMap ways tagged hgv=no/destination/delivery, cut from Geofabrik files by the data job
+OSM_STATES = {'new-hampshire': 'NH', 'vermont': 'VT', 'maine': 'ME', 'delaware': 'DE', 'rhode-island': 'RI'}
+OSM_FILE = '/tmp/ne-osm-%s.geojsonseq'
+ROAD_TYPES = {'motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'unclassified', 'residential', 'road',
+              'living_street', 'motorway_link', 'trunk_link', 'primary_link', 'secondary_link', 'tertiary_link'}
 RAW = 'data/raw/northeast'
 MA_NOT_A_BAN = {'1', '12'}   # 1 open to all vehicles, 12 a hazardous-cargo truck route (not an exclusion)
-MIN_PIECES = {'ma': 200, 'ct': 50, 'ctpk': 10, 'bal': 200}
+MIN_PIECES = {'ma': 200, 'ct': 50, 'ctpk': 10, 'bal': 200,
+              'osm-NH': 5, 'osm-VT': 5, 'osm-ME': 5, 'osm-DE': 5, 'osm-RI': 5}
 
 
 def get(url, params):
@@ -217,6 +223,35 @@ def baltimore():
     return out
 
 
+def osm_states():
+    out = []
+    for state, code in OSM_STATES.items():
+        path = OSM_FILE % state
+        if not os.path.exists(path):
+            print('  %s: no OpenStreetMap file' % code)
+            continue
+        counts = {}
+        with open(path) as f:
+            for line in f:
+                line = line.strip().lstrip('\x1e')
+                if not line:
+                    continue
+                feat = json.loads(line)
+                p = feat.get('properties') or {}
+                if p.get('highway') not in ROAD_TYPES:
+                    continue
+                hgv = p.get('hgv')
+                kind = 'no' if hgv == 'no' else 'local'
+                counts[hgv] = counts.get(hgv, 0) + 1
+                rule = 'No trucks (signed).' if kind == 'no' else 'Trucks only for local delivery (signed).'
+                if p.get('maxweight'):
+                    rule += ' Weight limit %s.' % p['maxweight']
+                out.append({'s': 'osm-' + code, 'k': kind, 'n': p.get('name') or p.get('ref') or '',
+                            'w': code, 'd': rule, 'c': feat['geometry']['coordinates']})
+        print('  %s OpenStreetMap truck-tagged roads: %s' % (code, json.dumps(counts)))
+    return out
+
+
 def old_pieces():
     try:
         with open(OUT) as f:
@@ -229,7 +264,8 @@ def main():
     os.makedirs(RAW, exist_ok=True)
     old = old_pieces()
     pieces = []
-    for name, job in (('Massachusetts', massachusetts), ('Connecticut', connecticut), ('Baltimore', baltimore)):
+    for name, job in (('Massachusetts', massachusetts), ('Connecticut', connecticut), ('Baltimore', baltimore),
+                      ('OpenStreetMap', osm_states)):
         try:
             got = job()
         except Exception as err:
@@ -238,7 +274,8 @@ def main():
         by_source = {}
         for x in got:
             by_source.setdefault(x['s'], []).append(x)
-        sources = {'Massachusetts': ['ma'], 'Connecticut': ['ct', 'ctpk'], 'Baltimore': ['bal']}[name]
+        sources = {'Massachusetts': ['ma'], 'Connecticut': ['ct', 'ctpk'], 'Baltimore': ['bal'],
+                   'OpenStreetMap': ['osm-' + c for c in OSM_STATES.values()]}[name]
         for s in sources:
             new = by_source.get(s, [])
             if len(new) >= MIN_PIECES[s]:
