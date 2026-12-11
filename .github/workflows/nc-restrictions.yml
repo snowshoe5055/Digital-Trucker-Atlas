@@ -1,0 +1,53 @@
+name: NC restriction table (one-off)
+
+# Downloads NCDOT's Truck Restriction Table PDF and the roads it names, for scripts/nc_restrictions.py.
+# Separate from the monthly job so it doesn't re-download every state. Reuses the monthly job's saved
+# copy of NCDOT's road file.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/nc_restrictions.py
+      - .github/workflows/nc-restrictions.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: map-data   # never save at the same time as the monthly job
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Saved NCDOT road file (from the monthly job)
+        uses: actions/cache/restore@v4
+        with:
+          path: nc-cache
+          key: ncdot-routechar-none
+          restore-keys: ncdot-routechar-
+      - name: Restriction table and roads
+        run: |
+          pip install -q pdfplumber
+          which ogr2ogr || (sudo apt-get update -qq > /dev/null && sudo apt-get install -y -qq gdal-bin > /dev/null)
+          ls -la nc-cache
+          curl -fL --retry 2 --retry-delay 30 \
+            -A "Digital-Trucker-Atlas/1.0 (https://github.com/snowshoe5055/Digital-Trucker-Atlas)" \
+            -o data/raw/nc-truck-restriction-table.pdf \
+            "https://connect.ncdot.gov/business/trucking/Trucking%20Documents/2024_03_05_Truck%20Restriction%20Table.pdf"
+          python scripts/nc_restrictions.py export | tee data/raw/nc-restrictions-report.txt
+      - name: Save to the repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw/nc-truck-restriction-table.pdf data/raw/nc-restriction-table.json \
+            data/raw/nc-restriction-roads.geojson data/raw/nc-restrictions-report.txt
+          git diff --cached --quiet && exit 0
+          git commit -m "NC restriction table and roads"
+          git pull --rebase origin main
+          git push
