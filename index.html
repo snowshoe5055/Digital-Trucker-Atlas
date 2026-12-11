@@ -110,7 +110,7 @@
     #key .sign { flex: 0 0 30px; text-align: center; padding: 0; font-size: 11px; }
     #key .when { margin-top: 8px; color: #555; font-size: 12px; }
 
-    /* Virginia badges */
+    /* Blue badge for state and city truck routes */
     .badge.va { background: #1f6fd1; color: white; border-radius: 6px; font-size: 14px; }
     .badge.restrict {
       background: white; color: #d7191c; border: 4px solid #d7191c;
@@ -152,10 +152,6 @@
       'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
       'https://overpass.private.coffee/api/interpreter'
     ];
-    const VA_URL = 'https://vdotgisportal.vdot.virginia.gov/env/rest/services/AGOL/Designated_Truck_Routes_and_Restrictions/FeatureServer/0/query';
-    const VA_BOX = { west: -83.7, south: 36.5, east: -75.2, north: 39.5 };
-    const VA_ZOOM = 7;
-    let virginiaState = 'not loaded';
     const MIN_ZOOM = 8;
     const CLEARANCE_ZOOM = 11;
     const SHOW_UNDER_INCHES = 15 * 12;      // only show clearances under 15 feet
@@ -250,41 +246,8 @@
         paint: { 'line-color': '#ffd400', 'line-width': 16, 'line-blur': 3, 'line-opacity': 0.8 }
       }, 'staa-lines');
 
-      // Virginia: state STAA routes (blue, under the orange) and truck restrictions (red dashes)
-      map.addSource('va', { type: 'geojson', data: EMPTY, attribution: 'Virginia: VDOT' });
-      map.addLayer({
-        id: 'va-staa',
-        type: 'line',
-        source: 'va',
-        filter: ['==', ['get', 'group'], 'staa'],
-        layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: {
-          'line-color': '#1f6fd1',
-          'line-width': ['interpolate', ['linear'], ['zoom'], 7, 2, 14, 6],
-          'line-opacity': 0.85
-        }
-      }, 'staa-lines');
-      map.addLayer({
-        id: 'va-restrict',
-        type: 'line',
-        source: 'va',
-        filter: ['==', ['get', 'group'], 'restrict'],
-        paint: {
-          'line-color': '#d7191c',
-          'line-width': ['interpolate', ['linear'], ['zoom'], 7, 2, 14, 5],
-          'line-dasharray': [2, 1.5]
-        }
-      });
-      map.addLayer({
-        id: 'va-tap',
-        type: 'line',
-        source: 'va',
-        paint: { 'line-width': 24, 'line-opacity': 0 }
-      });
-
       loadRoutes();
       loadClearances();
-      loadVirginia();
       loadHazmat();
       loadPaPosted();
       loadDcTruck();
@@ -305,7 +268,6 @@
 
     map.on('moveend', loadRoutes);
     map.on('moveend', loadClearances);
-    map.on('moveend', loadVirginia);
     map.on('moveend', () => { if (bridgesReady) loadPostedBridges(); });
     map.on('moveend', () => loadIlTruck());
 
@@ -357,11 +319,10 @@
     // Extra layers that can be tapped, in order of importance. Each says how to describe what was tapped.
     const tapLayers = [];
 
-    // One tap handler for every road layer. Extra layers first (hazmat, weight limits, DC),
-    // then Virginia restrictions, then Virginia routes, then federal STAA.
+    // One tap handler for every road layer: extra layers first (in tapLayers order), then federal STAA.
     map.on('click', (e) => {
       const extra = tapLayers.filter(t => map.getLayer(t.id));
-      const layers = extra.map(t => t.id).concat(['va-tap', 'staa-tap']);
+      const layers = extra.map(t => t.id).concat(['staa-tap']);
       const hits = map.queryRenderedFeatures(e.point, { layers: layers });
       if (!hits.length) return;
       for (const t of extra) {
@@ -373,16 +334,10 @@
         openPopup(e.lngLat, popupContent(t.info(hit.properties)));
         return;
       }
-      const restriction = hits.find(h => h.properties.group === 'restrict');
-      const virginia = hits.find(h => h.properties.group === 'staa');
-      const federal = hits.find(h => h.layer.id === 'staa-tap');
-      const road = restriction || virginia || federal;
-
-      const info = road.layer.id === 'staa-tap'
-        ? routeInfo(road.properties.SIGN1, road.properties.LNAME)
-        : virginiaInfo(road.properties);
+      const road = hits.find(h => h.layer.id === 'staa-tap');
+      if (!road) return;
       map.getSource('selected').setData({ type: 'Feature', geometry: road.geometry, properties: {} });
-      openPopup(e.lngLat, popupContent(info));
+      openPopup(e.lngLat, popupContent(routeInfo(road.properties.SIGN1, road.properties.LNAME)));
     });
 
     // ---------- Loading in fixed squares ----------
@@ -1001,7 +956,7 @@
       }
       if (!data.features || !data.features.length) return;
       map.addSource('nj', { type: 'geojson', data: data, attribution: 'NJ truck networks: NJDOT' });
-      // Access Network in blue like Virginia's state network, under the orange federal routes
+      // Access Network in blue like the other state networks, under the orange federal routes
       map.addLayer({
         id: 'nj-access',
         type: 'line',
@@ -1751,176 +1706,15 @@
       setHazmatVisible(on);
     }
 
-    // ---------- Virginia (VDOT) ----------
-
-    function virginiaInfo(p) {
-      const titles = {
-        'STAA-Fed': 'National Network (STAA)',
-        'STAA-State': 'Virginia qualifying highway',
-        'STAA-Access': 'Virginia access highway'
+    // VDOT asked us not to use its truck route data (Dec 2026). Phones that ran older versions of the
+    // app kept a copy; delete it.
+    try {
+      const request = indexedDB.open('truck-atlas', 1);
+      request.onupgradeneeded = () => request.result.createObjectStore('saved');
+      request.onsuccess = () => {
+        try { request.result.transaction('saved', 'readwrite').objectStore('saved').delete('virginia'); } catch (err) {}
       };
-      const isStaa = p.group === 'staa';
-      const description = (p.TRUCKZONE_TYPE_DSC || '').replace('Restricted Route - ', '').trim();
-      const from = (p.START_LABEL_TXT || '').trim();
-      const to = (p.END_LABEL_TXT || '').trim();
-
-      let note = from && to ? 'From ' + from + ' to ' + to + '. ' : '';
-      if (p.TRUCKZONE_TYPE_NM === 'STAA-Access') note += 'No access off this route without a VA permit. ';
-      note += 'Source: VDOT';
-
-      return {
-        kind: isStaa ? 'va' : 'restrict',
-        badge: isStaa ? 'VA' : 'NO',
-        title: titles[p.TRUCKZONE_TYPE_NM] || description || 'Truck restriction',
-        name: (p.RTE_COMMON_NM || '').trim(),
-        note: note
-      };
-    }
-
-    // Saved copy of Virginia routes, kept on this phone (IndexedDB) for when VDOT's server is down
-    let savedVirginiaDate = null;
-
-    function openSavedDb() {
-      return new Promise((resolve, reject) => {
-        const request = indexedDB.open('truck-atlas', 1);
-        request.onupgradeneeded = () => request.result.createObjectStore('saved');
-        request.onsuccess = () => resolve(request.result);
-        request.onerror = () => reject(request.error);
-      });
-    }
-
-    async function saveVirginiaCopy(features) {
-      try {
-        const db = await openSavedDb();
-        const tx = db.transaction('saved', 'readwrite');
-        tx.objectStore('saved').put({ savedAt: Date.now(), features: features }, 'virginia');
-        await new Promise((resolve, reject) => { tx.oncomplete = resolve; tx.onerror = () => reject(tx.error); });
-      } catch (err) {
-        console.log('Could not save Virginia copy:', err);
-      }
-    }
-
-    async function readVirginiaCopy() {
-      try {
-        const db = await openSavedDb();
-        const request = db.transaction('saved').objectStore('saved').get('virginia');
-        return await new Promise((resolve, reject) => {
-          request.onsuccess = () => resolve(request.result || null);
-          request.onerror = () => reject(request.error);
-        });
-      } catch (err) {
-        console.log('Could not read Virginia copy:', err);
-        return null;
-      }
-    }
-
-    function savedDateLabel(time) {
-      return new Date(time).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
-    }
-
-    // Shows the saved copy right away (handy on weak signal) until fresh data arrives
-    async function showSavedVirginia() {
-      if (savedVirginiaDate) return true;
-      const saved = await readVirginiaCopy();
-      if (!saved || !saved.features || !saved.features.length) return false;
-      if (virginiaState === 'loaded') return true;   // live data already arrived, keep it
-      map.getSource('va').setData({ type: 'FeatureCollection', features: saved.features });
-      savedVirginiaDate = savedDateLabel(saved.savedAt);
-      return true;
-    }
-
-    function virginiaUnavailable(reason) {
-      if (savedVirginiaDate) {
-        const message = reason + ' Showing saved Virginia routes from ' + savedVirginiaDate + '.';
-        showStatus('va', message);
-        setTimeout(() => { if (statusLines.va === message) showStatus('va', ''); }, 15000);
-      } else {
-        showStatus('va', reason + ' No saved copy on this phone yet.');
-      }
-    }
-
-    async function loadVirginia() {
-      if (virginiaState !== 'not loaded' || !map.getSource('va')) return;
-      if (map.getZoom() < VA_ZOOM) return;
-
-      const b = map.getBounds();
-      const inView = b.getWest() < VA_BOX.east && b.getEast() > VA_BOX.west &&
-                     b.getSouth() < VA_BOX.north && b.getNorth() > VA_BOX.south;
-      if (!inView) return;
-
-      virginiaState = 'loading';
-      showStatus('va', 'Loading Virginia truck routes…');
-
-      // First choice: the copy that a GitHub job saves in this app (data/virginia.geojson).
-      // It works offline and doesn't depend on VDOT's server. If it's missing, ask VDOT live.
-      try {
-        const response = await fetch('data/virginia.geojson');
-        if (response.ok) {
-          const data = await response.json();
-          if (data.features && data.features.length) {
-            map.getSource('va').setData(data);
-            virginiaState = 'loaded';
-            showStatus('va', '');
-            return;
-          }
-        }
-      } catch (err) {
-        console.log('No saved Virginia file, asking VDOT:', err);
-      }
-
-      showSavedVirginia();
-
-      try {
-        const features = [];
-        for (let page = 0; page < 5; page++) {
-          const params = new URLSearchParams({
-            where: '1=1',
-            outFields: 'RTE_COMMON_NM,TRUCKZONE_TYPE_NM,TRUCKZONE_TYPE_DSC,START_LABEL_TXT,END_LABEL_TXT',
-            outSR: '4326',
-            geometryPrecision: '5',
-            maxAllowableOffset: '0.00005',
-            orderByFields: 'OBJECTID',
-            resultOffset: page * 2000,
-            resultRecordCount: 2000,
-            f: 'json'   // VDOT's GeoJSON option is broken, so we ask for ArcGIS JSON and convert it
-          });
-          const response = await fetch(VA_URL + '?' + params);
-          const data = await response.json();
-          if (data.error && data.error.code === 499) {
-            virginiaState = 'blocked';
-            await showSavedVirginia();
-            virginiaUnavailable("Virginia's server is asking for a login right now.");
-            return;
-          }
-          if (data.error) throw new Error(data.error.message);
-
-          data.features.forEach(f => {
-            if (!f.geometry || !f.geometry.paths) return;
-            const props = f.attributes;
-            const type = props.TRUCKZONE_TYPE_NM || '';
-            props.group = type.startsWith('STAA') ? 'staa' : 'restrict';
-            features.push({
-              type: 'Feature',
-              geometry: { type: 'MultiLineString', coordinates: f.geometry.paths },
-              properties: props
-            });
-          });
-
-          if (!data.exceededTransferLimit) break;
-        }
-        if (!features.length) throw new Error('no routes came back');
-        virginiaState = 'loaded';
-        savedVirginiaDate = null;
-        map.getSource('va').setData({ type: 'FeatureCollection', features: features });
-        showStatus('va', '');
-        saveVirginiaCopy(features);
-      } catch (err) {
-        console.log('Virginia load failed:', err);
-        virginiaState = 'not loaded';
-        await showSavedVirginia();
-        virginiaUnavailable('Could not reach Virginia\'s server. Will retry when you move the map.');
-      }
-    }
+    } catch (err) {}
 
     // Save the app and what you look at, for use with no signal
     if ('serviceWorker' in navigator) {

@@ -6,7 +6,7 @@ It runs in the browser and installs to a phone's home screen (Chrome: **⋮ menu
 
 > **Not for navigation or enforcement.** This map is built from public data that can be out of date or slightly off. Always obey posted signs.
 
-**Status:** personal testing. Some data (see Virginia below) is only cleared for testing while permission is requested.
+**Status:** personal testing. VDOT declined use of its truck route data (Dec 2026), so it has been removed; Virginia uses only open sources.
 
 ## Where the data comes from
 
@@ -17,7 +17,6 @@ It runs in the browser and installs to a phone's home screen (Chrome: **⋮ menu
 | Railroad, tunnel and other clearances | All states | [OpenStreetMap](https://www.openstreetmap.org/copyright) via public Overpass servers | ODbL: credit "© OpenStreetMap contributors" | Loaded live | Live |
 | Weight-posted and closed bridges (white / red dots) | All states | [FHWA National Bridge Inventory](https://geo.dot.gov/server/rest/services/Hosted/National_Bridge_Inventory/FeatureServer/0) (item 41: posted, restricted, closed) | U.S. government work, unrestricted public use | `data/bridges/` | Monthly job |
 | Hazmat routes (purple / magenta) | 33 states + DC | [FMCSA National Hazardous Materials Route Registry](https://www.fmcsa.dot.gov/regulations/hazardous-materials/national-hazardous-materials-route-registry-state) | Federal, public | `data/hazmat.geojson` (raw maps in `data/raw/hazmat-*.kml`) | Monthly job |
-| Virginia truck routes and restrictions (blue / red dashes) | VA | [VDOT Designated Truck Routes and Restrictions](https://vdotgisportal.vdot.virginia.gov/env/rest/services/AGOL/Designated_Truck_Routes_and_Restrictions/FeatureServer/0) | **"Official Commonwealth of Virginia business" only. Kept here for personal testing while permission is requested.** Remove if VDOT says no. | `data/virginia.geojson` | Monthly job |
 | Pennsylvania weight-posted roads (brown dots) | PA (state roads) | [PennDOT via PASDA](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=47) | No terms listed; credit PennDOT | `data/pa-posted.geojson` | Monthly job |
 | DC truck restrictions (red dashes) | DC | [DDOT Truck Restriction](https://catalog.data.gov/dataset/truck-restriction) | CC BY 4.0: credit DDOT | `data/dc-truck.geojson` | Monthly job |
 | Philadelphia "No thru trucks" streets (red dashes) | PA | [City of Philadelphia No_thru_Trucks](https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/No_thru_Trucks/FeatureServer) ([OpenDataPhilly](https://opendataphilly.org)) | City of Philadelphia open data terms: credit the city | `data/philadelphia-no-thru.geojson` | Monthly job |
@@ -51,7 +50,6 @@ A GitHub job (`.github/workflows/map-data.yml`) runs on the 1st of each month, b
 | Script | What it downloads |
 |---|---|
 | `fetch_hazmat.py` | FMCSA hazmat maps, one per state (map ids listed at the top) |
-| `fetch_virginia.py` | VDOT truck routes and restrictions |
 | `fetch_pa_dc.py` | PennDOT posted roads and DDOT truck restrictions |
 | `fetch_bridges.py` | Posted and closed bridges, split into 2-degree map squares |
 | `fetch_manual.py` | Road shapes for hand-added restrictions |

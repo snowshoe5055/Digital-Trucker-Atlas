@@ -1,6 +1,6 @@
 // Saves the app and everything you look at, so the atlas still works with no signal.
 // Change VERSION when the app's own files change in a way that needs a fresh copy.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const SHELL = 'atlas-shell-' + VERSION;
 const TILES = 'atlas-map-tiles';
 const DATA = 'atlas-route-data';
@@ -20,7 +20,6 @@ const SHELL_FILES = [
 // Route and clearance servers: always try for fresh data, fall back to the saved copy
 const DATA_HOSTS = [
   'services.arcgis.com',
-  'vdotgisportal.vdot.virginia.gov',
   'overpass-api.de',
   'overpass.kumi.systems',
   'maps.mail.ru',
@@ -38,6 +37,15 @@ self.addEventListener('activate', event => {
       .then(names => Promise.all(names
         .filter(name => name.startsWith('atlas-shell-') && name !== SHELL)
         .map(name => caches.delete(name))))
+      // VDOT asked us not to use its truck route data: drop any saved copies of it
+      .then(() => caches.open(DATA))
+      .then(cache => cache.keys().then(keys => Promise.all(keys
+        .filter(r => r.url.includes('vdot.virginia.gov'))
+        .map(r => cache.delete(r)))))
+      .then(() => caches.open(SHELL))
+      .then(cache => cache.keys().then(keys => Promise.all(keys
+        .filter(r => r.url.includes('data/virginia.geojson'))
+        .map(r => cache.delete(r)))))
       .then(() => self.clients.claim())
   );
 });
