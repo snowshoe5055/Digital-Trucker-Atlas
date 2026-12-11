@@ -796,6 +796,24 @@
 
       virginiaState = 'loading';
       showStatus('va', 'Loading Virginia truck routes…');
+
+      // First choice: the copy that a GitHub job saves in this app (data/virginia.geojson).
+      // It works offline and doesn't depend on VDOT's server. If it's missing, ask VDOT live.
+      try {
+        const response = await fetch('data/virginia.geojson');
+        if (response.ok) {
+          const data = await response.json();
+          if (data.features && data.features.length) {
+            map.getSource('va').setData(data);
+            virginiaState = 'loaded';
+            showStatus('va', '');
+            return;
+          }
+        }
+      } catch (err) {
+        console.log('No saved Virginia file, asking VDOT:', err);
+      }
+
       showSavedVirginia();
 
       try {
