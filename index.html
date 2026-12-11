@@ -80,12 +80,35 @@
     .badge.hazmat.restricted { background: white; color: #c2185b; border: 4px solid #c2185b; border-radius: 50%; font-size: 13px; padding: 9px 4px; }
     .route-desc { color: #333; font-size: 14px; white-space: pre-line; max-height: 160px; overflow-y: auto; }
     #hazmat-toggle {
-      position: absolute; top: 120px; right: 10px; z-index: 1;
+      position: absolute; top: 170px; right: 10px; z-index: 1;
       background: white; color: #7b1fa2; border: 2px solid #7b1fa2; border-radius: 8px;
       font: bold 14px sans-serif; padding: 8px 10px; min-height: 40px;
       box-shadow: 0 1px 4px rgba(0,0,0,0.3);
     }
     #hazmat-toggle[aria-pressed="true"] { background: #7b1fa2; color: white; }
+
+    /* Map key (legend) */
+    #key-toggle {
+      position: absolute; top: 220px; right: 10px; z-index: 1;
+      background: white; color: #12304f; border: 2px solid #12304f; border-radius: 8px;
+      font: bold 14px sans-serif; padding: 8px 10px; min-height: 40px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+    #key-toggle[aria-expanded="true"] { background: #12304f; color: white; }
+    #key {
+      position: absolute; top: 270px; right: 10px; z-index: 2;
+      max-width: 260px; max-height: calc(100% - 300px); overflow-y: auto;
+      background: white; border-radius: 10px; padding: 10px 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25); font: 13px sans-serif;
+    }
+    #key h3 { margin: 0 0 6px; font-size: 15px; }
+    #key .row { display: flex; align-items: center; gap: 8px; margin: 5px 0; }
+    #key .line { flex: 0 0 30px; height: 0; border-top: 5px solid; }
+    #key .line.dash { border-top-style: dashed; }
+    #key .line.dots { border-top-style: dotted; }
+    #key .dot { flex: 0 0 12px; height: 12px; margin: 0 9px; border-radius: 50%; border: 2px solid black; box-sizing: border-box; }
+    #key .sign { flex: 0 0 30px; text-align: center; padding: 0; font-size: 11px; }
+    #key .when { margin-top: 8px; color: #555; font-size: 12px; }
 
     /* Virginia badges */
     .badge.va { background: #1f6fd1; color: white; border-radius: 6px; font-size: 14px; }
@@ -99,6 +122,26 @@
   <div id="map"></div>
   <div id="status"></div>
   <button id="hazmat-toggle" type="button" aria-pressed="false" hidden>Hazmat</button>
+  <button id="key-toggle" type="button" aria-expanded="false" aria-controls="key">Key</button>
+  <div id="key" hidden>
+    <h3>Map key</h3>
+    <div class="row"><span class="line" style="border-color:#ff7a00"></span>Federal STAA truck route</div>
+    <div class="row"><span class="line" style="border-color:#1f6fd1"></span>State or city truck route (tap for its rules)</div>
+    <div class="row"><span class="line" style="border-color:#64a8f0"></span>NYC local truck route</div>
+    <div class="row"><span class="line" style="border-color:#8e44ad"></span>NYC limited local route</div>
+    <div class="row"><span class="line dash" style="border-color:#d7191c"></span>No trucks or restricted</div>
+    <div class="row"><span class="line dash" style="border-color:#e67e22"></span>Local delivery only (Chicago)</div>
+    <div class="row"><span class="line dots" style="border-color:#5d4037"></span>Weight-posted road (PA)</div>
+    <div class="row"><span class="line dash" style="border-color:#2e7d32"></span>Extra heavy duty highway (IN)</div>
+    <div class="row"><span class="dot" style="background:white"></span>Weight-limited bridge</div>
+    <div class="row"><span class="dot" style="background:#d7191c"></span>Closed bridge</div>
+    <div class="row"><span class="clearance sign">12' 8"</span>Low clearance, under 15'</div>
+    <div class="row"><span class="clearance danger sign">12' 8"</span>Under 13' 6"</div>
+    <div class="row"><span class="line" style="border-color:#7b1fa2"></span>Hazmat route (Hazmat button)</div>
+    <div class="row"><span class="line" style="border-color:#c2185b"></span>Hazmat restricted</div>
+    <div class="when" id="data-date">Saved map data: date unknown</div>
+    <div class="when">Not for navigation. Always obey posted signs.</div>
+  </div>
   <script>
     const ROUTES_URL = 'https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/NTAD_National_Network/FeatureServer/0/query';
     const NBI_URL = 'https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0/query';
@@ -130,7 +173,41 @@
       zoom: 3.5
     });
     map.addControl(new maplibregl.NavigationControl());
+    // Blue "you are here" dot; tap the button to follow along as you drive
+    map.addControl(new maplibregl.GeolocateControl({
+      positionOptions: { enableHighAccuracy: true },
+      trackUserLocation: true,
+      showAccuracyCircle: false
+    }));
     map.addControl(new maplibregl.ScaleControl({ unit: 'imperial' }));
+
+    // Map key button
+    const keyButton = document.getElementById('key-toggle');
+    keyButton.addEventListener('click', () => {
+      const open = keyButton.getAttribute('aria-expanded') !== 'true';
+      keyButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.getElementById('key').hidden = !open;
+    });
+
+    // When the saved data files were last refreshed (written by the monthly GitHub job).
+    // Data older than 45 days gets a warning in the status box, so a broken job doesn't go unnoticed.
+    const STALE_DAYS = 45;
+    async function loadDataDate() {
+      try {
+        const response = await fetch('data/updated.json', { cache: 'no-cache' });
+        if (!response.ok) return;
+        const info = await response.json();
+        const when = Date.parse(info.updated);
+        if (!when) return;
+        const label = new Date(when).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+        document.getElementById('data-date').textContent = 'Saved map data updated ' + label + '.';
+        const days = Math.floor((Date.now() - when) / 86400000);
+        if (days > STALE_DAYS) showStatus('age', 'Saved map data is ' + days + ' days old. Some limits may have changed.');
+      } catch (err) {
+        console.log('No data date:', err);
+      }
+    }
+    loadDataDate();
 
     function showStatus(key, text) {
       statusLines[key] = text;
@@ -439,11 +516,12 @@
     // and OpenStreetMap (adds railroad bridges, tunnels and barriers when its free server is up).
 
     // Turns an OpenStreetMap height like 13'6" or 4.1 (meters) into inches
+    // Also handles 13.5', 13 ft 6 in, 13'-6", 4,1 m and 4.1m. Feet with inches round down.
     function heightInInches(value) {
       if (!value) return null;
-      const text = value.trim().toLowerCase();
-      const feet = text.match(/^(\d+)\s*'\s*(?:(\d+(?:\.\d+)?)\s*"?)?$/);
-      if (feet) return Number(feet[1]) * 12 + Number(feet[2] || 0);
+      const text = value.trim().toLowerCase().replace(/(\d),(\d)/g, '$1.$2').replace(/[’′]/g, "'").replace(/[”″]/g, '"');
+      const feet = text.match(/^(\d+(?:\.\d+)?)\s*(?:'|ft|feet)\s*-?\s*(?:(\d+(?:\.\d+)?)\s*(?:"|in|inches)?)?$/);
+      if (feet) return Math.floor(Number(feet[1]) * 12 + Number(feet[2] || 0));
       const meters = text.match(/^(\d+(?:\.\d+)?)\s*m?$/);
       if (meters) return metersToInches(Number(meters[1]));
       return null;
@@ -519,14 +597,20 @@
       });
     }
 
+    const OSM_LIMIT = 2000;          // most clearances one square can bring back
+    const osmFull = new Set();       // squares that hit the limit
+
     async function osmClearances(c) {
       const box = [c.south, c.west, c.north, c.east].map(v => Number(v.toFixed(4))).join(',');
       const query =
         '[out:json][timeout:25];' +
         '(node["maxheight"](' + box + ');' +
         'way["highway"]["maxheight"](' + box + '););' +
-        'out center 500;';
+        'out center ' + OSM_LIMIT + ';';
       const data = await askOverpass(query);
+      // Hitting the cap means some signs in this square were cut off: say so instead of hiding it
+      if (data.elements.length >= OSM_LIMIT) osmFull.add(c.key);
+      else osmFull.delete(c.key);
 
       const spots = [];
       data.elements.forEach(item => {
@@ -630,8 +714,19 @@
       });
       // Too many to draw: keep the most dangerous ones and say so
       const crowded = spots.length > MAX_SIGNS;
-      if (crowded) spots = spots.filter(spot => spot.inches < DANGER_UNDER_INCHES).slice(0, MAX_SIGNS);
-      showStatus('crowded', crowded ? 'Showing only clearances under 13\' 6". Zoom in to see all.' : '');
+      let cut = false;
+      if (crowded) {
+        // Lowest first, so if even the red ones don't all fit, the worst ones still show
+        const danger = spots.filter(spot => spot.inches < DANGER_UNDER_INCHES).sort((a, b) => a.inches - b.inches);
+        cut = danger.length > MAX_SIGNS;
+        spots = danger.slice(0, MAX_SIGNS);
+      }
+      const partial = cells.some(c => osmFull.has(c.key));
+      showStatus('crowded', [
+        crowded ? (cut ? 'Too many low clearances here: showing the lowest ' + MAX_SIGNS + '. Zoom in to see all.'
+                       : 'Showing only clearances under 13\' 6". Zoom in to see all.') : '',
+        partial ? 'Some railroad and tunnel clearances here may be missing (too many to load).' : ''
+      ].filter(x => x).join('\n'));
       spots.forEach(addClearanceMarker);
     }
 
