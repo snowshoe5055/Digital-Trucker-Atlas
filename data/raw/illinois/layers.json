@@ -1,0 +1,2966 @@
+{
+ "layers": [
+  {
+   "currentVersion": 10.81,
+   "cimVersion": "2.6.0",
+   "id": 0,
+   "name": "Structures",
+   "type": "Group Layer",
+   "description": "Structures",
+   "geometryType": null,
+   "copyrightText": "",
+   "parentLayer": null,
+   "subLayers": [
+    {
+     "id": 1,
+     "name": "Ton Structures"
+    },
+    {
+     "id": 71,
+     "name": "Posted Structures"
+    }
+   ],
+   "minScale": 0,
+   "maxScale": 0,
+   "defaultVisibility": true,
+   "extent": {
+    "xmin": -16150499.864158642,
+    "ymin": -27842023.96063327,
+    "xmax": 20743665.576823384,
+    "ymax": 19495028.297905557,
+    "spatialReference": {
+     "wkid": 102672,
+     "latestWkid": 3436,
+     "xyTolerance": 0.003280833333333333,
+     "zTolerance": 2,
+     "mTolerance": 0.001,
+     "falseX": -23877218.669264182,
+     "falseY": -46131100,
+     "xyUnits": 29337376.26841489,
+     "falseZ": 0,
+     "zUnits": 1,
+     "falseM": -100000,
+     "mUnits": 10000
+    }
+   },
+   "hasAttachments": false,
+   "htmlPopupType": "esriServerHTMLPopupTypeNone",
+   "displayField": "",
+   "typeIdField": null,
+   "subtypeFieldName": null,
+   "subtypeField": null,
+   "defaultSubtypeCode": null,
+   "fields": null,
+   "geometryField": {},
+   "indexes": [],
+   "subtypes": [],
+   "relationships": [],
+   "canModifyLayer": false,
+   "canScaleSymbols": false,
+   "hasLabels": false,
+   "capabilities": "Query,Map",
+   "supportsStatistics": false,
+   "supportsExceedsLimitStatistics": false,
+   "supportsAdvancedQueries": false,
+   "supportedQueryFormats": "JSON, geoJSON, PBF",
+   "isDataVersioned": false,
+   "ownershipBasedAccessControlForFeatures": {
+    "allowOthersToQuery": true
+   },
+   "useStandardizedQueries": true,
+   "advancedQueryCapabilities": {
+    "useStandardizedQueries": true,
+    "supportsStatistics": false,
+    "supportsPercentileStatistics": false,
+    "supportsHavingClause": false,
+    "supportsOrderBy": false,
+    "supportsDistinct": false,
+    "supportsCountDistinct": false,
+    "supportsPagination": false,
+    "supportsTrueCurve": true,
+    "supportsQueryWithDatumTransformation": true,
+    "supportsReturningQueryExtent": true,
+    "supportsQueryWithDistance": true,
+    "supportsSqlExpression": false
+   },
+   "supportsDatumTransformation": true,
+   "dateFieldsTimeReference": null,
+   "hasMetadata": true,
+   "isDataArchived": false,
+   "archivingInfo": {
+    "supportsQueryWithHistoricMoment": false,
+    "startArchivingMoment": -1
+   },
+   "supportsCoordinatesQuantization": true,
+   "supportsDynamicLegends": false
+  },
+  {
+   "currentVersion": 10.81,
+   "cimVersion": "2.6.0",
+   "id": 1,
+   "name": "Ton Structures",
+   "type": "Feature Layer",
+   "description": "",
+   "geometryType": "esriGeometryPoint",
+   "sourceSpatialReference": {
+    "wkid": 4326,
+    "latestWkid": 4326,
+    "xyTolerance": 8.983152841195213e-09,
+    "zTolerance": 0.001,
+    "mTolerance": 0.001,
+    "falseX": -399.9999999999999,
+    "falseY": -399.9999999999999,
+    "xyUnits": 1111948722.222222,
+    "falseZ": 0,
+    "zUnits": 1,
+    "falseM": 0,
+    "mUnits": 1
+   },
+   "copyrightText": "",
+   "parentLayer": {
+    "id": 0,
+    "name": "Structures"
+   },
+   "subLayers": [],
+   "minScale": 0,
+   "maxScale": 0,
+   "referenceScale": 0.0,
+   "drawingInfo": {
+    "renderer": {
+     "type": "simple",
+     "symbol": {
+      "type": "esriPMS",
+      "url": "7367f7db6f6efcfa05fdea44d974b5d9",
+      "imageData": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABU0lEQVQ4jaWTsYrCQBCGv0LQLmXQwussFyRaXqdgkUcQ7LwH8AESW8EXSCfcG2hxEDtLCcKWlldEttzO8ordNRtRFG4gEGZnvvn/ZLbBP6PxJB/ZpwO0gR1QAOU7gBRIwjE0Q2iFoHLmWgKwtOdPAdtAEPcWEI6rZG8BWsJxRnJVxMDgESANBPHnz2NPgYDRCQ4TIi1JnRIHiIBErOpNVjaBqHLDDez7JEAGlDdAOK4XHmegcvPenYKDt0JjT+XEQOYAnWZYn+yaAX6/4WNaDbC1Hd9Cu+UBXoWtbfuAncqZ9xaV5+7UTAYj2bdn1V18QKGlke4KxcrIdkDfnv24Wx9QAsvjjGR0qor9RhfnNWD+QOEDANKrIj5MiIabm8/a5PMaVE4BfLn8/SYOtCTd90kCYRTYVXayM7/5EQDMhmVaEmt5u0wX67m4L352G0s77WX8AY5VZfojI8RGAAAAAElFTkSuQmCC",
+      "contentType": "image/png",
+      "width": 12,
+      "height": 12,
+      "angle": 0,
+      "xoffset": 0,
+      "yoffset": 0
+     }
+    },
+    "scaleSymbols": true,
+    "transparency": 0,
+    "labelingInfo": null
+   },
+   "defaultVisibility": true,
+   "extent": {
+    "xmin": 1912276.927747176,
+    "ymin": 114299.19453972849,
+    "xmax": 3069856.4613930616,
+    "ymax": 2138595.4400263545,
+    "spatialReference": {
+     "wkid": 102672,
+     "latestWkid": 3436,
+     "xyTolerance": 0.003280833333333333,
+     "zTolerance": 2,
+     "mTolerance": 0.001,
+     "falseX": -23877218.669264182,
+     "falseY": -46131100,
+     "xyUnits": 29337376.26841489,
+     "falseZ": 0,
+     "zUnits": 1,
+     "falseM": -100000,
+     "mUnits": 10000
+    }
+   },
+   "hasAttachments": false,
+   "htmlPopupType": "esriServerHTMLPopupTypeAsHTMLText",
+   "displayField": "COUNTYNAME",
+   "typeIdField": null,
+   "subtypeFieldName": null,
+   "subtypeField": null,
+   "defaultSubtypeCode": null,
+   "fields": [
+    {
+     "name": "OBJECTID",
+     "type": "esriFieldTypeOID",
+     "alias": "OBJECTID",
+     "domain": null
+    },
+    {
+     "name": "SN_KEY",
+     "type": "esriFieldTypeString",
+     "alias": "SN_KEY",
+     "length": 7,
+     "domain": null
+    },
+    {
+     "name": "LAT",
+     "type": "esriFieldTypeString",
+     "alias": "LAT",
+     "length": 50,
+     "domain": null
+    },
+    {
+     "name": "LENGTH",
+     "type": "esriFieldTypeDouble",
+     "alias": "LENGTH",
+     "domain": null
+    },
+    {
+     "name": "DESCRIPTION",
+     "type": "esriFieldTypeString",
+     "alias": "DESCRIPTION",
+     "length": 400,
+     "domain": null
+    },
+    {
+     "name": "CREATED",
+     "type": "esriFieldTypeDate",
+     "alias": "CREATED",
+     "length": 8,
+     "domain": null
+    },
+    {
+     "name": "LASTEDIT",
+     "type": "esriFieldTypeDate",
+     "alias": "LASTEDIT",
+     "length": 8,
+     "domain": null
+    },
+    {
+     "name": "EDITOR",
+     "type": "esriFieldTypeString",
+     "alias": "EDITOR",
+     "length": 30,
+     "domain": null
+    },
+    {
+     "name": "CARRIED",
+     "type": "esriFieldTypeString",
+     "alias": "CARRIED",
+     "length": 50,
+     "domain": null
+    },
+    {
+     "name": "CROSSED",
+     "type": "esriFieldTypeString",
+     "alias": "CROSSED",
+     "length": 50,
+     "domain": null
+    },
+    {
+     "name": "LOCATION",
+     "type": "esriFieldTypeString",
+     "alias": "LOCATION",
+     "length": 100,
+     "domain": null
+    },
+    {
+     "name": "MINRATING",
+     "type": "esriFieldTypeString",
+     "alias": "MINRATING",
+     "length": 15,
+     "domain": null
+    },
+    {
+     "name": "JURISDICTION",
+     "type": "esriFieldTypeString",
+     "alias": "JURISDICTION",
+     "length": 50,
+     "domain": null
+    },
+    {
+     "name": "SUPERLOADANALYSIS",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "SUPERLOADANALYSIS",
+     "domain": null
+    },
+    {
+     "name": "BRIDGEOFFICEANALYSIS",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "BRIDGEOFFICEANALYSIS",
+     "domain": {
+      "type": "codedValue",
+      "name": "WS1_Bypass",
+      "description": "Flag to determine if bridge analysis should bypass the structure",
+      "codedValues": [
+       {
+        "name": "false",
+        "code": 0
+       },
+       {
+        "name": "true",
+        "code": 1
+       }
+      ],
+      "mergePolicy": "esriMPTDefaultValue",
+      "splitPolicy": "esriSPTDuplicate"
+     }
+    },
+    {
+     "name": "MAPTIP",
+     "type": "esriFieldTypeString",
+     "alias": "MAPTIP",
+     "length": 50,
+     "domain": null
+    },
+    {
+     "name": "AASHTO_LTH",
+     "type": "esriFieldTypeDouble",
+     "alias": "AASHTO_LTH",
+     "domain": null
+    },
+    {
+     "name": "MRK_RT_TYP",
+     "type": "esriFieldTypeString",
+     "alias": "MRK_RT_TYP",
+     "length": 1,
+     "domain": null
+    },
+    {
+     "name": "COUNTYNAME",
+     "type": "esriFieldTypeString",
+     "alias": "COUNTYNAME",
+     "length": 50,
+     "domain": null
+    },
+    {
+     "name": "MAXGVW",
+     "type": "esriFieldTypeInteger",
+     "alias": "MAXGVW",
+     "domain": null
+    },
+    {
+     "name": "Latitude",
+     "type": "esriFieldTypeDouble",
+     "alias": "Latitude",
+     "domain": null
+    },
+    {
+     "name": "Longitude",
+     "type": "esriFieldTypeDouble",
+     "alias": "Longitude",
+     "domain": null
+    },
+    {
+     "name": "Reviewed",
+     "type": "esriFieldTypeString",
+     "alias": "Reviewed",
+     "length": 10,
+     "domain": null
+    },
+    {
+     "name": "Notes",
+     "type": "esriFieldTypeString",
+     "alias": "Notes",
+     "length": 50,
+     "domain": null
+    },
+    {
+     "name": "LONG",
+     "type": "esriFieldTypeString",
+     "alias": "LONG",
+     "length": 50,
+     "domain": null
+    },
+    {
+     "name": "TYPE",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "TYPE",
+     "domain": {
+      "type": "codedValue",
+      "name": "WS1_BridgeAnalysisType",
+      "description": "Types of bridge analysis structures",
+      "codedValues": [
+       {
+        "name": "1-Ton structures that are on state routes that are  maintained by the state that we are responsible for issuing permits  (Blocked for all permitted loads)",
+        "code": 1
+       },
+       {
+        "name": "2-Ton structures that are not maintained by the state that require local or toll way permission (Blocked for all permitted loads)",
+        "code": 2
+       },
+       {
+        "name": "3-Legal structures that are maintained by the state (Blocked for all permitted loads with weight \u2013 allowed for permitted loads exceeding legal dimensions)",
+        "code": 3
+       },
+       {
+        "name": "4-Legal structures that are not maintained by the state (Blocked for all permitted loads with weight \u2013 allowed for permitted loads exceeding legal dimensions)",
+        "code": 4
+       },
+       {
+        "name": "5-Structures that are not maintained by the state or Tollway that are on state routes that are not analyzed.",
+        "code": 5
+       },
+       {
+        "name": "8-Closed state structure",
+        "code": 8
+       },
+       {
+        "name": "9-Closed local structure",
+        "code": 9
+       },
+       {
+        "name": "10-Timber pile structure",
+        "code": 10
+       },
+       {
+        "name": "7-Toll Structures on State Routes that need to be analyzed by Bentley Superload software",
+        "code": 7
+       },
+       {
+        "name": "6-Structures that need to be analyzed by the Bridge Analysis software.",
+        "code": 6
+       }
+      ],
+      "mergePolicy": "esriMPTDefaultValue",
+      "splitPolicy": "esriSPTDuplicate"
+     }
+    },
+    {
+     "name": "SingleUnitLimit",
+     "type": "esriFieldTypeString",
+     "alias": "SUnitLimit",
+     "length": 3,
+     "domain": null
+    },
+    {
+     "name": "Combo3S1Limit",
+     "type": "esriFieldTypeString",
+     "alias": "C3S1Limit",
+     "length": 3,
+     "domain": null
+    },
+    {
+     "name": "Combo3S2Limit",
+     "type": "esriFieldTypeString",
+     "alias": "C3S2Limit",
+     "length": 3,
+     "domain": null
+    },
+    {
+     "name": "HAS_AW_MODEL",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "HAS_AASHTOWARE_MODEL",
+     "domain": {
+      "type": "codedValue",
+      "name": "WS1_Has_AW_Model",
+      "description": "True False has AASTHOWARE Model",
+      "codedValues": [
+       {
+        "name": "0 - false",
+        "code": 0
+       },
+       {
+        "name": "1- true",
+        "code": 1
+       }
+      ],
+      "mergePolicy": "esriMPTDefaultValue",
+      "splitPolicy": "esriSPTDefaultValue"
+     }
+    },
+    {
+     "name": "Snapped",
+     "type": "esriFieldTypeString",
+     "alias": "Snapped",
+     "length": 3,
+     "domain": null
+    },
+    {
+     "name": "Crossover",
+     "type": "esriFieldTypeString",
+     "alias": "Crossover",
+     "length": 3,
+     "domain": null
+    },
+    {
+     "name": "Shape",
+     "type": "esriFieldTypeGeometry",
+     "alias": "Shape",
+     "domain": null
+    },
+    {
+     "name": "GlobalID",
+     "type": "esriFieldTypeGlobalID",
+     "alias": "GlobalID",
+     "length": 38,
+     "domain": null
+    }
+   ],
+   "geometryField": {
+    "name": "Shape",
+    "type": "esriFieldTypeGeometry",
+    "alias": "Shape"
+   },
+   "indexes": [
+    {
+     "name": "R1570_pk",
+     "fields": "OBJECTID",
+     "isAscending": true,
+     "isUnique": true,
+     "description": ""
+    },
+    {
+     "name": "UUID_1570",
+     "fields": "GlobalID",
+     "isAscending": true,
+     "isUnique": true,
+     "description": ""
+    },
+    {
+     "name": "UUID_OID_1570",
+     "fields": "GlobalID,OBJECTID",
+     "isAscending": true,
+     "isUnique": true,
+     "description": ""
+    },
+    {
+     "name": "S1554_idx",
+     "fields": "Shape",
+     "isAscending": true,
+     "isUnique": true,
+     "description": ""
+    }
+   ],
+   "subtypes": [],
+   "relationships": [],
+   "canModifyLayer": true,
+   "canScaleSymbols": false,
+   "hasLabels": false,
+   "capabilities": "Query,Map,Data",
+   "maxRecordCount": 1000,
+   "supportsStatistics": true,
+   "supportsExceedsLimitStatistics": true,
+   "supportsAdvancedQueries": true,
+   "supportedQueryFormats": "JSON, geoJSON, PBF",
+   "isDataVersioned": true,
+   "ownershipBasedAccessControlForFeatures": {
+    "allowOthersToQuery": true
+   },
+   "useStandardizedQueries": true,
+   "advancedQueryCapabilities": {
+    "useStandardizedQueries": true,
+    "supportsStatistics": true,
+    "supportsPercentileStatistics": true,
+    "supportsHavingClause": true,
+    "supportsOrderBy": true,
+    "supportsDistinct": true,
+    "supportsCountDistinct": true,
+    "supportsPagination": true,
+    "supportsTrueCurve": true,
+    "supportsQueryWithDatumTransformation": true,
+    "supportsReturningQueryExtent": true,
+    "supportsQueryWithDistance": true,
+    "supportsSqlExpression": true
+   },
+   "supportsDatumTransformation": true,
+   "dateFieldsTimeReference": {
+    "timeZone": "Central Standard Time",
+    "respectsDaylightSaving": true
+   },
+   "hasMetadata": true,
+   "isDataArchived": false,
+   "archivingInfo": {
+    "supportsQueryWithHistoricMoment": false,
+    "startArchivingMoment": -1
+   },
+   "supportsCoordinatesQuantization": true,
+   "supportsDynamicLegends": true
+  },
+  {
+   "currentVersion": 10.81,
+   "cimVersion": "2.6.0",
+   "id": 71,
+   "name": "Posted Structures",
+   "type": "Feature Layer",
+   "description": "",
+   "geometryType": "esriGeometryPoint",
+   "sourceSpatialReference": {
+    "wkid": 102672,
+    "latestWkid": 3436,
+    "xyTolerance": 0.003280833333333,
+    "zTolerance": 0.001,
+    "mTolerance": 1e-06,
+    "falseX": -16150900,
+    "falseY": -46131100,
+    "xyUnits": 3048.0060960121914,
+    "falseZ": -100000,
+    "zUnits": 10000,
+    "falseM": 0,
+    "mUnits": 2000000
+   },
+   "copyrightText": "",
+   "parentLayer": {
+    "id": 0,
+    "name": "Structures"
+   },
+   "subLayers": [],
+   "minScale": 0,
+   "maxScale": 0,
+   "drawingInfo": {
+    "renderer": {
+     "type": "simple",
+     "symbol": {
+      "type": "esriPMS",
+      "url": "7367f7db6f6efcfa05fdea44d974b5d9",
+      "imageData": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABU0lEQVQ4jaWTsYrCQBCGv0LQLmXQwussFyRaXqdgkUcQ7LwH8AESW8EXSCfcG2hxEDtLCcKWlldEttzO8ordNRtRFG4gEGZnvvn/ZLbBP6PxJB/ZpwO0gR1QAOU7gBRIwjE0Q2iFoHLmWgKwtOdPAdtAEPcWEI6rZG8BWsJxRnJVxMDgESANBPHnz2NPgYDRCQ4TIi1JnRIHiIBErOpNVjaBqHLDDez7JEAGlDdAOK4XHmegcvPenYKDt0JjT+XEQOYAnWZYn+yaAX6/4WNaDbC1Hd9Cu+UBXoWtbfuAncqZ9xaV5+7UTAYj2bdn1V18QKGlke4KxcrIdkDfnv24Wx9QAsvjjGR0qor9RhfnNWD+QOEDANKrIj5MiIabm8/a5PMaVE4BfLn8/SYOtCTd90kCYRTYVXayM7/5EQDMhmVaEmt5u0wX67m4L352G0s77WX8AY5VZfojI8RGAAAAAElFTkSuQmCC",
+      "contentType": "image/png",
+      "width": 12,
+      "height": 12,
+      "angle": 0,
+      "xoffset": 0,
+      "yoffset": 0
+     }
+    },
+    "scaleSymbols": false,
+    "transparency": 0,
+    "labelingInfo": null
+   },
+   "defaultVisibility": true,
+   "extent": {
+    "xmin": -14805223.680859333,
+    "ymin": -24432133.825840663,
+    "xmax": 166634676.08723745,
+    "ymax": 247303417.46640557,
+    "spatialReference": {
+     "wkid": 102672,
+     "latestWkid": 3436,
+     "xyTolerance": 0.003280833333333333,
+     "zTolerance": 2,
+     "mTolerance": 0.001,
+     "falseX": -23877218.669264182,
+     "falseY": -46131100,
+     "xyUnits": 29337376.26841489,
+     "falseZ": 0,
+     "zUnits": 1,
+     "falseM": -100000,
+     "mUnits": 10000
+    }
+   },
+   "hasAttachments": false,
+   "htmlPopupType": "esriServerHTMLPopupTypeNone",
+   "displayField": "SN_LABEL",
+   "typeIdField": null,
+   "subtypeFieldName": null,
+   "subtypeField": null,
+   "defaultSubtypeCode": null,
+   "fields": [
+    {
+     "name": "CARRIED",
+     "type": "esriFieldTypeString",
+     "alias": "CARRIED",
+     "length": 20,
+     "domain": null
+    },
+    {
+     "name": "CROSSED",
+     "type": "esriFieldTypeString",
+     "alias": "CROSSED",
+     "length": 20,
+     "domain": null
+    },
+    {
+     "name": "Jurisdiction",
+     "type": "esriFieldTypeString",
+     "alias": "Jurisdiction",
+     "length": 2,
+     "domain": null
+    },
+    {
+     "name": "LOCATION",
+     "type": "esriFieldTypeString",
+     "alias": "LOCATION",
+     "length": 20,
+     "domain": null
+    },
+    {
+     "name": "OBJECTID",
+     "type": "esriFieldTypeOID",
+     "alias": "OBJECTID",
+     "domain": null
+    },
+    {
+     "name": "RATINGMETH",
+     "type": "esriFieldTypeString",
+     "alias": "RATINGMETH",
+     "length": 5,
+     "domain": null
+    },
+    {
+     "name": "RatingModelType",
+     "type": "esriFieldTypeString",
+     "alias": "RatingModelType",
+     "length": 10,
+     "domain": null
+    },
+    {
+     "name": "Shape",
+     "type": "esriFieldTypeGeometry",
+     "alias": "Shape",
+     "domain": null
+    },
+    {
+     "name": "SN_KEY",
+     "type": "esriFieldTypeString",
+     "alias": "SN_KEY",
+     "length": 7,
+     "domain": null
+    },
+    {
+     "name": "SN_LABEL",
+     "type": "esriFieldTypeString",
+     "alias": "SN_LABEL",
+     "length": 4,
+     "domain": null
+    }
+   ],
+   "geometryField": {
+    "name": "Shape",
+    "type": "esriFieldTypeGeometry",
+    "alias": "Shape"
+   },
+   "indexes": [
+    {
+     "name": "R174_pk",
+     "fields": "OBJECTID",
+     "isAscending": true,
+     "isUnique": true,
+     "description": ""
+    },
+    {
+     "name": "S168_idx",
+     "fields": "Shape",
+     "isAscending": true,
+     "isUnique": true,
+     "description": ""
+    }
+   ],
+   "subtypes": [],
+   "relationships": [],
+   "canModifyLayer": true,
+   "canScaleSymbols": false,
+   "hasLabels": false,
+   "capabilities": "Query,Map,Data",
+   "maxRecordCount": 1000,
+   "supportsStatistics": true,
+   "supportsExceedsLimitStatistics": true,
+   "supportsAdvancedQueries": true,
+   "hasZ": true,
+   "hasM": true,
+   "supportedQueryFormats": "JSON, geoJSON, PBF",
+   "isDataVersioned": false,
+   "ownershipBasedAccessControlForFeatures": {
+    "allowOthersToQuery": true
+   },
+   "useStandardizedQueries": true,
+   "advancedQueryCapabilities": {
+    "useStandardizedQueries": true,
+    "supportsStatistics": true,
+    "supportsPercentileStatistics": true,
+    "supportsHavingClause": true,
+    "supportsOrderBy": true,
+    "supportsDistinct": true,
+    "supportsCountDistinct": true,
+    "supportsPagination": true,
+    "supportsTrueCurve": true,
+    "supportsQueryWithDatumTransformation": true,
+    "supportsReturningQueryExtent": true,
+    "supportsQueryWithDistance": true,
+    "supportsSqlExpression": true
+   },
+   "supportsDatumTransformation": true,
+   "dateFieldsTimeReference": null,
+   "hasMetadata": true,
+   "isDataArchived": false,
+   "archivingInfo": {
+    "supportsQueryWithHistoricMoment": false,
+    "startArchivingMoment": -1
+   },
+   "supportsCoordinatesQuantization": true,
+   "supportsDynamicLegends": true
+  },
+  {
+   "currentVersion": 10.81,
+   "cimVersion": "2.6.0",
+   "id": 72,
+   "name": "Truck Route",
+   "type": "Group Layer",
+   "description": "Truck Route",
+   "geometryType": null,
+   "copyrightText": "",
+   "parentLayer": null,
+   "subLayers": [
+    {
+     "id": 80,
+     "name": "Local Truck Route "
+    },
+    {
+     "id": 85,
+     "name": "State Maintained Truck Route"
+    }
+   ],
+   "minScale": 0,
+   "maxScale": 0,
+   "defaultVisibility": true,
+   "extent": {
+    "xmin": 1890725.3420651264,
+    "ymin": 104791.24673126248,
+    "xmax": 3121578.5086422944,
+    "ymax": 2143554.3216780177,
+    "spatialReference": {
+     "wkid": 102672,
+     "latestWkid": 3436,
+     "xyTolerance": 0.003280833333333333,
+     "zTolerance": 2,
+     "mTolerance": 0.001,
+     "falseX": -23877218.669264182,
+     "falseY": -46131100,
+     "xyUnits": 29337376.26841489,
+     "falseZ": 0,
+     "zUnits": 1,
+     "falseM": -100000,
+     "mUnits": 10000
+    }
+   },
+   "hasAttachments": false,
+   "htmlPopupType": "esriServerHTMLPopupTypeNone",
+   "displayField": "",
+   "typeIdField": null,
+   "subtypeFieldName": null,
+   "subtypeField": null,
+   "defaultSubtypeCode": null,
+   "fields": null,
+   "geometryField": {},
+   "indexes": [],
+   "subtypes": [],
+   "relationships": [],
+   "canModifyLayer": false,
+   "canScaleSymbols": false,
+   "hasLabels": false,
+   "capabilities": "Query,Map",
+   "supportsStatistics": false,
+   "supportsExceedsLimitStatistics": false,
+   "supportsAdvancedQueries": false,
+   "supportedQueryFormats": "JSON, geoJSON, PBF",
+   "isDataVersioned": false,
+   "ownershipBasedAccessControlForFeatures": {
+    "allowOthersToQuery": true
+   },
+   "useStandardizedQueries": true,
+   "advancedQueryCapabilities": {
+    "useStandardizedQueries": true,
+    "supportsStatistics": false,
+    "supportsPercentileStatistics": false,
+    "supportsHavingClause": false,
+    "supportsOrderBy": false,
+    "supportsDistinct": false,
+    "supportsCountDistinct": false,
+    "supportsPagination": false,
+    "supportsTrueCurve": true,
+    "supportsQueryWithDatumTransformation": true,
+    "supportsReturningQueryExtent": true,
+    "supportsQueryWithDistance": true,
+    "supportsSqlExpression": false
+   },
+   "supportsDatumTransformation": true,
+   "dateFieldsTimeReference": null,
+   "hasMetadata": true,
+   "isDataArchived": false,
+   "archivingInfo": {
+    "supportsQueryWithHistoricMoment": false,
+    "startArchivingMoment": -1
+   },
+   "supportsCoordinatesQuantization": true,
+   "supportsDynamicLegends": false
+  },
+  {
+   "currentVersion": 10.81,
+   "cimVersion": "2.6.0",
+   "id": 80,
+   "name": "Local Truck Route ",
+   "type": "Feature Layer",
+   "description": "",
+   "geometryType": "esriGeometryPolyline",
+   "sourceSpatialReference": {
+    "wkid": 102100,
+    "latestWkid": 3857,
+    "xyTolerance": 0.001,
+    "zTolerance": 0.001,
+    "mTolerance": 0.001,
+    "falseX": -20037700,
+    "falseY": -30241100,
+    "xyUnits": 10000,
+    "falseZ": 0,
+    "zUnits": 1,
+    "falseM": 0,
+    "mUnits": 1
+   },
+   "copyrightText": "",
+   "parentLayer": {
+    "id": 72,
+    "name": "Truck Route"
+   },
+   "subLayers": [],
+   "minScale": 600000,
+   "maxScale": 0,
+   "referenceScale": 0.0,
+   "drawingInfo": {
+    "renderer": {
+     "type": "uniqueValue",
+     "field1": "Class",
+     "uniqueValueInfos": [
+      {
+       "symbol": {
+        "type": "esriSLS",
+        "style": "esriSLSSolid",
+        "color": [
+         0,
+         77,
+         168,
+         255
+        ],
+        "width": 6
+       },
+       "value": "Class II",
+       "label": "Class II"
+      }
+     ],
+     "fieldDelimiter": ",",
+     "authoringInfo": {
+      "colorRamp": {
+       "type": "multipart",
+       "colorRamps": [
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
+          252,
+          194,
+          212,
+          255
+         ],
+         "toColor": [
+          252,
+          194,
+          212,
+          255
+         ]
+        },
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
+          189,
+          252,
+          184,
+          255
+         ],
+         "toColor": [
+          189,
+          252,
+          184,
+          255
+         ]
+        },
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
+          179,
+          234,
+          252,
+          255
+         ],
+         "toColor": [
+          179,
+          234,
+          252,
+          255
+         ]
+        },
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
+          184,
+          179,
+          252,
+          255
+         ],
+         "toColor": [
+          184,
+          179,
+          252,
+          255
+         ]
+        },
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
+          252,
+          244,
+          199,
+          255
+         ],
+         "toColor": [
+          252,
+          244,
+          199,
+          255
+         ]
+        },
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
+          252,
+          189,
+          249,
+          255
+         ],
+         "toColor": [
+          252,
+          189,
+          249,
+          255
+         ]
+        },
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
+          192,
+          252,
+          229,
+          255
+         ],
+         "toColor": [
+          192,
+          252,
+          229,
+          255
+         ]
+        },
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
+          228,
+          212,
+          252,
+          255
+         ],
+         "toColor": [
+          228,
+          212,
+          252,
+          255
+         ]
+        },
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
+          252,
+          205,
+          179,
+          255
+         ],
+         "toColor": [
+          252,
+          205,
+          179,
+          255
+         ]
+        },
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
+          250,
+          252,
+          182,
+          255
+         ],
+         "toColor": [
+          250,
+          252,
+          182,
+          255
+         ]
+        },
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
+          225,
+          252,
+          210,
+          255
+         ],
+         "toColor": [
+          225,
+          252,
+          210,
+          255
+         ]
+        },
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
+          221,
+          194,
+          252,
+          255
+         ],
+         "toColor": [
+          221,
+          194,
+          252,
+          255
+         ]
+        },
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
+          192,
+          211,
+          252,
+          255
+         ],
+         "toColor": [
+          192,
+          211,
+          252,
+          255
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "scaleSymbols": true,
+    "transparency": 0,
+    "labelingInfo": null
+   },
+   "defaultVisibility": false,
+   "extent": {
+    "xmin": 1904663.520477189,
+    "ymin": 152835.36531300098,
+    "xmax": 3065212.8782794457,
+    "ymax": 2133847.043634002,
+    "spatialReference": {
+     "wkid": 102672,
+     "latestWkid": 3436,
+     "xyTolerance": 0.003280833333333333,
+     "zTolerance": 2,
+     "mTolerance": 0.001,
+     "falseX": -23877218.669264182,
+     "falseY": -46131100,
+     "xyUnits": 29337376.26841489,
+     "falseZ": 0,
+     "zUnits": 1,
+     "falseM": -100000,
+     "mUnits": 10000
+    }
+   },
+   "hasAttachments": false,
+   "htmlPopupType": "esriServerHTMLPopupTypeNone",
+   "displayField": "StreetName",
+   "typeIdField": null,
+   "subtypeFieldName": null,
+   "subtypeField": null,
+   "defaultSubtypeCode": null,
+   "fields": [
+    {
+     "name": "OBJECTID",
+     "type": "esriFieldTypeOID",
+     "alias": "OBJECTID",
+     "domain": null
+    },
+    {
+     "name": "StreetName",
+     "type": "esriFieldTypeString",
+     "alias": "StreetName",
+     "length": 100,
+     "domain": null
+    },
+    {
+     "name": "FromLocation",
+     "type": "esriFieldTypeString",
+     "alias": "FromLocation",
+     "length": 100,
+     "domain": null
+    },
+    {
+     "name": "ToLocation",
+     "type": "esriFieldTypeString",
+     "alias": "ToLocation",
+     "length": 100,
+     "domain": null
+    },
+    {
+     "name": "Agency",
+     "type": "esriFieldTypeString",
+     "alias": "Agency",
+     "length": 2048,
+     "domain": null
+    },
+    {
+     "name": "Class",
+     "type": "esriFieldTypeString",
+     "alias": "Class",
+     "length": 9,
+     "domain": null
+    },
+    {
+     "name": "Status",
+     "type": "esriFieldTypeString",
+     "alias": "Status",
+     "length": 1,
+     "domain": null
+    },
+    {
+     "name": "ID",
+     "type": "esriFieldTypeInteger",
+     "alias": "ID",
+     "domain": null
+    },
+    {
+     "name": "DateCreated",
+     "type": "esriFieldTypeString",
+     "alias": "DateCreated",
+     "length": 30,
+     "domain": null
+    },
+    {
+     "name": "ApprvalStatus",
+     "type": "esriFieldTypeString",
+     "alias": "ApprvalStatus",
+     "length": 12,
+     "domain": null
+    },
+    {
+     "name": "Agency_ID",
+     "type": "esriFieldTypeInteger",
+     "alias": "Agency_ID",
+     "domain": null
+    },
+    {
+     "name": "deleteFlag",
+     "type": "esriFieldTypeInteger",
+     "alias": "deleteFlag",
+     "domain": null
+    },
+    {
+     "name": "ApprovalStatus",
+     "type": "esriFieldTypeInteger",
+     "alias": "ApprovalStatus",
+     "domain": null
+    },
+    {
+     "name": "dtrWeight",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "dtrWeight",
+     "domain": null
+    },
+    {
+     "name": "dtrHeight",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "dtrHeight",
+     "domain": null
+    },
+    {
+     "name": "dtrLength",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "dtrLength",
+     "domain": null
+    },
+    {
+     "name": "dtrWidth",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "dtrWidth",
+     "domain": null
+    },
+    {
+     "name": "SHAPE",
+     "type": "esriFieldTypeGeometry",
+     "alias": "SHAPE",
+     "domain": null
+    },
+    {
+     "name": "SHAPE.STLength()",
+     "type": "esriFieldTypeDouble",
+     "alias": "SHAPE.STLength()",
+     "domain": null
+    }
+   ],
+   "geometryField": {
+    "name": "SHAPE",
+    "type": "esriFieldTypeGeometry",
+    "alias": "SHAPE"
+   },
+   "indexes": [
+    {
+     "name": "R148_pk",
+     "fields": "OBJECTID",
+     "isAscending": true,
+     "isUnique": true,
+     "description": ""
+    },
+    {
+     "name": "S142_idx",
+     "fields": "SHAPE",
+     "isAscending": true,
+     "isUnique": true,
+     "description": ""
+    }
+   ],
+   "subtypes": [],
+   "relationships": [],
+   "canModifyLayer": true,
+   "canScaleSymbols": false,
+   "hasLabels": false,
+   "capabilities": "Query,Map,Data",
+   "maxRecordCount": 1000,
+   "supportsStatistics": true,
+   "supportsExceedsLimitStatistics": true,
+   "supportsAdvancedQueries": true,
+   "supportedQueryFormats": "JSON, geoJSON, PBF",
+   "isDataVersioned": false,
+   "ownershipBasedAccessControlForFeatures": {
+    "allowOthersToQuery": true
+   },
+   "useStandardizedQueries": true,
+   "advancedQueryCapabilities": {
+    "useStandardizedQueries": true,
+    "supportsStatistics": true,
+    "supportsPercentileStatistics": true,
+    "supportsHavingClause": true,
+    "supportsOrderBy": true,
+    "supportsDistinct": true,
+    "supportsCountDistinct": true,
+    "supportsPagination": true,
+    "supportsTrueCurve": true,
+    "supportsQueryWithDatumTransformation": true,
+    "supportsReturningQueryExtent": true,
+    "supportsQueryWithDistance": true,
+    "supportsSqlExpression": true
+   },
+   "supportsDatumTransformation": true,
+   "dateFieldsTimeReference": null,
+   "hasMetadata": true,
+   "isDataArchived": false,
+   "archivingInfo": {
+    "supportsQueryWithHistoricMoment": false,
+    "startArchivingMoment": -1
+   },
+   "supportsCoordinatesQuantization": true,
+   "supportsDynamicLegends": true
+  },
+  {
+   "currentVersion": 10.81,
+   "cimVersion": "2.6.0",
+   "id": 85,
+   "name": "State Maintained Truck Route",
+   "type": "Feature Layer",
+   "description": "",
+   "geometryType": "esriGeometryPolyline",
+   "sourceSpatialReference": {
+    "wkid": 102672,
+    "latestWkid": 3436,
+    "xyTolerance": 0.003280833333333,
+    "zTolerance": 0.001,
+    "mTolerance": 0.001,
+    "falseX": -16150900,
+    "falseY": -46131100,
+    "xyUnits": 3048.0060960121914,
+    "falseZ": -100000,
+    "zUnits": 10000,
+    "falseM": 0,
+    "mUnits": 1
+   },
+   "copyrightText": "",
+   "parentLayer": {
+    "id": 72,
+    "name": "Truck Route"
+   },
+   "subLayers": [],
+   "minScale": 600000,
+   "maxScale": 0,
+   "referenceScale": 0.0,
+   "drawingInfo": {
+    "renderer": {
+     "type": "uniqueValue",
+     "field1": "TRK_RT",
+     "uniqueValueInfos": [
+      {
+       "symbol": {
+        "type": "esriSLS",
+        "style": "esriSLSSolid",
+        "color": [
+         102,
+         51,
+         0,
+         255
+        ],
+        "width": 6
+       },
+       "value": "1",
+       "label": "Class I"
+      },
+      {
+       "symbol": {
+        "type": "esriSLS",
+        "style": "esriSLSSolid",
+        "color": [
+         0,
+         77,
+         168,
+         255
+        ],
+        "width": 6
+       },
+       "value": "2",
+       "label": "Class II"
+      }
+     ],
+     "fieldDelimiter": ",",
+     "authoringInfo": {
+      "colorRamp": {
+       "type": "multipart",
+       "colorRamps": [
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
+          230,
+          80,
+          118,
+          255
+         ],
+         "toColor": [
+          230,
+          80,
+          118,
+          255
+         ]
+        },
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
+          98,
+          227,
+          121,
+          255
+         ],
+         "toColor": [
+          98,
+          227,
+          121,
+          255
+         ]
+        },
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
+          97,
+          106,
+          232,
+          255
+         ],
+         "toColor": [
+          97,
+          106,
+          232,
+          255
+         ]
+        },
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
+          87,
+          156,
+          171,
+          255
+         ],
+         "toColor": [
+          87,
+          156,
+          171,
+          255
+         ]
+        },
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
+          237,
+          187,
+          92,
+          255
+         ],
+         "toColor": [
+          237,
+          187,
+          92,
+          255
+         ]
+        },
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
+          222,
+          81,
+          224,
+          255
+         ],
+         "toColor": [
+          222,
+          81,
+          224,
+          255
+         ]
+        },
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
+          130,
+          97,
+          68,
+          255
+         ],
+         "toColor": [
+          130,
+          97,
+          68,
+          255
+         ]
+        },
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
+          146,
+          101,
+          156,
+          255
+         ],
+         "toColor": [
+          146,
+          101,
+          156,
+          255
+         ]
+        },
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
+          47,
+          128,
+          66,
+          255
+         ],
+         "toColor": [
+          47,
+          128,
+          66,
+          255
+         ]
+        },
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
+          208,
+          240,
+          93,
+          255
+         ],
+         "toColor": [
+          208,
+          240,
+          93,
+          255
+         ]
+        },
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
+          86,
+          227,
+          199,
+          255
+         ],
+         "toColor": [
+          86,
+          227,
+          199,
+          255
+         ]
+        },
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
+          84,
+          153,
+          227,
+          255
+         ],
+         "toColor": [
+          84,
+          153,
+          227,
+          255
+         ]
+        },
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
+          136,
+          140,
+          49,
+          255
+         ],
+         "toColor": [
+          136,
+          140,
+          49,
+          255
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "scaleSymbols": true,
+    "transparency": 0,
+    "labelingInfo": null
+   },
+   "defaultVisibility": false,
+   "extent": {
+    "xmin": 1922069.0442783386,
+    "ymin": 115207.7657296732,
+    "xmax": 3058141.498178754,
+    "ymax": 2130876.2570224255,
+    "spatialReference": {
+     "wkid": 102672,
+     "latestWkid": 3436,
+     "xyTolerance": 0.003280833333333333,
+     "zTolerance": 2,
+     "mTolerance": 0.001,
+     "falseX": -23877218.669264182,
+     "falseY": -46131100,
+     "xyUnits": 29337376.26841489,
+     "falseZ": 0,
+     "zUnits": 1,
+     "falseM": -100000,
+     "mUnits": 10000
+    }
+   },
+   "hasAttachments": false,
+   "htmlPopupType": "esriServerHTMLPopupTypeNone",
+   "displayField": "ROAD_NAME",
+   "typeIdField": null,
+   "subtypeFieldName": null,
+   "subtypeField": null,
+   "defaultSubtypeCode": null,
+   "fields": [
+    {
+     "name": "OBJECTID",
+     "type": "esriFieldTypeOID",
+     "alias": "OBJECTID",
+     "domain": null
+    },
+    {
+     "name": "AADT_EST",
+     "type": "esriFieldTypeString",
+     "alias": "AADT_EST",
+     "length": 1,
+     "domain": null
+    },
+    {
+     "name": "JUR_1",
+     "type": "esriFieldTypeString",
+     "alias": "JUR_1",
+     "length": 1,
+     "domain": null
+    },
+    {
+     "name": "JUR_2",
+     "type": "esriFieldTypeString",
+     "alias": "JUR_2",
+     "length": 1,
+     "domain": null
+    },
+    {
+     "name": "JUR_TYPE",
+     "type": "esriFieldTypeString",
+     "alias": "JUR_TYPE",
+     "length": 1,
+     "domain": {
+      "type": "codedValue",
+      "name": "WS2_Roads_JUR",
+      "description": "",
+      "codedValues": [
+       {
+        "name": "0 - N/A",
+        "code": "0"
+       },
+       {
+        "name": "1 - Illinois Division of Highways",
+        "code": "1"
+       },
+       {
+        "name": "2 - Other State Agency",
+        "code": "2"
+       },
+       {
+        "name": "3 - County",
+        "code": "3"
+       },
+       {
+        "name": "4 - Municipality",
+        "code": "4"
+       },
+       {
+        "name": "5 - Federal Agency",
+        "code": "5"
+       },
+       {
+        "name": "6 - Adjacent County",
+        "code": "6"
+       },
+       {
+        "name": "7 - Private (Including Toll Authorities)",
+        "code": "7"
+       },
+       {
+        "name": "8 - Adjacent Township or Road District",
+        "code": "8"
+       },
+       {
+        "name": "9 - Township or Road District",
+        "code": "9"
+       }
+      ],
+      "mergePolicy": "esriMPTDefaultValue",
+      "splitPolicy": "esriSPTDefaultValue"
+     }
+    },
+    {
+     "name": "LABEL_1",
+     "type": "esriFieldTypeString",
+     "alias": "Label_1",
+     "length": 9,
+     "domain": null
+    },
+    {
+     "name": "MU_EST",
+     "type": "esriFieldTypeString",
+     "alias": "MU_EST",
+     "length": 1,
+     "domain": null
+    },
+    {
+     "name": "ROAD_NAME",
+     "type": "esriFieldTypeString",
+     "alias": "ROAD NAME",
+     "length": 50,
+     "domain": null
+    },
+    {
+     "name": "SU_EST",
+     "type": "esriFieldTypeString",
+     "alias": "SU_EST",
+     "length": 1,
+     "domain": null
+    },
+    {
+     "name": "TRK_RT",
+     "type": "esriFieldTypeString",
+     "alias": "TRK_RT",
+     "length": 1,
+     "domain": {
+      "type": "codedValue",
+      "name": "WS2_Roads_TRK_RT",
+      "description": "",
+      "codedValues": [
+       {
+        "name": "Not on a designated truck route",
+        "code": "0"
+       },
+       {
+        "name": "Class I",
+        "code": "1"
+       },
+       {
+        "name": "Class II",
+        "code": "2"
+       },
+       {
+        "name": "Class III",
+        "code": "3"
+       },
+       {
+        "name": "Parkway",
+        "code": "4"
+       }
+      ],
+      "mergePolicy": "esriMPTDefaultValue",
+      "splitPolicy": "esriSPTDefaultValue"
+     }
+    },
+    {
+     "name": "MPO",
+     "type": "esriFieldTypeString",
+     "alias": "MPO",
+     "length": 4,
+     "domain": {
+      "type": "codedValue",
+      "name": "WS2_Roads_MPO",
+      "description": "",
+      "codedValues": [
+       {
+        "name": "* Not MPO",
+        "code": "0000"
+       },
+       {
+        "name": "Bloomington Normal",
+        "code": "0540"
+       },
+       {
+        "name": "Carbondale (SIMPO)",
+        "code": "0865"
+       },
+       {
+        "name": "Champaign (CUUATS)",
+        "code": "0990"
+       },
+       {
+        "name": "Chicago Metro (CMAP)",
+        "code": "1051"
+       },
+       {
+        "name": "Danville (DATS)",
+        "code": "1395"
+       },
+       {
+        "name": "Decatur (DUATS)",
+        "code": "1410"
+       },
+       {
+        "name": "DeKalb (DSATS)",
+        "code": "1435"
+       },
+       {
+        "name": "East Cape Girardeau (SEMPO)",
+        "code": "1603"
+       },
+       {
+        "name": "East Dubuque",
+        "code": "1615"
+       },
+       {
+        "name": "East West Gateway",
+        "code": "1660"
+       },
+       {
+        "name": "Kankakee (KATS)",
+        "code": "2915"
+       },
+       {
+        "name": "Peoria (PPUATS)",
+        "code": "4590"
+       },
+       {
+        "name": "Rockford (RMAP)",
+        "code": "4965"
+       },
+       {
+        "name": "Rock Island",
+        "code": "4970"
+       },
+       {
+        "name": "South Beloit (SLATS)",
+        "code": "5400"
+       },
+       {
+        "name": "Springfield (SATS)",
+        "code": "5480"
+       }
+      ],
+      "mergePolicy": "esriMPTDefaultValue",
+      "splitPolicy": "esriSPTDefaultValue"
+     }
+    },
+    {
+     "name": "PPS_YEAR",
+     "type": "esriFieldTypeInteger",
+     "alias": "PPS_YEAR",
+     "domain": null
+    },
+    {
+     "name": "PPS_NUM",
+     "type": "esriFieldTypeString",
+     "alias": "PPS_NUM",
+     "length": 500,
+     "domain": null
+    },
+    {
+     "name": "PPS_SMART",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "PPS_SMART",
+     "domain": {
+      "type": "codedValue",
+      "name": "WS2_Roads_PPS_SMART",
+      "description": "",
+      "codedValues": [
+       {
+        "name": "No",
+        "code": 0
+       },
+       {
+        "name": "Yes",
+        "code": 1
+       }
+      ],
+      "mergePolicy": "esriMPTDefaultValue",
+      "splitPolicy": "esriSPTDefaultValue"
+     }
+    },
+    {
+     "name": "PRT_DATE",
+     "type": "esriFieldTypeInteger",
+     "alias": "PRT_DATE",
+     "domain": null
+    },
+    {
+     "name": "PRT_WITH",
+     "type": "esriFieldTypeString",
+     "alias": "PRT_WITH",
+     "length": 500,
+     "domain": null
+    },
+    {
+     "name": "PRT_OPP",
+     "type": "esriFieldTypeString",
+     "alias": "PRT_OPP",
+     "length": 500,
+     "domain": null
+    },
+    {
+     "name": "FREIGHT",
+     "type": "esriFieldTypeString",
+     "alias": "FREIGHT",
+     "length": 10,
+     "domain": null
+    },
+    {
+     "name": "LOC_ERROR",
+     "type": "esriFieldTypeString",
+     "alias": "LOC_ERROR",
+     "length": 50,
+     "domain": null
+    },
+    {
+     "name": "Shape",
+     "type": "esriFieldTypeGeometry",
+     "alias": "Shape",
+     "domain": null
+    },
+    {
+     "name": "Shape.STLength()",
+     "type": "esriFieldTypeDouble",
+     "alias": "Shape.STLength()",
+     "domain": null
+    }
+   ],
+   "geometryField": {
+    "name": "Shape",
+    "type": "esriFieldTypeGeometry",
+    "alias": "Shape"
+   },
+   "indexes": [
+    {
+     "name": "R81_pk",
+     "fields": "OBJECTID",
+     "isAscending": true,
+     "isUnique": true,
+     "description": ""
+    },
+    {
+     "name": "S76_idx",
+     "fields": "Shape",
+     "isAscending": true,
+     "isUnique": true,
+     "description": ""
+    }
+   ],
+   "subtypes": [],
+   "relationships": [],
+   "canModifyLayer": true,
+   "canScaleSymbols": false,
+   "hasLabels": false,
+   "capabilities": "Query,Map,Data",
+   "maxRecordCount": 1000,
+   "supportsStatistics": true,
+   "supportsExceedsLimitStatistics": true,
+   "supportsAdvancedQueries": true,
+   "hasZ": true,
+   "supportedQueryFormats": "JSON, geoJSON, PBF",
+   "isDataVersioned": false,
+   "ownershipBasedAccessControlForFeatures": {
+    "allowOthersToQuery": true
+   },
+   "useStandardizedQueries": true,
+   "advancedQueryCapabilities": {
+    "useStandardizedQueries": true,
+    "supportsStatistics": true,
+    "supportsPercentileStatistics": true,
+    "supportsHavingClause": true,
+    "supportsOrderBy": true,
+    "supportsDistinct": true,
+    "supportsCountDistinct": true,
+    "supportsPagination": true,
+    "supportsTrueCurve": true,
+    "supportsQueryWithDatumTransformation": true,
+    "supportsReturningQueryExtent": true,
+    "supportsQueryWithDistance": true,
+    "supportsSqlExpression": true
+   },
+   "supportsDatumTransformation": true,
+   "dateFieldsTimeReference": null,
+   "hasMetadata": true,
+   "isDataArchived": false,
+   "archivingInfo": {
+    "supportsQueryWithHistoricMoment": false,
+    "startArchivingMoment": -1
+   },
+   "supportsCoordinatesQuantization": true,
+   "supportsDynamicLegends": true
+  },
+  {
+   "currentVersion": 10.81,
+   "cimVersion": "2.6.0",
+   "id": 86,
+   "name": "Tollway Route",
+   "type": "Group Layer",
+   "description": "Tollway Route",
+   "geometryType": null,
+   "copyrightText": "",
+   "parentLayer": null,
+   "subLayers": [
+    {
+     "id": 95,
+     "name": "Tollway"
+    },
+    {
+     "id": 96,
+     "name": "Tollway - Opposing"
+    }
+   ],
+   "minScale": 0,
+   "maxScale": 0,
+   "defaultVisibility": true,
+   "extent": {
+    "xmin": 1922069.0442783386,
+    "ymin": 115207.7657296732,
+    "xmax": 3058141.498178754,
+    "ymax": 2130876.2570224255,
+    "spatialReference": {
+     "wkid": 102672,
+     "latestWkid": 3436,
+     "xyTolerance": 0.003280833333333333,
+     "zTolerance": 2,
+     "mTolerance": 0.001,
+     "falseX": -23877218.669264182,
+     "falseY": -46131100,
+     "xyUnits": 29337376.26841489,
+     "falseZ": 0,
+     "zUnits": 1,
+     "falseM": -100000,
+     "mUnits": 10000
+    }
+   },
+   "hasAttachments": false,
+   "htmlPopupType": "esriServerHTMLPopupTypeNone",
+   "displayField": "",
+   "typeIdField": null,
+   "subtypeFieldName": null,
+   "subtypeField": null,
+   "defaultSubtypeCode": null,
+   "fields": null,
+   "geometryField": {},
+   "indexes": [],
+   "subtypes": [],
+   "relationships": [],
+   "canModifyLayer": false,
+   "canScaleSymbols": false,
+   "hasLabels": false,
+   "capabilities": "Query,Map",
+   "supportsStatistics": false,
+   "supportsExceedsLimitStatistics": false,
+   "supportsAdvancedQueries": false,
+   "supportedQueryFormats": "JSON, geoJSON, PBF",
+   "isDataVersioned": false,
+   "ownershipBasedAccessControlForFeatures": {
+    "allowOthersToQuery": true
+   },
+   "useStandardizedQueries": true,
+   "advancedQueryCapabilities": {
+    "useStandardizedQueries": true,
+    "supportsStatistics": false,
+    "supportsPercentileStatistics": false,
+    "supportsHavingClause": false,
+    "supportsOrderBy": false,
+    "supportsDistinct": false,
+    "supportsCountDistinct": false,
+    "supportsPagination": false,
+    "supportsTrueCurve": true,
+    "supportsQueryWithDatumTransformation": true,
+    "supportsReturningQueryExtent": true,
+    "supportsQueryWithDistance": true,
+    "supportsSqlExpression": false
+   },
+   "supportsDatumTransformation": true,
+   "dateFieldsTimeReference": null,
+   "hasMetadata": true,
+   "isDataArchived": false,
+   "archivingInfo": {
+    "supportsQueryWithHistoricMoment": false,
+    "startArchivingMoment": -1
+   },
+   "supportsCoordinatesQuantization": true,
+   "supportsDynamicLegends": false
+  },
+  {
+   "currentVersion": 10.81,
+   "cimVersion": "2.6.0",
+   "id": 95,
+   "name": "Tollway",
+   "type": "Feature Layer",
+   "description": "",
+   "geometryType": "esriGeometryPolyline",
+   "sourceSpatialReference": {
+    "wkid": 102672,
+    "latestWkid": 3436,
+    "xyTolerance": 0.003280833333333,
+    "zTolerance": 0.001,
+    "mTolerance": 0.001,
+    "falseX": -16150900,
+    "falseY": -46131100,
+    "xyUnits": 3048.0060960121914,
+    "falseZ": -100000,
+    "zUnits": 10000,
+    "falseM": 0,
+    "mUnits": 1
+   },
+   "copyrightText": "",
+   "parentLayer": {
+    "id": 86,
+    "name": "Tollway Route"
+   },
+   "subLayers": [],
+   "minScale": 0,
+   "maxScale": 0,
+   "referenceScale": 0.0,
+   "drawingInfo": {
+    "renderer": {
+     "type": "simple",
+     "symbol": {
+      "type": "esriSLS",
+      "style": "esriSLSSolid",
+      "color": [
+       115,
+       0,
+       0,
+       255
+      ],
+      "width": 6
+     }
+    },
+    "scaleSymbols": true,
+    "transparency": 0,
+    "labelingInfo": null
+   },
+   "defaultVisibility": true,
+   "extent": {
+    "xmin": 1922069.0442783386,
+    "ymin": 115207.7657296732,
+    "xmax": 3058141.498178754,
+    "ymax": 2130876.2570224255,
+    "spatialReference": {
+     "wkid": 102672,
+     "latestWkid": 3436,
+     "xyTolerance": 0.003280833333333333,
+     "zTolerance": 2,
+     "mTolerance": 0.001,
+     "falseX": -23877218.669264182,
+     "falseY": -46131100,
+     "xyUnits": 29337376.26841489,
+     "falseZ": 0,
+     "zUnits": 1,
+     "falseM": -100000,
+     "mUnits": 10000
+    }
+   },
+   "hasAttachments": false,
+   "htmlPopupType": "esriServerHTMLPopupTypeAsHTMLText",
+   "displayField": "ROAD_NAME",
+   "typeIdField": null,
+   "subtypeFieldName": null,
+   "subtypeField": null,
+   "defaultSubtypeCode": null,
+   "fields": [
+    {
+     "name": "OBJECTID",
+     "type": "esriFieldTypeOID",
+     "alias": "OBJECTID",
+     "domain": null
+    },
+    {
+     "name": "AADT",
+     "type": "esriFieldTypeDouble",
+     "alias": "AADT",
+     "domain": null
+    },
+    {
+     "name": "AADT_EST",
+     "type": "esriFieldTypeString",
+     "alias": "AADT_EST",
+     "length": 1,
+     "domain": null
+    },
+    {
+     "name": "FC",
+     "type": "esriFieldTypeString",
+     "alias": "FC",
+     "length": 2,
+     "domain": {
+      "type": "codedValue",
+      "name": "WS2_Roads_FC",
+      "description": "",
+      "codedValues": [
+       {
+        "name": "1 - Interstate (PAS)",
+        "code": "1"
+       },
+       {
+        "name": "2 - Freeway and Expressway (PAS)",
+        "code": "2"
+       },
+       {
+        "name": "3 - Other Principal Arterial (PAS)",
+        "code": "3"
+       },
+       {
+        "name": "4 - Minor Arterial",
+        "code": "4"
+       },
+       {
+        "name": "5 - Major Collector",
+        "code": "5"
+       },
+       {
+        "name": "6 - Minor Collector",
+        "code": "6"
+       },
+       {
+        "name": "7 - Local Road or Street",
+        "code": "7"
+       }
+      ],
+      "mergePolicy": "esriMPTDefaultValue",
+      "splitPolicy": "esriSPTDefaultValue"
+     }
+    },
+    {
+     "name": "JUR_1",
+     "type": "esriFieldTypeString",
+     "alias": "JUR_1",
+     "length": 1,
+     "domain": null
+    },
+    {
+     "name": "JUR_2",
+     "type": "esriFieldTypeString",
+     "alias": "JUR_2",
+     "length": 1,
+     "domain": null
+    },
+    {
+     "name": "JUR_TYPE",
+     "type": "esriFieldTypeString",
+     "alias": "JUR_TYPE",
+     "length": 1,
+     "domain": {
+      "type": "codedValue",
+      "name": "WS2_Roads_JUR",
+      "description": "",
+      "codedValues": [
+       {
+        "name": "0 - N/A",
+        "code": "0"
+       },
+       {
+        "name": "1 - Illinois Division of Highways",
+        "code": "1"
+       },
+       {
+        "name": "2 - Other State Agency",
+        "code": "2"
+       },
+       {
+        "name": "3 - County",
+        "code": "3"
+       },
+       {
+        "name": "4 - Municipality",
+        "code": "4"
+       },
+       {
+        "name": "5 - Federal Agency",
+        "code": "5"
+       },
+       {
+        "name": "6 - Adjacent County",
+        "code": "6"
+       },
+       {
+        "name": "7 - Private (Including Toll Authorities)",
+        "code": "7"
+       },
+       {
+        "name": "8 - Adjacent Township or Road District",
+        "code": "8"
+       },
+       {
+        "name": "9 - Township or Road District",
+        "code": "9"
+       }
+      ],
+      "mergePolicy": "esriMPTDefaultValue",
+      "splitPolicy": "esriSPTDefaultValue"
+     }
+    },
+    {
+     "name": "KEY_RT_APP",
+     "type": "esriFieldTypeString",
+     "alias": "KEY_RT_APP",
+     "length": 1,
+     "domain": {
+      "type": "codedValue",
+      "name": "WS2_Roads_KEY_RT_APP",
+      "description": "",
+      "codedValues": [
+       {
+        "name": "Mainline",
+        "code": "0"
+       },
+       {
+        "name": "Alternate",
+        "code": "1"
+       },
+       {
+        "name": "Spur",
+        "code": "2"
+       },
+       {
+        "name": "Wye",
+        "code": "3"
+       },
+       {
+        "name": "Ramp",
+        "code": "4"
+       },
+       {
+        "name": "Frontage Road",
+        "code": "5"
+       },
+       {
+        "name": "Temporary Connector",
+        "code": "6"
+       },
+       {
+        "name": "Collector-Distributor",
+        "code": "7"
+       }
+      ],
+      "mergePolicy": "esriMPTDefaultValue",
+      "splitPolicy": "esriSPTDefaultValue"
+     }
+    },
+    {
+     "name": "LABEL_1",
+     "type": "esriFieldTypeString",
+     "alias": "LABEL_1",
+     "length": 9,
+     "domain": null
+    },
+    {
+     "name": "MU_EST",
+     "type": "esriFieldTypeString",
+     "alias": "MU_EST",
+     "length": 1,
+     "domain": null
+    },
+    {
+     "name": "ROAD_NAME",
+     "type": "esriFieldTypeString",
+     "alias": "ROAD_NAME",
+     "length": 50,
+     "domain": null
+    },
+    {
+     "name": "SU_EST",
+     "type": "esriFieldTypeString",
+     "alias": "SU_EST",
+     "length": 1,
+     "domain": null
+    },
+    {
+     "name": "TRK_RT",
+     "type": "esriFieldTypeString",
+     "alias": "TRK_RT",
+     "length": 1,
+     "domain": {
+      "type": "codedValue",
+      "name": "WS2_Roads_TRK_RT",
+      "description": "",
+      "codedValues": [
+       {
+        "name": "Not on a designated truck route",
+        "code": "0"
+       },
+       {
+        "name": "Class I",
+        "code": "1"
+       },
+       {
+        "name": "Class II",
+        "code": "2"
+       },
+       {
+        "name": "Class III",
+        "code": "3"
+       },
+       {
+        "name": "Parkway",
+        "code": "4"
+       }
+      ],
+      "mergePolicy": "esriMPTDefaultValue",
+      "splitPolicy": "esriSPTDefaultValue"
+     }
+    },
+    {
+     "name": "MPO",
+     "type": "esriFieldTypeString",
+     "alias": "MPO",
+     "length": 4,
+     "domain": {
+      "type": "codedValue",
+      "name": "WS2_Roads_MPO",
+      "description": "",
+      "codedValues": [
+       {
+        "name": "* Not MPO",
+        "code": "0000"
+       },
+       {
+        "name": "Bloomington Normal",
+        "code": "0540"
+       },
+       {
+        "name": "Carbondale (SIMPO)",
+        "code": "0865"
+       },
+       {
+        "name": "Champaign (CUUATS)",
+        "code": "0990"
+       },
+       {
+        "name": "Chicago Metro (CMAP)",
+        "code": "1051"
+       },
+       {
+        "name": "Danville (DATS)",
+        "code": "1395"
+       },
+       {
+        "name": "Decatur (DUATS)",
+        "code": "1410"
+       },
+       {
+        "name": "DeKalb (DSATS)",
+        "code": "1435"
+       },
+       {
+        "name": "East Cape Girardeau (SEMPO)",
+        "code": "1603"
+       },
+       {
+        "name": "East Dubuque",
+        "code": "1615"
+       },
+       {
+        "name": "East West Gateway",
+        "code": "1660"
+       },
+       {
+        "name": "Kankakee (KATS)",
+        "code": "2915"
+       },
+       {
+        "name": "Peoria (PPUATS)",
+        "code": "4590"
+       },
+       {
+        "name": "Rockford (RMAP)",
+        "code": "4965"
+       },
+       {
+        "name": "Rock Island",
+        "code": "4970"
+       },
+       {
+        "name": "South Beloit (SLATS)",
+        "code": "5400"
+       },
+       {
+        "name": "Springfield (SATS)",
+        "code": "5480"
+       }
+      ],
+      "mergePolicy": "esriMPTDefaultValue",
+      "splitPolicy": "esriSPTDefaultValue"
+     }
+    },
+    {
+     "name": "PPS_YEAR",
+     "type": "esriFieldTypeInteger",
+     "alias": "PPS_YEAR",
+     "domain": null
+    },
+    {
+     "name": "PPS_NUM",
+     "type": "esriFieldTypeString",
+     "alias": "PPS_NUM",
+     "length": 500,
+     "domain": null
+    },
+    {
+     "name": "PPS_SMART",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "PPS_SMART",
+     "domain": {
+      "type": "codedValue",
+      "name": "WS2_Roads_PPS_SMART",
+      "description": "",
+      "codedValues": [
+       {
+        "name": "No",
+        "code": 0
+       },
+       {
+        "name": "Yes",
+        "code": 1
+       }
+      ],
+      "mergePolicy": "esriMPTDefaultValue",
+      "splitPolicy": "esriSPTDefaultValue"
+     }
+    },
+    {
+     "name": "PRT_DATE",
+     "type": "esriFieldTypeInteger",
+     "alias": "PRT_DATE",
+     "domain": null
+    },
+    {
+     "name": "PRT_WITH",
+     "type": "esriFieldTypeString",
+     "alias": "PRT_WITH",
+     "length": 500,
+     "domain": null
+    },
+    {
+     "name": "PRT_OPP",
+     "type": "esriFieldTypeString",
+     "alias": "PRT_OPP",
+     "length": 500,
+     "domain": null
+    },
+    {
+     "name": "FREIGHT",
+     "type": "esriFieldTypeString",
+     "alias": "FREIGHT",
+     "length": 10,
+     "domain": null
+    },
+    {
+     "name": "Shape",
+     "type": "esriFieldTypeGeometry",
+     "alias": "Shape",
+     "domain": null
+    },
+    {
+     "name": "Shape.STLength()",
+     "type": "esriFieldTypeDouble",
+     "alias": "Shape.STLength()",
+     "domain": null
+    }
+   ],
+   "geometryField": {
+    "name": "Shape",
+    "type": "esriFieldTypeGeometry",
+    "alias": "Shape"
+   },
+   "indexes": [
+    {
+     "name": "R81_pk",
+     "fields": "OBJECTID",
+     "isAscending": true,
+     "isUnique": true,
+     "description": ""
+    },
+    {
+     "name": "S76_idx",
+     "fields": "Shape",
+     "isAscending": true,
+     "isUnique": true,
+     "description": ""
+    }
+   ],
+   "subtypes": [],
+   "relationships": [],
+   "canModifyLayer": true,
+   "canScaleSymbols": false,
+   "hasLabels": false,
+   "capabilities": "Query,Map,Data",
+   "maxRecordCount": 1000,
+   "supportsStatistics": true,
+   "supportsExceedsLimitStatistics": true,
+   "supportsAdvancedQueries": true,
+   "hasZ": true,
+   "supportedQueryFormats": "JSON, geoJSON, PBF",
+   "isDataVersioned": false,
+   "ownershipBasedAccessControlForFeatures": {
+    "allowOthersToQuery": true
+   },
+   "useStandardizedQueries": true,
+   "advancedQueryCapabilities": {
+    "useStandardizedQueries": true,
+    "supportsStatistics": true,
+    "supportsPercentileStatistics": true,
+    "supportsHavingClause": true,
+    "supportsOrderBy": true,
+    "supportsDistinct": true,
+    "supportsCountDistinct": true,
+    "supportsPagination": true,
+    "supportsTrueCurve": true,
+    "supportsQueryWithDatumTransformation": true,
+    "supportsReturningQueryExtent": true,
+    "supportsQueryWithDistance": true,
+    "supportsSqlExpression": true
+   },
+   "supportsDatumTransformation": true,
+   "dateFieldsTimeReference": null,
+   "hasMetadata": true,
+   "isDataArchived": false,
+   "archivingInfo": {
+    "supportsQueryWithHistoricMoment": false,
+    "startArchivingMoment": -1
+   },
+   "supportsCoordinatesQuantization": true,
+   "supportsDynamicLegends": true
+  },
+  {
+   "currentVersion": 10.81,
+   "cimVersion": "2.6.0",
+   "id": 96,
+   "name": "Tollway - Opposing",
+   "type": "Feature Layer",
+   "description": "",
+   "geometryType": "esriGeometryPolyline",
+   "sourceSpatialReference": {
+    "wkid": 102672,
+    "latestWkid": 3436,
+    "xyTolerance": 0.003280833333333,
+    "zTolerance": 0.001,
+    "mTolerance": 1e-06,
+    "falseX": -16150900,
+    "falseY": -46131100,
+    "xyUnits": 3048.0060960121914,
+    "falseZ": -100000,
+    "zUnits": 10000,
+    "falseM": 0,
+    "mUnits": 2000000
+   },
+   "copyrightText": "",
+   "parentLayer": {
+    "id": 86,
+    "name": "Tollway Route"
+   },
+   "subLayers": [],
+   "minScale": 0,
+   "maxScale": 0,
+   "referenceScale": 0.0,
+   "drawingInfo": {
+    "renderer": {
+     "type": "simple",
+     "symbol": {
+      "type": "esriSLS",
+      "style": "esriSLSSolid",
+      "color": [
+       115,
+       0,
+       0,
+       255
+      ],
+      "width": 6
+     }
+    },
+    "scaleSymbols": true,
+    "transparency": 0,
+    "labelingInfo": null
+   },
+   "defaultVisibility": true,
+   "extent": {
+    "xmin": 1947152.9042155035,
+    "ymin": 131479.62065309286,
+    "xmax": 3052117.2589149214,
+    "ymax": 2130611.68406076,
+    "spatialReference": {
+     "wkid": 102672,
+     "latestWkid": 3436,
+     "xyTolerance": 0.003280833333333333,
+     "zTolerance": 2,
+     "mTolerance": 0.001,
+     "falseX": -23877218.669264182,
+     "falseY": -46131100,
+     "xyUnits": 29337376.26841489,
+     "falseZ": 0,
+     "zUnits": 1,
+     "falseM": -100000,
+     "mUnits": 10000
+    }
+   },
+   "hasAttachments": false,
+   "htmlPopupType": "esriServerHTMLPopupTypeAsHTMLText",
+   "displayField": "ROAD_NAME",
+   "typeIdField": null,
+   "subtypeFieldName": null,
+   "subtypeField": null,
+   "defaultSubtypeCode": null,
+   "fields": [
+    {
+     "name": "OBJECTID",
+     "type": "esriFieldTypeOID",
+     "alias": "OBJECTID",
+     "domain": null
+    },
+    {
+     "name": "AADT",
+     "type": "esriFieldTypeInteger",
+     "alias": "AADT",
+     "domain": null
+    },
+    {
+     "name": "AADT_EST",
+     "type": "esriFieldTypeString",
+     "alias": "AADT_EST",
+     "length": 1,
+     "domain": null
+    },
+    {
+     "name": "FC",
+     "type": "esriFieldTypeString",
+     "alias": "FC",
+     "length": 10,
+     "domain": null
+    },
+    {
+     "name": "JUR_1",
+     "type": "esriFieldTypeString",
+     "alias": "JUR_1",
+     "length": 1,
+     "domain": null
+    },
+    {
+     "name": "JUR_2",
+     "type": "esriFieldTypeString",
+     "alias": "JUR_2",
+     "length": 1,
+     "domain": null
+    },
+    {
+     "name": "JUR_TYPE",
+     "type": "esriFieldTypeString",
+     "alias": "JUR_TYPE",
+     "length": 1,
+     "domain": null
+    },
+    {
+     "name": "KEY_RT_APN",
+     "type": "esriFieldTypeString",
+     "alias": "KEY_RT_APN",
+     "length": 5,
+     "domain": null
+    },
+    {
+     "name": "KEY_RT_APP",
+     "type": "esriFieldTypeString",
+     "alias": "KEY_RT_APP",
+     "length": 10,
+     "domain": null
+    },
+    {
+     "name": "Label_1",
+     "type": "esriFieldTypeString",
+     "alias": "Label_1",
+     "length": 50,
+     "domain": null
+    },
+    {
+     "name": "MU_EST",
+     "type": "esriFieldTypeString",
+     "alias": "MU_EST",
+     "length": 1,
+     "domain": null
+    },
+    {
+     "name": "ROAD_NAME",
+     "type": "esriFieldTypeString",
+     "alias": "ROAD_NAME",
+     "length": 50,
+     "domain": null
+    },
+    {
+     "name": "SU_EST",
+     "type": "esriFieldTypeString",
+     "alias": "SU_EST",
+     "length": 1,
+     "domain": null
+    },
+    {
+     "name": "TRK_RT",
+     "type": "esriFieldTypeString",
+     "alias": "TRK_RT",
+     "length": 10,
+     "domain": null
+    },
+    {
+     "name": "MPO",
+     "type": "esriFieldTypeString",
+     "alias": "MPO",
+     "length": 4,
+     "domain": null
+    },
+    {
+     "name": "PPS_YEAR",
+     "type": "esriFieldTypeInteger",
+     "alias": "PPS_YEAR",
+     "domain": null
+    },
+    {
+     "name": "PPS_NUM",
+     "type": "esriFieldTypeString",
+     "alias": "PPS_NUM",
+     "length": 500,
+     "domain": null
+    },
+    {
+     "name": "PPS_SMART",
+     "type": "esriFieldTypeSmallInteger",
+     "alias": "PPS_SMART",
+     "domain": null
+    },
+    {
+     "name": "Shape",
+     "type": "esriFieldTypeGeometry",
+     "alias": "Shape",
+     "domain": null
+    },
+    {
+     "name": "Shape.STLength()",
+     "type": "esriFieldTypeDouble",
+     "alias": "Shape.STLength()",
+     "domain": null
+    }
+   ],
+   "geometryField": {
+    "name": "Shape",
+    "type": "esriFieldTypeGeometry",
+    "alias": "Shape"
+   },
+   "indexes": [
+    {
+     "name": "R307_pk",
+     "fields": "OBJECTID",
+     "isAscending": true,
+     "isUnique": true,
+     "description": ""
+    },
+    {
+     "name": "S300_idx",
+     "fields": "Shape",
+     "isAscending": true,
+     "isUnique": true,
+     "description": ""
+    }
+   ],
+   "subtypes": [],
+   "relationships": [],
+   "canModifyLayer": true,
+   "canScaleSymbols": false,
+   "hasLabels": false,
+   "capabilities": "Query,Map,Data",
+   "maxRecordCount": 1000,
+   "supportsStatistics": true,
+   "supportsExceedsLimitStatistics": true,
+   "supportsAdvancedQueries": true,
+   "hasZ": true,
+   "hasM": true,
+   "supportedQueryFormats": "JSON, geoJSON, PBF",
+   "isDataVersioned": false,
+   "ownershipBasedAccessControlForFeatures": {
+    "allowOthersToQuery": true
+   },
+   "useStandardizedQueries": true,
+   "advancedQueryCapabilities": {
+    "useStandardizedQueries": true,
+    "supportsStatistics": true,
+    "supportsPercentileStatistics": true,
+    "supportsHavingClause": true,
+    "supportsOrderBy": true,
+    "supportsDistinct": true,
+    "supportsCountDistinct": true,
+    "supportsPagination": true,
+    "supportsTrueCurve": true,
+    "supportsQueryWithDatumTransformation": true,
+    "supportsReturningQueryExtent": true,
+    "supportsQueryWithDistance": true,
+    "supportsSqlExpression": true
+   },
+   "supportsDatumTransformation": true,
+   "dateFieldsTimeReference": null,
+   "hasMetadata": true,
+   "isDataArchived": false,
+   "archivingInfo": {
+    "supportsQueryWithHistoricMoment": false,
+    "startArchivingMoment": -1
+   },
+   "supportsCoordinatesQuantization": true,
+   "supportsDynamicLegends": true
+  }
+ ],
+ "tables": []
+}
