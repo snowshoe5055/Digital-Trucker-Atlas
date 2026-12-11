@@ -20,6 +20,9 @@ CITIES = {
 # Public ArcGIS map apps: follow app -> web map -> layers, and save any layer that opens without a login
 APPS = {
     'memphis': '319a8201b3ce4c3ea967ff801efb14a5',   # engineering.memphistn.gov "Truck Routes & Bridge Specifications"
+    # RIDOT apps linked from dot.ri.gov/travel/truckrestrictions.php
+    'ri-clearances': '8e9646947287426cadd4ba3c476b2f05',   # Vehicle Height Clearance Maps
+    'ri-semi-routes': '7235be919461476ea586c15b02c59116',  # Rush Hour & Semi-Trailer Approved Routes
 }
 SHARING = 'https://www.arcgis.com/sharing/rest/content/items/%s/data'
 

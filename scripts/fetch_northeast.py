@@ -1,0 +1,244 @@
+"""Northeast truck restrictions: Massachusetts, Connecticut and Baltimore.
+
+- Massachusetts: MassDOT road inventory (MassGIS "MassDOT Roads"), roads where trucks are excluded
+  (T_EXC_TYPE other than "open to all vehicles"): DCR parkways, Storrow Drive, town truck exclusions, Boston.
+- Connecticut: CTDOT OSTA "No Thru Trucks" streets and parkway restrictions (Merritt, Wilbur Cross, etc.).
+- Baltimore: City freight network (MD iMAP): through truck routes and restricted streets.
+
+Writes data/raw/northeast/*.json (raw downloads + layer info) and data/ne-restrictions.geojson,
+one line per road piece with short keys:
+  s source (ma, ct, ctpk, bal), k kind (no, time, local, route), n road name, w where (town, from/to),
+  d what the rule says.
+A thin download keeps the pieces saved last time for that source.
+"""
+import json
+import os
+import urllib.parse
+import urllib.request
+
+MA_ROADS = 'https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/MassDOTRoads_gdb/FeatureServer/0'
+CT_OSTA = 'https://gisportal.dot.ct.gov/server/rest/services/OpenData/CTDOT_Office_of_the_State_Traffic_Administration_OSTA/FeatureServer'
+CT_NO_THRU = CT_OSTA + '/12'
+CT_PARKWAYS = CT_OSTA + '/11'
+BALTIMORE = 'https://mdgeodata.md.gov/imap/rest/services/Transportation/MD_FreightNetwork/MapServer/0'
+OUT = 'data/ne-restrictions.geojson'
+RAW = 'data/raw/northeast'
+MIN_PIECES = {'ma': 200, 'ct': 50, 'ctpk': 10, 'bal': 200}
+
+
+def get(url, params):
+    request = urllib.request.Request(url + '?' + urllib.parse.urlencode(params),
+                                     headers={'User-Agent': 'Digital-Trucker-Atlas data job'})
+    with urllib.request.urlopen(request, timeout=300) as response:
+        return json.load(response)
+
+
+def download(name, layer, where, fields='*'):
+    """All features of a layer matching where, paged; saves layer info and data to data/raw/northeast/."""
+    info = get(layer, {'f': 'json'})
+    with open('%s/%s-layer.json' % (RAW, name), 'w') as f:
+        json.dump(info, f, indent=1)
+    if 'error' in info:
+        raise RuntimeError('server said %s' % json.dumps(info['error'])[:300])
+    page_size = min(int(info.get('maxRecordCount') or 1000), 2000)
+    features = []
+    for page in range(500):
+        data = get(layer + '/query', {'where': where, 'outFields': fields, 'outSR': '4326',
+                                      'geometryPrecision': '5', 'resultOffset': page * page_size,
+                                      'resultRecordCount': page_size, 'f': 'geojson'})
+        if 'error' in data:
+            raise RuntimeError('query said %s' % json.dumps(data['error'])[:300])
+        got = data.get('features', [])
+        features += [x for x in got if x.get('geometry')]
+        if not got or (len(got) < page_size and not data.get('exceededTransferLimit')
+                       and not (data.get('properties') or {}).get('exceededTransferLimit')):
+            break
+    with open('%s/%s.geojson' % (RAW, name), 'w') as f:
+        json.dump({'type': 'FeatureCollection', 'features': features}, f, separators=(',', ':'))
+    print('%s: %d features' % (name, len(features)))
+    if features:
+        print('  fields:', sorted(features[0]['properties']))
+        print('  sample:', json.dumps(features[0]['properties'])[:600])
+    return info, features
+
+
+def domain(info, field):
+    for f in info.get('fields', []):
+        if f['name'].upper() == field.upper() and f.get('domain') and f['domain'].get('codedValues'):
+            return {str(c['code']): c['name'] for c in f['domain']['codedValues']}
+    return {}
+
+
+def field_type(info, field):
+    for f in info.get('fields', []):
+        if f['name'].upper() == field.upper():
+            return f['type']
+    return ''
+
+
+def lines(geom):
+    if not geom:
+        return []
+    if geom['type'] == 'LineString':
+        return [geom['coordinates']]
+    if geom['type'] == 'MultiLineString':
+        return geom['coordinates']
+    return []
+
+
+def nice(text):
+    import re
+    text = ' '.join(str(text or '').split())
+    if text.isupper():
+        text = text.title()
+        text = re.sub(r'(\d)(St|Nd|Rd|Th)\b', lambda m: m.group(1) + m.group(2).lower(), text)
+    return text
+
+
+def pick(props, *names):
+    for name in names:
+        for key, value in props.items():
+            if key.lower() == name.lower() and value not in (None, '', ' '):
+                return value
+    return ''
+
+
+def massachusetts():
+    info = get(MA_ROADS, {'f': 'json'})
+    numeric = field_type(info, 'T_EXC_TYPE') not in ('esriFieldTypeString', '')
+    where = 'T_EXC_TYPE > 1' if numeric else "T_EXC_TYPE IS NOT NULL AND T_EXC_TYPE NOT IN ('0','1')"
+    fields = 'STREET_NAME,STREETNAME,FM_ST_NAME,TO_ST_NAME,CITY,MGIS_TOWN,T_EXC_TYPE,T_EXC_TIME,TRUCK_RTE,JURISDICTN'
+    info, features = download('ma-roads', MA_ROADS, where, fields)
+    types, times = domain(info, 'T_EXC_TYPE'), domain(info, 'T_EXC_TIME')
+    print('  exclusion types:', json.dumps(types))
+    print('  exclusion times:', json.dumps(times))
+    counts = {}
+    out = []
+    for feat in features:
+        p = feat['properties']
+        code, time = str(p.get('T_EXC_TYPE')), str(p.get('T_EXC_TIME') or '')
+        counts[code] = counts.get(code, 0) + 1
+        rule = types.get(code, 'Trucks excluded (type %s)' % code)
+        when = times.get(time, '') if time not in ('', '0', 'None') else ''
+        if when and 'all times' not in when.lower():
+            rule += ', ' + when
+        town = nice(pick(p, 'MGIS_TOWN', 'CITY'))
+        span = ''
+        if pick(p, 'FM_ST_NAME') and pick(p, 'TO_ST_NAME'):
+            span = 'from %s to %s' % (nice(p['FM_ST_NAME']), nice(p['TO_ST_NAME']))
+        for coords in lines(feat['geometry']):
+            out.append({'s': 'ma', 'k': 'time' if when and 'all times' not in when.lower() else 'no',
+                        'n': nice(pick(p, 'STREET_NAME', 'STREETNAME')), 'w': ', '.join(x for x in (town, span) if x),
+                        'd': rule, 'c': coords})
+    print('  pieces by exclusion type:', json.dumps(counts))
+    return out
+
+
+def connecticut():
+    out = []
+    info, features = download('ct-no-thru', CT_NO_THRU, '1=1')
+    for feat in features:
+        p = feat['properties']
+        name = nice(pick(p, 'RoadName', 'StreetName', 'Street', 'Road', 'Name', 'RouteName', 'LocalName'))
+        town = nice(pick(p, 'Town', 'TownName', 'Municipality', 'City'))
+        span = ''
+        frm, to = pick(p, 'FromStreet', 'From', 'FromRoad', 'Limits_From'), pick(p, 'ToStreet', 'To', 'ToRoad', 'Limits_To')
+        if frm and to:
+            span = 'from %s to %s' % (nice(frm), nice(to))
+        rule = 'No thru trucks (CGS 14-298). Local deliveries allowed.'
+        extra = pick(p, 'Restriction', 'Regulation', 'Comments', 'Description')
+        if extra:
+            rule += ' ' + nice(extra)
+        for coords in lines(feat['geometry']):
+            out.append({'s': 'ct', 'k': 'no', 'n': name, 'w': ', '.join(x for x in (town, span) if x),
+                        'd': rule, 'c': coords})
+    info, features = download('ct-parkways', CT_PARKWAYS, '1=1')
+    for feat in features:
+        p = feat['properties']
+        limits = []
+        for key, label, unit in (('VehicleHeightRestriction', 'height', 'ft'), ('VehicleLengthRestriction', 'length', 'ft'),
+                                 ('VehicleWidthRestriction', 'width', 'ft'),
+                                 ('GrossVehicleWeightRestriction', 'weight', 'lbs')):
+            if p.get(key) not in (None, '', ' '):
+                limits.append('%s %s %s' % (label, p[key], unit))
+        rule = nice(p.get('ParkwayRegulation')) or 'Parkway: commercial vehicles prohibited.'
+        if limits:
+            rule += ' Limits: ' + ', '.join(limits) + '.'
+        if p.get('Comments'):
+            rule += ' ' + nice(p['Comments'])
+        for coords in lines(feat['geometry']):
+            out.append({'s': 'ctpk', 'k': 'no', 'n': nice(p.get('ParkwayName')) or 'Parkway', 'w': '',
+                        'd': rule, 'c': coords})
+    return out
+
+
+BAL_KIND = {'Rstrct-Lcl': ('local', 'Restricted route: local trucks only'),
+            '7am to 7pm': ('time', 'Restricted route: no trucks 7 AM to 7 PM'),
+            'Local': ('route', 'Local truck route'),
+            'Thru': ('route', 'Through truck route'), 'Thru Ex': ('route', 'Through truck route (expressway)'),
+            'Thru Ramp': ('route', 'Through truck route (ramp)')}
+
+
+def baltimore():
+    out = []
+    info, features = download('baltimore', BALTIMORE, '1=1', 'FULLNAME,ROADNAME,BLOCKTEXT,CLASS_MAP')
+    counts = {}
+    for feat in features:
+        p = feat['properties']
+        cls = p.get('CLASS_MAP') or ''
+        counts[cls] = counts.get(cls, 0) + 1
+        if cls not in BAL_KIND:
+            continue
+        kind, rule = BAL_KIND[cls]
+        for coords in lines(feat['geometry']):
+            out.append({'s': 'bal', 'k': kind, 'n': nice(pick(p, 'FULLNAME', 'ROADNAME')),
+                        'w': nice(p.get('BLOCKTEXT')), 'd': rule, 'c': coords})
+    print('  Baltimore classes:', json.dumps(counts))
+    return out
+
+
+def old_pieces():
+    try:
+        with open(OUT) as f:
+            return json.load(f)['features']
+    except (OSError, ValueError, KeyError):
+        return []
+
+
+def main():
+    os.makedirs(RAW, exist_ok=True)
+    old = old_pieces()
+    pieces = []
+    for name, job in (('Massachusetts', massachusetts), ('Connecticut', connecticut), ('Baltimore', baltimore)):
+        try:
+            got = job()
+        except Exception as err:
+            print('%s failed: %s' % (name, err))
+            got = []
+        by_source = {}
+        for x in got:
+            by_source.setdefault(x['s'], []).append(x)
+        sources = {'Massachusetts': ['ma'], 'Connecticut': ['ct', 'ctpk'], 'Baltimore': ['bal']}[name]
+        for s in sources:
+            new = by_source.get(s, [])
+            if len(new) >= MIN_PIECES[s]:
+                pieces += [{'type': 'Feature', 'properties': {k: v for k, v in x.items() if k != 'c' and v},
+                            'geometry': {'type': 'LineString',
+                                         'coordinates': [[round(c[0], 5), round(c[1], 5)] for c in x['c']]}}
+                           for x in new if len(x['c']) >= 2]
+                print('  %s: %d pieces' % (s, len(new)))
+            else:
+                kept = [x for x in old if x['properties'].get('s') == s]
+                pieces += kept
+                print('  %s: only %d new pieces, keeping %d from last time' % (s, len(new), len(kept)))
+    if not pieces:
+        print('nothing to write')
+        return
+    with open(OUT, 'w') as f:
+        f.write('{"type":"FeatureCollection","features":[\n' +
+                ',\n'.join(json.dumps(x, separators=(',', ':')) for x in pieces) + '\n]}\n')
+    print('wrote %s: %d pieces' % (OUT, len(pieces)))
+
+
+if __name__ == '__main__':
+    main()

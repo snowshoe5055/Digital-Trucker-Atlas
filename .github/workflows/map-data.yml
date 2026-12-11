@@ -17,6 +17,7 @@ on:
       - scripts/fetch_ny.py
       - scripts/fetch_illinois.py
       - scripts/fetch_cities.py
+      - scripts/fetch_northeast.py
       - scripts/osm/**
       - .github/workflows/map-data.yml
 
@@ -87,6 +88,9 @@ jobs:
         id: illinois
         continue-on-error: true
         run: python scripts/fetch_illinois.py | tee data/raw/il-report.txt
+      - name: Northeast truck restrictions (MA, CT, Baltimore)
+        continue-on-error: true
+        run: python scripts/fetch_northeast.py | tee data/raw/ne-report.txt
       - name: Big-city truck data
         id: cities
         continue-on-error: true
