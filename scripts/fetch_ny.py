@@ -9,6 +9,7 @@
 Writes data/nyc-truck-routes.geojson and data/ny-parkways.geojson. Runs on GitHub Actions.
 """
 import json
+import os
 import sys
 import time
 import urllib.parse
@@ -35,6 +36,8 @@ PARKWAYS = [
     'Northern State Parkway', 'Palisades Interstate Parkway', 'Robert Moses Causeway', 'Sagtikos State Parkway',
     'Saw Mill River Parkway', 'Seven Lakes Drive', 'Shore Parkway', 'Southern Parkway', 'Southern State Parkway',
     'Sprain Brook Parkway', 'Sunken Meadow State Parkway', 'Taconic State Parkway', 'Wantagh State Parkway',
+    # other spellings found in OpenStreetMap
+    'Bear Mountain Parkway', 'Lake Welch Drive',
 ]
 # Ocean Parkway is a parkway on Long Island and in Brooklyn (both banned); added separately below
 ROAD_TYPES = 'motorway|motorway_link|trunk|trunk_link|primary|primary_link|secondary|secondary_link|tertiary|tertiary_link|unclassified'
@@ -101,31 +104,46 @@ def overpass(query):
 
 
 def parkways():
-    # One small question per parkway name (exact-name lookups are quick); a box around New York State
+    # One small question per parkway name (exact-name lookups are quick); a box around New York State.
+    # Names that fail (busy servers) are tried again once; if they still fail, the pieces saved last
+    # time are kept, so a bad server day never erases a parkway from the map.
     box = '(40.45,-79.80,45.05,-71.80)'
-    features, counts, failed = [], {}, []
-    for name in PARKWAYS + ['Ocean Parkway']:
-        query = '[out:json][timeout:60];way["highway"~"^(%s)$"]["name"="%s"]%s;out geom;' % (ROAD_TYPES, name, box)
-        try:
-            data = overpass(query)
-        except Exception as err:
-            failed.append(name)
-            print('  %s failed: %s' % (name, err))
-            continue
-        for way in data.get('elements', []):
-            pts = [[round(g['lon'], 6), round(g['lat'], 6)] for g in way.get('geometry', [])]
-            if len(pts) < 2:
+    names = PARKWAYS + ['Ocean Parkway']
+    found, failed = {}, []
+    for attempt in range(2):
+        todo = names if attempt == 0 else failed
+        failed = []
+        for name in todo:
+            query = '[out:json][timeout:60];way["highway"~"^(%s)$"]["name"="%s"]%s;out geom;' % (ROAD_TYPES, name, box)
+            try:
+                data = overpass(query)
+            except Exception as err:
+                failed.append(name)
                 continue
-            counts[name] = counts.get(name, 0) + 1
-            features.append({'type': 'Feature', 'geometry': {'type': 'LineString', 'coordinates': pts},
-                             'properties': {'name': name}})
-        time.sleep(1)
+            found[name] = []
+            for way in data.get('elements', []):
+                pts = [[round(g['lon'], 6), round(g['lat'], 6)] for g in way.get('geometry', [])]
+                if len(pts) >= 2:
+                    found[name].append({'type': 'Feature', 'geometry': {'type': 'LineString', 'coordinates': pts},
+                                        'properties': {'name': name}})
+            time.sleep(1)
+        if not failed:
+            break
+        time.sleep(30)
+
+    kept = {}
+    if failed and os.path.exists('data/ny-parkways.geojson'):
+        for f in json.load(open('data/ny-parkways.geojson')).get('features', []):
+            if f['properties'].get('name') in failed:
+                kept.setdefault(f['properties']['name'], []).append(f)
+    features = [f for name in names for f in found.get(name, []) + kept.get(name, [])]
     if not features:
         raise RuntimeError('no parkways found')
     write('data/ny-parkways.geojson', features)
-    print('NY parkways: %d road pieces, %d names failed' % (len(features), len(failed)))
-    for name in PARKWAYS + ['Ocean Parkway']:
-        print('  %s: %d' % (name, counts.get(name, 0)))
+    print('NY parkways: %d road pieces' % len(features))
+    for name in names:
+        status = 'kept from last time' if name in kept else ('FAILED' if name in failed else '')
+        print('  %s: %d %s' % (name, len(found.get(name, [])) or len(kept.get(name, [])), status))
 
 
 def main():
