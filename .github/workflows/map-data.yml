@@ -10,6 +10,7 @@ on:
       - scripts/fetch_hazmat.py
       - scripts/fetch_virginia.py
       - scripts/fetch_pa_dc.py
+      - scripts/fetch_bridges.py
       - .github/workflows/map-data.yml
 
 permissions:
@@ -31,6 +32,9 @@ jobs:
       - name: Download Pennsylvania posted roads (PennDOT) and DC truck restrictions (DDOT)
         continue-on-error: true
         run: python scripts/fetch_pa_dc.py
+      - name: Download posted and closed bridges, all states (FHWA National Bridge Inventory)
+        continue-on-error: true
+        run: python scripts/fetch_bridges.py
       - name: Save the data to the repo
         run: |
           git config user.name "github-actions[bot]"
