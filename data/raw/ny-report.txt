@@ -1,0 +1,3 @@
+NYC truck routes: 32939 pieces {'Local': 19411, 'Through': 13305, 'Limited Local': 223}
+  sample: {"street": "JEROME AVENUE", "type": "Local", "boro": "Bronx", "reg": "NYCDOT Traffic Rules, Section 4-13-(f)(2)"}
+parkways failed: HTTP Error 502: Bad Gateway
