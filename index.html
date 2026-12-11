@@ -490,6 +490,68 @@
       };
     }
 
+    // Saved copy of Virginia routes, kept on this phone (IndexedDB) for when VDOT's server is down
+    let savedVirginiaDate = null;
+
+    function openSavedDb() {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open('truck-atlas', 1);
+        request.onupgradeneeded = () => request.result.createObjectStore('saved');
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    async function saveVirginiaCopy(features) {
+      try {
+        const db = await openSavedDb();
+        const tx = db.transaction('saved', 'readwrite');
+        tx.objectStore('saved').put({ savedAt: Date.now(), features: features }, 'virginia');
+        await new Promise((resolve, reject) => { tx.oncomplete = resolve; tx.onerror = () => reject(tx.error); });
+      } catch (err) {
+        console.log('Could not save Virginia copy:', err);
+      }
+    }
+
+    async function readVirginiaCopy() {
+      try {
+        const db = await openSavedDb();
+        const request = db.transaction('saved').objectStore('saved').get('virginia');
+        return await new Promise((resolve, reject) => {
+          request.onsuccess = () => resolve(request.result || null);
+          request.onerror = () => reject(request.error);
+        });
+      } catch (err) {
+        console.log('Could not read Virginia copy:', err);
+        return null;
+      }
+    }
+
+    function savedDateLabel(time) {
+      return new Date(time).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    // Shows the saved copy right away (handy on weak signal) until fresh data arrives
+    async function showSavedVirginia() {
+      if (savedVirginiaDate) return true;
+      const saved = await readVirginiaCopy();
+      if (!saved || !saved.features || !saved.features.length) return false;
+      if (virginiaState === 'loaded') return true;   // live data already arrived, keep it
+      map.getSource('va').setData({ type: 'FeatureCollection', features: saved.features });
+      savedVirginiaDate = savedDateLabel(saved.savedAt);
+      return true;
+    }
+
+    function virginiaUnavailable(reason) {
+      if (savedVirginiaDate) {
+        const message = reason + ' Showing saved Virginia routes from ' + savedVirginiaDate + '.';
+        showStatus('va', message);
+        setTimeout(() => { if (statusLines.va === message) showStatus('va', ''); }, 15000);
+      } else {
+        showStatus('va', reason + ' No saved copy on this phone yet.');
+      }
+    }
+
     async function loadVirginia() {
       if (virginiaState !== 'not loaded' || !map.getSource('va')) return;
       if (map.getZoom() < VA_ZOOM) return;
@@ -501,6 +563,7 @@
 
       virginiaState = 'loading';
       showStatus('va', 'Loading Virginia truck routes…');
+      showSavedVirginia();
 
       try {
         const features = [];
@@ -520,7 +583,8 @@
           const data = await response.json();
           if (data.error && data.error.code === 499) {
             virginiaState = 'blocked';
-            showStatus('va', "Virginia's server is asking for a login right now, so VA routes can't load.");
+            await showSavedVirginia();
+            virginiaUnavailable("Virginia's server is asking for a login right now.");
             return;
           }
           if (data.error) throw new Error(data.error.message);
@@ -539,13 +603,17 @@
 
           if (!data.exceededTransferLimit) break;
         }
-        map.getSource('va').setData({ type: 'FeatureCollection', features: features });
+        if (!features.length) throw new Error('no routes came back');
         virginiaState = 'loaded';
+        savedVirginiaDate = null;
+        map.getSource('va').setData({ type: 'FeatureCollection', features: features });
         showStatus('va', '');
+        saveVirginiaCopy(features);
       } catch (err) {
         console.log('Virginia load failed:', err);
         virginiaState = 'not loaded';
-        showStatus('va', 'Could not load Virginia data. Will retry when you move the map.');
+        await showSavedVirginia();
+        virginiaUnavailable('Could not reach Virginia\'s server. Will retry when you move the map.');
       }
     }
   </script>
