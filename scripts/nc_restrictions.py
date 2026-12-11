@@ -63,12 +63,23 @@ def export():
     rows = read_table()
     with open(TABLE, 'w') as f:
         json.dump(rows, f, indent=0)
-    names = set()
+    # (route, county) pairs: the restricted road and the roads its description names, in that county.
+    # Secondary road numbers (SR-1001...) repeat in every county, so the county must match too.
+    pairs = set()
     for r in rows:
-        for kind, number in ROUTE_RE.findall(' '.join(r)):
-            names.add(route_name(kind, number))
-    print('routes named in the table:', len(names))
-    where = 'RouteName IN (%s)' % ','.join("'%s'" % n for n in sorted(names))
+        if len(r) < 4:
+            continue
+        county = COUNTY_CODE.get(r[1].strip().lower())
+        if not county:
+            continue
+        for kind, number in ROUTE_RE.findall(r[0] + ' ' + r[3]):
+            pairs.add((route_name(kind, number), county))
+    print('road and county pairs named in the table:', len(pairs))
+    by_county = {}
+    for name, county in pairs:
+        by_county.setdefault(county, []).append(name)
+    where = ' OR '.join("(MaintCntyCode = '%s' AND RouteName IN (%s))" % (c, ','.join("'%s'" % n for n in sorted(ns)))
+                        for c, ns in sorted(by_county.items()))
     layer = 'NCRouteCharacteristics'
     subprocess.run(['ogr2ogr', '-f', 'GeoJSON', '-t_srs', 'EPSG:4326', '-dim', 'XY',
                     '-lco', 'COORDINATE_PRECISION=5', '-select',
