@@ -131,7 +131,7 @@
     <div class="row"><span class="line" style="border-color:#8e44ad"></span>NYC limited local route</div>
     <div class="row"><span class="line dash" style="border-color:#d7191c"></span>No trucks or restricted</div>
     <div class="row"><span class="line dash" style="border-color:#e67e22"></span>Local delivery only, or banned some hours</div>
-    <div class="row"><span class="line dots" style="border-color:#5d4037"></span>Weight-posted road (PA)</div>
+    <div class="row"><span class="line dots" style="border-color:#5d4037"></span>Weight-posted road (PA, NC)</div>
     <div class="row"><span class="line dash" style="border-color:#2e7d32"></span>Extra heavy duty highway (IN)</div>
     <div class="row"><span class="line dots" style="border-color:#8d6e63"></span>Permit needed for long trucks (VT)</div>
     <div class="row"><span class="dot" style="background:white"></span>Weight-limited bridge</div>
@@ -264,6 +264,7 @@
       loadPhillyNoThru();
       loadNeRestrictions();
       loadVermontRoutes();
+      loadNorthCarolina();
     });
 
     map.on('moveend', loadRoutes);
@@ -1359,6 +1360,69 @@
         paint: { 'line-width': 24, 'line-opacity': 0 }
       });
       tapLayers.push({ id: 'vt-tap', info: vtInfo });
+    }
+
+    // ---------- North Carolina (NCDOT Road Characteristics: TrkRoute and PostedRoute) ----------
+    // k: route = designated truck route, parkway / no = trucks prohibited, time = prohibited some hours,
+    // posted = secondary road posted against trucks over 13,000 lb axle weight (o = ordinance number)
+    function ncInfo(p) {
+      const titles = { route: 'NC designated truck route', parkway: 'Parkway: no trucks', no: 'No trucks',
+                       time: 'Trucks banned some hours', posted: 'Posted: no heavy trucks' };
+      return {
+        kind: p.k === 'route' ? 'va' : 'restrict',
+        badge: p.k === 'route' ? 'NC' : p.k === 'posted' ? '13K' : p.k === 'time' ? 'LIMIT' : 'NO',
+        title: titles[p.k] || 'North Carolina',
+        name: p.n || '',
+        desc: (p.d || '') + (p.o ? ' Ordinance ' + p.o + '.' : ''),
+        note: 'Source: NCDOT Road Characteristics (quarterly). Obey posted signs.'
+      };
+    }
+
+    async function loadNorthCarolina() {
+      let data;
+      try {
+        const response = await fetch('data/nc-truck.geojson');
+        if (!response.ok) return;
+        data = await response.json();
+      } catch (err) {
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      map.addSource('nc', { type: 'geojson', data: data, attribution: 'NCDOT' });
+      map.addLayer({
+        id: 'nc-posted',
+        type: 'line',
+        source: 'nc',
+        minzoom: 9,
+        filter: ['==', ['get', 'k'], 'posted'],
+        paint: { 'line-color': '#5d4037', 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1.5, 14, 4],
+                 'line-dasharray': [1, 2] }
+      });
+      map.addLayer({
+        id: 'nc-routes',
+        type: 'line',
+        source: 'nc',
+        minzoom: 6,
+        filter: ['==', ['get', 'k'], 'route'],
+        paint: { 'line-color': '#1f6fd1', 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 1.5, 14, 4] }
+      });
+      map.addLayer({
+        id: 'nc-restricted',
+        type: 'line',
+        source: 'nc',
+        minzoom: 7,
+        filter: ['in', ['get', 'k'], ['literal', ['parkway', 'no', 'time']]],
+        paint: { 'line-color': ['match', ['get', 'k'], 'time', '#e67e22', '#d7191c'],
+                 'line-width': ['interpolate', ['linear'], ['zoom'], 7, 2, 14, 5], 'line-dasharray': [2, 1.5] }
+      });
+      map.addLayer({
+        id: 'nc-tap',
+        type: 'line',
+        source: 'nc',
+        minzoom: 7,
+        paint: { 'line-width': 24, 'line-opacity': 0 }
+      });
+      tapLayers.unshift({ id: 'nc-tap', info: ncInfo });
     }
 
     // ---------- Illinois designated truck routes (IDOT) ----------

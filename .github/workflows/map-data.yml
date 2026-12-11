@@ -17,6 +17,7 @@ on:
       - scripts/fetch_illinois.py
       - scripts/fetch_cities.py
       - scripts/fetch_northeast.py
+      - scripts/fetch_nc.py
       - scripts/osm/**
       - .github/workflows/map-data.yml
 
@@ -89,12 +90,12 @@ jobs:
         uses: actions/cache@v4
         with:
           path: osm-cache-ne
-          key: osm-east-wv-${{ steps.month.outputs.m }}   # new name when the state list changes, so the saved copy includes every state
+          key: osm-east-nc-${{ steps.month.outputs.m }}   # new name when the state list changes, so the saved copy includes every state
       - name: Northeast OpenStreetMap files (Geofabrik) and no-truck streets
         continue-on-error: true
         run: |
           which osmium || (sudo apt-get update -qq > /dev/null && sudo apt-get install -y -qq osmium-tool > /dev/null)
-          for st in new-hampshire vermont maine delaware rhode-island connecticut virginia west-virginia; do
+          for st in new-hampshire vermont maine delaware rhode-island connecticut virginia west-virginia north-carolina; do
             scripts/osm/get-osm.sh north-america/us/$st osm-cache-ne/$st.osm.pbf || continue
             osmium tags-filter --overwrite osm-cache-ne/$st.osm.pbf 'w/hgv=no,destination,delivery' \
               'w/name=Merritt Parkway,Wilbur Cross Parkway' 'w/ref=WV 61,WV 74' -o /tmp/ne-$st.osm.pbf
@@ -108,6 +109,32 @@ jobs:
             -o /tmp/vt-roads.osm.pbf
           osmium export --overwrite -f geojsonseq -x print_record_separator=false \
             --geometry-types=linestring /tmp/vt-roads.osm.pbf -o /tmp/vt-roads.geojsonseq
+      # North Carolina: NCDOT's Road Characteristics file (published quarterly), saved between runs for a month
+      - name: Saved NCDOT road file
+        uses: actions/cache@v4
+        with:
+          path: nc-cache
+          key: ncdot-routechar-${{ steps.month.outputs.m }}
+      - name: North Carolina truck routes and restrictions (NCDOT)
+        continue-on-error: true
+        run: |
+          which ogr2ogr || (sudo apt-get update -qq > /dev/null && sudo apt-get install -y -qq gdal-bin > /dev/null)
+          mkdir -p nc-cache
+          if [ ! -s nc-cache/NCRouteCharacteristics.gdb.zip ]; then
+            curl -fL --retry 2 --retry-delay 30 \
+              -A "Digital-Trucker-Atlas/1.0 (monthly data job; https://github.com/snowshoe5055/Digital-Trucker-Atlas)" \
+              -o nc-cache/NCRouteCharacteristics.gdb.zip \
+              https://xfer.services.ncdot.gov/gisdot/DistDOTData/NCRouteCharacteristics.gdb.zip
+          fi
+          src=/vsizip/nc-cache/NCRouteCharacteristics.gdb.zip
+          ogrinfo -ro -so "$src" | head -20
+          layer=$(ogrinfo -ro -q "$src" | sed -n 's/^[0-9]*: \([^ ]*\).*/\1/p' | grep -i characteristic | head -1)
+          echo "layer: $layer"
+          ogrinfo -ro -so "$src" "$layer" | grep -i -E "trk|posted|name|route" | head -30
+          ogr2ogr -f GeoJSONSeq -t_srs EPSG:4326 -lco RS=NO \
+            -where "TrkRoute IS NOT NULL OR PostedRoute IS NOT NULL" \
+            /tmp/nc-truck.geojsonseq "$src" "$layer"
+          python scripts/fetch_nc.py | tee data/raw/nc-report.txt
       - name: Northeast truck restrictions (MA, CT, Baltimore)
         continue-on-error: true
         run: python scripts/fetch_northeast.py | tee data/raw/ne-report.txt
