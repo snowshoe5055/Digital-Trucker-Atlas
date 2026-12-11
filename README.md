@@ -21,6 +21,8 @@ It runs in the browser and installs to a phone's home screen (Chrome: **⋮ menu
 | Pennsylvania weight-posted roads (brown dots) | PA (state roads) | [PennDOT via PASDA](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=47) | No terms listed; credit PennDOT | `data/pa-posted.geojson` | Monthly job |
 | DC truck restrictions (red dashes) | DC | [DDOT Truck Restriction](https://catalog.data.gov/dataset/truck-restriction) | CC BY 4.0: credit DDOT | `data/dc-truck.geojson` | Monthly job |
 | New Jersey Access Network (blue) and restricted roads (red dashes) | NJ | [NJDOT Large Truck Map (PDF, Jan 2024)](data/raw/nj-large-truck-map.pdf), see [NJDOT truck routing](https://www.nj.gov/transportation/freight/trucking/routing.shtm) | NJDOT public map; traced from the PDF, so lines can sit slightly off the road | `data/nj-truck-network.geojson` | By hand: `scripts/extract_nj_pdf.py` |
+| Indiana measured clearances (in the yellow / red signs) | IN | [INDOT bridge clearances](https://gis.indot.in.gov/ro/rest/services/DOT/INDOT_RH_BRIDGE_CLEARANCE/MapServer/0) (lane-by-lane, posted height) | INDOT: as-is, reference only | `data/in-clearances.geojson` (under 15 ft 6 in only) | Monthly job |
+| Indiana Extra Heavy Duty Highways (green dashes) | IN | [INDOT Extra Heavy Duty Highways](https://gisdata.in.gov/server/rest/services/Hosted/Extra_Heavy_Duty_Highways/FeatureServer/0) | INDOT: as-is, reference only | `data/in-heavy-duty.geojson` | Monthly job |
 | Hand-added restrictions (red dashes), e.g. US-129 "Tail of the Dragon" | Single roads | News releases and signs, road shapes from OpenStreetMap | Per entry, listed in the popup | `data/manual-restrictions.geojson` | Monthly job |
 | Background map | Everywhere | [OpenFreeMap](https://openfreemap.org/) (OpenStreetMap data) | Free, no uptime guarantee; fine for testing | Loaded live | Live |
 
@@ -41,6 +43,7 @@ A GitHub job (`.github/workflows/map-data.yml`) runs on the 1st of each month, b
 | `fetch_pa_dc.py` | PennDOT posted roads and DDOT truck restrictions |
 | `fetch_bridges.py` | Posted and closed bridges, split into 2-degree map squares |
 | `fetch_manual.py` | Road shapes for hand-added restrictions |
+| `fetch_indiana.py` | INDOT bridge clearances and Extra Heavy Duty Highways |
 | `fetch_docs.py` | Source PDFs and the federal routes used to line them up |
 
 `extract_nj_pdf.py` is run by hand when NJDOT publishes a new map.
