@@ -97,7 +97,7 @@ jobs:
           for st in new-hampshire vermont maine delaware rhode-island connecticut virginia west-virginia; do
             scripts/osm/get-osm.sh north-america/us/$st osm-cache-ne/$st.osm.pbf || continue
             osmium tags-filter --overwrite osm-cache-ne/$st.osm.pbf 'w/hgv=no,destination,delivery' \
-              'w/name=Merritt Parkway,Wilbur Cross Parkway' -o /tmp/ne-$st.osm.pbf
+              'w/name=Merritt Parkway,Wilbur Cross Parkway' 'w/ref=WV 61,WV 74' -o /tmp/ne-$st.osm.pbf
             osmium export --overwrite -f geojsonseq -x print_record_separator=false \
               --geometry-types=linestring /tmp/ne-$st.osm.pbf -o /tmp/ne-osm-$st.geojsonseq
             echo "$st: $(wc -l < /tmp/ne-osm-$st.geojsonseq) ways"

@@ -23,25 +23,6 @@ RESTRICTIONS = [
         'end_name': 'Tabcat',
         'fallback_end_lat': 35.545,
     },
-    # West Virginia 511 "Commercial Restrictions" notice (WVDOH)
-    {
-        'title': 'No through trucks over 55 feet',
-        'name': 'WV 61, Oak Hill to Montgomery, Fayette and Kanawha Counties, WV',
-        'desc': 'Through trucks over 55 feet total length are prohibited from Oak Hill (Fayette MP 8.18) '
-                'to Montgomery (Kanawha MP 0.11).',
-        'note': 'Source: WV511 Commercial Restrictions notice (WVDOH). Obey posted signs.',
-        'query': ('area["ISO3166-2"="US-WV"]->.wv;'
-                  'way["highway"]["ref"~"(^|;)WV 61($|;)"](area.wv)(37.97,-81.40,38.20,-81.10);'),
-        'min_lat': 37.975,
-    },
-    {
-        'title': 'No trucks over 50 feet',
-        'name': 'WV 74, Ritchie County, WV',
-        'desc': 'Trucks over 50 feet total length are prohibited between MP 23.65 and MP 0.6 in Ritchie County.',
-        'note': 'Source: WV511 Commercial Restrictions notice (WVDOH). Obey posted signs.',
-        'query': ('area["name"="Ritchie County"]["boundary"="administrative"]["admin_level"="6"]->.c;'
-                  'way["highway"]["ref"~"(^|;)WV 74($|;)"](area.c);'),
-    },
 ]
 
 
@@ -55,7 +36,6 @@ def overpass(query):
 def main():
     features = []
     for item in RESTRICTIONS:
-        before = len(features)
         ways = overpass(item['query'] + 'out geom;')['elements']
         end_lat = item.get('fallback_end_lat')
         if item.get('end_name'):
@@ -66,12 +46,12 @@ def main():
             print('%s end point: %s (found %d matches)' % (item['name'], end_lat, len(lats)))
         for way in ways:
             pts = [[round(g['lon'], 6), round(g['lat'], 6)] for g in way.get('geometry', [])
-                   if (end_lat is None or g['lat'] <= end_lat) and g['lat'] >= item.get('min_lat', -90)]
+                   if end_lat is None or g['lat'] <= end_lat]
             if len(pts) >= 2:
                 props = {k: item[k] for k in ('title', 'name', 'desc', 'note')}
                 features.append({'type': 'Feature', 'geometry': {'type': 'LineString', 'coordinates': pts},
                                  'properties': props})
-        print('%s: %d road pieces' % (item['name'], len(features) - before))
+        print('%s: %d road pieces' % (item['name'], len(features)))
         time.sleep(2)
     if features:
         with open('data/manual-restrictions.geojson', 'w') as f:

@@ -1235,7 +1235,8 @@
       ma: 'MassDOT road inventory (truck exclusions)',
       ct: 'CTDOT Office of the State Traffic Administration',
       ctpk: 'CTDOT parkway restrictions (CGS 13a-26)',
-      bal: 'Baltimore City DOT freight network'
+      bal: 'Baltimore City DOT freight network',
+      wv511: 'WV511 Commercial Restrictions notice (WVDOH); road shape © OpenStreetMap contributors'
     };
     function neInfo(p) {
       const route = p.k === 'route';
@@ -1247,6 +1248,7 @@
           : p.k === 'time' ? 'Trucks banned some hours'
           : p.k === 'local' ? 'Local trucks only'
           : p.s === 'ct' ? 'No thru trucks'
+          : p.s === 'wv511' ? (p.d || 'Truck restriction').replace(/\.$/, '')
           : (p.s === 'ctpk' || p.s === 'osm-CTPK') ? 'Parkway: no trucks' : 'No trucks',
         name: name + (p.w ? ' — ' + p.w : ''),   // OpenStreetMap pieces: w is the state
         desc: p.d || '',

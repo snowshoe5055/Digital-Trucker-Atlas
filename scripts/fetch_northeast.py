@@ -26,6 +26,16 @@ OSM_STATES = {'new-hampshire': 'NH', 'vermont': 'VT', 'maine': 'ME', 'delaware':
               'connecticut': 'CT',   # CT's own OSTA layers now ask for a login
               'virginia': 'VA',      # VDOT declined use of its truck route layer (Dec 2026)
               'west-virginia': 'WV'}
+# WV511 "Commercial Restrictions" notice (WVDOH): truck length bans on whole stretches of state routes.
+# Shapes come from the West Virginia OpenStreetMap file; boxes keep each to the stretch the notice names.
+WV_BANS = [
+    {'ref': 'WV 61', 'box': (-81.40, 37.975, -81.10, 38.20), 'name': 'WV 61',
+     'where': 'Oak Hill (Fayette MP 8.18) to Montgomery (Kanawha MP 0.11)',
+     'rule': 'No through trucks over 55 feet total length.'},
+    {'ref': 'WV 74', 'box': (-81.30, 39.02, -80.85, 39.33), 'name': 'WV 74',
+     'where': 'Ritchie County, MP 0.6 to MP 23.65',
+     'rule': 'No trucks over 50 feet total length.'},
+]
 CT_PARKWAY_NAMES = {'Merritt Parkway', 'Wilbur Cross Parkway'}
 OSM_FILE = '/tmp/ne-osm-%s.geojsonseq'
 ROAD_TYPES = {'motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'unclassified', 'residential', 'road',
@@ -33,7 +43,7 @@ ROAD_TYPES = {'motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'unclassi
 RAW = 'data/raw/northeast'
 MA_NOT_A_BAN = {'1', '12'}   # 1 open to all vehicles, 12 a hazardous-cargo truck route (not an exclusion)
 MIN_PIECES = {'ma': 200, 'ct': 50, 'ctpk': 10, 'bal': 200,
-              'osm-NH': 5, 'osm-VT': 5, 'osm-ME': 5, 'osm-DE': 5, 'osm-RI': 5, 'osm-CT': 5, 'osm-CTPK': 20, 'osm-VA': 5, 'osm-WV': 5}
+              'osm-NH': 5, 'osm-VT': 5, 'osm-ME': 5, 'osm-DE': 5, 'osm-RI': 5, 'osm-CT': 5, 'osm-CTPK': 20, 'osm-VA': 5, 'osm-WV': 5, 'wv511': 5}
 
 
 def get(url, params, tries=3):
@@ -271,6 +281,16 @@ def osm_states():
                 p = feat.get('properties') or {}
                 if p.get('highway') not in ROAD_TYPES:
                     continue
+                if code == 'WV':
+                    refs = (p.get('ref') or '').split(';')
+                    c0 = feat['geometry']['coordinates']
+                    mid = c0[len(c0) // 2]
+                    for ban in WV_BANS:
+                        x0, y0, x1, y1 = ban['box']
+                        if ban['ref'] in refs and x0 <= mid[0] <= x1 and y0 <= mid[1] <= y1:
+                            counts[ban['ref']] = counts.get(ban['ref'], 0) + 1
+                            out.append({'s': 'wv511', 'k': 'no', 'n': ban['name'], 'w': ban['where'],
+                                        'd': ban['rule'], 'c': c0})
                 if code == 'CT' and p.get('name') in CT_PARKWAY_NAMES and p.get('highway') in ('motorway', 'trunk'):
                     counts['parkway'] = counts.get('parkway', 0) + 1
                     out.append({'s': 'osm-CTPK', 'k': 'no', 'n': p['name'], 'w': 'CT',
@@ -314,7 +334,7 @@ def main():
         for x in got:
             by_source.setdefault(x['s'], []).append(x)
         sources = {'Massachusetts': ['ma'], 'Connecticut': ['ct', 'ctpk'], 'Baltimore': ['bal'],
-                   'OpenStreetMap': ['osm-' + c for c in OSM_STATES.values()] + ['osm-CTPK']}[name]
+                   'OpenStreetMap': ['osm-' + c for c in OSM_STATES.values()] + ['osm-CTPK', 'wv511']}[name]
         for s in sources:
             new = by_source.get(s, [])
             if len(new) >= MIN_PIECES[s]:
