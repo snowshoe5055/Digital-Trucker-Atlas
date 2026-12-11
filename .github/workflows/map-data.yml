@@ -83,7 +83,7 @@ jobs:
         id: illinois
         continue-on-error: true
         run: python scripts/fetch_illinois.py | tee data/raw/il-report.txt
-      # OpenStreetMap no-truck streets for small Northeast states with no state truck data (Geofabrik,
+      # OpenStreetMap no-truck streets for states with no usable state truck data (Geofabrik,
       # downloaded at most once a month, then reused)
       - name: Saved OpenStreetMap copies (Northeast)
         uses: actions/cache@v4
@@ -94,7 +94,7 @@ jobs:
         continue-on-error: true
         run: |
           which osmium || (sudo apt-get update -qq > /dev/null && sudo apt-get install -y -qq osmium-tool > /dev/null)
-          for st in new-hampshire vermont maine delaware rhode-island connecticut; do
+          for st in new-hampshire vermont maine delaware rhode-island connecticut virginia; do
             scripts/osm/get-osm.sh north-america/us/$st osm-cache-ne/$st.osm.pbf || continue
             osmium tags-filter --overwrite osm-cache-ne/$st.osm.pbf 'w/hgv=no,destination,delivery' \
               'w/name=Merritt Parkway,Wilbur Cross Parkway' -o /tmp/ne-$st.osm.pbf
