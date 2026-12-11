@@ -1805,7 +1805,33 @@
     };
 
     // FMCSA's descriptions start with a "Restriction:" code line, then the route, then details
+    // Pennsylvania Turnpike tunnels (67 Pa. Code 601.5): the Turnpike Commission's own three-tier rules.
+    // Shown on the FMCSA registry's Turnpike tunnel stretches (Allegheny, Tuscarora, Blue Mountain/Kittatinny, Lehigh).
+    const PA_TURNPIKE_TUNNEL_RULES = [
+      'PA Turnpike tunnel rules (67 Pa. Code 601.5):',
+      'BANNED: explosives 1.1-1.6, poison gas 2.3, dangerous when wet 4.3, organic peroxide 5.2, poison inhalation hazard 6.1, radioactive 7.',
+      'BANNED IN BULK: flammable gas 2.1, flammable liquid 3, flammable solid 4.1, spontaneously combustible 4.2, oxidizer 5.1, poison 6, corrosive 8. Bulk = over 119 gallons liquid (450 L), 882 lb solid (400 kg), or 1,000 lb water capacity for gas.',
+      'ALLOWED: non-flammable gas 2.2, combustible fuel oil, class 9, Dangerous, Stow Away From Food Stuffs.',
+      'Anywhere on the Turnpike: no explosives 1.1-1.3 or radioactive loads in doubles. Carry your permits and show them to Turnpike staff or State Police on request.',
+      'Loads that cannot go through must leave the Turnpike at the exits shown above and detour around the tunnel.'
+    ].join('\n');
+
+    function isPaTurnpikeTunnel(p) {
+      return p.state === 'PA' && /Allegheny Tunnel|Tuscarora Tunnel|Blue Mountain Tunnel|Kittatinny Tunnel|Lehigh Tunnel/i.test(p.description || '');
+    }
+
     function hazmatInfo(p) {
+      if (isPaTurnpikeTunnel(p)) {
+        const route = ((p.description || '').split('\n')[1] || '').trim();
+        return {
+          kind: 'hazmat restricted',
+          badge: 'NO',
+          title: 'PA Turnpike tunnel: hazmat limits',
+          name: route,
+          desc: PA_TURNPIKE_TUNNEL_RULES,
+          note: 'Sources: PA Turnpike Commission (67 Pa. Code 601.5); FMCSA hazmat route registry. Check current rules before you go.'
+        };
+      }
       const lines = (p.description || '').split('\n').map(line => line.trim()).filter(line => line);
       const codes = lines.length && /^(restrictions?|designations?):/i.test(lines[0]) ? lines.shift() : '';
       const route = lines.shift() || '';

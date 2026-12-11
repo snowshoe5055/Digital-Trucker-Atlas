@@ -1009,12 +1009,18 @@
    "tandem": "34,000 lb on Interstates (federal bridge formula)",
    "notes": [
     "Wheel load limit 800 lb per inch of tire width.",
-    "Since Act 31 of 2018, every unposted road is open to STAA trucks."
+    "Since Act 31 of 2018, every unposted road is open to STAA trucks.",
+    "PA Turnpike tunnels (Allegheny, Tuscarora, Blue Mountain, Kittatinny, Lehigh): explosives, poison gas 2.3, dangerous when wet 4.3, organic peroxide 5.2, inhalation hazard 6.1 and radioactive loads are banned; flammable gas, flammable liquid, flammable solid, spontaneously combustible, oxidizer, poison 6 and corrosive loads are banned in bulk. Tap a tunnel stretch with Hazmat on for details.",
+    "Anywhere on the PA Turnpike: no explosives 1.1-1.3 or radioactive loads in doubles."
    ],
    "sources": [
     [
      "Pennsylvania Vehicle Code, Chapter 49",
      "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.049..HTM"
+    ],
+    [
+     "67 Pa. Code 601.5 (Turnpike hazmat)",
+     "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/067/chapter601/s601.5.html"
     ]
    ],
    "apu": {
