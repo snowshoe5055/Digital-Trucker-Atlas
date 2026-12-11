@@ -17,15 +17,15 @@ ri-clearances (public app)
   app data starts: {"error": {"code": 403, "messageCode": "GWM_0003", "message": "You do not have permissions to access this resource or perform this operation.", "details": []}}
   app 8e9646947287426cadd4ba3c476b2f05: web map ids []
 ri-semi-routes (public app)
-  item fb9a83089b134735a82f3a42ff0d33b3: Image
-  item 5d8f2391d50747449e1ab1731e31fc2c: Web Map
   item 090921ccfeab455e8da224ba9b75d213: Web Map
   item 1f09223cc7514dec8dd6b714d8915b02: Web Map
+  item 5d8f2391d50747449e1ab1731e31fc2c: Web Map
   item b461d12e09a748fd9fbde245da399743: Web Mapping Application
+  item fb9a83089b134735a82f3a42ff0d33b3: Image
   app 7235be919461476ea586c15b02c59116: web map ids ['090921ccfeab455e8da224ba9b75d213', '1f09223cc7514dec8dd6b714d8915b02', '5d8f2391d50747449e1ab1731e31fc2c']
+  layer: Approved Routes for 53 ft. Semi-Trailers  https://gisstage.dot.ri.gov/editting/rest/services/TruckRoutes53/MapServer/0
+    failed: Remote end closed connection without response
   layer: Non-Restricted Roads for Rush hours  https://gisstage.dot.ri.gov/gpserver/rest/services/Bridges/RushHour_RestrictedRoads/MapServer/1
     failed: Remote end closed connection without response
   layer: Roads, Restricted during Rush hours  https://gisstage.dot.ri.gov/gpserver/rest/services/Bridges/RushHour_RestrictedRoads/MapServer/0
-    failed: Remote end closed connection without response
-  layer: Approved Routes for 53 ft. Semi-Trailers  https://gisstage.dot.ri.gov/editting/rest/services/TruckRoutes53/MapServer/0
     failed: Remote end closed connection without response

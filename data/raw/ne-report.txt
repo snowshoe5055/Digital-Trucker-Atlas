@@ -15,22 +15,24 @@ baltimore: 3944 features
   sample: {"FULLNAME": "FRANCIS SCOTT KEY BR", "ROADNAME": "BALTIMORE BELTWAY", "BLOCKTEXT": " ", "CLASS_MAP": "Thru Ex"}
   Baltimore classes: {"Thru Ex": 287, "Thru": 2187, "Local": 884, "Thru Ramp": 295, "7am to 7pm": 244, "Rstrct-Lcl": 47}
   bal: 3944 pieces
-  NH OpenStreetMap truck-tagged roads: {"no": 182, "destination": 187, "delivery": 5}
-  VT OpenStreetMap truck-tagged roads: {"destination": 25, "no": 66, "delivery": 1}
-  ME OpenStreetMap truck-tagged roads: {"destination": 41, "no": 23}
-  DE OpenStreetMap truck-tagged roads: {"destination": 283, "no": 4, "delivery": 2}
-  RI OpenStreetMap truck-tagged roads: {"no": 488, "destination": 197, "delivery": 14}
-  CT OpenStreetMap truck-tagged roads: {"parkway": 393, "no": 537, "destination": 1043, "delivery": 20}
-  VA OpenStreetMap truck-tagged roads: {"no": 2285, "destination": 2412, "delivery": 18}
-  WV OpenStreetMap truck-tagged roads: {"no": 192, "destination": 42, "WV 61": 19, "delivery": 3, "WV 74": 22}
-  osm-NH: 374 pieces
-  osm-VT: 92 pieces
-  osm-ME: 64 pieces
-  osm-DE: 289 pieces
-  osm-RI: 699 pieces
-  osm-CT: 1600 pieces
-  osm-VA: 4715 pieces
-  osm-WV: 237 pieces
-  osm-CTPK: 393 pieces
-  wv511: 41 pieces
+  NH: no OpenStreetMap file
+  VT: no OpenStreetMap file
+  ME: no OpenStreetMap file
+  DE: no OpenStreetMap file
+  RI: no OpenStreetMap file
+  CT: no OpenStreetMap file
+  VA: no OpenStreetMap file
+  WV: no OpenStreetMap file
+  NC: no OpenStreetMap file
+  osm-NH: only 0 new pieces, keeping 374 from last time
+  osm-VT: only 0 new pieces, keeping 92 from last time
+  osm-ME: only 0 new pieces, keeping 64 from last time
+  osm-DE: only 0 new pieces, keeping 289 from last time
+  osm-RI: only 0 new pieces, keeping 699 from last time
+  osm-CT: only 0 new pieces, keeping 1600 from last time
+  osm-VA: only 0 new pieces, keeping 4715 from last time
+  osm-WV: only 0 new pieces, keeping 237 from last time
+  osm-NC: only 0 new pieces, keeping 0 from last time
+  osm-CTPK: only 0 new pieces, keeping 393 from last time
+  wv511: only 0 new pieces, keeping 41 from last time
 wrote data/ne-restrictions.geojson: 17727 pieces
