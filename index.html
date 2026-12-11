@@ -208,6 +208,7 @@
       loadVirginia();
       loadHazmat();
       loadPaPosted();
+      loadDcTruck();
     });
 
     map.on('moveend', loadRoutes);
@@ -669,6 +670,63 @@
         paint: { 'line-width': 24, 'line-opacity': 0 }
       });
       tapLayers.push({ id: 'pa-posted-tap', info: paPostedInfo });
+    }
+
+    // ---------- DC truck restrictions (DDOT open data, CC BY 4.0) ----------
+    function dcInfo(p) {
+      const rules = [];
+      if (p.OVER_1AND1QTR_TON_NOT_ALLOWED === 'Yes') rules.push('No through trucks over 1¼ tons');
+      if (p.OVER_2_AXLES_NOT_ALLOWED === 'Yes') rules.push('No through trucks over 2 axles');
+      if (p.LOCAL_DELIVERIES_ALLOWED === 'Yes') rules.push('Local deliveries allowed');
+      if (p.LOCAL_DELIVERIES_ALLOWED === 'No') rules.push('No local deliveries either');
+      return {
+        kind: 'restrict',
+        badge: 'NO',
+        title: 'DC truck restriction',
+        name: rules.shift() || 'Truck restriction',
+        desc: rules.join('\n'),
+        note: 'Source: DC Department of Transportation (DDOT), CC BY 4.0. Obey posted signs.'
+      };
+    }
+
+    async function loadDcTruck() {
+      let data;
+      try {
+        const response = await fetch('data/dc-truck.geojson');
+        if (!response.ok) return;
+        data = await response.json();
+      } catch (err) {
+        console.log('No DC truck restrictions yet:', err);
+        return;
+      }
+      // DDOT keeps old restrictions with an end date; show only the ones still in force
+      const now = Date.now();
+      const current = (data.features || []).filter(f => !f.properties.TODATE || Date.parse(f.properties.TODATE) > now);
+      if (!current.length) return;
+      map.addSource('dc-truck', {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: current },
+        attribution: 'DC truck restrictions: DDOT (CC BY 4.0)'
+      });
+      map.addLayer({
+        id: 'dc-truck',
+        type: 'line',
+        source: 'dc-truck',
+        minzoom: 9,
+        paint: {
+          'line-color': '#d7191c',
+          'line-width': ['interpolate', ['linear'], ['zoom'], 9, 2, 14, 5],
+          'line-dasharray': [2, 1.5]
+        }
+      });
+      map.addLayer({
+        id: 'dc-truck-tap',
+        type: 'line',
+        source: 'dc-truck',
+        minzoom: 9,
+        paint: { 'line-width': 24, 'line-opacity': 0 }
+      });
+      tapLayers.push({ id: 'dc-truck-tap', info: dcInfo });
     }
 
     // ---------- Hazmat routes (FMCSA registry) ----------
