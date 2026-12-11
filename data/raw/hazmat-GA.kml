@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>GEORGIA</name>
+    <description><![CDATA[National HM Route Registry (Click arrow to the left to show/hide Restriction & Designation Codes)<br><br>HRCQ:<br>  Highway Route Controlled Quantity<br>RAM:<br>  Radioactive Material<br>NRHM:<br>  Non-Radioactive Hazardous Material<br><br>Restriction Codes:<br>0 - ALL Hazardous Materials<br>1 - Class 1—Explosives<br>2 - Class 2—Gas<br>3 - Class 3—Flammable Liquid<br>4 - Class 4—Flammable Solid<br>5 - Class 5—Organic<br>6 - Class 6—Poison<br>7 - Class 7—Radioactive<br>8 - Class 8—Corrosives<br>9 - Class 9—Dangerous (Other)<br>i  - Poisonous Inhalation Hazard (PIH)<br><br>Designation Codes:<br>A - ALL NRHM Hazardous Materials<br>B - Class 1—Explosives<br>I   - Poisonous Inhalation Hazard (PIH)<br>P - *Preferred* Class 7 (HRCQ/RAM)<br>]]></description>
+    <Style id="line-DB4436-5650-normal">
+      <LineStyle>
+        <color>ff3644db</color>
+        <width>5.65</width>
+      </LineStyle>
+    </Style>
+    <Style id="line-DB4436-5650-highlight">
+      <LineStyle>
+        <color>ff3644db</color>
+        <width>8.475</width>
+      </LineStyle>
+    </Style>
+    <StyleMap id="line-DB4436-5650">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#line-DB4436-5650-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#line-DB4436-5650-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Folder>
+      <name>Restricted Routes</name>
+      <Placemark>
+        <name>A</name>
+        <description><![CDATA[Restriction: 0<br>Georgia Highway 400 between its origin at I-85 and Exit 2 (Lenox Road / Buckhead Loop), due to a tunnel underneath an office building. The restriction applies to hazardous materials that require placarding.]]></description>
+        <styleUrl>#line-DB4436-5650</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>
+            -84.3581772,33.8225832,0
+            -84.3604088,33.8260771,0
+            -84.360323,33.8295708,0
+            -84.359293,33.8352033,0
+            -84.3593788,33.8390531,0
+            -84.3605804,33.8417621,0
+            -84.3625546,33.843473,0
+            -84.3658161,33.8454691,0
+            -84.3675327,33.8473938,0
+          </coordinates>
+        </LineString>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>
