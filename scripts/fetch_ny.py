@@ -89,36 +89,42 @@ def nyc_truck_routes():
     print('  sample:', json.dumps(features[0]['properties']))
 
 
-def parkways():
-    names = '|'.join(n.replace('.', '\\\\.') for n in PARKWAYS + ['Ocean Parkway'])
-    query = ('[out:json][timeout:180];area["ISO3166-2"="US-NY"]->.ny;'
-             'way["highway"~"^(%s)$"]["name"~"^(%s)$"](area.ny);out geom;' % (ROAD_TYPES, names))
-    data, last_error = None, None
+def overpass(query):
+    last_error = None
     for server in OVERPASS_SERVERS:
         try:
-            data = get_json(server, urllib.parse.urlencode({'data': query}).encode())
-            print('  parkways from', server)
-            break
+            return get_json(server, urllib.parse.urlencode({'data': query}).encode())
         except Exception as err:
-            print('  %s failed: %s' % (server, err))
             last_error = err
-            time.sleep(5)
-    if data is None:
-        raise RuntimeError('all Overpass servers failed: %s' % last_error)
-    features, counts = [], {}
-    for way in data.get('elements', []):
-        pts = [[round(g['lon'], 6), round(g['lat'], 6)] for g in way.get('geometry', [])]
-        if len(pts) < 2:
+            time.sleep(3)
+    raise RuntimeError('all Overpass servers failed: %s' % last_error)
+
+
+def parkways():
+    # One small question per parkway name (exact-name lookups are quick); a box around New York State
+    box = '(40.45,-79.80,45.05,-71.80)'
+    features, counts, failed = [], {}, []
+    for name in PARKWAYS + ['Ocean Parkway']:
+        query = '[out:json][timeout:60];way["highway"~"^(%s)$"]["name"="%s"]%s;out geom;' % (ROAD_TYPES, name, box)
+        try:
+            data = overpass(query)
+        except Exception as err:
+            failed.append(name)
+            print('  %s failed: %s' % (name, err))
             continue
-        name = way['tags'].get('name', '')
-        counts[name] = counts.get(name, 0) + 1
-        features.append({'type': 'Feature', 'geometry': {'type': 'LineString', 'coordinates': pts},
-                         'properties': {'name': name, 'ref': way['tags'].get('ref', '')}})
+        for way in data.get('elements', []):
+            pts = [[round(g['lon'], 6), round(g['lat'], 6)] for g in way.get('geometry', [])]
+            if len(pts) < 2:
+                continue
+            counts[name] = counts.get(name, 0) + 1
+            features.append({'type': 'Feature', 'geometry': {'type': 'LineString', 'coordinates': pts},
+                             'properties': {'name': name}})
+        time.sleep(1)
     if not features:
         raise RuntimeError('no parkways found')
     write('data/ny-parkways.geojson', features)
-    print('NY parkways: %d road pieces' % len(features))
-    for name in sorted(set(PARKWAYS + ['Ocean Parkway'])):
+    print('NY parkways: %d road pieces, %d names failed' % (len(features), len(failed)))
+    for name in PARKWAYS + ['Ocean Parkway']:
         print('  %s: %d' % (name, counts.get(name, 0)))
 
 
