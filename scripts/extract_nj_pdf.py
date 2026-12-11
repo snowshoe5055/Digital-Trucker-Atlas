@@ -148,12 +148,17 @@ def main():
     pdf_pts = densify(lines['national'], 1.5)           # every 1.5 pt (~150 m)
     print('alignment points: %d from the PDF, %d real' % (len(pdf_pts), len(real_pts)))
 
-    # Start from the two outlines' boxes (y flipped: PDF y grows downward), then refine (ICP)
-    sx = np.ptp(real_pts[:, 0]) / np.ptp(pdf_pts[:, 0])
-    sy = np.ptp(real_pts[:, 1]) / np.ptp(pdf_pts[:, 1])
-    s = (sx + sy) / 2
-    coef = np.array([[s, 0], [0, -s], [0, 0]], dtype=float)
-    coef[2] = real_pts.mean(0) - apply(coef, pdf_pts).mean(0)
+    # Start by matching the box around the PDF's Access Network (it reaches nearly every corner of
+    # the state) to New Jersey's own box, then refine against the real National Network (ICP)
+    nj_lo = to_tm(-75.56, 38.93)
+    nj_hi = to_tm(-73.89, 41.36)
+    acc = densify(lines['access'], 5)
+    sx = (nj_hi[0] - nj_lo[0]) / np.ptp(acc[:, 0])
+    sy = (nj_hi[1] - nj_lo[1]) / np.ptp(acc[:, 1])
+    coef = np.array([[sx, 0], [0, -sy], [0, 0]], dtype=float)
+    coef[2] = [nj_lo[0] - sx * acc[:, 0].min(), nj_lo[1] + sy * acc[:, 1].max()]
+    _, dist = nearest(apply(coef, pdf_pts), real_pts)
+    print('first guess: median %.0f m off' % np.median(dist))
     for rnd in range(40):
         moved = apply(coef, pdf_pts)
         match, dist = nearest(moved, real_pts)

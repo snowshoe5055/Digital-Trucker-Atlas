@@ -212,6 +212,7 @@
       loadDcTruck();
       loadPostedBridges();
       loadManualRestrictions();
+      loadNjNetwork();
     });
 
     map.on('moveend', loadRoutes);
@@ -769,6 +770,82 @@
       drawBridges(cells);
       await Promise.allSettled(cells.map(c => loadOnce(bridgeLoads, c.key, () => loadBridgeCell(c))));
       drawBridges(cellsInView(BRIDGE_CELL));
+    }
+
+    // ---------- New Jersey large-truck networks (traced from NJDOT's Large Truck Map PDF) ----------
+    // scripts/extract_nj_pdf.py. Lines are placed by lining the PDF up with real roads, so they can sit
+    // a little off the real road (usually about 10 m, sometimes a few hundred).
+    const NJ_NOTE = 'Source: NJDOT Large Truck Map (Jan 2024), traced from the PDF, so the line may sit slightly off the road. Obey posted signs.';
+    function njInfo(p) {
+      if (p.network === 'restricted') {
+        return { kind: 'restrict', badge: 'NO', title: 'NJ: trucks restricted',
+                 name: 'Restricted for 102-inch wide trucks and double trailers',
+                 desc: 'Only for the shortest route to a terminal, food, fuel, rest or repairs.', note: NJ_NOTE };
+      }
+      if (p.network === 'national') {
+        return { kind: 'other', badge: 'STAA', title: 'National Network', name: 'New Jersey', note: NJ_NOTE };
+      }
+      return { kind: 'va', badge: 'NJ', title: 'NJ Access Network',
+               name: 'Allowed for 102-inch wide trucks and double trailers',
+               desc: 'Off these and the National Network, only the shortest route to a terminal, food, fuel, rest or repairs.',
+               note: NJ_NOTE };
+    }
+
+    async function loadNjNetwork() {
+      let data;
+      try {
+        const response = await fetch('data/nj-truck-network.geojson');
+        if (!response.ok) return;
+        data = await response.json();
+      } catch (err) {
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      map.addSource('nj', { type: 'geojson', data: data, attribution: 'NJ truck networks: NJDOT' });
+      // Access Network in blue like Virginia's state network, under the orange federal routes
+      map.addLayer({
+        id: 'nj-access',
+        type: 'line',
+        source: 'nj',
+        minzoom: 7,
+        filter: ['!=', ['get', 'network'], 'restricted'],
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: {
+          'line-color': ['match', ['get', 'network'], 'national', '#ff7a00', '#1f6fd1'],
+          'line-width': ['interpolate', ['linear'], ['zoom'], 7, 2, 14, 6],
+          'line-opacity': 0.85
+        }
+      }, 'staa-lines');
+      map.addLayer({
+        id: 'nj-restricted',
+        type: 'line',
+        source: 'nj',
+        minzoom: 7,
+        filter: ['==', ['get', 'network'], 'restricted'],
+        paint: {
+          'line-color': '#d7191c',
+          'line-width': ['interpolate', ['linear'], ['zoom'], 7, 2, 14, 5],
+          'line-dasharray': [2, 1.5]
+        }
+      });
+      // Two tap layers so a restricted road wins over the network next to it
+      map.addLayer({
+        id: 'nj-restricted-tap',
+        type: 'line',
+        source: 'nj',
+        minzoom: 7,
+        filter: ['==', ['get', 'network'], 'restricted'],
+        paint: { 'line-width': 24, 'line-opacity': 0 }
+      });
+      map.addLayer({
+        id: 'nj-access-tap',
+        type: 'line',
+        source: 'nj',
+        minzoom: 7,
+        filter: ['!=', ['get', 'network'], 'restricted'],
+        paint: { 'line-width': 24, 'line-opacity': 0 }
+      });
+      tapLayers.push({ id: 'nj-restricted-tap', info: njInfo }, { id: 'nj-access-tap', info: njInfo });
     }
 
     // ---------- Hand-added restrictions (scripts/fetch_manual.py) ----------
