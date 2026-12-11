@@ -10,10 +10,11 @@ import urllib.parse
 import urllib.request
 
 CITIES = {
-    # City of Philadelphia "No thru trucks" streets (hosted by PASDA), Mar 2025
-    'philadelphia': 'https://maps.pasda.psu.edu/server/rest/services/pasda/CityPhillyStreets/MapServer/14',
-    # City of Memphis Engineering truck routes, incl. major streets where trucks are prohibited
-    'memphis': 'https://maps.memphistn.gov/mapping/rest/services/Engineering/Engineering_Truck_Routes/MapServer',
+    # City of Philadelphia "No thru trucks" streets (hosted by PASDA), Mar 2025. The /server/ copy moved;
+    # PASDA also serves it under /arcgis/ and on its other hosts
+    'philadelphia': 'https://maps.pasda.psu.edu/arcgis/rest/services/pasda/CityPhillyStreets/MapServer/14',
+    'philadelphia-b': 'https://mapservices.pasda.psu.edu/server/rest/services/pasda/CityPhillyStreets/MapServer/14',
+    # Memphis truck routes: the city's server asks for a login ("Token Required"), so it's private. Left out.
 }
 
 

@@ -13,6 +13,11 @@ import urllib.parse
 import urllib.request
 
 SERVICE = 'https://gis1.dot.illinois.gov/arcgis/rest/services/GAI/DesignatedTruckRoute/MapServer'
+# Only the parts the atlas uses: designated truck routes (TRK_RT 1 = Class I, 2 = Class II), local Class II
+# routes, tollway truck routes, and ton structures (bridges with weight limits by truck type)
+LAYER_WHERE = {1: '1=1', 80: "Class = 'Class II'", 85: "TRK_RT IN ('1','2')", 95: "TRK_RT IN ('1','2')",
+               96: "TRK_RT IN ('1','2')"}
+IL_CELL = 1   # degrees; must match IL_CELL in index.html
 # Chicago: CDOT's "Height and Weight Limits for Trucks and Large Vehicles" (viaducts, bridges, CTA tracks,
 # 5-ton boulevards), City of Chicago open data, updated Oct 2026
 CHICAGO_LIMITS = 'https://data.cityofchicago.org/resource/nc38-56x2.json'
@@ -128,6 +133,70 @@ def build_chicago():
     print('Chicago: %d low clearances, %d truck restrictions' % (len(clearances), len(truck)))
 
 
+def build_illinois():
+    """Pack IDOT's truck routes into 1-degree map squares (data/il-truck/X_Y.json) and its ton
+    structures into data/il-ton-structures.geojson.
+
+    Each square is a list of [class, name, [[lon, lat], ...]], class 1 = Class I, 2 = Class II.
+    """
+    import math
+    import shutil
+    d = 'data/raw/illinois/'
+    cells = {}
+
+    def add(cls, name, coords):
+        if len(coords) < 2:
+            return
+        lon, lat = coords[len(coords) // 2][:2]   # some points carry a height value too
+        key = '%d_%d' % (math.floor(lon / IL_CELL), math.floor(lat / IL_CELL))
+        cells.setdefault(key, []).append([cls, name, [[round(c[0], 5), round(c[1], 5)] for c in coords]])
+
+    def lines(geometry):
+        if geometry['type'] == 'LineString':
+            return [geometry['coordinates']]
+        if geometry['type'] == 'MultiLineString':
+            return geometry['coordinates']
+        return []
+
+    for lid in (85, 95, 96):
+        for f in json.load(open(d + 'layer-%s.geojson' % lid))['features']:
+            p = f['properties']
+            cls = int(p.get('TRK_RT') or 0)
+            if cls in (1, 2):
+                for part in lines(f['geometry']):
+                    add(cls, (p.get('ROAD_NAME') or p.get('LABEL_1') or '').strip().title(), part)
+    for f in json.load(open(d + 'layer-80.geojson'))['features']:
+        p = f['properties']
+        name = (p.get('StreetName') or '').strip()
+        if p.get('FromLocation') and p.get('ToLocation'):
+            name += ' (%s to %s)' % (p['FromLocation'].strip(), p['ToLocation'].strip())
+        for part in lines(f['geometry']):
+            add(2, name, part)
+
+    shutil.rmtree('data/il-truck', ignore_errors=True)
+    os.makedirs('data/il-truck')
+    for key, rows in cells.items():
+        with open('data/il-truck/%s.json' % key, 'w') as f:
+            json.dump(rows, f, separators=(',', ':'))
+
+    ton = []
+    for f in json.load(open(d + 'layer-1.geojson'))['features']:
+        p, g = f['properties'], f['geometry']
+        if g['type'] != 'Point':
+            continue
+        limits = {k: p.get(k) for k in ('SingleUnitLimit', 'Combo3S1Limit', 'Combo3S2Limit', 'MAXGVW')}
+        ton.append({'type': 'Feature', 'geometry': {'type': 'Point', 'coordinates': [round(c, 6) for c in g['coordinates'][:2]]},
+                    'properties': {k: v for k, v in {
+                        'carried': (p.get('CARRIED') or '').strip(), 'crossed': (p.get('CROSSED') or '').strip(),
+                        'location': (p.get('LOCATION') or '').strip(), 'single': limits['SingleUnitLimit'],
+                        'semi4': limits['Combo3S1Limit'], 'semi5': limits['Combo3S2Limit'], 'max': limits['MAXGVW'],
+                        'state': (p.get('JURISDICTION') or '').startswith('STATE')}.items() if v not in (None, '', ' ')}})
+    with open('data/il-ton-structures.geojson', 'w') as f:
+        json.dump({'type': 'FeatureCollection', 'features': ton}, f, separators=(',', ':'))
+    total = sum(len(v) for v in cells.values())
+    print('Illinois: %d truck route pieces in %d squares, %d ton structures' % (total, len(cells), len(ton)))
+
+
 def main():
     os.makedirs('data/raw/illinois', exist_ok=True)
     layers = get(SERVICE + '/layers', {'f': 'json'})
@@ -137,14 +206,14 @@ def main():
         lid, name, kind = layer['id'], layer.get('name'), layer.get('type')
         fields = [x['name'] for x in layer.get('fields') or []]
         print('layer %s: %s (%s, %s) fields: %s' % (lid, name, kind, layer.get('geometryType'), fields))
-        if kind != 'Feature Layer':
+        if kind != 'Feature Layer' or lid not in LAYER_WHERE:
             continue
         try:
             # Page through with a plain where-query (this server refuses "ids only" questions)
             features = []
-            for page in range(50):
+            for page in range(300):
                 data = get('%s/%s/query' % (SERVICE, lid), {
-                    'where': '1=1', 'outFields': '*', 'outSR': '4326', 'geometryPrecision': '5',
+                    'where': LAYER_WHERE[lid], 'outFields': '*', 'outSR': '4326', 'geometryPrecision': '5',
                     'maxAllowableOffset': '0.00005', 'resultOffset': page * 1000, 'resultRecordCount': 1000,
                     'f': 'geojson'})
                 if 'error' in data:
@@ -164,7 +233,7 @@ def main():
 
 if __name__ == '__main__':
     failed = 0
-    for job in (main, chicago, build_chicago):
+    for job in (main, build_illinois, chicago, build_chicago):
         try:
             job()
         except Exception as err:

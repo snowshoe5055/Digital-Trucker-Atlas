@@ -217,6 +217,8 @@
       loadInHeavyDuty();
       loadNycTruckRoutes();
       loadChicagoTruck();
+      loadIlTonStructures();
+      loadIlTruck();
       loadNyParkways();
     });
 
@@ -224,6 +226,7 @@
     map.on('moveend', loadClearances);
     map.on('moveend', loadVirginia);
     map.on('moveend', () => { if (bridgesReady) loadPostedBridges(); });
+    map.on('moveend', () => loadIlTruck());
 
     function routeInfo(sign, name) {
       sign = (sign || '').trim();
@@ -1125,6 +1128,124 @@
         paint: { 'circle-radius': 16, 'circle-opacity': 0 }
       });
       tapLayers.unshift({ id: 'chicago-weight-tap', info: chicagoInfo }, { id: 'chicago-tap', info: chicagoInfo });
+    }
+
+    // ---------- Illinois designated truck routes (IDOT) ----------
+    // Class I and II routes allow 102-inch wide trucks and 53-ft trailers; off them, Illinois' stricter
+    // Class III limits apply. In 1-degree squares (data/il-truck/X_Y.json): [class, name, coords].
+    const IL_CELL = 1;          // must match IL_CELL in scripts/fetch_illinois.py
+    const IL_ZOOM = 7;
+    const IL_BOX = { west: -91.6, south: 36.9, east: -87.4, north: 42.6 };
+    const ilLoads = new Map();
+    const ilData = new Map();
+    let ilReady = false;
+
+    function ilInfo(p) {
+      return {
+        kind: 'va',
+        badge: p.c === 1 ? 'IL I' : 'IL II',
+        title: 'Illinois Class ' + (p.c === 1 ? 'I' : 'II') + ' truck route',
+        name: p.n || '',
+        desc: 'Designated for 102-inch wide trucks and 53-ft trailers. Off Class I and II routes, Illinois\' stricter Class III limits apply, apart from limited access to stops.',
+        note: 'Source: IDOT Designated Truck Routes (Getting Around Illinois). Obey posted signs.'
+      };
+    }
+
+    function drawIlTruck(cells) {
+      const features = [];
+      cells.forEach(c => (ilData.get(c.key) || []).forEach(r => features.push({
+        type: 'Feature', geometry: { type: 'LineString', coordinates: r[2] }, properties: { c: r[0], n: r[1] }
+      })));
+      map.getSource('il').setData({ type: 'FeatureCollection', features: features });
+    }
+
+    async function loadIlTruck() {
+      if (!map.getSource('staa')) return;
+      if (!ilReady) {
+        map.addSource('il', { type: 'geojson', data: EMPTY, attribution: 'Illinois truck routes: IDOT' });
+        map.addLayer({
+          id: 'il-truck',
+          type: 'line',
+          source: 'il',
+          minzoom: IL_ZOOM,
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: {
+            'line-color': '#1f6fd1',
+            'line-width': ['interpolate', ['linear'], ['zoom'], 7, ['match', ['get', 'c'], 1, 2.5, 1.5], 14, ['match', ['get', 'c'], 1, 7, 5]],
+            'line-opacity': 0.85
+          }
+        }, 'staa-lines');
+        map.addLayer({
+          id: 'il-tap',
+          type: 'line',
+          source: 'il',
+          minzoom: IL_ZOOM,
+          paint: { 'line-width': 20, 'line-opacity': 0 }
+        });
+        tapLayers.push({ id: 'il-tap', info: ilInfo });
+        ilReady = true;
+      }
+      if (map.getZoom() < IL_ZOOM) return;
+      const b = map.getBounds();
+      if (b.getWest() > IL_BOX.east || b.getEast() < IL_BOX.west || b.getSouth() > IL_BOX.north || b.getNorth() < IL_BOX.south) return;
+      const cells = cellsInView(IL_CELL);
+      if (cells.length > 30) return;
+      trim(ilData, new Set(cells.map(c => c.key)), 40, ilLoads);
+      drawIlTruck(cells);
+      await Promise.allSettled(cells.map(c => loadOnce(ilLoads, c.key, async () => {
+        const response = await fetch('data/il-truck/' + c.key.replace(',', '_') + '.json');
+        ilData.set(c.key, response.ok ? await response.json() : []);
+      })));
+      drawIlTruck(cellsInView(IL_CELL));
+    }
+
+    // Illinois "ton structures": bridges with weight limits by truck type (tons)
+    function ilTonInfo(p) {
+      const lines = [];
+      if (p.single) lines.push('Single-unit truck: ' + p.single + ' tons');
+      if (p.semi4) lines.push('Tractor-semitrailer, 4 axles: ' + p.semi4 + ' tons');
+      if (p.semi5) lines.push('Tractor-semitrailer, 5 axles: ' + p.semi5 + ' tons');
+      if (p.max) lines.push('Max gross: ' + p.max);
+      return {
+        kind: 'weight',
+        badge: p.semi5 ? p.semi5 + ' T' : 'LIMIT',
+        title: 'Bridge weight limit',
+        name: [titleCase(p.carried), p.crossed ? 'over ' + titleCase(p.crossed) : '', p.location ? '(' + p.location.toLowerCase() + ')' : ''].filter(x => x).join(' '),
+        desc: lines.join('\n'),
+        note: 'Source: IDOT ton structures. Obey posted signs.'
+      };
+    }
+
+    async function loadIlTonStructures() {
+      let data;
+      try {
+        const response = await fetch('data/il-ton-structures.geojson');
+        if (!response.ok) return;
+        data = await response.json();
+      } catch (err) {
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      map.addSource('il-ton', { type: 'geojson', data: data, attribution: 'Illinois ton structures: IDOT' });
+      map.addLayer({
+        id: 'il-ton',
+        type: 'circle',
+        source: 'il-ton',
+        minzoom: 9,
+        paint: {
+          'circle-color': 'white', 'circle-stroke-color': 'black',
+          'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 9, 1.5, 14, 3],
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 3, 14, 8]
+        }
+      });
+      map.addLayer({
+        id: 'il-ton-tap',
+        type: 'circle',
+        source: 'il-ton',
+        minzoom: 9,
+        paint: { 'circle-radius': 16, 'circle-opacity': 0 }
+      });
+      tapLayers.unshift({ id: 'il-ton-tap', info: ilTonInfo });
     }
 
     // ---------- Indiana Extra Heavy Duty Highways (INDOT) ----------
