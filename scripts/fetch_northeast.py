@@ -140,7 +140,7 @@ def massachusetts():
         info = get(MA_ROADS, {'f': 'json'})
     except Exception:
         info = {}
-    numeric = field_type(info, 'T_EXC_TYPE') not in ('esriFieldTypeString', '')
+    numeric = field_type(info, 'T_EXC_TYPE') != 'esriFieldTypeString'   # a number field (unknown counts as one)
     where = 'T_EXC_TYPE > 1' if numeric else "T_EXC_TYPE IS NOT NULL AND T_EXC_TYPE NOT IN ('0','1')"
     fields = 'STREET_NAME,STREETNAME,FM_ST_NAME,TO_ST_NAME,CITY,MGIS_TOWN,T_EXC_TYPE,T_EXC_TIME,TRUCK_RTE,JURISDICTN'
     info, features = download('ma-roads', MA_ROADS, where, fields)
