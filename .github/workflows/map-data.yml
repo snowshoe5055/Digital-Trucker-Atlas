@@ -9,6 +9,7 @@ on:
     paths:
       - scripts/fetch_hazmat.py
       - scripts/fetch_virginia.py
+      - scripts/fetch_pa_dc.py
       - .github/workflows/map-data.yml
 
 permissions:
@@ -27,6 +28,9 @@ jobs:
       - name: Download Virginia truck routes (VDOT)
         continue-on-error: true   # VDOT sometimes asks for a login; keep the old file then
         run: python scripts/fetch_virginia.py
+      - name: Download Pennsylvania posted roads (PennDOT) and DC truck restrictions (DDOT)
+        continue-on-error: true
+        run: python scripts/fetch_pa_dc.py
       - name: Save the data to the repo
         run: |
           git config user.name "github-actions[bot]"
