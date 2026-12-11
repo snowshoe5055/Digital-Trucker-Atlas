@@ -1,3 +1,7 @@
-NYC truck routes: 32939 pieces {'Local': 19411, 'Through': 13305, 'Limited Local': 223}
-  sample: {"street": "JEROME AVENUE", "type": "Local", "boro": "Bronx", "reg": "NYCDOT Traffic Rules, Section 4-13-(f)(2)"}
-parkways failed: HTTP Error 502: Bad Gateway
+NYC truck routes: 32939 pieces {'L': 19411, 'T': 13305, 'X': 223}
+  sample: {"s": "Jerome Avenue", "t": "L", "b": "Bronx"}
+  https://overpass-api.de/api/interpreter failed: HTTP Error 502: Bad Gateway
+  https://overpass.kumi.systems/api/interpreter failed: Expecting value: line 1 column 1 (char 0)
+  https://maps.mail.ru/osm/tools/overpass/api/interpreter failed: HTTP Error 504: Gateway Time-out
+  https://overpass.private.coffee/api/interpreter failed: Expecting value: line 1 column 1 (char 0)
+parkways failed: all Overpass servers failed: Expecting value: line 1 column 1 (char 0)
