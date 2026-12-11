@@ -4,6 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Truck Atlas</title>
+  <meta name="theme-color" content="#12304f">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <style>
@@ -67,6 +72,17 @@
     .clearance.danger { background: #d7191c; color: white; }
     .badge.clearance { font-size: 16px; padding: 6px 8px; }
 
+    /* Hazmat */
+    .badge.hazmat { background: #7b1fa2; color: white; border-radius: 6px; font-size: 14px; }
+    .route-desc { color: #333; font-size: 14px; white-space: pre-line; max-height: 160px; overflow-y: auto; }
+    #hazmat-toggle {
+      position: absolute; top: 120px; right: 10px; z-index: 1;
+      background: white; color: #7b1fa2; border: 2px solid #7b1fa2; border-radius: 8px;
+      font: bold 14px sans-serif; padding: 8px 10px; min-height: 40px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+    #hazmat-toggle[aria-pressed="true"] { background: #7b1fa2; color: white; }
+
     /* Virginia badges */
     .badge.va { background: #1f6fd1; color: white; border-radius: 6px; font-size: 14px; }
     .badge.restrict {
@@ -78,6 +94,7 @@
 <body>
   <div id="map"></div>
   <div id="status"></div>
+  <button id="hazmat-toggle" type="button" aria-pressed="false" hidden>Hazmat</button>
   <script>
     const ROUTES_URL = 'https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/NTAD_National_Network/FeatureServer/0/query';
     const NBI_URL = 'https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0/query';
@@ -186,6 +203,7 @@
       loadRoutes();
       loadClearances();
       loadVirginia();
+      loadHazmat();
     });
 
     map.on('moveend', loadRoutes);
@@ -220,6 +238,7 @@
       const words = make('div', 'route-words', '');
       words.append(make('div', 'route-title', info.title));
       if (info.name) words.append(make('div', 'route-name', info.name));
+      if (info.desc) words.append(make('div', 'route-desc', info.desc));
       words.append(make('div', 'route-note', info.note || 'STAA truck route'));
       box.append(make('div', 'badge ' + info.kind, info.badge), words);
       return box;
@@ -238,8 +257,17 @@
 
     // One tap handler for every road layer. Restrictions win, then Virginia, then federal STAA.
     map.on('click', (e) => {
-      const hits = map.queryRenderedFeatures(e.point, { layers: ['va-tap', 'staa-tap'] });
+      const layers = ['va-tap', 'staa-tap'].concat(map.getLayer('hazmat-tap') ? ['hazmat-tap', 'hazmat-points'] : []);
+      const hits = map.queryRenderedFeatures(e.point, { layers: layers });
       if (!hits.length) return;
+      const hazmat = hits.find(h => h.layer.id === 'hazmat-tap' || h.layer.id === 'hazmat-points');
+      if (hazmat) {
+        if (hazmat.geometry.type !== 'Point') {
+          map.getSource('selected').setData({ type: 'Feature', geometry: hazmat.geometry, properties: {} });
+        }
+        openPopup(e.lngLat, popupContent(hazmatInfo(hazmat.properties)));
+        return;
+      }
       const restriction = hits.find(h => h.properties.group === 'restrict');
       const virginia = hits.find(h => h.properties.group === 'staa');
       const federal = hits.find(h => h.layer.id === 'staa-tap');
@@ -252,49 +280,129 @@
       openPopup(e.lngLat, popupContent(info));
     });
 
+    // ---------- Loading in fixed squares ----------
+    // Data is asked for in fixed map squares, so the same square always has the same web address.
+    // That lets the phone save each square (sw.js) and show it again with no signal.
+    const ROUTE_CELL = 1;          // degrees
+    const CLEARANCE_CELL = 0.25;   // degrees
+    const MAX_ROUTE_CELLS = 40;
+    const MAX_CLEARANCE_CELLS = 24;
+
+    function cellsInView(size) {
+      const b = map.getBounds();
+      const cells = [];
+      for (let x = Math.floor(b.getWest() / size); x * size < b.getEast(); x++) {
+        for (let y = Math.floor(b.getSouth() / size); y * size < b.getNorth(); y++) {
+          cells.push({ key: x + ',' + y, west: x * size, south: y * size, east: (x + 1) * size, north: (y + 1) * size });
+        }
+      }
+      return cells;
+    }
+
+    function envelope(c) {
+      return [c.west, c.south, c.east, c.north].map(v => Number(v.toFixed(4))).join(',');
+    }
+
+    // Loads a square once; a failed square is forgotten so it is tried again later
+    function loadOnce(store, key, loader) {
+      if (!store.has(key)) {
+        store.set(key, loader().catch(err => { store.delete(key); throw err; }));
+      }
+      return store.get(key);
+    }
+
+    // Keeps memory in check on long drives: forgets the oldest squares not on screen
+    function trim(data, keep, max) {
+      for (const key of data.keys()) {
+        if (data.size <= max) break;
+        if (!keep.has(key)) data.delete(key);
+      }
+    }
+
+    async function getJson(url) {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error('code ' + response.status);
+      const data = await response.json();
+      if (data.error) throw new Error(data.error.message || 'server error');
+      return data;
+    }
+
+    function offlineNote(what) {
+      return navigator.onLine
+        ? 'Some ' + what + ' could not load. Will retry when you move the map.'
+        : 'No signal: showing saved ' + what + ' only.';
+    }
+
+    const routeLoads = new Map();
+    const routeData = new Map();
+
+    async function fetchRouteCell(c) {
+      const features = [];
+      for (let page = 0; page < 10; page++) {
+        const params = new URLSearchParams({
+          where: 'NN > 0',
+          geometry: envelope(c),
+          geometryType: 'esriGeometryEnvelope',
+          inSR: '4326',
+          spatialRel: 'esriSpatialRelIntersects',
+          outFields: 'OBJECTID,SIGN1,LNAME',
+          outSR: '4326',
+          geometryPrecision: '5',
+          orderByFields: 'OBJECTID',
+          resultOffset: page * 2000,
+          resultRecordCount: 2000,
+          f: 'geojson'
+        });
+        const data = await getJson(ROUTES_URL + '?' + params);
+        features.push(...data.features);
+        if (!(data.properties && data.properties.exceededTransferLimit)) break;
+      }
+      routeData.set(c.key, features);
+      return features;
+    }
+
+    function drawRoutes(cells) {
+      const seen = new Set();
+      const features = [];
+      cells.forEach(c => (routeData.get(c.key) || []).forEach(f => {
+        const id = f.properties.OBJECTID !== undefined ? f.properties.OBJECTID : f.id;
+        if (seen.has(id)) return;
+        seen.add(id);
+        features.push(f);
+      }));
+      map.getSource('staa').setData({ type: 'FeatureCollection', features: features });
+    }
+
     async function loadRoutes() {
-      const source = map.getSource('staa');
-      if (!source) return;
+      if (!map.getSource('staa')) return;
       if (map.getZoom() < MIN_ZOOM) {
         showStatus('routes', 'Zoom in to see STAA routes');
         return;
       }
+      const cells = cellsInView(ROUTE_CELL);
+      if (cells.length > MAX_ROUTE_CELLS) {
+        showStatus('routes', 'Zoom in a little to load STAA routes');
+        return;
+      }
 
       const thisRequest = ++latestRequest;
-      const b = map.getBounds();
-      const features = [];
-      showStatus('routes', 'Loading routes…');
-
-      try {
-        for (let page = 0; page < 15; page++) {
-          const params = new URLSearchParams({
-            where: 'NN > 0',
-            geometry: [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()].join(','),
-            geometryType: 'esriGeometryEnvelope',
-            inSR: '4326',
-            spatialRel: 'esriSpatialRelIntersects',
-            outFields: 'SIGN1,LNAME',
-            outSR: '4326',
-            geometryPrecision: '5',
-            orderByFields: 'OBJECTID',
-            resultOffset: page * 2000,
-            resultRecordCount: 2000,
-            f: 'geojson'
-          });
-          const response = await fetch(ROUTES_URL + '?' + params);
-          const data = await response.json();
-          if (thisRequest !== latestRequest) return;
-
-          features.push(...data.features);
-          source.setData({ type: 'FeatureCollection', features: features });
-
-          const more = data.properties && data.properties.exceededTransferLimit;
-          if (!more) break;
-        }
-        showStatus('routes', features.length ? '' : 'No STAA routes in this area');
-      } catch (err) {
-        if (thisRequest === latestRequest) showStatus('routes', 'Could not load routes. Check your signal.');
+      trim(routeData, new Set(cells.map(c => c.key)), 150);
+      drawRoutes(cells);
+      if (cells.every(c => routeData.has(c.key))) {
+        showStatus('routes', '');
+        return;
       }
+
+      showStatus('routes', 'Loading routes…');
+      const results = await Promise.allSettled(cells.map(c =>
+        loadOnce(routeLoads, c.key, () => fetchRouteCell(c)).then(() => {
+          if (thisRequest === latestRequest) drawRoutes(cells);
+        })
+      ));
+      if (thisRequest !== latestRequest) return;
+      const failed = results.filter(r => r.status === 'rejected');
+      failed.forEach(r => console.log('Route square failed:', r.reason));
+      showStatus('routes', failed.length ? offlineNote('routes') : '');
     }
 
     // ---------- Low clearances ----------
@@ -327,22 +435,20 @@
       return (text || '').replace(/\s+/g, ' ').trim();
     }
 
-    async function nbiClearances(b) {
+    async function nbiClearances(c) {
       const params = new URLSearchParams({
         where: "(VERT_CLR_UND_REF_054A = 'H' AND VERT_CLR_UND_054B > 0 AND VERT_CLR_UND_054B < 4.572)" +
                " OR (VERT_CLR_OVER_MT_053 > 0 AND VERT_CLR_OVER_MT_053 < 4.572)",
-        geometry: [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()].join(','),
+        geometry: envelope(c),
         geometryType: 'esriGeometryEnvelope',
         inSR: '4326',
         spatialRel: 'esriSpatialRelIntersects',
-        outFields: 'VERT_CLR_UND_REF_054A,VERT_CLR_UND_054B,VERT_CLR_OVER_MT_053,FEATURES_DESC_006A,FACILITY_CARRIED_007',
+        outFields: 'OBJECTID,VERT_CLR_UND_REF_054A,VERT_CLR_UND_054B,VERT_CLR_OVER_MT_053,FEATURES_DESC_006A,FACILITY_CARRIED_007',
         outSR: '4326',
         resultRecordCount: 2000,
         f: 'geojson'
       });
-      const response = await fetch(NBI_URL + '?' + params);
-      const data = await response.json();
-      if (data.error) throw new Error(data.error.message);
+      const data = await getJson(NBI_URL + '?' + params);
 
       return data.features.map(f => {
         const p = f.properties;
@@ -351,6 +457,7 @@
         const bridge = tidy(p.FACILITY_CARRIED_007);
         const below = tidy(p.FEATURES_DESC_006A);
         return {
+          id: 'nbi' + (p.OBJECTID !== undefined ? p.OBJECTID : f.id),
           lon: f.geometry.coordinates[0],
           lat: f.geometry.coordinates[1],
           inches: metersToInches(Math.min(under, over)),
@@ -362,8 +469,8 @@
       });
     }
 
-    async function osmClearances(b) {
-      const box = [b.getSouth(), b.getWest(), b.getNorth(), b.getEast()].join(',');
+    async function osmClearances(c) {
+      const box = [c.south, c.west, c.north, c.east].map(v => Number(v.toFixed(4))).join(',');
       const query =
         '[out:json][timeout:25];' +
         '(node["maxheight"](' + box + ');' +
@@ -381,6 +488,7 @@
         else if (!tags.highway) where = 'Height barrier';
         if (tags.name) where = tags.name + ': ' + where;
         spots.push({
+          id: 'osm' + item.type + item.id,
           lon: item.lon !== undefined ? item.lon : item.center.lon,
           lat: item.lat !== undefined ? item.lat : item.center.lat,
           inches: inches,
@@ -391,16 +499,13 @@
       return spots;
     }
 
-    // Tries each Overpass server in turn until one sends back real data
+    // Tries each Overpass server in turn until one sends back real data.
+    // Asks with a plain web address (GET) so the phone can save the answer.
     async function askOverpass(query) {
       let lastError = new Error('no servers');
       for (const url of OVERPASS_SERVERS) {
         try {
-          const response = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: 'data=' + encodeURIComponent(query)
-          });
+          const response = await fetch(url + '?data=' + encodeURIComponent(query));
           const text = await response.text();
           if (!response.ok) throw new Error('code ' + response.status);
           if (!text.trim().startsWith('{')) throw new Error('sent a web page instead of data');
@@ -430,38 +535,150 @@
       clearanceMarkers.push(new maplibregl.Marker({ element: sign }).setLngLat([spot.lon, spot.lat]).addTo(map));
     }
 
+    // The free Overpass servers only allow a couple of questions at once, so ask one at a time
+    let overpassLine = Promise.resolve();
+    function oneAtATime(task) {
+      const run = overpassLine.then(task, task);
+      overpassLine = run.catch(() => {});
+      return run;
+    }
+
+    const nbiLoads = new Map();
+    const osmLoads = new Map();
+    const nbiData = new Map();
+    const osmData = new Map();
+
+    function drawClearances(cells) {
+      clearanceMarkers.forEach(m => m.remove());
+      clearanceMarkers = [];
+      const seen = new Set();
+      cells.forEach(c => [nbiData.get(c.key), osmData.get(c.key)].forEach(spots => (spots || []).forEach(spot => {
+        if (seen.has(spot.id) || spot.inches >= SHOW_UNDER_INCHES) return;
+        seen.add(spot.id);
+        addClearanceMarker(spot);
+      })));
+    }
+
     async function loadClearances() {
       if (!map.getSource('staa')) return;
       const thisRequest = ++latestClearanceRequest;
 
-      if (map.getZoom() < CLEARANCE_ZOOM) {
+      const cells = map.getZoom() >= CLEARANCE_ZOOM ? cellsInView(CLEARANCE_CELL) : [];
+      if (!cells.length || cells.length > MAX_CLEARANCE_CELLS) {
         clearanceMarkers.forEach(m => m.remove());
         clearanceMarkers = [];
         showStatus('clearances', map.getZoom() >= MIN_ZOOM ? 'Zoom in more to see low clearances' : '');
         return;
       }
 
-      const b = map.getBounds();
-      showStatus('clearances', 'Loading low clearances…');
+      const keep = new Set(cells.map(c => c.key));
+      trim(nbiData, keep, 200);
+      trim(osmData, keep, 200);
+      drawClearances(cells);
+      if (cells.every(c => nbiData.has(c.key) && osmData.has(c.key))) {
+        showStatus('clearances', '');
+        return;
+      }
 
-      // Ask both sources at the same time; one failing doesn't stop the other
-      const [nbi, osm] = await Promise.allSettled([nbiClearances(b), osmClearances(b)]);
+      showStatus('clearances', 'Loading low clearances…');
+      const redraw = () => { if (thisRequest === latestClearanceRequest) drawClearances(cells); };
+      // Both sources at the same time; one failing doesn't stop the other
+      const [nbi, osm] = await Promise.all([
+        Promise.allSettled(cells.map(c => loadOnce(nbiLoads, c.key, async () => {
+          nbiData.set(c.key, await nbiClearances(c));
+        }).then(redraw))),
+        Promise.allSettled(cells.map(c => loadOnce(osmLoads, c.key, async () => {
+          osmData.set(c.key, await oneAtATime(() => osmClearances(c)));
+        }).then(redraw)))
+      ]);
       if (thisRequest !== latestClearanceRequest) return;
 
-      clearanceMarkers.forEach(m => m.remove());
-      clearanceMarkers = [];
-      const spots = [];
-      if (nbi.status === 'fulfilled') spots.push(...nbi.value);
-      if (osm.status === 'fulfilled') spots.push(...osm.value);
-      spots.filter(s => s.inches < SHOW_UNDER_INCHES).forEach(addClearanceMarker);
-
-      if (nbi.status === 'rejected') {
-        showStatus('clearances', 'Could not load bridge clearances (' + nbi.reason.message + ')');
-      } else if (osm.status === 'rejected') {
-        showStatus('clearances', 'Railroad and tunnel clearances unavailable right now (' + osm.reason.message + ')');
+      const nbiFailed = nbi.filter(r => r.status === 'rejected');
+      const osmFailed = osm.filter(r => r.status === 'rejected');
+      if (!navigator.onLine && (nbiFailed.length || osmFailed.length)) {
+        showStatus('clearances', offlineNote('clearances'));
+      } else if (nbiFailed.length) {
+        showStatus('clearances', 'Could not load some bridge clearances (' + nbiFailed[0].reason.message + ')');
+      } else if (osmFailed.length) {
+        showStatus('clearances', 'Railroad and tunnel clearances unavailable right now (' + osmFailed[0].reason.message + ')');
       } else {
         showStatus('clearances', '');
       }
+    }
+
+    // ---------- Hazmat routes (FMCSA registry) ----------
+    // data/hazmat.geojson is made by a GitHub job from FMCSA's hazmat route maps.
+    // If the file isn't there yet, the Hazmat button just stays hidden.
+
+    function hazmatInfo(p) {
+      return {
+        kind: 'hazmat',
+        badge: 'HM',
+        title: p.name || 'Hazmat route',
+        name: p.folder || '',
+        desc: (p.description || '').slice(0, 600),
+        note: 'Source: FMCSA hazmat route registry (' + (p.state || '') + '). Check current rules before you go.'
+      };
+    }
+
+    function setHazmatVisible(on) {
+      const button = document.getElementById('hazmat-toggle');
+      button.setAttribute('aria-pressed', on ? 'true' : 'false');
+      ['hazmat-lines', 'hazmat-tap', 'hazmat-points'].forEach(id => {
+        if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
+      });
+      try { localStorage.setItem('hazmatOn', on ? '1' : '0'); } catch (err) {}
+    }
+
+    async function loadHazmat() {
+      let data;
+      try {
+        const response = await fetch('data/hazmat.geojson');
+        if (!response.ok) return;
+        data = await response.json();
+      } catch (err) {
+        console.log('No hazmat data yet:', err);
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+
+      map.addSource('hazmat', { type: 'geojson', data: data, attribution: 'Hazmat routes: FMCSA' });
+      map.addLayer({
+        id: 'hazmat-lines',
+        type: 'line',
+        source: 'hazmat',
+        filter: ['==', ['geometry-type'], 'LineString'],
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: {
+          'line-color': '#7b1fa2',
+          'line-width': ['interpolate', ['linear'], ['zoom'], 5, 2, 14, 6],
+          'line-opacity': 0.85
+        }
+      });
+      map.addLayer({
+        id: 'hazmat-tap',
+        type: 'line',
+        source: 'hazmat',
+        filter: ['==', ['geometry-type'], 'LineString'],
+        paint: { 'line-width': 24, 'line-opacity': 0 }
+      });
+      map.addLayer({
+        id: 'hazmat-points',
+        type: 'circle',
+        source: 'hazmat',
+        filter: ['==', ['geometry-type'], 'Point'],
+        paint: {
+          'circle-color': '#7b1fa2', 'circle-radius': 7,
+          'circle-stroke-color': 'white', 'circle-stroke-width': 2
+        }
+      });
+
+      const button = document.getElementById('hazmat-toggle');
+      button.hidden = false;
+      button.addEventListener('click', () => setHazmatVisible(button.getAttribute('aria-pressed') !== 'true'));
+      let on = false;
+      try { on = localStorage.getItem('hazmatOn') === '1'; } catch (err) {}
+      setHazmatVisible(on);
     }
 
     // ---------- Virginia (VDOT) ----------
@@ -615,6 +832,11 @@
         await showSavedVirginia();
         virginiaUnavailable('Could not reach Virginia\'s server. Will retry when you move the map.');
       }
+    }
+
+    // Save the app and what you look at, for use with no signal
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(err => console.log('Offline saving not available:', err));
     }
   </script>
 </body>
