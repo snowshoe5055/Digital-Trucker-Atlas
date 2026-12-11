@@ -211,6 +211,7 @@
       loadPaPosted();
       loadDcTruck();
       loadPostedBridges();
+      loadManualRestrictions();
     });
 
     map.on('moveend', loadRoutes);
@@ -768,6 +769,44 @@
       drawBridges(cells);
       await Promise.allSettled(cells.map(c => loadOnce(bridgeLoads, c.key, () => loadBridgeCell(c))));
       drawBridges(cellsInView(BRIDGE_CELL));
+    }
+
+    // ---------- Hand-added restrictions (scripts/fetch_manual.py) ----------
+    // Single restrictions from news releases or signs; each one carries its own popup text.
+    function manualInfo(p) {
+      return { kind: 'restrict', badge: 'NO', title: p.title, name: p.name, desc: p.desc, note: p.note };
+    }
+
+    async function loadManualRestrictions() {
+      let data;
+      try {
+        const response = await fetch('data/manual-restrictions.geojson');
+        if (!response.ok) return;
+        data = await response.json();
+      } catch (err) {
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      map.addSource('manual', { type: 'geojson', data: data });
+      map.addLayer({
+        id: 'manual',
+        type: 'line',
+        source: 'manual',
+        minzoom: 7,
+        paint: {
+          'line-color': '#d7191c',
+          'line-width': ['interpolate', ['linear'], ['zoom'], 7, 3, 14, 6],
+          'line-dasharray': [2, 1.5]
+        }
+      });
+      map.addLayer({
+        id: 'manual-tap',
+        type: 'line',
+        source: 'manual',
+        minzoom: 7,
+        paint: { 'line-width': 24, 'line-opacity': 0 }
+      });
+      tapLayers.push({ id: 'manual-tap', info: manualInfo });
     }
 
     // ---------- DC truck restrictions (DDOT open data, CC BY 4.0) ----------

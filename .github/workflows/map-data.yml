@@ -11,6 +11,7 @@ on:
       - scripts/fetch_virginia.py
       - scripts/fetch_pa_dc.py
       - scripts/fetch_bridges.py
+      - scripts/fetch_manual.py
       - .github/workflows/map-data.yml
 
 permissions:
@@ -35,6 +36,9 @@ jobs:
       - name: Download posted and closed bridges, all states (FHWA National Bridge Inventory)
         continue-on-error: true
         run: python scripts/fetch_bridges.py
+      - name: Hand-added restrictions (road shapes from OpenStreetMap)
+        continue-on-error: true
+        run: python scripts/fetch_manual.py
       - name: Save the data to the repo
         run: |
           git config user.name "github-actions[bot]"

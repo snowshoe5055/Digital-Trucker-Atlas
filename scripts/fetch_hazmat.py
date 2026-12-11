@@ -15,6 +15,16 @@ STATES = {
     'PA': '1_RUhc2GpX2RMSu480F8FHDktV6A',
     'VA': '1XqZUkoRLPhiy2lhF9_dNQWJSrvE',
     'GA': '1QXskNyti0pWh_aLr9G8EWW1rdaA',
+    'TN': '1V_vlVuhS7bUjWen0QpJAKqTyC-4',
+    'WV': '1fn90I9geyvmjBYS1mxg0bD4RtGA',
+    'KY': '1bXrUbjd8l0vRC3IvSgeWWScZ6mA',
+    'MD': '1UsrrSrbhZLJx3SDkwTzNtjrmeTs',
+    'NY': '1vVQr8q7KEa71yJ4nBbXiu84KxY0',
+    'IN': '1wDNGzlanYakNj27eF115yQQsKLk',
+    'MI': '1BrcNy9TEDcMNJTCJ7KiGRmrrbzc',
+    'DE': '1Druqa3zzMw-87c_EPt0DTxWbHug',
+    'DC': '198oapkM__z015eAJo-P9RKUiXps',
+    # North Carolina and New Jersey have no FMCSA map
 }
 KML = '{http://www.opengis.net/kml/2.2}'
 
@@ -63,7 +73,11 @@ def main():
     features = []
     report = []
     for state, mid in STATES.items():
-        raw = download('https://www.google.com/maps/d/kml?forcekml=1&mid=' + mid)
+        try:
+            raw = download('https://www.google.com/maps/d/kml?forcekml=1&mid=' + mid)
+        except Exception as err:
+            report.append('%s: download failed (%s)' % (state, err))
+            continue
         with open('data/raw/hazmat-%s.kml' % state, 'wb') as f:
             f.write(raw)
         root = ET.fromstring(raw)
