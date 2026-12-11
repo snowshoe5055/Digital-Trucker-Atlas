@@ -216,6 +216,7 @@
     map.on('moveend', loadRoutes);
     map.on('moveend', loadClearances);
     map.on('moveend', loadVirginia);
+    map.on('moveend', () => { if (bridgesReady) loadPostedBridges(); });
 
     function routeInfo(sign, name) {
       sign = (sign || '').trim();
@@ -325,10 +326,14 @@
     }
 
     // Keeps memory in check on long drives: forgets the oldest squares not on screen
-    function trim(data, keep, max) {
+    // (also forgets that it was loaded, so it loads again if you come back)
+    function trim(data, keep, max, loads) {
       for (const key of data.keys()) {
         if (data.size <= max) break;
-        if (!keep.has(key)) data.delete(key);
+        if (!keep.has(key)) {
+          data.delete(key);
+          loads.delete(key);
+        }
       }
     }
 
@@ -399,7 +404,7 @@
       }
 
       const thisRequest = ++latestRequest;
-      trim(routeData, new Set(cells.map(c => c.key)), 150);
+      trim(routeData, new Set(cells.map(c => c.key)), 150, routeLoads);
       drawRoutes(cells);
       if (cells.every(c => routeData.has(c.key))) {
         showStatus('routes', '');
@@ -585,8 +590,8 @@
       }
 
       const keep = new Set(cells.map(c => c.key));
-      trim(nbiData, keep, 200);
-      trim(osmData, keep, 200);
+      trim(nbiData, keep, 200, nbiLoads);
+      trim(osmData, keep, 200, osmLoads);
       drawClearances(cells);
       if (cells.every(c => nbiData.has(c.key) && osmData.has(c.key))) {
         showStatus('clearances', '');
@@ -706,39 +711,63 @@
       };
     }
 
+    // The bridges come in 2-degree map squares (data/bridges/X_Y.json) so only what's on screen loads.
+    // Each square is a list of [lon, lat, status, carries, over, location, built].
+    const BRIDGE_CELL = 2;      // must match CELL in scripts/fetch_bridges.py
+    const BRIDGE_ZOOM = 9;
+    const bridgeLoads = new Map();
+    const bridgeData = new Map();
+    let bridgesReady = false;
+
+    function drawBridges(cells) {
+      const features = [];
+      cells.forEach(c => (bridgeData.get(c.key) || []).forEach(r => features.push({
+        type: 'Feature',
+        geometry: { type: 'Point', coordinates: [r[0], r[1]] },
+        properties: { status: r[2], carries: r[3], over: r[4], location: r[5], built: r[6] }
+      })));
+      map.getSource('bridges-posted').setData({ type: 'FeatureCollection', features: features });
+    }
+
+    async function loadBridgeCell(c) {
+      const response = await fetch('data/bridges/' + c.key.replace(',', '_') + '.json');
+      // A missing square just means no posted bridges there
+      bridgeData.set(c.key, response.ok ? await response.json() : []);
+    }
+
     async function loadPostedBridges() {
-      let data;
-      try {
-        const response = await fetch('data/bridges-posted.geojson');
-        if (!response.ok) return;
-        data = await response.json();
-      } catch (err) {
-        console.log('No posted bridges yet:', err);
-        return;
+      if (!bridgesReady) {
+        map.addSource('bridges-posted', { type: 'geojson', data: EMPTY, attribution: 'Posted bridges: FHWA NBI' });
+        map.addLayer({
+          id: 'bridges-posted',
+          type: 'circle',
+          source: 'bridges-posted',
+          minzoom: BRIDGE_ZOOM,
+          paint: {
+            // Posted: white with a black ring, like a weight-limit sign. Closed: red with a black ring.
+            'circle-color': ['match', ['get', 'status'], 'K', '#d7191c', 'white'],
+            'circle-stroke-color': 'black',
+            'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 9, 1.5, 14, 3],
+            'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 3, 14, 8]
+          }
+        });
+        map.addLayer({
+          id: 'bridges-posted-tap',
+          type: 'circle',
+          source: 'bridges-posted',
+          minzoom: BRIDGE_ZOOM,
+          paint: { 'circle-radius': 16, 'circle-opacity': 0 }
+        });
+        tapLayers.unshift({ id: 'bridges-posted-tap', info: bridgeInfo });   // a tapped bridge beats the road under it
+        bridgesReady = true;
       }
-      if (!data.features || !data.features.length) return;
-      map.addSource('bridges-posted', { type: 'geojson', data: data, attribution: 'Posted bridges: FHWA NBI' });
-      map.addLayer({
-        id: 'bridges-posted',
-        type: 'circle',
-        source: 'bridges-posted',
-        minzoom: 9,
-        paint: {
-          // Posted: white with a black ring, like a weight-limit sign. Closed: red with a black ring.
-          'circle-color': ['match', ['get', 'status'], 'K', '#d7191c', 'white'],
-          'circle-stroke-color': 'black',
-          'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 9, 1.5, 14, 3],
-          'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 3, 14, 8]
-        }
-      });
-      map.addLayer({
-        id: 'bridges-posted-tap',
-        type: 'circle',
-        source: 'bridges-posted',
-        minzoom: 9,
-        paint: { 'circle-radius': 16, 'circle-opacity': 0 }
-      });
-      tapLayers.unshift({ id: 'bridges-posted-tap', info: bridgeInfo });   // a tapped bridge beats the road under it
+      if (map.getZoom() < BRIDGE_ZOOM) return;
+      const cells = cellsInView(BRIDGE_CELL);
+      if (cells.length > 12) return;
+      trim(bridgeData, new Set(cells.map(c => c.key)), 60, bridgeLoads);
+      drawBridges(cells);
+      await Promise.allSettled(cells.map(c => loadOnce(bridgeLoads, c.key, () => loadBridgeCell(c))));
+      drawBridges(cellsInView(BRIDGE_CELL));
     }
 
     // ---------- DC truck restrictions (DDOT open data, CC BY 4.0) ----------

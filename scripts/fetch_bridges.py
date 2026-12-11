@@ -12,6 +12,7 @@ import urllib.request
 
 LAYER = 'https://geo.dot.gov/server/rest/services/Hosted/National_Bridge_Inventory/FeatureServer/0'
 STATUS = ('P', 'R', 'K')
+CELL = 2   # degrees; must match BRIDGE_CELL in index.html
 
 
 def get(url, params=None):
@@ -75,10 +76,26 @@ def main():
     if not features:
         sys.exit('NBI sent no bridges')
 
-    with open('data/bridges-posted.geojson', 'w') as f:
-        f.write('{"type":"FeatureCollection","features":[\n')
-        f.write(',\n'.join(json.dumps(x, separators=(',', ':')) for x in features))
-        f.write('\n]}\n')
+    # Split into 2-degree map squares so the phone only loads what's on screen.
+    # Each square is a small list: [lon, lat, status, carries, over, location, built]
+    import math
+    import os
+    import shutil
+    shutil.rmtree('data/bridges', ignore_errors=True)
+    os.makedirs('data/bridges')
+    if os.path.exists('data/bridges-posted.geojson'):
+        os.remove('data/bridges-posted.geojson')
+    cells = {}
+    for x in features:
+        lon, lat = x['geometry']['coordinates'][:2]
+        p = x['properties']
+        key = '%d_%d' % (math.floor(lon / CELL), math.floor(lat / CELL))
+        cells.setdefault(key, []).append([round(lon, 5), round(lat, 5), p.get('status', ''), p.get('carries', ''),
+                                          p.get('over', ''), p.get('location', ''), p.get('built', '')])
+    for key, rows in cells.items():
+        with open('data/bridges/%s.json' % key, 'w') as f:
+            json.dump(rows, f, separators=(',', ':'))
+    print('Wrote %d map squares' % len(cells))
     counts = {s: sum(1 for x in features if x['properties'].get('status') == s) for s in STATUS}
     print('Bridges: %d total, %s' % (len(features), counts))
     print('Sample:', json.dumps(features[0]['properties']))
