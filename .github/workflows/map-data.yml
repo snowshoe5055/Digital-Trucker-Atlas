@@ -13,6 +13,7 @@ on:
       - scripts/fetch_bridges.py
       - scripts/fetch_manual.py
       - scripts/fetch_docs.py
+      - scripts/fetch_indiana.py
       - .github/workflows/map-data.yml
 
 permissions:
@@ -40,6 +41,9 @@ jobs:
       - name: Hand-added restrictions (road shapes from OpenStreetMap)
         continue-on-error: true
         run: python scripts/fetch_manual.py
+      - name: Indiana bridge clearances and extra heavy duty highways (INDOT)
+        continue-on-error: true
+        run: python scripts/fetch_indiana.py
       - name: Source documents for hand work (PDF maps)
         continue-on-error: true
         run: python scripts/fetch_docs.py
