@@ -22,6 +22,7 @@ baltimore: 3944 features
   VA OpenStreetMap truck-tagged roads: {"no": 2285, "destination": 2412, "delivery": 18}
   WV OpenStreetMap truck-tagged roads: {"no": 192, "destination": 42, "WV 61": 19, "delivery": 3, "WV 74": 22}
   NC OpenStreetMap truck-tagged roads: {"no": 1581, "destination": 1271, "delivery": 3}
+  SC OpenStreetMap truck-tagged roads: {"destination": 315, "no": 124, "delivery": 49}
   osm-NH: 374 pieces
   osm-VT: 92 pieces
   osm-ME: 64 pieces
@@ -31,6 +32,7 @@ baltimore: 3944 features
   osm-VA: 4715 pieces
   osm-WV: 237 pieces
   osm-NC: 2855 pieces
+  osm-SC: 488 pieces
   osm-CTPK: 393 pieces
   wv511: 41 pieces
-wrote data/ne-restrictions.geojson: 20582 pieces
+wrote data/ne-restrictions.geojson: 21070 pieces

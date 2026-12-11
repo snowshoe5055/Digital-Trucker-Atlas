@@ -2,6 +2,9 @@ philadelphia
   0 No_thru_Trucks
     id list failed (HTTP Error 404: Not Found); paging instead
   layer 0: 2737 features. sample: {"objectid": 1, "on_": "BUIST AVE", "from_": "84TH ST", "to_": "82ND ST", "year": "1972", "seg_id": 100031, "st_code": 19740, "oneway": "B", "st_name": "BUIST", "stname": "BUIST AVE", "Shape__Length": 226.42125188448566}
+sc-local-traffic-only
+  0 LocalTrafficonly
+  layer 0: 33 features. sample: {"fid": 1, "ladd2": 0, "city_map": "Y", "route_id": "L-1921", "ladd1": 0, "esnl": " ", "prefix": " ", "zipr": 0, "type": "DR", "suffix": " ", "route_aux": " ", "communer": "CHEROKEE CO", "beg_milepo": 0.918, "bike_rte_n": "Current", "county_id": 42, "zipl": 0, "communel": "CHEROKEE CO", "route_dir": "N", "blocked": 0, "radd1": 0, "county_map": "Y", "route_type": "L-", "radd2": 0, "street_nam": "PH
 philadelphia: 2737 no-thru-truck street pieces
 memphis (public app)
   app 319a8201b3ce4c3ea967ff801efb14a5: web map ids ['3366c02a5fd245ed8adb33f883919d9a']
@@ -17,11 +20,11 @@ ri-clearances (public app)
   app data starts: {"error": {"code": 403, "messageCode": "GWM_0003", "message": "You do not have permissions to access this resource or perform this operation.", "details": []}}
   app 8e9646947287426cadd4ba3c476b2f05: web map ids []
 ri-semi-routes (public app)
-  item 5d8f2391d50747449e1ab1731e31fc2c: Web Map
   item b461d12e09a748fd9fbde245da399743: Web Mapping Application
   item fb9a83089b134735a82f3a42ff0d33b3: Image
-  item 1f09223cc7514dec8dd6b714d8915b02: Web Map
+  item 5d8f2391d50747449e1ab1731e31fc2c: Web Map
   item 090921ccfeab455e8da224ba9b75d213: Web Map
+  item 1f09223cc7514dec8dd6b714d8915b02: Web Map
   app 7235be919461476ea586c15b02c59116: web map ids ['090921ccfeab455e8da224ba9b75d213', '1f09223cc7514dec8dd6b714d8915b02', '5d8f2391d50747449e1ab1731e31fc2c']
   layer: Approved Routes for 53 ft. Semi-Trailers  https://gisstage.dot.ri.gov/editting/rest/services/TruckRoutes53/MapServer/0
     failed: Remote end closed connection without response
