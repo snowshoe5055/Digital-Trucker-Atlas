@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>FLORIDA</name>
+    <description><![CDATA[National HM Route Registry (Click arrow to the left to show/hide Restriction & Designation Codes)<br><br>HRCQ:<br>  Highway Route Controlled Quantity<br>RAM:<br>  Radioactive Material<br>NRHM:<br>  Non-Radioactive Hazardous Material<br><br>Restriction Codes:<br>0 - ALL Hazardous Materials<br>1 - Class 1—Explosives<br>2 - Class 2—Gas<br>3 - Class 3—Flammable Liquid<br>4 - Class 4—Flammable Solid<br>5 - Class 5—Organic<br>6 - Class 6—Poison<br>7 - Class 7—Radioactive<br>8 - Class 8—Corrosives<br>9 - Class 9—Dangerous (Other)<br>i  - Poisonous Inhalation Hazard (PIH)<br><br>Designation Codes:<br>A - ALL NRHM Hazardous Materials<br>B - Class 1—Explosives<br>I   - Poisonous Inhalation Hazard (PIH)<br>P - *Preferred* Class 7 (HRCQ/RAM)<br>]]></description>
+    <Style id="line-DB4436-5650-normal">
+      <LineStyle>
+        <color>ff3644db</color>
+        <width>5.65</width>
+      </LineStyle>
+    </Style>
+    <Style id="line-DB4436-5650-highlight">
+      <LineStyle>
+        <color>ff3644db</color>
+        <width>8.475</width>
+      </LineStyle>
+    </Style>
+    <StyleMap id="line-DB4436-5650">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#line-DB4436-5650-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#line-DB4436-5650-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="poly-DB4436-1-66-normal">
+      <LineStyle>
+        <color>ff3644db</color>
+        <width>0.001</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>423644db</color>
+        <fill>1</fill>
+        <outline>1</outline>
+      </PolyStyle>
+    </Style>
+    <Style id="poly-DB4436-1-66-highlight">
+      <LineStyle>
+        <color>ff3644db</color>
+        <width>0.0015</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>423644db</color>
+        <fill>1</fill>
+        <outline>1</outline>
+      </PolyStyle>
+    </Style>
+    <StyleMap id="poly-DB4436-1-66">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#poly-DB4436-1-66-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#poly-DB4436-1-66-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Folder>
+      <name>Restricted Routes</name>
+      <Placemark>
+        <name>A</name>
+        <description><![CDATA[Restriction: 0<br>Tampa central business area<br><br>[Bounded on the east by Ybor Channel, on the west by the Hillsborough River, and on the north by a line running along Scott Street east to Orange Ave., south to Cass St., east to the Seaboard Cost Line Railroad, northeast to Adamo Drive, and on the south by Garrison Channel.<br><br>* State-maintained highways other than Florida Ave. and Kennedy Blvd. are exceptions to this restriction *]]]></description>
+        <styleUrl>#poly-DB4436-1-66</styleUrl>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <tessellate>1</tessellate>
+              <coordinates>
+                -82.4641728,27.9561217,0
+                -82.4649882,27.9519897,0
+                -82.4648595,27.9514021,0
+                -82.4646449,27.9508904,0
+                -82.463851,27.9496962,0
+                -82.459259,27.9455829,0
+                -82.4588299,27.9447868,0
+                -82.4584866,27.9428533,0
+                -82.4580359,27.9415074,0
+                -82.4550104,27.9402373,0
+                -82.44941,27.9418865,0
+                -82.4492168,27.9420192,0
+                -82.4480367,27.9420951,0
+                -82.4447107,27.9430618,0
+                -82.4437451,27.9442371,0
+                -82.443316,27.9558185,0
+                -82.4483156,27.9557426,0
+                -82.4505258,27.9533734,0
+                -82.4542809,27.9529374,0
+                -82.4549675,27.9529374,0
+                -82.4552894,27.9528806,0
+                -82.4557614,27.9533923,0
+                -82.4558687,27.956425,0
+                -82.4628854,27.9563112,0
+                -82.4641728,27.9561217,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>B1A</name>
+        <description><![CDATA[Restriction: 0<br>Kennedy Blvd. [Tampa] from Crosstown Expressway to Hillsborough River [Use Crosstown Expressway to Hyde Park Ave. and Davis Island Exit No. 5 to all points west.]]]></description>
+        <styleUrl>#line-DB4436-5650</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>
+            -82.460568,27.9467961,0
+            -82.4515557,27.9498668,0
+          </coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>B2A</name>
+        <description><![CDATA[Restriction: 0<br>Florida Ave. [Tampa] from Crosstown Expressway to Scott Street [Use Crosstown Expressway to 22nd St. North, thence north along 22nd Street to Interstate 4 to either Interstate 275 or points east.]]]></description>
+        <styleUrl>#line-DB4436-5650</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>
+            -82.455225,27.9437063,0
+            -82.459538,27.953544,0
+            -82.4595165,27.9562923,0
+          </coordinates>
+        </LineString>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>

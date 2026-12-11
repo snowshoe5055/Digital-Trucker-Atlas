@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>OREGON</name>
+    <description><![CDATA[National HM Route Registry (Click arrow to the left to show/hide Restriction & Designation Codes)<br><br>HRCQ:<br>  Highway Route Controlled Quantity<br>RAM:<br>  Radioactive Material<br>NRHM:<br>  Non-Radioactive Hazardous Material<br><br>Restriction Codes:<br>0 - ALL Hazardous Materials<br>1 - Class 1—Explosives<br>2 - Class 2—Gas<br>3 - Class 3—Flammable Liquid<br>4 - Class 4—Flammable Solid<br>5 - Class 5—Organic<br>6 - Class 6—Poison<br>7 - Class 7—Radioactive<br>8 - Class 8—Corrosives<br>9 - Class 9—Dangerous (Other)<br>i  - Poisonous Inhalation Hazard (PIH)<br><br>Designation Codes:<br>A - ALL NRHM Hazardous Materials<br>B - Class 1—Explosives<br>I   - Poisonous Inhalation Hazard (PIH)<br>P - *Preferred* Class 7 (HRCQ/RAM)<br>]]></description>
+    <Style id="line-62AF44-5263-normal">
+      <LineStyle>
+        <color>ff44af62</color>
+        <width>5.263</width>
+      </LineStyle>
+    </Style>
+    <Style id="line-62AF44-5263-highlight">
+      <LineStyle>
+        <color>ff44af62</color>
+        <width>7.8945</width>
+      </LineStyle>
+    </Style>
+    <StyleMap id="line-62AF44-5263">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#line-62AF44-5263-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#line-62AF44-5263-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="line-DB4436-6038-normal">
+      <LineStyle>
+        <color>ff3644db</color>
+        <width>6.038</width>
+      </LineStyle>
+    </Style>
+    <Style id="line-DB4436-6038-highlight">
+      <LineStyle>
+        <color>ff3644db</color>
+        <width>9.057</width>
+      </LineStyle>
+    </Style>
+    <StyleMap id="line-DB4436-6038">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#line-DB4436-6038-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#line-DB4436-6038-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="poly-DB4436-1-61-normal">
+      <LineStyle>
+        <color>ff3644db</color>
+        <width>0.001</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>3d3644db</color>
+        <fill>1</fill>
+        <outline>1</outline>
+      </PolyStyle>
+    </Style>
+    <Style id="poly-DB4436-1-61-highlight">
+      <LineStyle>
+        <color>ff3644db</color>
+        <width>0.0015</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>3d3644db</color>
+        <fill>1</fill>
+        <outline>1</outline>
+      </PolyStyle>
+    </Style>
+    <StyleMap id="poly-DB4436-1-61">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#poly-DB4436-1-61-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#poly-DB4436-1-61-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="poly-DB4436-1-74-normal">
+      <LineStyle>
+        <color>ff3644db</color>
+        <width>0.001</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>4a3644db</color>
+        <fill>1</fill>
+        <outline>1</outline>
+      </PolyStyle>
+    </Style>
+    <Style id="poly-DB4436-1-74-highlight">
+      <LineStyle>
+        <color>ff3644db</color>
+        <width>0.0015</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>4a3644db</color>
+        <fill>1</fill>
+        <outline>1</outline>
+      </PolyStyle>
+    </Style>
+    <StyleMap id="poly-DB4436-1-74">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#poly-DB4436-1-74-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#poly-DB4436-1-74-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Folder>
+      <name>Restricted Routes</name>
+      <Placemark>
+        <name>A</name>
+        <description><![CDATA[Restriction: 0<br>US 26 from Interstate 405 to State 217 [includes Vista Ridge Tunnel] <br><br>Restrictions apply to any quantity of hazardous material required to be marked or placarded in accordance with 49 CFR 177.823.]]></description>
+        <styleUrl>#line-DB4436-6038</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>
+            -122.7781391,45.5085124,0
+            -122.7747059,45.5073695,0
+            -122.7710152,45.5065875,0
+            -122.7674103,45.505986,0
+            -122.7608871,45.5056251,0
+            -122.7547073,45.5058055,0
+            -122.7475834,45.5068883,0
+            -122.7428627,45.5080913,0
+            -122.739687,45.5086928,0
+            -122.734108,45.508753,0
+            -122.7308464,45.5088733,0
+            -122.7276707,45.5096552,0
+            -122.7256966,45.5094748,0
+            -122.723465,45.5086928,0
+            -122.7209758,45.5077604,0
+            -122.7164268,45.5065875,0
+            -122.7135086,45.5065274,0
+            -122.7110195,45.5070086,0
+            -122.7093887,45.5076101,0
+            -122.7082729,45.5088733,0
+            -122.707243,45.510377,0
+            -122.7063847,45.5111589,0
+            -122.7025223,45.512843,0
+            -122.7009773,45.5139858,0
+            -122.700119,45.5151887,0
+            -122.6989174,45.5159104,0
+            -122.6973724,45.5160908,0
+            -122.6927376,45.5152488,0
+            -122.688961,45.5146474,0
+          </coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>B</name>
+        <description><![CDATA[Restrictions: 1,7<br>Arrowhead Truck Plaza on Route 331 [at the MP 216 Interstate 84 interchange 4 miles east of Pendleton (on tribal land)] overnight parking prohibited.]]></description>
+        <styleUrl>#poly-DB4436-1-74</styleUrl>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <tessellate>1</tessellate>
+              <coordinates>
+                -118.6835325,45.6437369,0
+                -118.6835325,45.6431143,0
+                -118.682009,45.6431106,0
+                -118.6820143,45.6437406,0
+                -118.6835325,45.6437369,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+      <Placemark>
+        <name>C</name>
+        <description><![CDATA[Restriction: 0<br>Wildhorse Casino parking lot on Route 331 [at the MP 216 Interstate 84 interchange 4 miles east of Pendleton adjacent to the Arrowhead Truck Plaza (on tribal land)] prohibits parking of all classes of hazardous material in the casino parking lot]]></description>
+        <styleUrl>#poly-DB4436-1-61</styleUrl>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <tessellate>1</tessellate>
+              <coordinates>
+                -118.6787528,45.645972,0
+                -118.6787635,45.6464408,0
+                -118.6781251,45.6469171,0
+                -118.6766553,45.6469208,0
+                -118.6763978,45.6470558,0
+                -118.676312,45.6471684,0
+                -118.6763173,45.6473634,0
+                -118.6763334,45.6496434,0
+                -118.6763388,45.6498984,0
+                -118.6839402,45.6499096,0
+                -118.6840582,45.645642,0
+                -118.6797559,45.6456158,0
+                -118.6787528,45.645972,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>NRHM Designated Routes</name>
+      <Placemark>
+        <name>A</name>
+        <description><![CDATA[Designation: A<br>Kittridge Ave. Overpass [Portland] from US 30 [NW St. Helens Ave.] to NW Front Ave. and the Northwest Portland Industrial Area]]></description>
+        <styleUrl>#line-62AF44-5263</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>
+            -122.7333355,45.5550796,0
+            -122.7310181,45.5578141,0
+          </coordinates>
+        </LineString>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>

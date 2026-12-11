@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>WYOMING</name>
+    <description><![CDATA[National HM Route Registry (Click arrow to the left to show/hide Restriction & Designation Codes)<br><br>HRCQ:<br>  Highway Route Controlled Quantity<br>RAM:<br>  Radioactive Material<br>NRHM:<br>  Non-Radioactive Hazardous Material<br><br>Restriction Codes:<br>0 - ALL Hazardous Materials<br>1 - Class 1—Explosives<br>2 - Class 2—Gas<br>3 - Class 3—Flammable Liquid<br>4 - Class 4—Flammable Solid<br>5 - Class 5—Organic<br>6 - Class 6—Poison<br>7 - Class 7—Radioactive<br>8 - Class 8—Corrosives<br>9 - Class 9—Dangerous (Other)<br>i  - Poisonous Inhalation Hazard (PIH)<br><br>Designation Codes:<br>A - ALL NRHM Hazardous Materials<br>B - Class 1—Explosives<br>I   - Poisonous Inhalation Hazard (PIH)<br>P - *Preferred* Class 7 (HRCQ/RAM)<br>]]></description>
+    <Style id="poly-DB4436-1-71-normal">
+      <LineStyle>
+        <color>ff3644db</color>
+        <width>0.001</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>473644db</color>
+        <fill>1</fill>
+        <outline>1</outline>
+      </PolyStyle>
+    </Style>
+    <Style id="poly-DB4436-1-71-highlight">
+      <LineStyle>
+        <color>ff3644db</color>
+        <width>0.0015</width>
+      </LineStyle>
+      <PolyStyle>
+        <color>473644db</color>
+        <fill>1</fill>
+        <outline>1</outline>
+      </PolyStyle>
+    </Style>
+    <StyleMap id="poly-DB4436-1-71">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#poly-DB4436-1-71-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#poly-DB4436-1-71-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Folder>
+      <name>Restricted Routes</name>
+      <Placemark>
+        <name>A</name>
+        <description><![CDATA[Restriction: A<br>City of Cheyenne<br><br>[City Ordinance: Hazardous materials and radioactive materials may not be transported by motor vehicle within the City of Cheyenne except for the purpose of making pickups and/or deliveries within the City, unless such routing is consistent with 49 CFR Part 397 or 49 CFR Part 177. <br><br>Motor vehicles carrying hazardous and/or radioactive materials which are making local pickups and/or deliveries must be operated over the safest and most direct route to and from the origination and destination point. Such routes shall not pass through residential areas unless there is no practical alternative.]]]></description>
+        <styleUrl>#poly-DB4436-1-71</styleUrl>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <tessellate>1</tessellate>
+              <coordinates>
+                -104.8504257,41.0996636,0
+                -104.8356628,41.0986287,0
+                -104.830513,41.1022507,0
+                -104.7800446,41.1021213,0
+                -104.7743797,41.1028974,0
+                -104.7706032,41.1058725,0
+                -104.7697449,41.1093647,0
+                -104.7697449,41.1136328,0
+                -104.7683716,41.1163487,0
+                -104.7664833,41.119711,0
+                -104.7669983,41.1238491,0
+                -104.76717,41.1282455,0
+                -104.7613335,41.1409159,0
+                -104.7611618,41.1745194,0
+                -104.7609901,41.1864057,0
+                -104.7625351,41.1880851,0
+                -104.765625,41.1889894,0
+                -104.8378944,41.1895061,0
+                -104.8382378,41.1778788,0
+                -104.8397827,41.1687046,0
+                -104.8399544,41.1650863,0
+                -104.8389244,41.1587537,0
+                -104.8389244,41.1495769,0
+                -104.8387527,41.1450527,0
+                -104.8404694,41.1375546,0
+                -104.8414993,41.1322538,0
+                -104.8447609,41.127599,0
+                -104.8505974,41.1224267,0
+                -104.8511124,41.1190644,0
+                -104.8504257,41.0996636,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>

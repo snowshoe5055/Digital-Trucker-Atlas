@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>WASHINGTON</name>
+    <description><![CDATA[National HM Route Registry (Click arrow to the left to show/hide Restriction & Designation Codes)<br><br>HRCQ:<br>  Highway Route Controlled Quantity<br>RAM:<br>  Radioactive Material<br>NRHM:<br>  Non-Radioactive Hazardous Material<br><br>Restriction Codes:<br>0 - ALL Hazardous Materials<br>1 - Class 1—Explosives<br>2 - Class 2—Gas<br>3 - Class 3—Flammable Liquid<br>4 - Class 4—Flammable Solid<br>5 - Class 5—Organic<br>6 - Class 6—Poison<br>7 - Class 7—Radioactive<br>8 - Class 8—Corrosives<br>9 - Class 9—Dangerous (Other)<br>i  - Poisonous Inhalation Hazard (PIH)<br><br>Designation Codes:<br>A - ALL NRHM Hazardous Materials<br>B - Class 1—Explosives<br>I   - Poisonous Inhalation Hazard (PIH)<br>P - *Preferred* Class 7 (HRCQ/RAM)<br>]]></description>
+    <Style id="line-DB4436-5263-normal">
+      <LineStyle>
+        <color>ff3644db</color>
+        <width>5.263</width>
+      </LineStyle>
+    </Style>
+    <Style id="line-DB4436-5263-highlight">
+      <LineStyle>
+        <color>ff3644db</color>
+        <width>7.8945</width>
+      </LineStyle>
+    </Style>
+    <StyleMap id="line-DB4436-5263">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#line-DB4436-5263-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#line-DB4436-5263-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="line-DB4436-5429-normal">
+      <LineStyle>
+        <color>ff3644db</color>
+        <width>5.429</width>
+      </LineStyle>
+    </Style>
+    <Style id="line-DB4436-5429-highlight">
+      <LineStyle>
+        <color>ff3644db</color>
+        <width>8.1435</width>
+      </LineStyle>
+    </Style>
+    <StyleMap id="line-DB4436-5429">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#line-DB4436-5429-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#line-DB4436-5429-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="line-DB4436-5456-normal">
+      <LineStyle>
+        <color>ff3644db</color>
+        <width>5.456</width>
+      </LineStyle>
+    </Style>
+    <Style id="line-DB4436-5456-highlight">
+      <LineStyle>
+        <color>ff3644db</color>
+        <width>8.184</width>
+      </LineStyle>
+    </Style>
+    <StyleMap id="line-DB4436-5456">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#line-DB4436-5456-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#line-DB4436-5456-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Folder>
+      <name>Restricted Routes</name>
+      <Placemark>
+        <name>A</name>
+        <description><![CDATA[Restriction: 3<br>I-90 [Seattle] <br><br>MP 3 - 6 Flammable loads cannot be transported through the Mercer Island tunnel or the tunnel on the west side of Lake Washington when the sprinkler systems are not operational or being tested]]></description>
+        <styleUrl>#line-DB4436-5456</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>
+            -122.3027229,47.5903045,0
+            -122.2524261,47.5893783,0
+            -122.246933,47.5914622,0
+            -122.2447014,47.5920411,0
+            -122.2419548,47.5921569,0
+            -122.2388649,47.5906518,0
+          </coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>B</name>
+        <description><![CDATA[Restriction: 3<br>I-5 [Seattle] <br><br>MP 164 Flammable loads cannot be transported through the tunnel under convention center when the sprinkler systems are not operational or being tested"]]></description>
+        <styleUrl>#line-DB4436-5263</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>
+            -122.3307896,47.6085356,0
+            -122.3313904,47.6094615,0
+            -122.3311329,47.6106188,0
+            -122.3305321,47.6121232,0
+            -122.3300171,47.6132804,0
+          </coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>C</name>
+        <description><![CDATA[SR 99 Limited Access [Seattle]  <br> Restriction: 0      <br><br>MP 30.30 - 32.79 Due to fire suppression system and the City of Seattle Fire Code, hazardous materials are prohibited in the tunnel for a total distance of 2.49 miles.  ]]></description>
+        <styleUrl>#line-DB4436-5263</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>
+            -122.3438178,47.624668,0
+            -122.3435282,47.6237062,0
+            -122.3448693,47.6215296,0
+            -122.3448478,47.6154692,0
+            -122.3440537,47.6129088,0
+            -122.3404059,47.6088295,0
+            -122.3354704,47.6019428,0
+            -122.3355562,47.5971969,0
+            -122.3354278,47.5946792,0
+            -122.3371018,47.5904829,0
+          </coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>D</name>
+        <description><![CDATA[S 188th St [Sea Tac]  <br>Restriction: 0<br>A segment of S 188th St between 28th Ave S and 16th Ave S. Hazardous Materials are restricted.]]></description>
+        <styleUrl>#line-DB4436-5429</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>
+            -122.3138333,47.4346034,0
+            -122.2979546,47.4345744,0
+          </coordinates>
+        </LineString>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>
