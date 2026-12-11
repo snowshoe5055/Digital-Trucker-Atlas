@@ -24,7 +24,8 @@ OUT = 'data/ne-restrictions.geojson'
 # OpenStreetMap ways tagged hgv=no/destination/delivery, cut from Geofabrik files by the data job
 OSM_STATES = {'new-hampshire': 'NH', 'vermont': 'VT', 'maine': 'ME', 'delaware': 'DE', 'rhode-island': 'RI',
               'connecticut': 'CT',   # CT's own OSTA layers now ask for a login
-              'virginia': 'VA'}      # VDOT declined use of its truck route layer (Dec 2026)
+              'virginia': 'VA',      # VDOT declined use of its truck route layer (Dec 2026)
+              'west-virginia': 'WV'}
 CT_PARKWAY_NAMES = {'Merritt Parkway', 'Wilbur Cross Parkway'}
 OSM_FILE = '/tmp/ne-osm-%s.geojsonseq'
 ROAD_TYPES = {'motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'unclassified', 'residential', 'road',
@@ -32,7 +33,7 @@ ROAD_TYPES = {'motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'unclassi
 RAW = 'data/raw/northeast'
 MA_NOT_A_BAN = {'1', '12'}   # 1 open to all vehicles, 12 a hazardous-cargo truck route (not an exclusion)
 MIN_PIECES = {'ma': 200, 'ct': 50, 'ctpk': 10, 'bal': 200,
-              'osm-NH': 5, 'osm-VT': 5, 'osm-ME': 5, 'osm-DE': 5, 'osm-RI': 5, 'osm-CT': 5, 'osm-CTPK': 20, 'osm-VA': 5}
+              'osm-NH': 5, 'osm-VT': 5, 'osm-ME': 5, 'osm-DE': 5, 'osm-RI': 5, 'osm-CT': 5, 'osm-CTPK': 20, 'osm-VA': 5, 'osm-WV': 5}
 
 
 def get(url, params, tries=3):

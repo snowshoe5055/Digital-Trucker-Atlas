@@ -52,7 +52,7 @@ jobs:
       - name: Hand-added restrictions (road shapes from OpenStreetMap)
         id: manual
         continue-on-error: true
-        run: python scripts/fetch_manual.py
+        run: python scripts/fetch_manual.py | tee data/raw/manual-report.txt
       - name: Indiana bridge clearances and extra heavy duty highways (INDOT)
         id: indiana
         continue-on-error: true
@@ -89,12 +89,12 @@ jobs:
         uses: actions/cache@v4
         with:
           path: osm-cache-ne
-          key: osm-northeast-va-${{ steps.month.outputs.m }}   # new name when the state list changes, so the saved copy includes every state
+          key: osm-east-wv-${{ steps.month.outputs.m }}   # new name when the state list changes, so the saved copy includes every state
       - name: Northeast OpenStreetMap files (Geofabrik) and no-truck streets
         continue-on-error: true
         run: |
           which osmium || (sudo apt-get update -qq > /dev/null && sudo apt-get install -y -qq osmium-tool > /dev/null)
-          for st in new-hampshire vermont maine delaware rhode-island connecticut virginia; do
+          for st in new-hampshire vermont maine delaware rhode-island connecticut virginia west-virginia; do
             scripts/osm/get-osm.sh north-america/us/$st osm-cache-ne/$st.osm.pbf || continue
             osmium tags-filter --overwrite osm-cache-ne/$st.osm.pbf 'w/hgv=no,destination,delivery' \
               'w/name=Merritt Parkway,Wilbur Cross Parkway' -o /tmp/ne-$st.osm.pbf
