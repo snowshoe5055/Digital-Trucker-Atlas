@@ -139,6 +139,8 @@ def parkways_from_extract():
             coords = feat['geometry']['coordinates']
             if len(coords) < 2:
                 continue
+            if name == 'Ocean Parkway' and coords[0][0] < -73.6:
+                continue   # Brooklyn's Ocean Parkway is a city street, not Long Island's state parkway
             counts[name] = counts.get(name, 0) + 1
             features.append({'type': 'Feature', 'geometry': {'type': 'LineString',
                              'coordinates': [[round(c[0], 6), round(c[1], 6)] for c in coords]},
