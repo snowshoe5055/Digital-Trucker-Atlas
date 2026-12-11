@@ -33,7 +33,8 @@ COUNTIES = ('Alamance Alexander Alleghany Anson Ashe Avery Beaufort Bertie Blade
             'Montgomery Moore Nash New_Hanover Northampton Onslow Orange Pamlico Pasquotank Pender Perquimans '
             'Person Pitt Polk Randolph Richmond Robeson Rockingham Rowan Rutherford Sampson Scotland Stanly '
             'Stokes Surry Swain Transylvania Tyrrell Union Vance Wake Warren Washington Watauga Wayne Wilkes '
-            'Wilson Yadkin Yancey').replace('_', ' ').split()
+            'Wilson Yadkin Yancey').split()
+COUNTIES = [c.replace('_', ' ') for c in COUNTIES]   # New_Hanover is one county
 COUNTY_CODE = {name.lower(): '%03d' % (i + 1) for i, name in enumerate(COUNTIES)}
 
 
