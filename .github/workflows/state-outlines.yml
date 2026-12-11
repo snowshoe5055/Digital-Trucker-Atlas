@@ -1,0 +1,40 @@
+name: State outlines (one-off)
+
+# Downloads the Census Bureau's simplified state boundaries (public domain) once, for the
+# tap-a-state limits panel. Runs when this file changes or by hand.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/state-outlines.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: map-data
+
+jobs:
+  outlines:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and convert
+        run: |
+          which ogr2ogr || (sudo apt-get update -qq > /dev/null && sudo apt-get install -y -qq gdal-bin > /dev/null)
+          curl -fL --retry 2 --retry-delay 30 \
+            -A "Digital-Trucker-Atlas/1.0 (https://github.com/snowshoe5055/Digital-Trucker-Atlas)" \
+            -o /tmp/states.zip https://www2.census.gov/geo/tiger/GENZ2023/shp/cb_2023_us_state_20m.zip
+          ogr2ogr -f GeoJSON -t_srs EPSG:4326 -lco COORDINATE_PRECISION=3 -select STUSPS,NAME \
+            -where "STUSPS NOT IN ('AK','HI','PR')" data/states.geojson /vsizip//tmp/states.zip
+          ls -la data/states.geojson
+      - name: Save to the repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/states.geojson
+          git diff --cached --quiet && exit 0
+          git commit -m "State outlines (Census Bureau, simplified)"
+          git pull --rebase origin main
+          git push

@@ -1,0 +1,1123 @@
+{
+ "updated": "2026-12-11",
+ "federal": {
+  "title": "Federal rules on Interstates and the National Network",
+  "lines": [
+   "Width: states must allow 102 in.",
+   "Semitrailer: states must allow at least 48 ft (more where state law allows).",
+   "Doubles: states must allow 28 ft trailers.",
+   "Weight: 80,000 lb gross, 20,000 lb single axle, 34,000 lb tandem, plus the federal bridge formula (higher where grandfathered).",
+   "No federal height limit: each state sets its own."
+  ],
+  "source": [
+   "23 CFR Part 658",
+   "https://www.ecfr.gov/current/title-23/chapter-I/subchapter-G/part-658"
+  ]
+ },
+ "legend": [
+  [
+   "Width",
+   "Widest vehicle allowed without a permit, mirrors and safety devices not counted."
+  ],
+  [
+   "Height",
+   "Tallest vehicle allowed with its load. Bridges can still be lower: watch the clearance signs."
+  ],
+  [
+   "Trailer",
+   "Longest single semitrailer behind a tractor."
+  ],
+  [
+   "Kingpin",
+   "Kingpin to rear axle (KPRA): from the kingpin to the center of the rear axle or tandem. Limits how far back the axles can slide."
+  ],
+  [
+   "Doubles",
+   "Length of each trailer in a set of doubles."
+  ],
+  [
+   "Overall",
+   "Total length of the truck and trailer(s), where the state sets one."
+  ],
+  [
+   "Gross / axles",
+   "Most weight allowed: whole truck, one axle, and a tandem pair."
+  ]
+ ],
+ "states": {
+  "AL": {
+   "name": "Alabama",
+   "width": "102 in",
+   "height": "13' 6\"",
+   "trailer": "57 ft (trailers over 53' 6\" only on designated highways, with kingpin 41 ft or less)",
+   "kpra": "41 ft (for trailers over 53' 6\")",
+   "doubles": "28' 6\" each trailer",
+   "overall": "Single vehicle 40 ft; no limit for tractor-semitrailers",
+   "gross": "80,000 lb on Interstates",
+   "single": "20,000 lb",
+   "tandem": "34,000 lb on Interstates",
+   "notes": [
+    "10% enforcement tolerance on state roads."
+   ],
+   "sources": [
+    [
+     "Ala. Code 32-9-20",
+     "https://law.justia.com/codes/alabama/title-32/chapter-9/article-2/section-32-9-20/"
+    ]
+   ]
+  },
+  "AZ": {
+   "name": "Arizona",
+   "width": "102 in",
+   "height": "14 ft",
+   "trailer": "53 ft",
+   "kpra": "Not checked yet",
+   "doubles": "Not checked yet",
+   "overall": "Not checked yet",
+   "gross": "80,000 lb",
+   "single": "20,000 lb on Interstates (federal)",
+   "tandem": "34,000 lb on Interstates (federal)",
+   "notes": [],
+   "basic": 1,
+   "sources": [
+    [
+     "GAO-15-235SP (Feb 2015): Arizona",
+     "https://files.gao.gov/special.pubs/gao-15-235sp/az.htm"
+    ]
+   ]
+  },
+  "AR": {
+   "name": "Arkansas",
+   "width": "102 in",
+   "height": "13' 6\"",
+   "trailer": "53' 6\"",
+   "kpra": "Not found in state law",
+   "doubles": "28 ft each (federal minimum on the National Network)",
+   "overall": "Set by the trailer limit for tractor-semitrailers",
+   "gross": "80,000 lb",
+   "single": "20,000 lb on Interstates (federal)",
+   "tandem": "34,000 lb on Interstates (federal)",
+   "notes": [],
+   "sources": [
+    [
+     "GAO-15-235SP: Arkansas",
+     "https://files.gao.gov/special.pubs/gao-15-235sp/ar.htm"
+    ]
+   ]
+  },
+  "CA": {
+   "name": "California",
+   "width": "102 in",
+   "height": "14 ft",
+   "trailer": "53 ft on STAA routes (48 ft with no kingpin limit); no set trailer length on California Legal routes (65 ft overall)",
+   "kpra": "40 ft for two-axle trailers, 38 ft for single-axle; many routes are posted at 30 ft",
+   "doubles": "28' 6\" each trailer",
+   "overall": "No limit on STAA routes; 65 ft on California Legal routes",
+   "gross": "80,000 lb",
+   "single": "20,000 lb",
+   "tandem": "34,000 lb",
+   "notes": [
+    "STAA trucks may leave the Interstate only on signed Terminal Access routes (1 mile for services at S-signs).",
+    "Most cities and counties allow only California Legal trucks."
+   ],
+   "sources": [
+    [
+     "Caltrans truck lengths and routes quick guide",
+     "https://dot.ca.gov/programs/traffic-operations/legal-truck-access/quick-guide"
+    ]
+   ]
+  },
+  "CO": {
+   "name": "Colorado",
+   "width": "102 in",
+   "height": "14' 6\"",
+   "trailer": "57' 4\"",
+   "kpra": "Not set",
+   "doubles": "28' 6\" each (western doubles); Rocky Mountain doubles 48 ft + 28' 6\"; triples 28' 6\" each",
+   "overall": "No limit for a tractor with one trailer up to 57' 4\"; single unit 45 ft",
+   "gross": "80,000 lb on Interstates; 85,000 lb on other highways (3+ axles, Colorado bridge formula)",
+   "single": "20,000 lb",
+   "tandem": "36,000 lb on Interstates; 40,000 lb on other highways",
+   "notes": [
+    "Longer combination vehicles need permits."
+   ],
+   "sources": [
+    [
+     "CDOT legal load and permit info",
+     "https://freight.colorado.gov/sites/g/files/lrnvjt896/files/documents/CDOT%20FYI%20Legal%20Load%20and%20Permit%20Info_0.pdf"
+    ]
+   ]
+  },
+  "CT": {
+   "name": "Connecticut",
+   "width": "102 in",
+   "height": "13' 6\"",
+   "trailer": "48 ft; 53 ft allowed on designated routes with kingpin 43 ft or less (1 mile off route for stops)",
+   "kpra": "43 ft (for 53 ft trailers)",
+   "doubles": "28 ft each trailer",
+   "overall": "No overall limit for tractor-semitrailers and doubles on the designated system; single unit 45 ft",
+   "gross": "80,000 lb (over 73,000 lb must meet the federal bridge formula)",
+   "single": "22,400 lb (axles 6 ft or more apart); 18,000 lb if under 6 ft",
+   "tandem": "Set by axle spacing (see single axle) and the bridge formula",
+   "notes": [
+    "Tire load limit 600 lb per inch of tire width.",
+    "Merritt and Wilbur Cross Parkways: no trucks."
+   ],
+   "sources": [
+    [
+     "CT DMV vehicle size and weight limitations",
+     "https://portal.ct.gov/-/media/dmv/vehiclesizeandweightlimitationspdf.pdf?la=en"
+    ],
+    [
+     "CTDOT: legal semitrailer length",
+     "https://portal.ct.gov/dot/knowledge-base/articles/faqs/what-is-the-legal-length-of-the-semi-trailer"
+    ]
+   ]
+  },
+  "DE": {
+   "name": "Delaware",
+   "width": "102 in",
+   "height": "13' 6\"",
+   "trailer": "53 ft on Interstate and US routes",
+   "kpra": "Not stated in the regulation",
+   "doubles": "29 ft each trailer on Interstate and US routes",
+   "overall": "60 ft for combinations on other highways",
+   "gross": "80,000 lb on Interstates (federal)",
+   "single": "20,000 lb on Interstates (federal)",
+   "tandem": "34,000 lb on Interstates (federal)",
+   "notes": [
+    "Single motor vehicle: 40 ft."
+   ],
+   "sources": [
+    [
+     "2 Del. Admin. Code 2405-2.0",
+     "https://www.law.cornell.edu/regulations/delaware/2-Del-Admin-Code-SS-2405-2.0"
+    ]
+   ]
+  },
+  "DC": {
+   "name": "District of Columbia",
+   "width": "102 in",
+   "height": "13' 6\"",
+   "trailer": "48 ft",
+   "kpra": "Not checked yet",
+   "doubles": "Not checked yet",
+   "overall": "Not checked yet",
+   "gross": "80,000 lb",
+   "single": "20,000 lb on Interstates (federal)",
+   "tandem": "34,000 lb on Interstates (federal)",
+   "notes": [
+    "DDOT truck restrictions: no through trucks over 1 1/4 tons on many streets (see the map)."
+   ],
+   "basic": 1,
+   "sources": [
+    [
+     "GAO-15-235SP (Feb 2015): District of Columbia",
+     "https://files.gao.gov/special.pubs/gao-15-235sp/dc.htm"
+    ]
+   ]
+  },
+  "FL": {
+   "name": "Florida",
+   "width": "102 in",
+   "height": "13' 6\" (car haulers 14 ft)",
+   "trailer": "48 ft; 48 to 57 ft allowed with kingpin 41 ft or less, off restricted roads",
+   "kpra": "41 ft (46 ft for motorsports trailers)",
+   "doubles": "28 ft each trailer (28' 6\" if grandfathered from 1982)",
+   "overall": "65 ft for non-qualifying two-unit combinations; straight truck 40 ft, truck and trailer 68 ft",
+   "gross": "80,000 lb on Interstates (federal)",
+   "single": "20,000 lb on Interstates (federal)",
+   "tandem": "34,000 lb on Interstates (federal)",
+   "notes": [
+    "Up to two trailing units."
+   ],
+   "sources": [
+    [
+     "Fla. Stat. 316.515",
+     "https://flsenate.gov/Laws/Statutes/2025/316.515"
+    ]
+   ]
+  },
+  "GA": {
+   "name": "Georgia",
+   "width": "102 in",
+   "height": "13' 6\" (car haulers 14 ft on Interstates)",
+   "trailer": "53 ft (unless posted shorter)",
+   "kpra": "Not set in state law",
+   "doubles": "28 ft each trailer",
+   "overall": "No limit on Interstate and NHS routes; 100 ft on other roads unless posted",
+   "gross": "80,000 lb",
+   "single": "20,000 lb on Interstates (federal)",
+   "tandem": "34,000 lb on Interstates (federal)",
+   "notes": [
+    "State routes are open to 53 ft trailers unless a length restriction is posted; access off the State Designated System is limited to 1 mile unless signed."
+   ],
+   "sources": [
+    [
+     "O.C.G.A. 32-6-24 (length)",
+     "https://law.justia.com/codes/georgia/2020/title-32/chapter-6/article-2/section-32-6-24/"
+    ],
+    [
+     "GA DPS commercial vehicle code summary (DPS-33)",
+     "https://dps.georgia.gov/document/document/dps-33-cmv-traffic-codes-safety-rules-july-2024/download"
+    ],
+    [
+     "GAO-15-235SP: Georgia",
+     "https://files.gao.gov/special.pubs/gao-15-235sp/ga.htm"
+    ]
+   ]
+  },
+  "ID": {
+   "name": "Idaho",
+   "width": "102 in",
+   "height": "14 ft",
+   "trailer": "53 ft",
+   "kpra": "Not checked yet",
+   "doubles": "Not checked yet",
+   "overall": "Not checked yet",
+   "gross": "80,000 lb",
+   "single": "20,000 lb on Interstates (federal)",
+   "tandem": "34,000 lb on Interstates (federal)",
+   "notes": [],
+   "basic": 1,
+   "sources": [
+    [
+     "GAO-15-235SP (Feb 2015): Idaho",
+     "https://files.gao.gov/special.pubs/gao-15-235sp/id.htm"
+    ]
+   ]
+  },
+  "IL": {
+   "name": "Illinois",
+   "width": "102 in on Class I and II highways (see the map)",
+   "height": "13' 6\"",
+   "trailer": "53 ft",
+   "kpra": "45' 6\" on Class I and II highways; 42' 6\" on other roads",
+   "doubles": "28' 6\" each trailer",
+   "overall": "No general limit on Class I and II highways; 65 ft for tractor-semitrailers on other roads (60 ft for doubles)",
+   "gross": "80,000 lb",
+   "single": "20,000 lb",
+   "tandem": "34,000 lb",
+   "notes": [
+    "Class III and non-designated roads have stricter limits; Chicago has its own truck rules (see the map)."
+   ],
+   "sources": [
+    [
+     "625 ILCS 5/15-107 (length)",
+     "https://www.ilga.gov/Documents/legislation/ilcs/documents/062500050K15-107.htm"
+    ]
+   ]
+  },
+  "IN": {
+   "name": "Indiana",
+   "width": "102 in",
+   "height": "13' 6\"",
+   "trailer": "53 ft",
+   "kpra": "Not set in state law (motorsports trailers: 46 ft, up to 57 ft long)",
+   "doubles": "28 ft each (federal minimum on the National Network)",
+   "overall": "Set by the trailer limit for tractor-semitrailers",
+   "gross": "80,000 lb",
+   "single": "20,000 lb on Interstates (federal)",
+   "tandem": "34,000 lb on Interstates (federal)",
+   "notes": [
+    "Extra Heavy Duty Highways allow heavier loads with a permit (see the map)."
+   ],
+   "sources": [
+    [
+     "Ind. Code 9-20-13-2",
+     "https://law.justia.com/codes/indiana/title-9/article-20/chapter-13/section-9-20-13-2"
+    ],
+    [
+     "GAO-15-235SP: Indiana",
+     "https://files.gao.gov/special.pubs/gao-15-235sp/in.htm"
+    ]
+   ]
+  },
+  "IA": {
+   "name": "Iowa",
+   "width": "102 in",
+   "height": "13' 6\"",
+   "trailer": "53 ft (lowboys 57 ft)",
+   "kpra": "Not set in state law",
+   "doubles": "28' 6\" each trailer",
+   "overall": "65 ft for a power unit with a trailer; tractor-semitrailers set by the 53 ft trailer limit",
+   "gross": "80,000 lb on Interstates",
+   "single": "20,000 lb on Interstates (federal)",
+   "tandem": "34,000 lb on Interstates (federal)",
+   "notes": [
+    "Single truck 45 ft."
+   ],
+   "sources": [
+    [
+     "Iowa Code 321.457 (length)",
+     "https://www.legis.iowa.gov/docs/code/2023/321.457.pdf"
+    ]
+   ]
+  },
+  "KS": {
+   "name": "Kansas",
+   "width": "102 in",
+   "height": "14 ft",
+   "trailer": "59' 6\"",
+   "kpra": "Not set in state law",
+   "doubles": "28' 6\" each trailer",
+   "overall": "65 ft for combinations, except truck-tractor combinations within the trailer limits",
+   "gross": "80,000 lb",
+   "single": "20,000 lb on Interstates (federal)",
+   "tandem": "34,000 lb on Interstates (federal)",
+   "notes": [
+    "Single motor vehicle 45 ft."
+   ],
+   "sources": [
+    [
+     "K.S.A. 8-1904 (length)",
+     "https://ksrevisor.gov/statutes/chapters/ch08/008_019_0004.html"
+    ],
+    [
+     "GAO-15-235SP: Kansas",
+     "https://files.gao.gov/special.pubs/gao-15-235sp/ks.htm"
+    ]
+   ]
+  },
+  "KY": {
+   "name": "Kentucky",
+   "width": "102 in on Interstates and designated highways; 96 in on other state roads",
+   "height": "13' 6\" (car haulers 14 ft)",
+   "trailer": "53 ft on Interstates and designated highways",
+   "kpra": "Not set",
+   "doubles": "28 ft each trailer",
+   "overall": "No limit on designated highways; 65 ft for a vehicle with a trailer on other state roads",
+   "gross": "80,000 lb",
+   "single": "20,000 lb (and no more than 700 lb per inch of tire width)",
+   "tandem": "34,000 lb",
+   "notes": [
+    "Tridem: 48,000 lb.",
+    "STAA trucks may run up to 5 miles off designated state highways (15 miles from Interstate and parkway exits)."
+   ],
+   "sources": [
+    [
+     "KYTC legal dimensions",
+     "https://drive.ky.gov/Motor-Carriers/Overweight-Over-Dimensional/Pages/OWOD-Legal-Dimensions.aspx"
+    ]
+   ]
+  },
+  "LA": {
+   "name": "Louisiana",
+   "width": "102 in",
+   "height": "13' 6\"",
+   "trailer": "59' 6\"",
+   "kpra": "Not set in state law",
+   "doubles": "30 ft each trailer; three-vehicle combinations only on Interstates and designated highways",
+   "overall": "Single vehicle 45 ft; set by the trailer limit for tractor-semitrailers",
+   "gross": "80,000 lb on Interstates (federal)",
+   "single": "20,000 lb on Interstates (federal)",
+   "tandem": "34,000 lb on Interstates (federal)",
+   "notes": [
+    "Doubles and vehicles legal only on the Interstate may go 10 miles off for food, fuel, repairs and rest."
+   ],
+   "sources": [
+    [
+     "La. R.S. 32:382 (length)",
+     "https://www.legis.la.gov/Legis/Law.aspx?d=88319"
+    ]
+   ]
+  },
+  "ME": {
+   "name": "Maine",
+   "width": "102 in",
+   "height": "13' 6\"",
+   "trailer": "53 ft",
+   "kpra": "45' 6\" (kingpin to rear axle center); kingpin setback 3' 6\" max",
+   "doubles": "28' 6\" each trailer, on designated highways",
+   "overall": "74 ft off the National Network for 48 to 53 ft trailers; no limit on the Interstate network",
+   "gross": "80,000 lb on Interstates (federal)",
+   "single": "20,000 lb on Interstates (federal)",
+   "tandem": "34,000 lb on Interstates (federal)",
+   "notes": [
+    "Rear overhang no more than 35% of the trailer wheelbase; wide-turn sign required.",
+    "The BMV web page still lists 43 ft kingpin; the current statute (29-A 2390) says 45' 6\"."
+   ],
+   "sources": [
+    [
+     "29-A M.R.S. 2390 (length)",
+     "https://legislature.maine.gov/statutes/29-a/title29-Asec2390.html"
+    ],
+    [
+     "Maine BMV: 53 foot trailers",
+     "https://www.maine.gov/sos/bmv/vehicles/commercial-vehicles-motor-carrier-services/53-foot-trailer-permits"
+    ]
+   ]
+  },
+  "MD": {
+   "name": "Maryland",
+   "width": "102 in (96 in through the Baltimore Harbor Tunnel)",
+   "height": "13' 6\"",
+   "trailer": "48 ft by state law; 53 ft allowed on the National Network",
+   "kpra": "Not set in state law",
+   "doubles": "28 ft each trailer; designated highways only (or within 1 mile for terminals and services)",
+   "overall": "No limit for a tractor with one semitrailer; 62 ft for a truck with a trailer; 55 ft for other combinations",
+   "gross": "80,000 lb",
+   "single": "20,000 lb on Interstates (federal)",
+   "tandem": "34,000 lb on Interstates (federal)",
+   "notes": [
+    "Baltimore Harbor and Fort McHenry tunnels: no hazmat; no doubles in the Harbor Tunnel.",
+    "Truck tractors may pull no more than 2 trailers."
+   ],
+   "sources": [
+    [
+     "Md. Transportation Code 24-104.1 (length)",
+     "https://mgaleg.maryland.gov/2026RS/Statute_Web/gtr/24-104.1.pdf"
+    ],
+    [
+     "MDOT SHA motor carrier handbook",
+     "https://roads.maryland.gov/OOTS/motorcarrierhandbook.pdf"
+    ]
+   ]
+  },
+  "MA": {
+   "name": "Massachusetts",
+   "width": "102 in",
+   "height": "13' 6\"",
+   "trailer": "53 ft",
+   "kpra": "Not set in state law",
+   "doubles": "28 ft each trailer",
+   "overall": "60 ft for a vehicle with a trailer (tractor-semitrailer units are set by the 53 ft trailer limit)",
+   "gross": "80,000 lb on Interstates (federal)",
+   "single": "20,000 lb on Interstates (federal)",
+   "tandem": "34,000 lb on Interstates (federal)",
+   "notes": [
+    "Truck exclusions on many roads, including parkways and Storrow Drive (see the map)."
+   ],
+   "sources": [
+    [
+     "Mass. General Laws ch. 90 sec. 19",
+     "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXIV/Chapter90/Section19"
+    ]
+   ]
+  },
+  "MI": {
+   "name": "Michigan",
+   "width": "102 in",
+   "height": "13' 6\"",
+   "trailer": "50 ft on any road; 53 ft on designated highways",
+   "kpra": "Not set in state law",
+   "doubles": "28' 6\" each (no overall limit) on designated highways; 59 ft overall elsewhere",
+   "overall": "No limit for a tractor-semitrailer; 59 ft for a truck with a trailer",
+   "gross": "80,000 lb on Interstates; Michigan allows heavier multi-axle trucks on state roads",
+   "single": "20,000 lb on Interstates (federal)",
+   "tandem": "34,000 lb on Interstates (federal)",
+   "notes": [
+    "Towns may ban stops by trailers over 50 ft off designated routes."
+   ],
+   "sources": [
+    [
+     "MCL 257.719 (length)",
+     "https://www.legislature.mi.gov/documents/mcl/pdf/MCL-257-719.pdf"
+    ]
+   ]
+  },
+  "MN": {
+   "name": "Minnesota",
+   "width": "102 in",
+   "height": "13' 6\"",
+   "trailer": "48 ft; up to 53 ft with kingpin 43 ft or less",
+   "kpra": "43 ft (for trailers over 48 ft)",
+   "doubles": "28' 6\" each trailer; combinations over 75 ft only on four-lane divided and designated highways",
+   "overall": "75 ft statewide, except on designated highways",
+   "gross": "80,000 lb on Interstates",
+   "single": "20,000 lb on Interstates (federal)",
+   "tandem": "34,000 lb on Interstates (federal)",
+   "notes": [
+    "Single vehicle 45 ft."
+   ],
+   "sources": [
+    [
+     "Minn. Stat. 169.81 (size)",
+     "https://www.revisor.mn.gov/statutes/cite/169.81/version/2024-11-01%2017:15:18+00:00"
+    ]
+   ]
+  },
+  "MS": {
+   "name": "Mississippi",
+   "width": "102 in",
+   "height": "13' 6\"",
+   "trailer": "53 ft",
+   "kpra": "Not set (41 ft is a condition of the 57 ft box van permit)",
+   "doubles": "28 ft each (federal minimum on the National Network)",
+   "overall": "99 ft",
+   "gross": "80,000 lb",
+   "single": "20,000 lb on Interstates (federal)",
+   "tandem": "34,000 lb on Interstates (federal)",
+   "notes": [
+    "57 ft box vans allowed with a permit."
+   ],
+   "sources": [
+    [
+     "MDOT Permit & Motor Carrier manual (Jan 2026)",
+     "https://mdot.ms.gov/documents/Enforcement/Permits//2026%20Permit%20Manual.pdf"
+    ]
+   ]
+  },
+  "MO": {
+   "name": "Missouri",
+   "width": "102 in",
+   "height": "14 ft on Interstates and designated routes; 13' 6\" on other highways",
+   "trailer": "53 ft",
+   "kpra": "Not set in state law",
+   "doubles": "28 ft each (28' 6\" if grandfathered) on Interstates and designated highways",
+   "overall": "60 ft for tractor-semitrailers off the Interstate (no limit on the Interstate beyond the trailer); 65 ft for other combinations on primary highways, 55 ft on other roads",
+   "gross": "80,000 lb on Interstates (federal)",
+   "single": "20,000 lb on Interstates (federal)",
+   "tandem": "34,000 lb on Interstates (federal)",
+   "notes": [
+    "Longer combinations may run up to 10 miles off Interstates and designated routes."
+   ],
+   "sources": [
+    [
+     "RSMo 304.170 (size)",
+     "https://revisor.mo.gov/main/OneSection.aspx?section=304.170"
+    ]
+   ]
+  },
+  "MT": {
+   "name": "Montana",
+   "width": "102 in",
+   "height": "14 ft",
+   "trailer": "53 ft",
+   "kpra": "Not checked yet",
+   "doubles": "Not checked yet",
+   "overall": "Not checked yet",
+   "gross": "80,000 lb",
+   "single": "20,000 lb on Interstates (federal)",
+   "tandem": "34,000 lb on Interstates (federal)",
+   "notes": [],
+   "basic": 1,
+   "sources": [
+    [
+     "GAO-15-235SP (Feb 2015): Montana",
+     "https://files.gao.gov/special.pubs/gao-15-235sp/mt.htm"
+    ]
+   ]
+  },
+  "NE": {
+   "name": "Nebraska",
+   "width": "102 in (8' 6\")",
+   "height": "14' 6\"",
+   "trailer": "53 ft",
+   "kpra": "Not set",
+   "doubles": "65 ft for both trailers together (not counting the tractor)",
+   "overall": "65 ft for combinations; single vehicle 40 ft",
+   "gross": "80,000 lb on Interstates; 94,000 lb on US and state routes",
+   "single": "20,000 lb",
+   "tandem": "34,000 lb",
+   "notes": [
+    "Single wheel 10,000 lb."
+   ],
+   "sources": [
+    [
+     "NDOT legal sizes and weights",
+     "https://dot.nebraska.gov/media/y1idsekz/legal-sizes-weights.pdf"
+    ]
+   ]
+  },
+  "NV": {
+   "name": "Nevada",
+   "width": "102 in",
+   "height": "14 ft",
+   "trailer": "53 ft",
+   "kpra": "Not checked yet",
+   "doubles": "Not checked yet",
+   "overall": "Not checked yet",
+   "gross": "80,000 lb",
+   "single": "20,000 lb on Interstates (federal)",
+   "tandem": "34,000 lb on Interstates (federal)",
+   "notes": [],
+   "basic": 1,
+   "sources": [
+    [
+     "GAO-15-235SP (Feb 2015): Nevada",
+     "https://files.gao.gov/special.pubs/gao-15-235sp/nv.htm"
+    ]
+   ]
+  },
+  "NH": {
+   "name": "New Hampshire",
+   "width": "102 in",
+   "height": "13' 6\"",
+   "trailer": "53 ft (over 48 ft needs kingpin 41 ft or less)",
+   "kpra": "41 ft (for trailers over 48 ft)",
+   "doubles": "28 ft each trailer",
+   "overall": "Single unit 45 ft; tractor-semitrailer set by the 53 ft trailer limit",
+   "gross": "80,000 lb on Interstates",
+   "single": "20,000 lb (axles over 8 ft apart, loads over 73,280 lb); 22,400 lb at 73,280 lb or less",
+   "tandem": "34,000 lb on Interstates",
+   "notes": [
+    "Up to 99,000 lb allowed on I-89, I-93 and I-95 under a federal exemption, with certification (RSA 266:18-d)."
+   ],
+   "sources": [
+    [
+     "N.H. RSA 266:11 (length)",
+     "https://gc.nh.gov/rsa/html/XXI/266/266-11.htm"
+    ],
+    [
+     "N.H. RSA 266:18 (Interstate weights)",
+     "https://gc.nh.gov/rsa/html/xxi/266/266-18.htm"
+    ]
+   ]
+  },
+  "NJ": {
+   "name": "New Jersey",
+   "width": "102 in (96 in on some roads set by NJDOT)",
+   "height": "13' 6\"",
+   "trailer": "53 ft (over 48 ft needs kingpin 41 ft or less and rear overhang no more than 35% of wheelbase)",
+   "kpra": "41 ft (for trailers over 48 ft)",
+   "doubles": "28 ft each trailer; no triples",
+   "overall": "62 ft for a truck with a trailer",
+   "gross": "80,000 lb",
+   "single": "22,400 lb",
+   "tandem": "34,000 lb",
+   "notes": [
+    "Large trucks must stay on the National Network or NJ Access Network except to reach terminals and services (N.J.A.C. 16:32)."
+   ],
+   "sources": [
+    [
+     "N.J.S.A. 39:3-84",
+     "https://law.justia.com/codes/new-jersey/2015/title-39/section-39-3-84/"
+    ]
+   ]
+  },
+  "NM": {
+   "name": "New Mexico",
+   "width": "102 in",
+   "height": "14 ft",
+   "trailer": "57' 6\"",
+   "kpra": "Not checked yet",
+   "doubles": "Not checked yet",
+   "overall": "Not checked yet",
+   "gross": "80,000 lb",
+   "single": "20,000 lb on Interstates (federal)",
+   "tandem": "34,000 lb on Interstates (federal)",
+   "notes": [],
+   "basic": 1,
+   "sources": [
+    [
+     "GAO-15-235SP (Feb 2015): New Mexico",
+     "https://files.gao.gov/special.pubs/gao-15-235sp/nm.htm"
+    ]
+   ]
+  },
+  "NY": {
+   "name": "New York",
+   "width": "102 in on qualifying and access highways; 96 in elsewhere",
+   "height": "13' 6\"",
+   "trailer": "48 ft; 48 to 53 ft only on qualifying or access highways with kingpin 43 ft or less (not in New York City)",
+   "kpra": "43 ft (for trailers over 48 ft)",
+   "doubles": "28' 6\" each trailer",
+   "overall": "65 ft, except on qualifying and access highways",
+   "gross": "80,000 lb (34,000 lb + 1,000 lb per foot of axle spread, up to 80,000)",
+   "single": "22,400 lb",
+   "tandem": "36,000 lb (axles under 8 ft apart)",
+   "notes": [
+    "New York City sets its own limits; 53 ft trailers are not allowed there under state law.",
+    "Low parkway bridges: commercial vehicles are banned on parkways."
+   ],
+   "sources": [
+    [
+     "NY Vehicle and Traffic Law 385",
+     "https://www.nysenate.gov/legislation/laws/VAT/385"
+    ]
+   ]
+  },
+  "NC": {
+   "name": "North Carolina",
+   "width": "102 in",
+   "height": "14 ft (the state does not guarantee clearance above 12' 6\")",
+   "trailer": "53 ft",
+   "kpra": "Not set in state law",
+   "doubles": "Allowed on the National Network (federal 28 ft minimum); state law limits other combinations to 2 units and 60 ft",
+   "overall": "60 ft for combinations, except a tractor with one semitrailer up to 53 ft",
+   "gross": "80,000 lb",
+   "single": "20,000 lb",
+   "tandem": "38,000 lb (state law)",
+   "notes": [
+    "10% tolerance on axle groups, not on Interstates or single/tandem axles.",
+    "Many through-truck bans and length limits on state routes (see the map)."
+   ],
+   "sources": [
+    [
+     "N.C.G.S. 20-116 (size)",
+     "https://ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-116.html"
+    ],
+    [
+     "N.C.G.S. 20-118 (weight)",
+     "https://ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-118.html"
+    ]
+   ]
+  },
+  "ND": {
+   "name": "North Dakota",
+   "width": "102 in",
+   "height": "14 ft",
+   "trailer": "53 ft",
+   "kpra": "Not checked yet",
+   "doubles": "Not checked yet",
+   "overall": "Not checked yet",
+   "gross": "80,000 lb",
+   "single": "20,000 lb on Interstates (federal)",
+   "tandem": "34,000 lb on Interstates (federal)",
+   "notes": [],
+   "basic": 1,
+   "sources": [
+    [
+     "GAO-15-235SP (Feb 2015): North Dakota",
+     "https://files.gao.gov/special.pubs/gao-15-235sp/nd.htm"
+    ]
+   ]
+  },
+  "OH": {
+   "name": "Ohio",
+   "width": "102 in",
+   "height": "13' 6\"",
+   "trailer": "53 ft",
+   "kpra": "Not set in state law",
+   "doubles": "28' 6\" each trailer",
+   "overall": "No limit for a tractor with a 53 ft trailer; 65 ft for other combinations",
+   "gross": "80,000 lb",
+   "single": "20,000 lb",
+   "tandem": "34,000 lb",
+   "notes": [
+    "Ohio Turnpike has its own rules and permits."
+   ],
+   "sources": [
+    [
+     "Ohio Revised Code 5577.05 (size)",
+     "https://codes.ohio.gov/ohio-revised-code/section-5577.05"
+    ]
+   ]
+  },
+  "OK": {
+   "name": "Oklahoma",
+   "width": "102 in",
+   "height": "13' 6\"",
+   "trailer": "59' 6\"",
+   "kpra": "Not checked yet",
+   "doubles": "Not checked yet",
+   "overall": "Not checked yet",
+   "gross": "80,000 lb",
+   "single": "20,000 lb on Interstates (federal)",
+   "tandem": "34,000 lb on Interstates (federal)",
+   "notes": [
+    "Doubles: trailers up to 53 ft each only on the National Network; 29 ft each elsewhere (47 O.S. 14-103)."
+   ],
+   "basic": 1,
+   "sources": [
+    [
+     "GAO-15-235SP (Feb 2015): Oklahoma",
+     "https://files.gao.gov/special.pubs/gao-15-235sp/ok.htm"
+    ],
+    [
+     "47 O.S. 14-103 (length)",
+     "https://law.justia.com/codes/oklahoma/title-47/section-47-14-103/"
+    ]
+   ]
+  },
+  "OR": {
+   "name": "Oregon",
+   "width": "102 in",
+   "height": "14 ft",
+   "trailer": "53 ft",
+   "kpra": "Not checked yet",
+   "doubles": "Not checked yet",
+   "overall": "Not checked yet",
+   "gross": "80,000 lb",
+   "single": "20,000 lb on Interstates (federal)",
+   "tandem": "34,000 lb on Interstates (federal)",
+   "notes": [],
+   "basic": 1,
+   "sources": [
+    [
+     "GAO-15-235SP (Feb 2015): Oregon",
+     "https://files.gao.gov/special.pubs/gao-15-235sp/or.htm"
+    ]
+   ]
+  },
+  "PA": {
+   "name": "Pennsylvania",
+   "width": "102 in (8' 6\")",
+   "height": "13' 6\"",
+   "trailer": "53 ft",
+   "kpra": "41 ft (46 ft for motorsports trailers)",
+   "doubles": "28' 6\" each trailer; doubles only on the National Network and approved connectors",
+   "overall": "No overall limit listed for a tractor-semitrailer; set by the 53 ft trailer and 41 ft kingpin limits",
+   "gross": "80,000 lb",
+   "single": "20,000 lb (non-steer axles over 73,280 lb gross); steer axle 20,000 lb",
+   "tandem": "34,000 lb on Interstates (federal bridge formula)",
+   "notes": [
+    "Wheel load limit 800 lb per inch of tire width.",
+    "Since Act 31 of 2018, every unposted road is open to STAA trucks."
+   ],
+   "sources": [
+    [
+     "Pennsylvania Vehicle Code, Chapter 49",
+     "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.049..HTM"
+    ]
+   ]
+  },
+  "RI": {
+   "name": "Rhode Island",
+   "width": "102 in",
+   "height": "13' 6\"",
+   "trailer": "53 ft; trailers over 48' 6\" only on Interstates and designated roads",
+   "kpra": "41 ft",
+   "doubles": "28' 6\" each trailer; doubles only on Interstates and designated routes",
+   "overall": "No overall limit for tractor-semitrailers and doubles",
+   "gross": "80,000 lb on Interstates (federal)",
+   "single": "20,000 lb on Interstates (federal)",
+   "tandem": "34,000 lb on Interstates (federal)",
+   "notes": [
+    "53 ft trailers need a rear guard no more than 22 in off the road.",
+    "Overlength fine: $200 per foot."
+   ],
+   "sources": [
+    [
+     "R.I. Gen. Laws 31-25-6",
+     "https://webserver.rilegislature.gov/Statutes/TITLE31/31-25/31-25-6.htm"
+    ]
+   ]
+  },
+  "SC": {
+   "name": "South Carolina",
+   "width": "102 in",
+   "height": "13' 6\" (14 ft for car haulers with a permit)",
+   "trailer": "53 ft",
+   "kpra": "41 ft (46 ft for motorsports trailers)",
+   "doubles": "28' 6\" each trailer",
+   "overall": "No overall limit for combinations",
+   "gross": "80,000 lb on Interstates (federal)",
+   "single": "20,000 lb on Interstates (federal)",
+   "tandem": "34,000 lb on Interstates (federal)",
+   "notes": [
+    "53 ft trailers need a rear underride guard.",
+    "Single vehicles: 40 ft."
+   ],
+   "sources": [
+    [
+     "S.C. Code 56-5-4070 (length)",
+     "https://law.justia.com/codes/south-carolina/title-56/chapter-5/section-56-5-4070/"
+    ],
+    [
+     "S.C. Code 56-5-4060 (height)",
+     "https://law.justia.com/codes/south-carolina/title-56/chapter-5/section-56-5-4060/"
+    ]
+   ]
+  },
+  "SD": {
+   "name": "South Dakota",
+   "width": "102 in",
+   "height": "14 ft",
+   "trailer": "53 ft",
+   "kpra": "Not checked yet",
+   "doubles": "Not checked yet",
+   "overall": "Not checked yet",
+   "gross": "80,000 lb",
+   "single": "20,000 lb on Interstates (federal)",
+   "tandem": "34,000 lb on Interstates (federal)",
+   "notes": [],
+   "basic": 1,
+   "sources": [
+    [
+     "GAO-15-235SP (Feb 2015): South Dakota",
+     "https://files.gao.gov/special.pubs/gao-15-235sp/sd.htm"
+    ]
+   ]
+  },
+  "TN": {
+   "name": "Tennessee",
+   "width": "102 in (8' 6\")",
+   "height": "13' 6\"",
+   "trailer": "50 ft from kingpin to rear of trailer; if 48 ft or less, kingpin to rear axle 41 ft max",
+   "kpra": "41 ft (TDOT FAQ)",
+   "doubles": "28' 6\" each trailer",
+   "overall": "Straight truck 45 ft; truck with trailer 65 ft",
+   "gross": "80,000 lb",
+   "single": "20,000 lb",
+   "tandem": "34,000 lb",
+   "notes": [
+    "Livestock and car/vehicle haulers: 52 ft; poles and logs: 75 ft.",
+    "US-129 'Tail of the Dragon': no vehicles over 30 ft."
+   ],
+   "sources": [
+    [
+     "TDOT oversize/overweight permit FAQ",
+     "https://www.tn.gov/tdot/traffic-operations-division/oversize---overweight-permits/frequently-asked-questions.html"
+    ]
+   ]
+  },
+  "TX": {
+   "name": "Texas",
+   "width": "102 in (8' 6\")",
+   "height": "14 ft",
+   "trailer": "59 ft",
+   "kpra": "Not set",
+   "doubles": "28' 6\" each trailer",
+   "overall": "No limit for truck-tractor combinations; 65 ft for other 2- and 3-vehicle combinations; single vehicle 45 ft",
+   "gross": "80,000 lb",
+   "single": "20,000 lb",
+   "tandem": "34,000 lb",
+   "notes": [],
+   "sources": [
+    [
+     "TxDMV Texas size and weight limits",
+     "https://www.txdmv.gov/motor-carriers/oversize-overweight-permits/texas-size-weight-limits"
+    ]
+   ]
+  },
+  "UT": {
+   "name": "Utah",
+   "width": "102 in",
+   "height": "14 ft",
+   "trailer": "53 ft",
+   "kpra": "Not checked yet",
+   "doubles": "Not checked yet",
+   "overall": "Not checked yet",
+   "gross": "80,000 lb",
+   "single": "20,000 lb on Interstates (federal)",
+   "tandem": "34,000 lb on Interstates (federal)",
+   "notes": [],
+   "basic": 1,
+   "sources": [
+    [
+     "GAO-15-235SP (Feb 2015): Utah",
+     "https://files.gao.gov/special.pubs/gao-15-235sp/ut.htm"
+    ]
+   ]
+  },
+  "VT": {
+   "name": "Vermont",
+   "width": "102 in",
+   "height": "13' 6\"",
+   "trailer": "53 ft",
+   "kpra": "41 ft",
+   "doubles": "28 ft each trailer (Interstates and qualifying highways)",
+   "overall": "No limit on Interstates and qualifying federal-aid highways; 75 ft elsewhere without a permit",
+   "gross": "80,000 lb on Interstates (federal)",
+   "single": "20,000 lb on Interstates (federal)",
+   "tandem": "34,000 lb on Interstates (federal)",
+   "notes": [
+    "53 ft trailers need a rear guard no more than 22 in off the road.",
+    "Single vehicle over 46 ft needs permission.",
+    "VT-108 through Smugglers' Notch is closed to tractor-trailers."
+   ],
+   "sources": [
+    [
+     "23 V.S.A. 1432 (length)",
+     "https://legislature.vermont.gov/statutes/section/23/013/01432"
+    ]
+   ]
+  },
+  "VA": {
+   "name": "Virginia",
+   "width": "102 in",
+   "height": "13' 6\"",
+   "trailer": "48 ft; up to 53 ft with kingpin to rear axle 41 ft or less",
+   "kpra": "41 ft (for trailers over 48 ft)",
+   "doubles": "28' 6\" each trailer",
+   "overall": "No limit on Interstates and CTB-designated highways; 65 ft elsewhere unless the trailer is 53 ft or less with a 41 ft kingpin",
+   "gross": "80,000 lb",
+   "single": "20,000 lb",
+   "tandem": "34,000 lb",
+   "notes": [
+    "Single-unit trucks: 40 ft."
+   ],
+   "sources": [
+    [
+     "Code of Virginia 46.2-1112 (length)",
+     "https://law.lis.virginia.gov/vacodefull/title46.2/chapter10/article16/"
+    ]
+   ]
+  },
+  "WA": {
+   "name": "Washington",
+   "width": "102 in",
+   "height": "14 ft",
+   "trailer": "53 ft",
+   "kpra": "Not checked yet",
+   "doubles": "Not checked yet",
+   "overall": "Not checked yet",
+   "gross": "80,000 lb on Interstates (GAO lists 105,500 lb as the state maximum for longer combinations)",
+   "single": "20,000 lb on Interstates (federal)",
+   "tandem": "34,000 lb on Interstates (federal)",
+   "notes": [],
+   "basic": 1,
+   "sources": [
+    [
+     "GAO-15-235SP (Feb 2015): Washington",
+     "https://files.gao.gov/special.pubs/gao-15-235sp/wa.htm"
+    ]
+   ]
+  },
+  "WV": {
+   "name": "West Virginia",
+   "width": "102 in on Interstate, US and WV routes (and local roads with 10 ft lanes); 96 in on narrower local roads",
+   "height": "13' 6\"",
+   "trailer": "53 ft; tractor rear axle to trailer first axle no more than 37 ft",
+   "kpra": "Not set; tractor rear axle to trailer front axle 37 ft max",
+   "doubles": "28 ft each trailer; no triples",
+   "overall": "No limit on Interstates and the National Network; 70 ft on US and WV routes; 55 ft on county routes",
+   "gross": "80,000 lb (Interstate, no tolerance); 80,000 lb +10% tolerance on US/WV routes; 65,000 lb on local service routes",
+   "single": "20,000 lb",
+   "tandem": "34,000 lb",
+   "notes": [
+    "Federal bridge formula applies to other combinations.",
+    "Single-unit trucks: 40 ft."
+   ],
+   "sources": [
+    [
+     "WVDOH legal size and weight limits",
+     "https://transportation.wv.gov/legal-size-and-weight-limits"
+    ]
+   ]
+  },
+  "WI": {
+   "name": "Wisconsin",
+   "width": "102 in",
+   "height": "13' 6\"",
+   "trailer": "48 ft; 53 ft with kingpin 43 ft or less",
+   "kpra": "43 ft (for 53 ft trailers)",
+   "doubles": "28' 6\" each trailer on designated highways",
+   "overall": "No limit on designated highways; 75 ft for tractor-semitrailers elsewhere; 70 ft for other 2-vehicle combinations",
+   "gross": "80,000 lb on Interstates",
+   "single": "20,000 lb on Interstates (federal)",
+   "tandem": "34,000 lb on Interstates (federal)",
+   "notes": [
+    "Up to 15 miles off designated highways for fuel, food, repairs and similar."
+   ],
+   "sources": [
+    [
+     "Wis. Stat. 348.07 (length)",
+     "https://law.justia.com/codes/wisconsin/chapter-348/section-348-07/"
+    ]
+   ]
+  },
+  "WY": {
+   "name": "Wyoming",
+   "width": "102 in",
+   "height": "14 ft",
+   "trailer": "60 ft",
+   "kpra": "Not checked yet",
+   "doubles": "Not checked yet",
+   "overall": "Not checked yet",
+   "gross": "80,000 lb on Interstates (GAO lists 117,000 lb as the state maximum for longer combinations)",
+   "single": "20,000 lb on Interstates (federal)",
+   "tandem": "34,000 lb on Interstates (federal)",
+   "notes": [],
+   "basic": 1,
+   "sources": [
+    [
+     "GAO-15-235SP (Feb 2015): Wyoming",
+     "https://files.gao.gov/special.pubs/gao-15-235sp/wy.htm"
+    ]
+   ]
+  }
+ }
+}
