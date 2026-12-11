@@ -80,6 +80,7 @@
   <div id="status"></div>
   <script>
     const ROUTES_URL = 'https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/NTAD_National_Network/FeatureServer/0/query';
+    const NBI_URL = 'https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0/query';
     const OVERPASS_SERVERS = [
       'https://overpass-api.de/api/interpreter',
       'https://overpass.private.coffee/api/interpreter'
@@ -118,7 +119,7 @@
       map.addSource('staa', {
         type: 'geojson',
         data: EMPTY,
-        attribution: 'STAA routes: USDOT/FHWA, not for enforcement. Clearances: OpenStreetMap'
+        attribution: 'STAA routes and bridges: USDOT/FHWA, not for enforcement. Clearances also from OpenStreetMap'
       });
       map.addLayer({
         id: 'staa-lines',
@@ -295,6 +296,8 @@
     }
 
     // ---------- Low clearances ----------
+    // Two sources: the official National Bridge Inventory (highway bridges)
+    // and OpenStreetMap (adds railroad bridges, tunnels and barriers when its free server is up).
 
     // Turns an OpenStreetMap height like 13'6" or 4.1 (meters) into inches
     function heightInInches(value) {
@@ -303,8 +306,13 @@
       const feet = text.match(/^(\d+)\s*'\s*(?:(\d+(?:\.\d+)?)\s*"?)?$/);
       if (feet) return Number(feet[1]) * 12 + Number(feet[2] || 0);
       const meters = text.match(/^(\d+(?:\.\d+)?)\s*m?$/);
-      if (meters) return Math.floor(Number(meters[1]) * 39.3701);
+      if (meters) return metersToInches(Number(meters[1]));
       return null;
+    }
+
+    // Rounds DOWN so we never show a clearance taller than it really is
+    function metersToInches(meters) {
+      return Math.floor(meters * 39.3701);
     }
 
     // Turns inches into a sign-style label like 12' 8"
@@ -313,11 +321,111 @@
       return Math.floor(whole / 12) + "' " + (whole % 12) + '"';
     }
 
-    function clearanceKind(tags) {
-      if (tags.tunnel && tags.tunnel !== 'no') return 'Tunnel';
-      if (tags.highway) return 'Under a bridge or overpass';
-      if (tags.barrier) return 'Height barrier';
-      return 'Overhead obstruction';
+    function tidy(text) {
+      return (text || '').replace(/\s+/g, ' ').trim();
+    }
+
+    async function nbiClearances(b) {
+      const params = new URLSearchParams({
+        where: "(VERT_CLR_UND_REF_054A = 'H' AND VERT_CLR_UND_054B > 0 AND VERT_CLR_UND_054B < 4.572)" +
+               " OR (VERT_CLR_OVER_MT_053 > 0 AND VERT_CLR_OVER_MT_053 < 4.572)",
+        geometry: [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()].join(','),
+        geometryType: 'esriGeometryEnvelope',
+        inSR: '4326',
+        spatialRel: 'esriSpatialRelIntersects',
+        outFields: 'VERT_CLR_UND_REF_054A,VERT_CLR_UND_054B,VERT_CLR_OVER_MT_053,FEATURES_DESC_006A,FACILITY_CARRIED_007',
+        outSR: '4326',
+        resultRecordCount: 2000,
+        f: 'geojson'
+      });
+      const response = await fetch(NBI_URL + '?' + params);
+      const data = await response.json();
+      if (data.error) throw new Error(data.error.message);
+
+      return data.features.map(f => {
+        const p = f.properties;
+        const under = p.VERT_CLR_UND_REF_054A === 'H' && p.VERT_CLR_UND_054B > 0 ? p.VERT_CLR_UND_054B : 99;
+        const over = p.VERT_CLR_OVER_MT_053 > 0 ? p.VERT_CLR_OVER_MT_053 : 99;
+        const bridge = tidy(p.FACILITY_CARRIED_007);
+        const below = tidy(p.FEATURES_DESC_006A);
+        return {
+          lon: f.geometry.coordinates[0],
+          lat: f.geometry.coordinates[1],
+          inches: metersToInches(Math.min(under, over)),
+          where: under <= over
+            ? 'On ' + below + ', under ' + bridge
+            : 'On the bridge itself (' + bridge + '), overhead beams',
+          source: 'FHWA National Bridge Inventory'
+        };
+      });
+    }
+
+    async function osmClearances(b) {
+      const box = [b.getSouth(), b.getWest(), b.getNorth(), b.getEast()].join(',');
+      const query =
+        '[out:json][timeout:25];' +
+        '(node["maxheight"](' + box + ');' +
+        'way["highway"]["maxheight"](' + box + '););' +
+        'out center 500;';
+      const data = await askOverpass(query);
+
+      const spots = [];
+      data.elements.forEach(item => {
+        const tags = item.tags || {};
+        const inches = heightInInches(tags.maxheight);
+        if (inches === null) return;
+        let where = 'Under a bridge or overpass';
+        if (tags.tunnel && tags.tunnel !== 'no') where = 'Tunnel';
+        else if (!tags.highway) where = 'Height barrier';
+        if (tags.name) where = tags.name + ': ' + where;
+        spots.push({
+          lon: item.lon !== undefined ? item.lon : item.center.lon,
+          lat: item.lat !== undefined ? item.lat : item.center.lat,
+          inches: inches,
+          where: where,
+          source: 'OpenStreetMap'
+        });
+      });
+      return spots;
+    }
+
+    // Tries each Overpass server in turn until one sends back real data
+    async function askOverpass(query) {
+      let lastError = new Error('no servers');
+      for (const url of OVERPASS_SERVERS) {
+        try {
+          const response = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: 'data=' + encodeURIComponent(query)
+          });
+          const text = await response.text();
+          if (!response.ok) throw new Error('code ' + response.status);
+          if (!text.trim().startsWith('{')) throw new Error('sent a web page instead of data');
+          return JSON.parse(text);
+        } catch (err) {
+          console.log('Overpass failed at', url, err);
+          lastError = err;
+        }
+      }
+      throw lastError;
+    }
+
+    function addClearanceMarker(spot) {
+      const danger = spot.inches < DANGER_UNDER_INCHES;
+      const label = feetLabel(spot.inches);
+      const sign = make('div', 'clearance' + (danger ? ' danger' : ''), label);
+      sign.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openPopup([spot.lon, spot.lat], popupContent({
+          kind: 'clearance' + (danger ? ' danger' : ''),
+          badge: label,
+          title: 'Low clearance',
+          name: spot.where,
+          note: 'Source: ' + spot.source + '. Always obey posted signs.'
+        }));
+      });
+      clearanceMarkers.push(new maplibregl.Marker({ element: sign }).setLngLat([spot.lon, spot.lat]).addTo(map));
     }
 
     async function loadClearances() {
@@ -332,71 +440,26 @@
       }
 
       const b = map.getBounds();
-      const box = [b.getSouth(), b.getWest(), b.getNorth(), b.getEast()].join(',');
-      const query =
-        '[out:json][timeout:25];' +
-        '(node["maxheight"](' + box + ');' +
-        'way["highway"]["maxheight"](' + box + '););' +
-        'out center 500;';
       showStatus('clearances', 'Loading low clearances…');
 
-      try {
-        const data = await askOverpass(query);
-        if (thisRequest !== latestClearanceRequest) return;
+      // Ask both sources at the same time; one failing doesn't stop the other
+      const [nbi, osm] = await Promise.allSettled([nbiClearances(b), osmClearances(b)]);
+      if (thisRequest !== latestClearanceRequest) return;
 
-        clearanceMarkers.forEach(m => m.remove());
-        clearanceMarkers = [];
+      clearanceMarkers.forEach(m => m.remove());
+      clearanceMarkers = [];
+      const spots = [];
+      if (nbi.status === 'fulfilled') spots.push(...nbi.value);
+      if (osm.status === 'fulfilled') spots.push(...osm.value);
+      spots.filter(s => s.inches < SHOW_UNDER_INCHES).forEach(addClearanceMarker);
 
-        data.elements.forEach(item => {
-          const tags = item.tags || {};
-          const inches = heightInInches(tags.maxheight);
-          if (inches === null || inches >= SHOW_UNDER_INCHES) return;
-
-          const lat = item.lat !== undefined ? item.lat : item.center.lat;
-          const lon = item.lon !== undefined ? item.lon : item.center.lon;
-          const danger = inches < DANGER_UNDER_INCHES;
-          const label = feetLabel(inches);
-
-          const sign = make('div', 'clearance' + (danger ? ' danger' : ''), label);
-          sign.addEventListener('click', (e) => {
-            e.stopPropagation();
-            openPopup([lon, lat], popupContent({
-              kind: 'clearance' + (danger ? ' danger' : ''),
-              badge: label,
-              title: 'Low clearance',
-              name: (tags.name ? tags.name + ': ' : '') + clearanceKind(tags),
-              note: 'From OpenStreetMap. Always obey posted signs.'
-            }));
-          });
-
-          clearanceMarkers.push(new maplibregl.Marker({ element: sign }).setLngLat([lon, lat]).addTo(map));
-        });
+      if (nbi.status === 'rejected') {
+        showStatus('clearances', 'Could not load bridge clearances (' + nbi.reason.message + ')');
+      } else if (osm.status === 'rejected') {
+        showStatus('clearances', 'Railroad and tunnel clearances unavailable right now (' + osm.reason.message + ')');
+      } else {
         showStatus('clearances', '');
-      } catch (err) {
-        if (thisRequest === latestClearanceRequest) {
-          showStatus('clearances', 'Could not load clearances (' + err.message + ')');
-        }
       }
-    }
-
-    // Tries each Overpass server in turn until one answers
-    async function askOverpass(query) {
-      let lastError = new Error('no servers');
-      for (const url of OVERPASS_SERVERS) {
-        try {
-          const response = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: 'data=' + encodeURIComponent(query)
-          });
-          if (!response.ok) throw new Error('server busy, code ' + response.status);
-          return await response.json();
-        } catch (err) {
-          console.log('Overpass failed at', url, err);
-          lastError = err;
-        }
-      }
-      throw lastError;
     }
 
     // ---------- Virginia (VDOT) ----------
@@ -453,6 +516,11 @@
           });
           const response = await fetch(VA_URL + '?' + params);
           const data = await response.json();
+          if (data.error && data.error.code === 499) {
+            virginiaState = 'blocked';
+            showStatus('va', "Virginia's server is asking for a login right now, so VA routes can't load.");
+            return;
+          }
           if (data.error) throw new Error(data.error.message);
 
           data.features.forEach(f => {
