@@ -34,18 +34,40 @@ MIN_PIECES = {'ma': 200, 'ct': 50, 'ctpk': 10, 'bal': 200,
               'osm-NH': 5, 'osm-VT': 5, 'osm-ME': 5, 'osm-DE': 5, 'osm-RI': 5, 'osm-CT': 5, 'osm-CTPK': 20}
 
 
-def get(url, params):
+def get(url, params, tries=3):
+    import time
     request = urllib.request.Request(url + '?' + urllib.parse.urlencode(params),
                                      headers={'User-Agent': 'Digital-Trucker-Atlas data job'})
-    with urllib.request.urlopen(request, timeout=300) as response:
-        return json.load(response)
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(request, timeout=300) as response:
+                return json.load(response)
+        except Exception as err:
+            if attempt == tries - 1:
+                raise
+            print('    %s; trying again in a minute' % err)
+            time.sleep(60)
 
 
 def download(name, layer, where, fields='*'):
-    """All features of a layer matching where, paged; saves layer info and data to data/raw/northeast/."""
+    """All features of a layer matching where, paged; saves layer info and data to data/raw/northeast/.
+    If the server fails, the last saved download is used instead."""
+    try:
+        return fresh_download(name, layer, where, fields)
+    except Exception as err:
+        try:
+            with open('%s/%s-layer.json' % (RAW, name)) as f:
+                info = json.load(f)
+            with open('%s/%s.geojson' % (RAW, name)) as f:
+                features = json.load(f)['features']
+        except (OSError, ValueError, KeyError):
+            raise err
+        print('%s: download failed (%s); using the last saved copy (%d features)' % (name, err, len(features)))
+        return info, features
+
+
+def fresh_download(name, layer, where, fields):
     info = get(layer, {'f': 'json'})
-    with open('%s/%s-layer.json' % (RAW, name), 'w') as f:
-        json.dump(info, f, indent=1)
     if 'error' in info:
         raise RuntimeError('server said %s' % json.dumps(info['error'])[:300])
     page_size = min(int(info.get('maxRecordCount') or 1000), 2000)
@@ -63,6 +85,8 @@ def download(name, layer, where, fields='*'):
             break
     with open('%s/%s.geojson' % (RAW, name), 'w') as f:
         json.dump({'type': 'FeatureCollection', 'features': features}, f, separators=(',', ':'))
+    with open('%s/%s-layer.json' % (RAW, name), 'w') as f:
+        json.dump(info, f, indent=1)
     print('%s: %d features' % (name, len(features)))
     if features:
         print('  fields:', sorted(features[0]['properties']))
@@ -112,7 +136,10 @@ def pick(props, *names):
 
 
 def massachusetts():
-    info = get(MA_ROADS, {'f': 'json'})
+    try:
+        info = get(MA_ROADS, {'f': 'json'})
+    except Exception:
+        info = {}
     numeric = field_type(info, 'T_EXC_TYPE') not in ('esriFieldTypeString', '')
     where = 'T_EXC_TYPE > 1' if numeric else "T_EXC_TYPE IS NOT NULL AND T_EXC_TYPE NOT IN ('0','1')"
     fields = 'STREET_NAME,STREETNAME,FM_ST_NAME,TO_ST_NAME,CITY,MGIS_TOWN,T_EXC_TYPE,T_EXC_TIME,TRUCK_RTE,JURISDICTN'

@@ -21,6 +21,9 @@ It runs in the browser and installs to a phone's home screen (Chrome: **⋮ menu
 | Pennsylvania weight-posted roads (brown dots) | PA (state roads) | [PennDOT via PASDA](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=47) | No terms listed; credit PennDOT | `data/pa-posted.geojson` | Monthly job |
 | DC truck restrictions (red dashes) | DC | [DDOT Truck Restriction](https://catalog.data.gov/dataset/truck-restriction) | CC BY 4.0: credit DDOT | `data/dc-truck.geojson` | Monthly job |
 | Philadelphia "No thru trucks" streets (red dashes) | PA | [City of Philadelphia No_thru_Trucks](https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/No_thru_Trucks/FeatureServer) ([OpenDataPhilly](https://opendataphilly.org)) | City of Philadelphia open data terms: credit the city | `data/philadelphia-no-thru.geojson` | Monthly job |
+| Massachusetts truck exclusions (red dashes; orange = some hours) | MA | [MassGIS MassDOT Roads](https://www.mass.gov/info-details/massgis-data-massgis-massdot-roads) road inventory, `T_EXC_TYPE` / `T_EXC_TIME` (Boston, Cambridge overnight bans, DCR parkways, town exclusions) | MassGIS public data | `data/ne-restrictions.geojson` (`s: ma`) | Monthly job |
+| Baltimore truck routes and restricted streets | MD | [Baltimore City Freight Network](https://catalog.data.gov/dataset/baltimore-city-freight-network) (MD iMAP, Baltimore City DOT, 2019) | Public, city disclaims accuracy | `data/ne-restrictions.geojson` (`s: bal`) | Monthly job |
+| No-truck and local-delivery-only streets, Merritt and Wilbur Cross Parkways | CT, RI, NH, VT, ME, DE | OpenStreetMap `hgv=no/destination/delivery` from monthly [Geofabrik](https://download.geofabrik.de/north-america/us.html) state files. CTDOT's own OSTA layers now need a login. | ODbL | `data/ne-restrictions.geojson` (`s: osm-XX`) | Monthly job |
 | New Jersey Access Network (blue) and restricted roads (red dashes) | NJ | [NJDOT Large Truck Map (PDF, Jan 2024)](data/raw/nj-large-truck-map.pdf), see [NJDOT truck routing](https://www.nj.gov/transportation/freight/trucking/routing.shtm) | NJDOT public map; traced from the PDF, so lines can sit slightly off the road | `data/nj-truck-network.geojson` | By hand: `scripts/extract_nj_pdf.py` |
 | Indiana measured clearances (in the yellow / red signs) | IN | [INDOT bridge clearances](https://gis.indot.in.gov/ro/rest/services/DOT/INDOT_RH_BRIDGE_CLEARANCE/MapServer/0) (lane-by-lane, posted height) | INDOT: as-is, reference only | `data/in-clearances.geojson` (under 15 ft 6 in only) | Monthly job |
 | Indiana Extra Heavy Duty Highways (green dashes) | IN | [INDOT Extra Heavy Duty Highways](https://gisdata.in.gov/server/rest/services/Hosted/Extra_Heavy_Duty_Highways/FeatureServer/0) | INDOT: as-is, reference only | `data/in-heavy-duty.geojson` | Monthly job |
@@ -55,6 +58,7 @@ A GitHub job (`.github/workflows/map-data.yml`) runs on the 1st of each month, b
 | `fetch_ny.py` | NYC truck routes and New York parkways |
 | `fetch_illinois.py` | IDOT truck routes and ton structures, Chicago limits and no-truck streets |
 | `fetch_cities.py` | Big-city truck data: Philadelphia no-thru-truck streets; Memphis checked (needs a city login) |
+| `fetch_northeast.py` | Massachusetts, Baltimore and OpenStreetMap no-truck streets for CT, RI, NH, VT, ME, DE |
 | `fetch_docs.py` | Source PDFs and the federal routes used to line them up |
 
 `extract_nj_pdf.py` is run by hand when NJDOT publishes a new map.
