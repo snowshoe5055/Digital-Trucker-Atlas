@@ -13,6 +13,9 @@ CITIES = {
     # City of Philadelphia "No thru trucks" streets: the city's own public service (OpenDataPhilly), Sep 2026.
     # The older PASDA copy is gone.
     'philadelphia': 'https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/No_thru_Trucks/FeatureServer',
+    # PASDA's copies of the same layer, in case the city's own service refuses
+    'philadelphia-b': 'https://mapservices.pasda.psu.edu/server/rest/services/pasda/CityPhillyStreets/MapServer/14',
+    'philadelphia-c': 'https://maps.pasda.psu.edu/arcgis/rest/services/pasda/CityPhillyStreets/MapServer/14',
     # Memphis truck routes: the city's map server asks for a login ("Token Required"). Its public
     # "Truck Routes & Bridge Specifications" app may use public copies; traced below (APPS).
 }
@@ -66,13 +69,26 @@ def get(url, params):
 
 
 def save_layer(city, layer_url, lid):
-    ids = get(layer_url + '/query', {'where': '1=1', 'returnIdsOnly': 'true', 'f': 'json'}).get('objectIds') or []
-    ids.sort()
     features = []
-    for i in range(0, len(ids), 500):
-        data = get(layer_url + '/query', {'objectIds': ','.join(map(str, ids[i:i + 500])), 'outFields': '*',
-                                          'outSR': '4326', 'geometryPrecision': '5', 'f': 'geojson'})
-        features += [x for x in data.get('features', []) if x.get('geometry')]
+    try:
+        ids = get(layer_url + '/query', {'where': '1=1', 'returnIdsOnly': 'true', 'f': 'json'}).get('objectIds') or []
+        ids.sort()
+        for i in range(0, len(ids), 500):
+            data = get(layer_url + '/query', {'objectIds': ','.join(map(str, ids[i:i + 500])), 'outFields': '*',
+                                              'outSR': '4326', 'geometryPrecision': '5', 'f': 'geojson'})
+            features += [x for x in data.get('features', []) if x.get('geometry')]
+    except Exception as err:
+        # some servers refuse the id list (404); page through with resultOffset instead
+        print('    id list failed (%s); paging instead' % err)
+        features = []
+        for page in range(300):
+            data = get(layer_url + '/query', {'where': '1=1', 'outFields': '*', 'outSR': '4326',
+                                              'geometryPrecision': '5', 'resultOffset': page * 1000,
+                                              'resultRecordCount': 1000, 'f': 'geojson'})
+            got = data.get('features', [])
+            features += [x for x in got if x.get('geometry')]
+            if len(got) < 1000 and not data.get('exceededTransferLimit'):
+                break
     with open('data/raw/cities/%s-%s.geojson' % (city, lid), 'w') as f:
         json.dump({'type': 'FeatureCollection', 'features': features}, f, separators=(',', ':'))
     sample = json.dumps(features[0]['properties'])[:400] if features else ''
