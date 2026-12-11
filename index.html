@@ -96,8 +96,8 @@
     }
     #key-toggle[aria-expanded="true"] { background: #12304f; color: white; }
     #key {
-      position: absolute; top: 270px; right: 10px; z-index: 2;
-      max-width: 260px; max-height: calc(100% - 300px); overflow-y: auto;
+      position: absolute; top: 320px; right: 10px; z-index: 2;
+      max-width: 260px; max-height: calc(100% - 350px); overflow-y: auto;
       background: white; border-radius: 10px; padding: 10px 12px;
       box-shadow: 0 4px 16px rgba(0,0,0,0.25); font: 13px sans-serif;
     }
@@ -109,6 +109,32 @@
     #key .dot { flex: 0 0 12px; height: 12px; margin: 0 9px; border-radius: 50%; border: 2px solid black; box-sizing: border-box; }
     #key .sign { flex: 0 0 30px; text-align: center; padding: 0; font-size: 11px; }
     #key .when { margin-top: 8px; color: #555; font-size: 12px; }
+
+    /* State limits: button and panel */
+    #limits-toggle {
+      position: absolute; top: 270px; right: 10px; z-index: 1;
+      background: white; color: #2e5d1f; border: 2px solid #2e5d1f; border-radius: 8px;
+      font: bold 14px sans-serif; padding: 8px 10px; min-height: 40px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+    #limits-toggle[aria-pressed="true"] { background: #2e5d1f; color: white; }
+    #state-panel {
+      position: absolute; left: 10px; right: 10px; bottom: 30px; z-index: 3;
+      max-width: 460px; max-height: 60%; overflow-y: auto; margin: 0 auto;
+      background: white; border-radius: 12px; padding: 12px 14px 14px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.3); font: 14px sans-serif; color: #222;
+    }
+    #state-panel h3 { margin: 0 26px 8px 0; font-size: 18px; }
+    #state-panel .close { position: absolute; top: 6px; right: 8px; border: 0; background: none; font-size: 24px; line-height: 1; padding: 4px 8px; }
+    #state-panel table { border-collapse: collapse; width: 100%; }
+    #state-panel th { text-align: left; vertical-align: top; padding: 5px 8px 5px 0; width: 96px; color: #2e5d1f; font-size: 13px; }
+    #state-panel td { padding: 5px 0; border-bottom: 1px solid #eee; }
+    #state-panel .basic { background: #fff4d6; border-radius: 6px; padding: 6px 8px; margin: 0 0 8px; font-size: 13px; }
+    #state-panel ul { margin: 8px 0 0; padding-left: 18px; }
+    #state-panel details { margin-top: 10px; font-size: 13px; }
+    #state-panel summary { font-weight: bold; cursor: pointer; padding: 4px 0; }
+    #state-panel .src { font-size: 12px; color: #555; margin-top: 10px; }
+    #state-panel .src a { color: #1f6fd1; }
 
     /* Blue badge for state and city truck routes */
     .badge.va { background: #1f6fd1; color: white; border-radius: 6px; font-size: 14px; }
@@ -123,6 +149,8 @@
   <div id="status"></div>
   <button id="hazmat-toggle" type="button" aria-pressed="false" hidden>Hazmat</button>
   <button id="key-toggle" type="button" aria-expanded="false" aria-controls="key">Key</button>
+  <button id="limits-toggle" type="button" aria-pressed="false">Limits</button>
+  <div id="state-panel" hidden></div>
   <div id="key" hidden>
     <h3>Map key</h3>
     <div class="row"><span class="line" style="border-color:#ff7a00"></span>Federal STAA truck route</div>
@@ -140,6 +168,7 @@
     <div class="row"><span class="clearance danger sign">12' 8"</span>Under 13' 6"</div>
     <div class="row"><span class="line" style="border-color:#7b1fa2"></span>Hazmat route (Hazmat button)</div>
     <div class="row"><span class="line" style="border-color:#c2185b"></span>Hazmat restricted</div>
+    <div class="row"><span class="sign" style="color:#2e5d1f;font-weight:bold">Limits</span>Tap the button, then a state, for its size and weight limits</div>
     <div class="when" id="data-date">Saved map data: date unknown</div>
     <div class="when">Not for navigation. Always obey posted signs.</div>
   </div>
@@ -324,6 +353,7 @@
 
     // One tap handler for every road layer: extra layers first (in tapLayers order), then federal STAA.
     map.on('click', (e) => {
+      if (limitsOn) return;   // limits mode: a tap picks a state instead (see State size and weight limits)
       const extra = tapLayers.filter(t => map.getLayer(t.id));
       const layers = extra.map(t => t.id).concat(['staa-tap']);
       const hits = map.queryRenderedFeatures(e.point, { layers: layers });
@@ -1864,6 +1894,132 @@
         try { request.result.transaction('saved', 'readwrite').objectStore('saved').delete('virginia'); } catch (err) {}
       };
     } catch (err) {}
+
+    // ---------- State size and weight limits (data/state-limits.json, outlines in data/states.geojson) ----------
+    // "Limits" button: while on, a tap anywhere shows that state's legal limits instead of road details.
+    let limitsOn = false;
+    let stateLimits = null;
+    let stateShapes = null;
+
+    function insideRing(x, y, ring) {
+      let inside = false;
+      for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const [xi, yi] = ring[i], [xj, yj] = ring[j];
+        if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
+      }
+      return inside;
+    }
+
+    function stateAt(lng, lat) {
+      for (const f of (stateShapes && stateShapes.features) || []) {
+        const g = f.geometry;
+        const polys = g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : [];
+        for (const poly of polys) {
+          if (insideRing(lng, lat, poly[0]) && !poly.slice(1).some(hole => insideRing(lng, lat, hole))) {
+            return f.properties.STUSPS;
+          }
+        }
+      }
+      return null;
+    }
+
+    async function loadLimitsData() {
+      if (stateLimits && stateShapes) return true;
+      try {
+        const [a, b] = await Promise.all([fetch('data/state-limits.json'), fetch('data/states.geojson')]);
+        if (!a.ok || !b.ok) return false;
+        stateLimits = await a.json();
+        stateShapes = await b.json();
+        if (!map.getSource('state-shapes')) {
+          map.addSource('state-shapes', { type: 'geojson', data: stateShapes });
+          map.addLayer({ id: 'state-lines', type: 'line', source: 'state-shapes', layout: { visibility: 'none' },
+                         paint: { 'line-color': '#2e5d1f', 'line-width': 2, 'line-opacity': 0.6 } });
+          map.addLayer({ id: 'state-picked', type: 'fill', source: 'state-shapes', layout: { visibility: 'none' },
+                         filter: ['==', ['get', 'STUSPS'], ''], paint: { 'fill-color': '#2e5d1f', 'fill-opacity': 0.12 } });
+        }
+        return true;
+      } catch (err) {
+        console.log('No state limits:', err);
+        return false;
+      }
+    }
+
+    function el(tag, text, attrs) {
+      const e = document.createElement(tag);
+      if (text) e.textContent = text;
+      Object.entries(attrs || {}).forEach(([k, v]) => e.setAttribute(k, v));
+      return e;
+    }
+
+    function showStatePanel(code) {
+      const panel = document.getElementById('state-panel');
+      const st = stateLimits && stateLimits.states[code];
+      panel.replaceChildren();
+      const close = el('button', '\u00d7', { class: 'close', type: 'button', 'aria-label': 'Close' });
+      close.addEventListener('click', () => { panel.hidden = true; map.setFilter('state-picked', ['==', ['get', 'STUSPS'], '']); });
+      panel.append(close);
+      if (!st) {
+        panel.append(el('h3', 'No state here'), el('p', 'Tap inside one of the lower 48 states or DC.'));
+        panel.hidden = false;
+        return;
+      }
+      map.setFilter('state-picked', ['==', ['get', 'STUSPS'], code]);
+      panel.append(el('h3', st.name + ': legal limits'));
+      if (st.basic) panel.append(el('div', 'Basic limits only so far (2015 federal summary). Kingpin, doubles and overall length not checked yet.', { class: 'basic' }));
+      const rows = [['Width', st.width], ['Height', st.height], ['Trailer', st.trailer], ['Kingpin', st.kpra],
+                    ['Doubles', st.doubles], ['Overall', st.overall], ['Gross', st.gross],
+                    ['Single axle', st.single], ['Tandem', st.tandem]];
+      const table = el('table');
+      rows.forEach(([k, v]) => { const tr = el('tr'); tr.append(el('th', k), el('td', v || '')); table.append(tr); });
+      panel.append(table);
+      if (st.notes && st.notes.length) {
+        const ul = el('ul');
+        st.notes.forEach(n => ul.append(el('li', n)));
+        panel.append(ul);
+      }
+      const fed = el('details');
+      fed.append(el('summary', stateLimits.federal.title));
+      const ful = el('ul');
+      stateLimits.federal.lines.forEach(n => ful.append(el('li', n)));
+      fed.append(ful);
+      panel.append(fed);
+      const legend = el('details');
+      legend.append(el('summary', 'What these mean'));
+      const lt = el('table');
+      stateLimits.legend.forEach(([k, v]) => { const tr = el('tr'); tr.append(el('th', k), el('td', v)); lt.append(tr); });
+      legend.append(lt);
+      panel.append(legend);
+      const src = el('div', 'Sources: ', { class: 'src' });
+      st.sources.forEach(([label, url], i) => {
+        if (i) src.append(' \u00b7 ');
+        src.append(el('a', label, { href: url, target: '_blank', rel: 'noopener' }));
+      });
+      src.append(el('div', 'Checked ' + stateLimits.updated + '. Permits, local rules and posted signs can differ. Always obey posted signs.'));
+      panel.append(src);
+      panel.hidden = false;
+    }
+
+    document.getElementById('limits-toggle').addEventListener('click', async () => {
+      const button = document.getElementById('limits-toggle');
+      limitsOn = !limitsOn;
+      button.setAttribute('aria-pressed', limitsOn ? 'true' : 'false');
+      if (limitsOn && !(await loadLimitsData())) {
+        limitsOn = false;
+        button.setAttribute('aria-pressed', 'false');
+        showStatus('limits', 'State limits not available right now.');
+        setTimeout(() => showStatus('limits', ''), 6000);
+        return;
+      }
+      ['state-lines', 'state-picked'].forEach(id => map.getLayer(id) && map.setLayoutProperty(id, 'visibility', limitsOn ? 'visible' : 'none'));
+      showStatus('limits', limitsOn ? 'Tap a state to see its size and weight limits.' : '');
+      if (!limitsOn) document.getElementById('state-panel').hidden = true;
+    });
+
+    map.on('click', (e) => {
+      if (!limitsOn) return;
+      showStatus('limits', '');
+      showStatePanel(stateAt(e.lngLat.lng, e.lngLat.lat));
+    });
 
     // Save the app and what you look at, for use with no signal
     if ('serviceWorker' in navigator) {

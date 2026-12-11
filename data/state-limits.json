@@ -782,9 +782,9 @@
    "kpra": "Not set in state law",
    "doubles": "28' 6\" each trailer",
    "overall": "No limit for a tractor with a 53 ft trailer; 65 ft for other combinations",
-   "gross": "80,000 lb",
-   "single": "20,000 lb",
-   "tandem": "34,000 lb",
+   "gross": "80,000 lb on Interstates (federal)",
+   "single": "20,000 lb on Interstates (federal)",
+   "tandem": "34,000 lb on Interstates (federal)",
    "notes": [
     "Ohio Turnpike has its own rules and permits."
    ],
