@@ -59,3 +59,12 @@ The biggest need is **state truck restriction data**. Most states only post rest
 **Rule for every state:** also check its big cities. Cities often have their own truck routes, through-truck bans and low-clearance lists that the state data doesn't include (`scripts/fetch_cities.py`).
 
 Please include the license or terms for any data source, since the goal is to be able to sell this app one day.
+
+## License
+
+The app's code is free and open source under the **GNU General Public License v3.0 or later** (see [LICENSE](LICENSE)). You can use, change and share it, and any version you share must stay free and open source under the same license. It comes with **no warranty**: use at your own risk, and always obey posted signs.
+
+Copyright (C) 2026 snowshoe5055
+
+The map data is not covered by the GPL. Each source keeps its own license or terms, listed in the table above (for example OpenStreetMap data is ODbL, DC data is CC BY 4.0, and federal data is public domain). Keep their credits when you reuse it.
+
