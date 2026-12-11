@@ -133,6 +133,7 @@
     <div class="row"><span class="line dash" style="border-color:#e67e22"></span>Local delivery only, or banned some hours</div>
     <div class="row"><span class="line dots" style="border-color:#5d4037"></span>Weight-posted road (PA)</div>
     <div class="row"><span class="line dash" style="border-color:#2e7d32"></span>Extra heavy duty highway (IN)</div>
+    <div class="row"><span class="line dots" style="border-color:#8d6e63"></span>Permit needed for long trucks (VT)</div>
     <div class="row"><span class="dot" style="background:white"></span>Weight-limited bridge</div>
     <div class="row"><span class="dot" style="background:#d7191c"></span>Closed bridge</div>
     <div class="row"><span class="clearance sign">12' 8"</span>Low clearance, under 15'</div>
@@ -299,6 +300,7 @@
       loadNyParkways();
       loadPhillyNoThru();
       loadNeRestrictions();
+      loadVermontRoutes();
     });
 
     map.on('moveend', loadRoutes);
@@ -1337,6 +1339,69 @@
         paint: { 'line-width': 24, 'line-opacity': 0 }
       });
       tapLayers.unshift({ id: 'ne-tap', info: neInfo });
+    }
+
+    // ---------- Vermont truck routes (VTrans Truck Routes map, Nov 2022, traced) ----------
+    // k: route = Vermont Truck Route (no permit, 75 ft), permit = other state highway (permit needed),
+    // restricted = VT-108 Smugglers' Notch, chain = VT-9 chain-up area
+    function vtInfo(p) {
+      const titles = { route: 'Vermont Truck Route', permit: 'Permit needed for long trucks',
+                       restricted: 'Restricted: no tractor-trailers', chain: 'Chain-up area' };
+      return {
+        kind: p.k === 'route' ? 'va' : 'restrict',
+        badge: p.k === 'route' ? 'VT' : p.k === 'permit' ? 'PERMIT' : p.k === 'chain' ? 'CHAINS' : 'NO',
+        title: titles[p.k] || 'Vermont',
+        name: p.n || '',
+        desc: p.d || '',
+        note: 'Source: VTrans "State of Vermont - Truck Routes" map, Nov 2022 (traced). Obey posted signs.'
+      };
+    }
+
+    async function loadVermontRoutes() {
+      let data;
+      try {
+        const response = await fetch('data/vt-truck-routes.geojson');
+        if (!response.ok) return;
+        data = await response.json();
+      } catch (err) {
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      map.addSource('vt', { type: 'geojson', data: data, attribution: 'VTrans, © OpenStreetMap contributors' });
+      map.addLayer({
+        id: 'vt-permit',
+        type: 'line',
+        source: 'vt',
+        minzoom: 8,
+        filter: ['==', ['get', 'k'], 'permit'],
+        paint: { 'line-color': '#8d6e63', 'line-width': ['interpolate', ['linear'], ['zoom'], 8, 1, 14, 3],
+                 'line-dasharray': [1, 2] }
+      });
+      map.addLayer({
+        id: 'vt-routes',
+        type: 'line',
+        source: 'vt',
+        minzoom: 6,
+        filter: ['==', ['get', 'k'], 'route'],
+        paint: { 'line-color': '#1f6fd1', 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 1.5, 14, 4] }
+      });
+      map.addLayer({
+        id: 'vt-restricted',
+        type: 'line',
+        source: 'vt',
+        minzoom: 6,
+        filter: ['in', ['get', 'k'], ['literal', ['restricted', 'chain']]],
+        paint: { 'line-color': ['match', ['get', 'k'], 'chain', '#e67e22', '#d7191c'],
+                 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 2.5, 14, 6], 'line-dasharray': [2, 1.5] }
+      });
+      map.addLayer({
+        id: 'vt-tap',
+        type: 'line',
+        source: 'vt',
+        minzoom: 6,
+        paint: { 'line-width': 24, 'line-opacity': 0 }
+      });
+      tapLayers.push({ id: 'vt-tap', info: vtInfo });
     }
 
     // ---------- Illinois designated truck routes (IDOT) ----------
