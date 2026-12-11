@@ -1,1 +1,56 @@
-# Digital-Trucker-Atlas
+# Digital Trucker Atlas
+
+A phone atlas for truck drivers: a zoomable map of truck routes, restrictions, low clearances, weight-posted bridges and hazmat routes. It's an atlas, not turn-by-turn GPS.
+
+It runs in the browser and installs to a phone's home screen (Chrome: **⋮ menu → Add to Home screen**). Areas you've viewed are saved, so they still work with no signal.
+
+> **Not for navigation or enforcement.** This map is built from public data that can be out of date or slightly off. Always obey posted signs.
+
+**Status:** personal testing. Some data (see Virginia below) is only cleared for testing while permission is requested.
+
+## Where the data comes from
+
+| Layer on the map | Area | Source | License / terms | File in this repo | How it updates |
+|---|---|---|---|---|---|
+| STAA routes (orange lines) | All states | [FHWA National Network](https://catalog.data.gov/dataset/national-network) | Public domain (CC0). Not for navigation or enforcement. | Loaded live | Live from FHWA |
+| Low bridge clearances (yellow / red signs) | All states | [FHWA National Bridge Inventory](https://geo.dot.gov/server/rest/services/Hosted/National_Bridge_Inventory/FeatureServer/0) | U.S. government work, unrestricted public use | Loaded live | Live from FHWA |
+| Railroad, tunnel and other clearances | All states | [OpenStreetMap](https://www.openstreetmap.org/copyright) via public Overpass servers | ODbL: credit "© OpenStreetMap contributors" | Loaded live | Live |
+| Weight-posted and closed bridges (white / red dots) | All states | [FHWA National Bridge Inventory](https://geo.dot.gov/server/rest/services/Hosted/National_Bridge_Inventory/FeatureServer/0) (item 41: posted, restricted, closed) | U.S. government work, unrestricted public use | `data/bridges/` | Monthly job |
+| Hazmat routes (purple / magenta) | 33 states + DC | [FMCSA National Hazardous Materials Route Registry](https://www.fmcsa.dot.gov/regulations/hazardous-materials/national-hazardous-materials-route-registry-state) | Federal, public | `data/hazmat.geojson` (raw maps in `data/raw/hazmat-*.kml`) | Monthly job |
+| Virginia truck routes and restrictions (blue / red dashes) | VA | [VDOT Designated Truck Routes and Restrictions](https://vdotgisportal.vdot.virginia.gov/env/rest/services/AGOL/Designated_Truck_Routes_and_Restrictions/FeatureServer/0) | **"Official Commonwealth of Virginia business" only. Kept here for personal testing while permission is requested.** Remove if VDOT says no. | `data/virginia.geojson` | Monthly job |
+| Pennsylvania weight-posted roads (brown dots) | PA (state roads) | [PennDOT via PASDA](https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=47) | No terms listed; credit PennDOT | `data/pa-posted.geojson` | Monthly job |
+| DC truck restrictions (red dashes) | DC | [DDOT Truck Restriction](https://catalog.data.gov/dataset/truck-restriction) | CC BY 4.0: credit DDOT | `data/dc-truck.geojson` | Monthly job |
+| New Jersey Access Network (blue) and restricted roads (red dashes) | NJ | [NJDOT Large Truck Map (PDF, Jan 2024)](data/raw/nj-large-truck-map.pdf), see [NJDOT truck routing](https://www.nj.gov/transportation/freight/trucking/routing.shtm) | NJDOT public map; traced from the PDF, so lines can sit slightly off the road | `data/nj-truck-network.geojson` | By hand: `scripts/extract_nj_pdf.py` |
+| Hand-added restrictions (red dashes), e.g. US-129 "Tail of the Dragon" | Single roads | News releases and signs, road shapes from OpenStreetMap | Per entry, listed in the popup | `data/manual-restrictions.geojson` | Monthly job |
+| Background map | Everywhere | [OpenFreeMap](https://openfreemap.org/) (OpenStreetMap data) | Free, no uptime guarantee; fine for testing | Loaded live | Live |
+
+### Source documents
+
+- [NJDOT Large Truck Map (PDF)](data/raw/nj-large-truck-map.pdf): the source for New Jersey's networks.
+- `data/raw/hazmat-*.kml`: FMCSA's hazmat maps as downloaded. `data/raw/hazmat-report.txt` lists each state's route count and center point, to catch a wrong map link.
+- `data/raw/nj-national-network.geojson`: New Jersey's federal routes, used to line up the NJ PDF.
+
+## How the data is kept up to date
+
+A GitHub job (`.github/workflows/map-data.yml`) runs on the 1st of each month, by hand from the **Actions** tab, or when a script changes. It runs the scripts in `scripts/` and saves the results in `data/`:
+
+| Script | What it downloads |
+|---|---|
+| `fetch_hazmat.py` | FMCSA hazmat maps, one per state (map ids listed at the top) |
+| `fetch_virginia.py` | VDOT truck routes and restrictions |
+| `fetch_pa_dc.py` | PennDOT posted roads and DDOT truck restrictions |
+| `fetch_bridges.py` | Posted and closed bridges, split into 2-degree map squares |
+| `fetch_manual.py` | Road shapes for hand-added restrictions |
+| `fetch_docs.py` | Source PDFs and the federal routes used to line them up |
+
+`extract_nj_pdf.py` is run by hand when NJDOT publishes a new map.
+
+## Want to help?
+
+The biggest need is **state truck restriction data**. Most states only post restrictions on signs, with no map data. Ways to help:
+
+- **Know where a state publishes truck routes or restrictions as map data** (GIS, ArcGIS, GeoJSON, shapefile)? Open an issue with the link and the terms of use.
+- **Found a restriction that isn't on the map?** Open an issue with the road, where it starts and ends, what the sign says, and a source (sign photo, news release or state page). It can go in `scripts/fetch_manual.py`.
+- **Hazmat for a state not covered yet** (CT, KS, ME, MS, MO, MT, NV, NH, NJ, NC, ND, SC, SD, VT, WI have no FMCSA map): links to that state's hazmat routing rules help.
+
+Please include the license or terms for any data source, since the goal is to be able to sell this app one day.
