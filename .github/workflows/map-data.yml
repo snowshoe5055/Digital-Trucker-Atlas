@@ -16,6 +16,7 @@ on:
       - scripts/fetch_indiana.py
       - scripts/fetch_ny.py
       - scripts/fetch_illinois.py
+      - scripts/fetch_cities.py
       - .github/workflows/map-data.yml
 
 permissions:
@@ -57,6 +58,9 @@ jobs:
       - name: Illinois designated truck routes (IDOT)
         continue-on-error: true
         run: python scripts/fetch_illinois.py | tee data/raw/il-report.txt
+      - name: Big-city truck data
+        continue-on-error: true
+        run: python scripts/fetch_cities.py | tee data/raw/cities-report.txt
       - name: Source documents for hand work (PDF maps)
         continue-on-error: true
         run: python scripts/fetch_docs.py
