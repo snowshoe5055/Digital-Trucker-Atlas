@@ -14,8 +14,49 @@ CITIES = {
     # PASDA also serves it under /arcgis/ and on its other hosts
     'philadelphia': 'https://maps.pasda.psu.edu/arcgis/rest/services/pasda/CityPhillyStreets/MapServer/14',
     'philadelphia-b': 'https://mapservices.pasda.psu.edu/server/rest/services/pasda/CityPhillyStreets/MapServer/14',
-    # Memphis truck routes: the city's server asks for a login ("Token Required"), so it's private. Left out.
+    # Memphis truck routes: the city's map server asks for a login ("Token Required"). Its public
+    # "Truck Routes & Bridge Specifications" app may use public copies; traced below (APPS).
 }
+
+# Public ArcGIS map apps: follow app -> web map -> layers, and save any layer that opens without a login
+APPS = {
+    'memphis': '319a8201b3ce4c3ea967ff801efb14a5',   # engineering.memphistn.gov "Truck Routes & Bridge Specifications"
+}
+SHARING = 'https://www.arcgis.com/sharing/rest/content/items/%s/data'
+
+
+def trace_app(city, app_id):
+    app = get(SHARING % app_id, {'f': 'json'})
+    text = json.dumps(app)
+    import re
+    ids = set(re.findall(r'"(?:itemId|webmap|map_id)"\s*:\s*"([0-9a-f]{32})"', text))
+    print('  app %s: web map ids %s' % (app_id, sorted(ids)))
+    for map_id in ids:
+        try:
+            webmap = get(SHARING % map_id, {'f': 'json'})
+        except Exception as err:
+            print('  web map %s failed: %s' % (map_id, err))
+            continue
+        for layer in webmap.get('operationalLayers', []):
+            url = layer.get('url')
+            print('  layer: %s  %s' % (layer.get('title'), url))
+            if not url:
+                continue
+            try:
+                info = get(url, {'f': 'json'})
+                if 'error' in info:
+                    print('    server said:', json.dumps(info['error'])[:200])
+                    continue
+                if 'layers' in info:
+                    for sub in info['layers']:
+                        try:
+                            save_layer(city, '%s/%s' % (url, sub['id']), sub['id'])
+                        except Exception as err:
+                            print('    sublayer %s failed: %s' % (sub['id'], err))
+                else:
+                    save_layer(city, url, url.rstrip('/').rsplit('/', 1)[-1])
+            except Exception as err:
+                print('    failed: %s' % err)
 
 
 def get(url, params):
@@ -57,6 +98,12 @@ def main():
             else:
                 print(' ', info.get('name'), [x['name'] for x in info.get('fields') or []])
                 save_layer(city, url, url.rsplit('/', 1)[-1])
+        except Exception as err:
+            print('  failed: %s' % err)
+    for city, app_id in APPS.items():
+        print(city, '(public app)')
+        try:
+            trace_app(city, app_id)
         except Exception as err:
             print('  failed: %s' % err)
 
