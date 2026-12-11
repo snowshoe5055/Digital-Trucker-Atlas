@@ -13,6 +13,7 @@
       position: absolute; top: 10px; left: 10px; z-index: 1;
       background: white; padding: 6px 10px; border-radius: 6px;
       font: 14px sans-serif; box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+      white-space: pre-line;
     }
     #status:empty { display: none; }
 
@@ -55,6 +56,23 @@
     .badge.other {
       background: #ff7a00; color: white; border-radius: 6px; font-size: 12px;
     }
+
+    /* Low clearance signs */
+    .clearance {
+      background: #ffd400; color: black; border: 2px solid black;
+      border-radius: 4px; padding: 2px 5px;
+      font: bold 13px sans-serif; white-space: nowrap;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.4); cursor: pointer;
+    }
+    .clearance.danger { background: #d7191c; color: white; }
+    .badge.clearance { font-size: 16px; padding: 6px 8px; }
+
+    /* Virginia badges */
+    .badge.va { background: #1f6fd1; color: white; border-radius: 6px; font-size: 14px; }
+    .badge.restrict {
+      background: white; color: #d7191c; border: 4px solid #d7191c;
+      border-radius: 50%; font-size: 13px; padding: 9px 4px;
+    }
   </style>
 </head>
 <body>
@@ -62,10 +80,24 @@
   <div id="status"></div>
   <script>
     const ROUTES_URL = 'https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/NTAD_National_Network/FeatureServer/0/query';
+    const OVERPASS_SERVERS = [
+      'https://overpass-api.de/api/interpreter',
+      'https://overpass.private.coffee/api/interpreter'
+    ];
+    const VA_URL = 'https://vdotgisportal.vdot.virginia.gov/env/rest/services/AGOL/Designated_Truck_Routes_and_Restrictions/FeatureServer/0/query';
+    const VA_BOX = { west: -83.7, south: 36.5, east: -75.2, north: 39.5 };
+    const VA_ZOOM = 7;
+    let virginiaState = 'not loaded';
     const MIN_ZOOM = 8;
+    const CLEARANCE_ZOOM = 11;
+    const SHOW_UNDER_INCHES = 15 * 12;      // only show clearances under 15 feet
+    const DANGER_UNDER_INCHES = 13 * 12 + 6; // red when under 13' 6"
     const EMPTY = { type: 'FeatureCollection', features: [] };
     let latestRequest = 0;
+    let latestClearanceRequest = 0;
     let currentPopup = null;
+    let clearanceMarkers = [];
+    const statusLines = {};
 
     const map = new maplibregl.Map({
       container: 'map',
@@ -76,15 +108,17 @@
     map.addControl(new maplibregl.NavigationControl());
     map.addControl(new maplibregl.ScaleControl({ unit: 'imperial' }));
 
-    function showStatus(text) {
-      document.getElementById('status').textContent = text;
+    function showStatus(key, text) {
+      statusLines[key] = text;
+      document.getElementById('status').textContent =
+        Object.values(statusLines).filter(line => line).join('\n');
     }
 
     map.on('load', () => {
       map.addSource('staa', {
         type: 'geojson',
         data: EMPTY,
-        attribution: 'STAA routes: USDOT/FHWA, not for enforcement'
+        attribution: 'STAA routes: USDOT/FHWA, not for enforcement. Clearances: OpenStreetMap'
       });
       map.addLayer({
         id: 'staa-lines',
@@ -114,10 +148,46 @@
         paint: { 'line-color': '#ffd400', 'line-width': 16, 'line-blur': 3, 'line-opacity': 0.8 }
       }, 'staa-lines');
 
+      // Virginia: state STAA routes (blue, under the orange) and truck restrictions (red dashes)
+      map.addSource('va', { type: 'geojson', data: EMPTY, attribution: 'Virginia: VDOT' });
+      map.addLayer({
+        id: 'va-staa',
+        type: 'line',
+        source: 'va',
+        filter: ['==', ['get', 'group'], 'staa'],
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: {
+          'line-color': '#1f6fd1',
+          'line-width': ['interpolate', ['linear'], ['zoom'], 7, 2, 14, 6],
+          'line-opacity': 0.85
+        }
+      }, 'staa-lines');
+      map.addLayer({
+        id: 'va-restrict',
+        type: 'line',
+        source: 'va',
+        filter: ['==', ['get', 'group'], 'restrict'],
+        paint: {
+          'line-color': '#d7191c',
+          'line-width': ['interpolate', ['linear'], ['zoom'], 7, 2, 14, 5],
+          'line-dasharray': [2, 1.5]
+        }
+      });
+      map.addLayer({
+        id: 'va-tap',
+        type: 'line',
+        source: 'va',
+        paint: { 'line-width': 24, 'line-opacity': 0 }
+      });
+
       loadRoutes();
+      loadClearances();
+      loadVirginia();
     });
 
     map.on('moveend', loadRoutes);
+    map.on('moveend', loadClearances);
+    map.on('moveend', loadVirginia);
 
     function routeInfo(sign, name) {
       sign = (sign || '').trim();
@@ -147,40 +217,50 @@
       const words = make('div', 'route-words', '');
       words.append(make('div', 'route-title', info.title));
       if (info.name) words.append(make('div', 'route-name', info.name));
-      words.append(make('div', 'route-note', 'STAA truck route'));
+      words.append(make('div', 'route-note', info.note || 'STAA truck route'));
       box.append(make('div', 'badge ' + info.kind, info.badge), words);
       return box;
     }
 
-    map.on('click', 'staa-tap', (e) => {
-      const road = e.features[0];
-      const info = routeInfo(road.properties.SIGN1, road.properties.LNAME);
-
-      map.getSource('selected').setData({ type: 'Feature', geometry: road.geometry, properties: {} });
-
+    function openPopup(lngLat, content) {
       const popup = new maplibregl.Popup({ maxWidth: '300px' })
-        .setLngLat(e.lngLat)
-        .setDOMContent(popupContent(info))
+        .setLngLat(lngLat)
+        .setDOMContent(content)
         .addTo(map);
       currentPopup = popup;
-
       popup.on('close', () => {
         if (currentPopup === popup) map.getSource('selected').setData(EMPTY);
       });
+    }
+
+    // One tap handler for every road layer. Restrictions win, then Virginia, then federal STAA.
+    map.on('click', (e) => {
+      const hits = map.queryRenderedFeatures(e.point, { layers: ['va-tap', 'staa-tap'] });
+      if (!hits.length) return;
+      const restriction = hits.find(h => h.properties.group === 'restrict');
+      const virginia = hits.find(h => h.properties.group === 'staa');
+      const federal = hits.find(h => h.layer.id === 'staa-tap');
+      const road = restriction || virginia || federal;
+
+      const info = road.layer.id === 'staa-tap'
+        ? routeInfo(road.properties.SIGN1, road.properties.LNAME)
+        : virginiaInfo(road.properties);
+      map.getSource('selected').setData({ type: 'Feature', geometry: road.geometry, properties: {} });
+      openPopup(e.lngLat, popupContent(info));
     });
 
     async function loadRoutes() {
       const source = map.getSource('staa');
       if (!source) return;
       if (map.getZoom() < MIN_ZOOM) {
-        showStatus('Zoom in to see STAA routes');
+        showStatus('routes', 'Zoom in to see STAA routes');
         return;
       }
 
       const thisRequest = ++latestRequest;
       const b = map.getBounds();
       const features = [];
-      showStatus('Loading routes…');
+      showStatus('routes', 'Loading routes…');
 
       try {
         for (let page = 0; page < 15; page++) {
@@ -208,9 +288,194 @@
           const more = data.properties && data.properties.exceededTransferLimit;
           if (!more) break;
         }
-        showStatus(features.length ? '' : 'No STAA routes in this area');
+        showStatus('routes', features.length ? '' : 'No STAA routes in this area');
       } catch (err) {
-        if (thisRequest === latestRequest) showStatus('Could not load routes. Check your signal.');
+        if (thisRequest === latestRequest) showStatus('routes', 'Could not load routes. Check your signal.');
+      }
+    }
+
+    // ---------- Low clearances ----------
+
+    // Turns an OpenStreetMap height like 13'6" or 4.1 (meters) into inches
+    function heightInInches(value) {
+      if (!value) return null;
+      const text = value.trim().toLowerCase();
+      const feet = text.match(/^(\d+)\s*'\s*(?:(\d+(?:\.\d+)?)\s*"?)?$/);
+      if (feet) return Number(feet[1]) * 12 + Number(feet[2] || 0);
+      const meters = text.match(/^(\d+(?:\.\d+)?)\s*m?$/);
+      if (meters) return Math.floor(Number(meters[1]) * 39.3701);
+      return null;
+    }
+
+    // Turns inches into a sign-style label like 12' 8"
+    function feetLabel(inches) {
+      const whole = Math.floor(inches);
+      return Math.floor(whole / 12) + "' " + (whole % 12) + '"';
+    }
+
+    function clearanceKind(tags) {
+      if (tags.tunnel && tags.tunnel !== 'no') return 'Tunnel';
+      if (tags.highway) return 'Under a bridge or overpass';
+      if (tags.barrier) return 'Height barrier';
+      return 'Overhead obstruction';
+    }
+
+    async function loadClearances() {
+      if (!map.getSource('staa')) return;
+      const thisRequest = ++latestClearanceRequest;
+
+      if (map.getZoom() < CLEARANCE_ZOOM) {
+        clearanceMarkers.forEach(m => m.remove());
+        clearanceMarkers = [];
+        showStatus('clearances', map.getZoom() >= MIN_ZOOM ? 'Zoom in more to see low clearances' : '');
+        return;
+      }
+
+      const b = map.getBounds();
+      const box = [b.getSouth(), b.getWest(), b.getNorth(), b.getEast()].join(',');
+      const query =
+        '[out:json][timeout:25];' +
+        '(node["maxheight"](' + box + ');' +
+        'way["highway"]["maxheight"](' + box + '););' +
+        'out center 500;';
+      showStatus('clearances', 'Loading low clearances…');
+
+      try {
+        const data = await askOverpass(query);
+        if (thisRequest !== latestClearanceRequest) return;
+
+        clearanceMarkers.forEach(m => m.remove());
+        clearanceMarkers = [];
+
+        data.elements.forEach(item => {
+          const tags = item.tags || {};
+          const inches = heightInInches(tags.maxheight);
+          if (inches === null || inches >= SHOW_UNDER_INCHES) return;
+
+          const lat = item.lat !== undefined ? item.lat : item.center.lat;
+          const lon = item.lon !== undefined ? item.lon : item.center.lon;
+          const danger = inches < DANGER_UNDER_INCHES;
+          const label = feetLabel(inches);
+
+          const sign = make('div', 'clearance' + (danger ? ' danger' : ''), label);
+          sign.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openPopup([lon, lat], popupContent({
+              kind: 'clearance' + (danger ? ' danger' : ''),
+              badge: label,
+              title: 'Low clearance',
+              name: (tags.name ? tags.name + ': ' : '') + clearanceKind(tags),
+              note: 'From OpenStreetMap. Always obey posted signs.'
+            }));
+          });
+
+          clearanceMarkers.push(new maplibregl.Marker({ element: sign }).setLngLat([lon, lat]).addTo(map));
+        });
+        showStatus('clearances', '');
+      } catch (err) {
+        if (thisRequest === latestClearanceRequest) {
+          showStatus('clearances', 'Could not load clearances (' + err.message + ')');
+        }
+      }
+    }
+
+    // Tries each Overpass server in turn until one answers
+    async function askOverpass(query) {
+      let lastError = new Error('no servers');
+      for (const url of OVERPASS_SERVERS) {
+        try {
+          const response = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: 'data=' + encodeURIComponent(query)
+          });
+          if (!response.ok) throw new Error('server busy, code ' + response.status);
+          return await response.json();
+        } catch (err) {
+          console.log('Overpass failed at', url, err);
+          lastError = err;
+        }
+      }
+      throw lastError;
+    }
+
+    // ---------- Virginia (VDOT) ----------
+
+    function virginiaInfo(p) {
+      const titles = {
+        'STAA-Fed': 'National Network (STAA)',
+        'STAA-State': 'Virginia qualifying highway',
+        'STAA-Access': 'Virginia access highway'
+      };
+      const isStaa = p.group === 'staa';
+      const description = (p.TRUCKZONE_TYPE_DSC || '').replace('Restricted Route - ', '').trim();
+      const from = (p.START_LABEL_TXT || '').trim();
+      const to = (p.END_LABEL_TXT || '').trim();
+
+      let note = from && to ? 'From ' + from + ' to ' + to + '. ' : '';
+      if (p.TRUCKZONE_TYPE_NM === 'STAA-Access') note += 'No access off this route without a VA permit. ';
+      note += 'Source: VDOT';
+
+      return {
+        kind: isStaa ? 'va' : 'restrict',
+        badge: isStaa ? 'VA' : 'NO',
+        title: titles[p.TRUCKZONE_TYPE_NM] || description || 'Truck restriction',
+        name: (p.RTE_COMMON_NM || '').trim(),
+        note: note
+      };
+    }
+
+    async function loadVirginia() {
+      if (virginiaState !== 'not loaded' || !map.getSource('va')) return;
+      if (map.getZoom() < VA_ZOOM) return;
+
+      const b = map.getBounds();
+      const inView = b.getWest() < VA_BOX.east && b.getEast() > VA_BOX.west &&
+                     b.getSouth() < VA_BOX.north && b.getNorth() > VA_BOX.south;
+      if (!inView) return;
+
+      virginiaState = 'loading';
+      showStatus('va', 'Loading Virginia truck routes…');
+
+      try {
+        const features = [];
+        for (let page = 0; page < 5; page++) {
+          const params = new URLSearchParams({
+            where: '1=1',
+            outFields: 'RTE_COMMON_NM,TRUCKZONE_TYPE_NM,TRUCKZONE_TYPE_DSC,START_LABEL_TXT,END_LABEL_TXT',
+            outSR: '4326',
+            geometryPrecision: '5',
+            maxAllowableOffset: '0.00005',
+            orderByFields: 'OBJECTID',
+            resultOffset: page * 2000,
+            resultRecordCount: 2000,
+            f: 'json'   // VDOT's GeoJSON option is broken, so we ask for ArcGIS JSON and convert it
+          });
+          const response = await fetch(VA_URL + '?' + params);
+          const data = await response.json();
+          if (data.error) throw new Error(data.error.message);
+
+          data.features.forEach(f => {
+            if (!f.geometry || !f.geometry.paths) return;
+            const props = f.attributes;
+            const type = props.TRUCKZONE_TYPE_NM || '';
+            props.group = type.startsWith('STAA') ? 'staa' : 'restrict';
+            features.push({
+              type: 'Feature',
+              geometry: { type: 'MultiLineString', coordinates: f.geometry.paths },
+              properties: props
+            });
+          });
+
+          if (!data.exceededTransferLimit) break;
+        }
+        map.getSource('va').setData({ type: 'FeatureCollection', features: features });
+        virginiaState = 'loaded';
+        showStatus('va', '');
+      } catch (err) {
+        console.log('Virginia load failed:', err);
+        virginiaState = 'not loaded';
+        showStatus('va', 'Could not load Virginia data. Will retry when you move the map.');
       }
     }
   </script>
