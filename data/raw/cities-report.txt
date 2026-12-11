@@ -9,7 +9,8 @@ philadelphia-b
 philadelphia-c
   server said: {"error": {"code": 404, "message": "Service not found", "details": []}}
   None []
-  layer 14: 0 features. sample: 
+    id list failed (HTTP Error 500: Internal Server Error); paging instead
+  failed: HTTP Error 500: Internal Server Error
 memphis (public app)
   app 319a8201b3ce4c3ea967ff801efb14a5: web map ids ['3366c02a5fd245ed8adb33f883919d9a']
   layer: Traffic Signs - Bridge Specs  https://maps.memphistn.gov/mapping/rest/services/Engineering/TrafficSigns_Services_PROD/MapServer/9

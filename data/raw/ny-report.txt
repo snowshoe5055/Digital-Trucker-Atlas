@@ -1,42 +1,40 @@
 NYC truck routes: 32939 pieces {'L': 19411, 'T': 13305, 'X': 223}
   sample: {"s": "Jerome Avenue", "t": "L", "b": "Bronx"}
-NY parkways: 3068 road pieces
-  Bear Mountain State Parkway: 0 FAILED
-  Belt Parkway: 291 
-  Bethpage State Parkway: 16 
-  Bronx and Pelham Parkway: 0 
-  Bronx River Parkway: 330 kept from last time
-  Cross County Parkway: 62 kept from last time
-  Cross Island Parkway: 105 kept from last time
-  FDR Drive: 171 kept from last time
-  Franklin D. Roosevelt East River Drive: 0 FAILED
-  Grand Central Parkway: 238 kept from last time
-  Harlem River Drive: 45 kept from last time
-  Henry Hudson Parkway: 139 kept from last time
-  Hutchinson River Parkway: 289 kept from last time
-  Jackie Robinson Parkway: 94 kept from last time
-  Korean War Veterans Parkway: 0 FAILED
-  Lake Ontario State Parkway: 136 kept from last time
-  Lake Welch Parkway: 0 FAILED
-  Laurelton Parkway: 3 kept from last time
-  Loop Parkway: 0 FAILED
-  Meadowbrook State Parkway: 163 kept from last time
-  Montauk Point State Parkway: 28 kept from last time
-  Mosholu Parkway: 44 kept from last time
-  Niagara Scenic Parkway: 77 kept from last time
-  Northern State Parkway: 0 FAILED
-  Palisades Interstate Parkway: 244 kept from last time
-  Robert Moses Causeway: 93 kept from last time
-  Sagtikos State Parkway: 43 kept from last time
-  Saw Mill River Parkway: 0 FAILED
-  Seven Lakes Drive: 0 FAILED
-  Shore Parkway: 82 kept from last time
-  Southern Parkway: 3 kept from last time
-  Southern State Parkway: 0 FAILED
-  Sprain Brook Parkway: 0 FAILED
-  Sunken Meadow State Parkway: 57 kept from last time
-  Taconic State Parkway: 0 FAILED
-  Wantagh State Parkway: 89 kept from last time
-  Bear Mountain Parkway: 0 FAILED
-  Lake Welch Drive: 0 FAILED
-  Ocean Parkway: 226 kept from last time
+NY parkways (from the OpenStreetMap file): 4831 road pieces
+  Bear Mountain State Parkway: 42
+  Belt Parkway: 291
+  Bethpage State Parkway: 16
+  Bronx River Parkway: 313
+  Bronx and Pelham Parkway: 43
+  Cross County Parkway: 62
+  Cross Island Parkway: 105
+  FDR Drive: 171
+  Grand Central Parkway: 238
+  Harlem River Drive: 45
+  Henry Hudson Parkway: 139
+  Hutchinson River Parkway: 289
+  Jackie Robinson Parkway: 94
+  Korean War Veterans Parkway: 44
+  Lake Ontario State Parkway: 136
+  Lake Welch Parkway: 30
+  Laurelton Parkway: 3
+  Loop Parkway: 26
+  Meadowbrook State Parkway: 163
+  Montauk Point State Parkway: 28
+  Mosholu Parkway: 44
+  Niagara Scenic Parkway: 77
+  Northern State Parkway: 356
+  Ocean Parkway: 75
+  Palisades Interstate Parkway: 181
+  Robert Moses Causeway: 93
+  Sagtikos State Parkway: 43
+  Saw Mill River Parkway: 304
+  Seven Lakes Drive: 40
+  Shore Parkway: 82
+  Southern Parkway: 3
+  Southern State Parkway: 373
+  Sprain Brook Parkway: 110
+  Sunken Meadow State Parkway: 57
+  Taconic State Parkway: 626
+  Wantagh State Parkway: 89
+  not found: []
