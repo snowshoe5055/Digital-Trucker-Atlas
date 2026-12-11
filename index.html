@@ -74,6 +74,8 @@
 
     /* Hazmat */
     .badge.hazmat { background: #7b1fa2; color: white; border-radius: 6px; font-size: 14px; }
+    /* Weight limit sign: black on white, like the real one */
+    .badge.weight { background: white; color: black; border: 3px solid black; border-radius: 4px; font-size: 13px; line-height: 1.1; padding: 5px 4px; }
     .badge.hazmat.restricted { background: white; color: #c2185b; border: 4px solid #c2185b; border-radius: 50%; font-size: 13px; padding: 9px 4px; }
     .route-desc { color: #333; font-size: 14px; white-space: pre-line; max-height: 160px; overflow-y: auto; }
     #hazmat-toggle {
@@ -205,6 +207,7 @@
       loadClearances();
       loadVirginia();
       loadHazmat();
+      loadPaPosted();
     });
 
     map.on('moveend', loadRoutes);
@@ -256,17 +259,23 @@
       });
     }
 
-    // One tap handler for every road layer. Restrictions win, then Virginia, then federal STAA.
+    // Extra layers that can be tapped, in order of importance. Each says how to describe what was tapped.
+    const tapLayers = [];
+
+    // One tap handler for every road layer. Extra layers first (hazmat, weight limits, DC),
+    // then Virginia restrictions, then Virginia routes, then federal STAA.
     map.on('click', (e) => {
-      const layers = ['va-tap', 'staa-tap'].concat(map.getLayer('hazmat-tap') ? ['hazmat-tap', 'hazmat-points'] : []);
+      const extra = tapLayers.filter(t => map.getLayer(t.id));
+      const layers = extra.map(t => t.id).concat(['va-tap', 'staa-tap']);
       const hits = map.queryRenderedFeatures(e.point, { layers: layers });
       if (!hits.length) return;
-      const hazmat = hits.find(h => h.layer.id === 'hazmat-tap' || h.layer.id === 'hazmat-points');
-      if (hazmat) {
-        if (hazmat.geometry.type !== 'Point') {
-          map.getSource('selected').setData({ type: 'Feature', geometry: hazmat.geometry, properties: {} });
+      for (const t of extra) {
+        const hit = hits.find(h => h.layer.id === t.id);
+        if (!hit) continue;
+        if (hit.geometry.type !== 'Point') {
+          map.getSource('selected').setData({ type: 'Feature', geometry: hit.geometry, properties: {} });
         }
-        openPopup(e.lngLat, popupContent(hazmatInfo(hazmat.properties)));
+        openPopup(e.lngLat, popupContent(t.info(hit.properties)));
         return;
       }
       const restriction = hits.find(h => h.properties.group === 'restrict');
@@ -607,6 +616,61 @@
       }
     }
 
+    // ---------- Pennsylvania posted weight limits (PennDOT via PASDA) ----------
+    const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    function paPostedInfo(p) {
+      const tons = Number(p.weight_tons);
+      const seasonal = p.seasonal === 'S';
+      const from = MONTHS[Number(p.month_from) - 1];
+      const to = MONTHS[Number(p.month_to) - 1];
+      let when = seasonal ? 'Seasonal' + (from && to ? ': ' + from + ' to ' + to : '') : 'Year-round';
+      const date = String(p.effective || '');
+      if (/^\d{8}$/.test(date)) when += '. Posted ' + Number(date.slice(4, 6)) + '/' + Number(date.slice(6, 8)) + '/' + date.slice(0, 4);
+      return {
+        kind: 'weight',
+        badge: tons ? tons + ' T' : 'LIMIT',
+        title: tons ? 'Weight limit ' + tons + ' tons' : 'Posted weight limit',
+        name: [p.route ? 'SR ' + p.route.replace(/^0+/, '') : '', p.road_type].filter(x => x).join(' · '),
+        desc: when,
+        note: 'Source: PennDOT posted roads. Bonded and permitted trucks may be allowed. Obey posted signs.'
+      };
+    }
+
+    async function loadPaPosted() {
+      let data;
+      try {
+        const response = await fetch('data/pa-posted.geojson');
+        if (!response.ok) return;
+        data = await response.json();
+      } catch (err) {
+        console.log('No Pennsylvania posted roads yet:', err);
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      map.addSource('pa-posted', { type: 'geojson', data: data, attribution: 'PA posted roads: PennDOT' });
+      map.addLayer({
+        id: 'pa-posted',
+        type: 'line',
+        source: 'pa-posted',
+        minzoom: 8,
+        layout: { 'line-cap': 'butt' },
+        paint: {
+          'line-color': '#5d4037',
+          'line-width': ['interpolate', ['linear'], ['zoom'], 8, 2, 14, 5],
+          'line-dasharray': [1, 1]
+        }
+      });
+      map.addLayer({
+        id: 'pa-posted-tap',
+        type: 'line',
+        source: 'pa-posted',
+        minzoom: 8,
+        paint: { 'line-width': 24, 'line-opacity': 0 }
+      });
+      tapLayers.push({ id: 'pa-posted-tap', info: paPostedInfo });
+    }
+
     // ---------- Hazmat routes (FMCSA registry) ----------
     // data/hazmat.geojson is made by a GitHub job from FMCSA's hazmat route maps.
     // If the file isn't there yet, the Hazmat button just stays hidden.
@@ -689,6 +753,7 @@
         }
       });
 
+      tapLayers.push({ id: 'hazmat-tap', info: hazmatInfo }, { id: 'hazmat-points', info: hazmatInfo });
       const button = document.getElementById('hazmat-toggle');
       button.hidden = false;
       button.addEventListener('click', () => setHazmatVisible(button.getAttribute('aria-pressed') !== 'true'));
