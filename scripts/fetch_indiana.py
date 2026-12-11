@@ -48,6 +48,35 @@ def write(path, features):
         f.write('\n]}\n')
 
 
+def slim_clearances(features):
+    """Keep only clearances under 15 ft 6 in (the app shows under 15 ft) with the fields the app uses."""
+    import datetime
+    out = []
+    for f in features:
+        p = f['properties']
+        try:
+            feet = float(p.get('MIN_VERT_C') or 0)
+        except ValueError:
+            continue
+        if not 0 < feet < 15.5:
+            continue
+        lanes = [p[k] for k in ('LANE1_FTIN', 'LANE2_FTIN', 'LANE3_FTIN', 'LANE4_FTIN', 'LANE5_FTIN', 'LANE6_FTIN',
+                                'LANE7_FTIN', 'LANE8_FTIN', 'LANE9_FTIN', 'LANE10FTIN') if p.get(k)]
+        posted = p.get('POSTED_HT')
+        year = ''
+        if p.get('DATE_COLL'):
+            year = datetime.datetime.utcfromtimestamp(p['DATE_COLL'] / 1000).year
+        lon, lat = f['geometry']['coordinates'][:2]
+        out.append({'type': 'Feature', 'geometry': {'type': 'Point', 'coordinates': [round(lon, 6), round(lat, 6)]},
+                    'properties': {k: v for k, v in {
+                        'id': '%s-%s' % (p.get('NBI_NUMBER', ''), p.get('DIR_TEXT', '')),
+                        'feet': feet, 'route': p.get('FAC_CARRIE'), 'dir': p.get('DIR_TEXT'),
+                        'under': p.get('FEAT_CROSS'), 'lanes': lanes,
+                        'right': p.get('REP_FTIN'), 'left': p.get('LEP_FTIN'),
+                        'posted': posted if posted else None, 'year': year}.items() if v not in (None, '', [])}})
+    return out
+
+
 def main():
     failed = 0
     for name, layer, fields, path in (
@@ -55,6 +84,10 @@ def main():
             ('Indiana extra heavy duty highways', HEAVY, '*', 'data/in-heavy-duty.geojson')):
         try:
             features = download(layer, fields)
+            if path.endswith('in-clearances.geojson'):
+                total = len(features)
+                features = slim_clearances(features)
+                print('%s: kept %d of %d under 15 ft 6 in' % (name, len(features), total))
             write(path, features)
             print('%s: %d' % (name, len(features)))
             print('  sample:', json.dumps(features[0]['properties'])[:600])

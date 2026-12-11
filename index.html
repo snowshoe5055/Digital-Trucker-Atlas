@@ -213,6 +213,8 @@
       loadPostedBridges();
       loadManualRestrictions();
       loadNjNetwork();
+      loadStateClearances();
+      loadInHeavyDuty();
     });
 
     map.on('moveend', loadRoutes);
@@ -549,6 +551,7 @@
           badge: label,
           title: 'Low clearance',
           name: spot.where,
+          desc: spot.detail || '',
           note: 'Source: ' + spot.source + '. Always obey posted signs.'
         }));
       });
@@ -568,15 +571,59 @@
     const nbiData = new Map();
     const osmData = new Map();
 
+    // State-measured clearances (Indiana so far), already split into the same squares.
+    // They're measured lane by lane, so they replace federal NBI spots at the same bridge.
+    const stateClearances = new Map();
+
+    function nearStateSpot(spot, stateSpots) {
+      return stateSpots.some(s => Math.abs(s.lon - spot.lon) < 0.0008 && Math.abs(s.lat - spot.lat) < 0.0006);
+    }
+
     function drawClearances(cells) {
       clearanceMarkers.forEach(m => m.remove());
       clearanceMarkers = [];
       const seen = new Set();
-      cells.forEach(c => [nbiData.get(c.key), osmData.get(c.key)].forEach(spots => (spots || []).forEach(spot => {
-        if (seen.has(spot.id) || spot.inches >= SHOW_UNDER_INCHES) return;
-        seen.add(spot.id);
-        addClearanceMarker(spot);
-      })));
+      cells.forEach(c => {
+        const state = stateClearances.get(c.key) || [];
+        [state, nbiData.get(c.key), osmData.get(c.key)].forEach(spots => (spots || []).forEach(spot => {
+          if (seen.has(spot.id) || spot.inches >= SHOW_UNDER_INCHES) return;
+          if (spot.id.startsWith('nbi') && nearStateSpot(spot, state)) return;
+          seen.add(spot.id);
+          addClearanceMarker(spot);
+        }));
+      });
+    }
+
+    async function loadStateClearances() {
+      try {
+        const response = await fetch('data/in-clearances.geojson');
+        if (!response.ok) return;
+        const data = await response.json();
+        (data.features || []).forEach(f => {
+          const p = f.properties;
+          const [lon, lat] = f.geometry.coordinates;
+          const key = Math.floor(lon / CLEARANCE_CELL) + ',' + Math.floor(lat / CLEARANCE_CELL);
+          const lines = [];
+          if (p.lanes && p.lanes.length) lines.push('Lanes, left to right: ' + p.lanes.join(', '));
+          if (p.left || p.right) lines.push('Edges: left ' + (p.left || '?') + ', right ' + (p.right || '?'));
+          if (p.posted) lines.push('Posted on the sign: ' + feetLabel(Math.round(Number(p.posted) * 12)));
+          if (p.year) lines.push('Measured ' + p.year);
+          const spot = {
+            id: 'in' + p.id,
+            lon: lon,
+            lat: lat,
+            inches: Math.floor(Number(p.feet) * 12),   // round down, never show more room than there is
+            where: 'On ' + (p.route || 'the road') + (p.dir ? ' (' + p.dir + ')' : '') + (p.under ? ', under ' + tidy(p.under) : ''),
+            detail: lines.join('\n'),
+            source: 'INDOT bridge clearances (lowest measured point)'
+          };
+          if (!stateClearances.has(key)) stateClearances.set(key, []);
+          stateClearances.get(key).push(spot);
+        });
+        loadClearances();
+      } catch (err) {
+        console.log('No state clearances:', err);
+      }
     }
 
     async function loadClearances() {
@@ -846,6 +893,49 @@
         paint: { 'line-width': 24, 'line-opacity': 0 }
       });
       tapLayers.push({ id: 'nj-restricted-tap', info: njInfo }, { id: 'nj-access-tap', info: njInfo });
+    }
+
+    // ---------- Indiana Extra Heavy Duty Highways (INDOT) ----------
+    function inHeavyInfo(p) {
+      return {
+        kind: 'other', badge: 'EHD', title: 'Extra Heavy Duty Highway',
+        name: p.descript || p.route_no || 'Indiana',
+        desc: 'For loads under an Indiana extra heavy duty special weight permit. Some segments have their own limits.',
+        note: 'Source: INDOT (as-is, reference only). Obey posted signs.'
+      };
+    }
+
+    async function loadInHeavyDuty() {
+      let data;
+      try {
+        const response = await fetch('data/in-heavy-duty.geojson');
+        if (!response.ok) return;
+        data = await response.json();
+      } catch (err) {
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      map.addSource('in-heavy', { type: 'geojson', data: data, attribution: 'Indiana EHD highways: INDOT' });
+      map.addLayer({
+        id: 'in-heavy',
+        type: 'line',
+        source: 'in-heavy',
+        minzoom: 8,
+        paint: {
+          'line-color': '#2e7d32',
+          'line-width': ['interpolate', ['linear'], ['zoom'], 8, 2, 14, 5],
+          'line-dasharray': [3, 1],
+          'line-offset': ['interpolate', ['linear'], ['zoom'], 8, 3, 14, 8]   // beside the road so it doesn't hide other lines
+        }
+      });
+      map.addLayer({
+        id: 'in-heavy-tap',
+        type: 'line',
+        source: 'in-heavy',
+        minzoom: 8,
+        paint: { 'line-width': 20, 'line-opacity': 0, 'line-offset': ['interpolate', ['linear'], ['zoom'], 8, 3, 14, 8] }
+      });
+      tapLayers.push({ id: 'in-heavy-tap', info: inHeavyInfo });
     }
 
     // ---------- Hand-added restrictions (scripts/fetch_manual.py) ----------
