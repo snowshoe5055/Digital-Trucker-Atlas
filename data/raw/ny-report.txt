@@ -2,7 +2,7 @@ NYC truck routes: 32939 pieces {'L': 19411, 'T': 13305, 'X': 223}
   sample: {"s": "Jerome Avenue", "t": "L", "b": "Bronx"}
 NY parkways: 3068 road pieces
   Bear Mountain State Parkway: 0 
-  Belt Parkway: 291 
+  Belt Parkway: 291 kept from last time
   Bethpage State Parkway: 16 
   Bronx and Pelham Parkway: 0 
   Bronx River Parkway: 330 kept from last time

@@ -2,17 +2,17 @@ layer 0: Structures (Group Layer, None) fields: []
 layer 1: Ton Structures (Feature Layer, esriGeometryPoint) fields: ['OBJECTID', 'SN_KEY', 'LAT', 'LENGTH', 'DESCRIPTION', 'CREATED', 'LASTEDIT', 'EDITOR', 'CARRIED', 'CROSSED', 'LOCATION', 'MINRATING', 'JURISDICTION', 'SUPERLOADANALYSIS', 'BRIDGEOFFICEANALYSIS', 'MAPTIP', 'AASHTO_LTH', 'MRK_RT_TYP', 'COUNTYNAME', 'MAXGVW', 'Latitude', 'Longitude', 'Reviewed', 'Notes', 'LONG', 'TYPE', 'SingleUnitLimit', 'Combo3S1Limit', 'Combo3S2Limit', 'HAS_AW_MODEL', 'Snapped', 'Crossover', 'Shape', 'GlobalID']
   saved 755 features
 layer 71: Posted Structures (Feature Layer, esriGeometryPoint) fields: ['CARRIED', 'CROSSED', 'Jurisdiction', 'LOCATION', 'OBJECTID', 'RATINGMETH', 'RatingModelType', 'Shape', 'SN_KEY', 'SN_LABEL']
-  saved 846 features
 layer 72: Truck Route (Group Layer, None) fields: []
 layer 80: Local Truck Route  (Feature Layer, esriGeometryPolyline) fields: ['OBJECTID', 'StreetName', 'FromLocation', 'ToLocation', 'Agency', 'Class', 'Status', 'ID', 'DateCreated', 'ApprvalStatus', 'Agency_ID', 'deleteFlag', 'ApprovalStatus', 'dtrWeight', 'dtrHeight', 'dtrLength', 'dtrWidth', 'SHAPE', 'SHAPE.STLength()']
-  saved 1617 features
+  saved 810 features
 layer 85: State Maintained Truck Route (Feature Layer, esriGeometryPolyline) fields: ['OBJECTID', 'AADT_EST', 'JUR_1', 'JUR_2', 'JUR_TYPE', 'LABEL_1', 'MU_EST', 'ROAD_NAME', 'SU_EST', 'TRK_RT', 'MPO', 'PPS_YEAR', 'PPS_NUM', 'PPS_SMART', 'PRT_DATE', 'PRT_WITH', 'PRT_OPP', 'FREIGHT', 'LOC_ERROR', 'Shape', 'Shape.STLength()']
-  saved 50000 features
+  saved 65078 features
 layer 86: Tollway Route (Group Layer, None) fields: []
 layer 95: Tollway (Feature Layer, esriGeometryPolyline) fields: ['OBJECTID', 'AADT', 'AADT_EST', 'FC', 'JUR_1', 'JUR_2', 'JUR_TYPE', 'KEY_RT_APP', 'LABEL_1', 'MU_EST', 'ROAD_NAME', 'SU_EST', 'TRK_RT', 'MPO', 'PPS_YEAR', 'PPS_NUM', 'PPS_SMART', 'PRT_DATE', 'PRT_WITH', 'PRT_OPP', 'FREIGHT', 'Shape', 'Shape.STLength()']
   saved 961 features
 layer 96: Tollway - Opposing (Feature Layer, esriGeometryPolyline) fields: ['OBJECTID', 'AADT', 'AADT_EST', 'FC', 'JUR_1', 'JUR_2', 'JUR_TYPE', 'KEY_RT_APN', 'KEY_RT_APP', 'Label_1', 'MU_EST', 'ROAD_NAME', 'SU_EST', 'TRK_RT', 'MPO', 'PPS_YEAR', 'PPS_NUM', 'PPS_SMART', 'Shape', 'Shape.STLength()']
   saved 2384 features
+Illinois: 69258 truck route pieces in 24 squares, 755 ton structures
 Chicago limits: 1808 rows
   columns: [':@computed_region_6mkv_f3dw', ':@computed_region_8hcu_yrd4', ':@computed_region_bdys_3d7i', ':@computed_region_rpca_8um6', ':@computed_region_vrxf_vc4k', 'applicable_truck_class', 'clearance_value', 'end_cross_street', 'end_latitude', 'end_location', 'end_longitude', 'end_road_name', 'facility_name', 'facility_type', 'load_posting', 'reporting_agency', 'restriction_category', 'restriction_description', 'restriction_location_description', 'route_id', 'start_cross_street', 'start_latitude', 'start_location', 'start_longitude', 'start_road_name']
   sample: {"route_id": "10764", "reporting_agency": "Chicago DOT", "restriction_description": "Boulevard - Old Rte 66 load restriction", "start_road_name": "OGDEN Ave", "start_cross_street": "Albany Ave", "end_road_name": "OGDEN Ave", "end_cross_street": "Western Ave", "restriction_category": "WEIGHT", "clearance_value": "0", "load_posting": "5 tons", "facility_type": "Boulevard", "facility_name": "Boulevard - Old Rte 66", "start_latitude": "41.85871124267578", "start_longitude": "-87.70311737060547", "end_latitude": "41.86476135253906", "end_longitude": "-87.68604278564453", "start_location": {"type": "Point", "coordinates": [-87.703117370605, 41.858711242676]}, "end_location": {"type": "Point", "coo
