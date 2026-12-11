@@ -92,15 +92,23 @@ def nyc_truck_routes():
     print('  sample:', json.dumps(features[0]['properties']))
 
 
+SERVER_FAILURES = {}
+PARKWAY_TIME_LIMIT = 20 * 60   # seconds; names not reached keep last run's pieces
+
+
 def overpass(query):
+    """Ask the Overpass servers in turn. A server that fails twice is skipped for the rest of the run."""
     last_error = None
     for server in OVERPASS_SERVERS:
+        if SERVER_FAILURES.get(server, 0) >= 2:
+            continue
         try:
-            return get_json(server, urllib.parse.urlencode({'data': query}).encode(), timeout=90)
+            return get_json(server, urllib.parse.urlencode({'data': query}).encode(), timeout=60)
         except Exception as err:
+            SERVER_FAILURES[server] = SERVER_FAILURES.get(server, 0) + 1
             last_error = err
             time.sleep(3)
-    raise RuntimeError('all Overpass servers failed: %s' % last_error)
+    raise RuntimeError('all Overpass servers failed or are skipped: %s' % last_error)
 
 
 def parkways():
@@ -110,10 +118,16 @@ def parkways():
     box = '(40.45,-79.80,45.05,-71.80)'
     names = PARKWAYS + ['Ocean Parkway']
     found, failed = {}, []
+    started = time.time()
     for attempt in range(2):
         todo = names if attempt == 0 else failed
         failed = []
+        if attempt == 1:
+            SERVER_FAILURES.clear()   # give the servers a fresh chance on the retry
         for name in todo:
+            if time.time() - started > PARKWAY_TIME_LIMIT:
+                failed.append(name)
+                continue
             query = '[out:json][timeout:60];way["highway"~"^(%s)$"]["name"="%s"]%s;out geom;' % (ROAD_TYPES, name, box)
             try:
                 data = overpass(query)
