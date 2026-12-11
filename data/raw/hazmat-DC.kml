@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>DISTRICT OF COLUMBIA</name>
+    <description><![CDATA[National HM Route Registry (Click arrow to the left to show/hide Restriction & Designation Codes)<br><br>HRCQ:<br>  Highway Route Controlled Quantity<br>RAM:<br>  Radioactive Material<br>NRHM:<br>  Non-Radioactive Hazardous Material<br><br>Restriction Codes:<br>0 - ALL Hazardous Materials<br>1 - Class 1—Explosives<br>2 - Class 2—Gas<br>3 - Class 3—Flammable Liquid<br>4 - Class 4—Flammable Solid<br>5 - Class 5—Organic<br>6 - Class 6—Poison<br>7 - Class 7—Radioactive<br>8 - Class 8—Corrosives<br>9 - Class 9—Dangerous (Other)<br>i  - Poisonous Inhalation Hazard (PIH)<br><br>Designation Codes:<br>A - ALL NRHM Hazardous Materials<br>B - Class 1—Explosives<br>I   - Poisonous Inhalation Hazard (PIH)<br>P - *Preferred* Class 7 (HRCQ/RAM)<br>]]></description>
+    <Style id="line-62AF44-5263-normal">
+      <LineStyle>
+        <color>ff44af62</color>
+        <width>5.263</width>
+      </LineStyle>
+    </Style>
+    <Style id="line-62AF44-5263-highlight">
+      <LineStyle>
+        <color>ff44af62</color>
+        <width>7.8945</width>
+      </LineStyle>
+    </Style>
+    <StyleMap id="line-62AF44-5263">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#line-62AF44-5263-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#line-62AF44-5263-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="line-62AF44-5456-normal">
+      <LineStyle>
+        <color>ff44af62</color>
+        <width>5.456</width>
+      </LineStyle>
+    </Style>
+    <Style id="line-62AF44-5456-highlight">
+      <LineStyle>
+        <color>ff44af62</color>
+        <width>8.184</width>
+      </LineStyle>
+    </Style>
+    <StyleMap id="line-62AF44-5456">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#line-62AF44-5456-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#line-62AF44-5456-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="line-62AF44-5650-normal">
+      <LineStyle>
+        <color>ff44af62</color>
+        <width>5.65</width>
+      </LineStyle>
+    </Style>
+    <Style id="line-62AF44-5650-highlight">
+      <LineStyle>
+        <color>ff44af62</color>
+        <width>8.475</width>
+      </LineStyle>
+    </Style>
+    <StyleMap id="line-62AF44-5650">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#line-62AF44-5650-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#line-62AF44-5650-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="line-62AF44-5844-normal">
+      <LineStyle>
+        <color>ff44af62</color>
+        <width>5.844</width>
+      </LineStyle>
+    </Style>
+    <Style id="line-62AF44-5844-highlight">
+      <LineStyle>
+        <color>ff44af62</color>
+        <width>8.766</width>
+      </LineStyle>
+    </Style>
+    <StyleMap id="line-62AF44-5844">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#line-62AF44-5844-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#line-62AF44-5844-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="line-DB4436-5650-normal">
+      <LineStyle>
+        <color>ff3644db</color>
+        <width>5.65</width>
+      </LineStyle>
+    </Style>
+    <Style id="line-DB4436-5650-highlight">
+      <LineStyle>
+        <color>ff3644db</color>
+        <width>8.475</width>
+      </LineStyle>
+    </Style>
+    <StyleMap id="line-DB4436-5650">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#line-DB4436-5650-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#line-DB4436-5650-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="line-DB4436-5844-normal">
+      <LineStyle>
+        <color>ff3644db</color>
+        <width>5.844</width>
+      </LineStyle>
+    </Style>
+    <Style id="line-DB4436-5844-highlight">
+      <LineStyle>
+        <color>ff3644db</color>
+        <width>8.766</width>
+      </LineStyle>
+    </Style>
+    <StyleMap id="line-DB4436-5844">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#line-DB4436-5844-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#line-DB4436-5844-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Folder>
+      <name>Restricted Routes</name>
+      <Placemark>
+        <name>A</name>
+        <description><![CDATA[Restriction: 0<br>9th St. Expressway Tunnel from North Portal [at Madison Dr.] to South Portal [south of Independence Ave.]]]></description>
+        <styleUrl>#line-DB4436-5650</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>
+            -77.0240039,38.8845733,0
+            -77.0240092,38.8865901,0
+            -77.0240039,38.8872791,0
+            -77.0239824,38.8874378,0
+            -77.0239341,38.8875839,0
+            -77.0238161,38.8880891,0
+            -77.0237732,38.8883564,0
+            -77.0237303,38.8886612,0
+            -77.0237356,38.8889409,0
+            -77.0237732,38.8892374,0
+            -77.0238858,38.8895506,0
+            -77.0239449,38.8898637,0
+            -77.0239663,38.8901727,0
+            -77.0239609,38.890561,0
+          </coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>B</name>
+        <description><![CDATA[Restriction: 0<br>Interstate 395 Tunnel from South Portal [south of Independence Ave.] to the most northerly portal [at K St.]]]></description>
+        <styleUrl>#line-DB4436-5844</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>
+            -77.0128512,38.8859638,0
+            -77.0136023,38.8870828,0
+            -77.0140421,38.8881351,0
+            -77.0141494,38.8888115,0
+            -77.0141494,38.8898971,0
+            -77.0141602,38.8933877,0
+            -77.0141602,38.8951496,0
+          </coordinates>
+        </LineString>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>NRHM Designated Routes</name>
+      <Placemark>
+        <name>A1</name>
+        <description><![CDATA[Designation: A<br>Interstate 395 from Virginia to Interstate 695 [vicinity of 2nd and E St., S.W.]]]></description>
+        <styleUrl>#line-62AF44-5456</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>
+            -77.0426989,38.8735276,0
+            -77.0379782,38.8784054,0
+            -77.0372486,38.87894,0
+            -77.036562,38.8791738,0
+            -77.034502,38.8790402,0
+            -77.0330858,38.8791738,0
+            -77.0317984,38.8797084,0
+            -77.0296526,38.8814456,0
+            -77.0283651,38.8820803,0
+            -77.0268202,38.8824478,0
+            -77.018795,38.8824144,0
+            -77.0158339,38.8824144,0
+            -77.0128727,38.8824478,0
+          </coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>A2</name>
+        <description><![CDATA[Designation: A<br>Interstate 695 from Interstate 295 [vicinity of 11th and L St., S.E.] to Interstate 395 [vicinity of 2nd and E St., S.W.]]]></description>
+        <styleUrl>#line-62AF44-5650</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>
+            -77.0128727,38.8824478,0
+            -77.0121002,38.8823476,0
+            -77.0105982,38.8819968,0
+            -77.0076156,38.881195,0
+            -77.0062852,38.8809612,0
+            -77.0041609,38.8809111,0
+            -77.0031524,38.8808609,0
+            -77.0017147,38.8805102,0
+            -76.9984102,38.879558,0
+            -76.9967794,38.8791237,0
+            -76.9925094,38.8781382,0
+            -76.9915652,38.8778876,0
+            -76.9911575,38.8776036,0
+            -76.9909,38.8771192,0
+            -76.9909,38.8767183,0
+            -76.990943,38.8758496,0
+            -76.9910288,38.8747805,0
+            -76.9909859,38.8740455,0
+            -76.9906855,38.8732102,0
+            -76.9901919,38.8725921,0
+            -76.9892263,38.8713726,0
+            -76.9884324,38.8704036,0
+            -76.9879818,38.8698189,0
+          </coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name><![CDATA[A3 & B]]></name>
+        <description><![CDATA[Designation: A<br>A3: Interstate 295 from Maryland to Interstate 695 [vicinity of 11th and L St., S.E.] <br><br>A3: Anacostia Fwy from Interstate 295 [11th St. Bridge] to E. Capitol St.<br><br>B: Kenilworth Ave., N.E. from E. Capitol St. to Maryland]]></description>
+        <styleUrl>#line-62AF44-5263</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>
+            -76.934166,38.9122404,0
+            -76.9397879,38.9058287,0
+            -76.9410753,38.9045597,0
+            -76.9439507,38.9022553,0
+            -76.9510317,38.8965441,0
+            -76.9566107,38.8912666,0
+            -76.957469,38.8904316,0
+            -76.9589281,38.8895297,0
+            -76.9607306,38.8884942,0
+            -76.9617605,38.8876591,0
+            -76.9622755,38.8866235,0
+            -76.9632196,38.8845524,0
+            -76.9646358,38.8810781,0
+            -76.9654512,38.8797418,0
+            -76.9667387,38.8781716,0
+            -76.9679403,38.8772361,0
+            -76.9692278,38.8763007,0
+            -76.9709015,38.8758663,0
+            -76.9733906,38.8755657,0
+            -76.9751501,38.8751313,0
+            -76.9781542,38.8737949,0
+            -76.9807291,38.8725587,0
+            -76.9845486,38.8708547,0
+            -76.9875956,38.8697186,0
+          </coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>C</name>
+        <description>Designation: A                                              Interstate 295 from Maryland at Oxon Run Creek to the interchange with Interstate 695 [vicinity of 11th and l streets S.E.]</description>
+        <styleUrl>#line-62AF44-5844</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>
+            -77.0224067,38.8048679,0
+            -77.0224067,38.8096836,0
+            -77.0221063,38.8108875,0
+            -77.0185658,38.8165554,0
+            -77.0170523,38.8206167,0
+            -77.016709,38.8237596,0
+            -77.0167542,38.8280067,0
+            -77.0155526,38.8301464,0
+            -77.0082001,38.8393869,0
+            -77.0064835,38.8455373,0
+            -77.0082001,38.8500828,0
+            -77.0039022,38.8571764,0
+            -77.0023572,38.8614539,0
+            -77.001184,38.8622836,0
+            -76.9999395,38.8628183,0
+            -76.9983945,38.8631692,0
+            -76.9955932,38.863749,0
+            -76.993662,38.8643839,0
+            -76.9924175,38.8652193,0
+            -76.9908082,38.8673077,0
+            -76.990579,38.8679216,0
+            -76.9890393,38.8689471,0
+          </coordinates>
+        </LineString>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>

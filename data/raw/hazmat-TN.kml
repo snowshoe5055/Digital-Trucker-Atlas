@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>TENNESSEE</name>
+    <description><![CDATA[National HM Route Registry (Click arrow to the left to show/hide Restriction & Designation Codes)<br>HRCQ:<br>  Highway Route Controlled Quantity<br>RAM:<br>  Radioactive Material<br>NRHM:<br>  Non-Radioactive Hazardous Material<br><br>Restriction Codes:<br>0 - ALL Hazardous Materials<br>1 - Class 1—Explosives<br>2 - Class 2—Gas<br>3 - Class 3—Flammable Liquid<br>4 - Class 4—Flammable Solid<br>5 - Class 5—Organic<br>6 - Class 6—Poison<br>7 - Class 7—Radioactive<br>8 - Class 8—Corrosives<br>9 - Class 9—Dangerous (Other)<br>i  - Poisonous Inhalation Hazard (PIH)<br><br>Designation Codes:<br>A - ALL NRHM Hazardous Materials<br>B - Class 1—Explosives<br>I   - Poisonous Inhalation Hazard (PIH)<br>P - *Preferred* Class 7 (HRCQ/RAM)<br>]]></description>
+    <Style id="line-0BA9CC-4681-normal">
+      <LineStyle>
+        <color>ffcca90b</color>
+        <width>4.681</width>
+      </LineStyle>
+    </Style>
+    <Style id="line-0BA9CC-4681-highlight">
+      <LineStyle>
+        <color>ffcca90b</color>
+        <width>7.0215</width>
+      </LineStyle>
+    </Style>
+    <StyleMap id="line-0BA9CC-4681">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#line-0BA9CC-4681-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#line-0BA9CC-4681-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="line-DB4436-3906-normal">
+      <LineStyle>
+        <color>ff3644db</color>
+        <width>3.906</width>
+      </LineStyle>
+    </Style>
+    <Style id="line-DB4436-3906-highlight">
+      <LineStyle>
+        <color>ff3644db</color>
+        <width>5.859</width>
+      </LineStyle>
+    </Style>
+    <StyleMap id="line-DB4436-3906">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#line-DB4436-3906-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#line-DB4436-3906-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Style id="line-DB4436-4488-normal">
+      <LineStyle>
+        <color>ff3644db</color>
+        <width>4.488</width>
+      </LineStyle>
+    </Style>
+    <Style id="line-DB4436-4488-highlight">
+      <LineStyle>
+        <color>ff3644db</color>
+        <width>6.732</width>
+      </LineStyle>
+    </Style>
+    <StyleMap id="line-DB4436-4488">
+      <Pair>
+        <key>normal</key>
+        <styleUrl>#line-DB4436-4488-normal</styleUrl>
+      </Pair>
+      <Pair>
+        <key>highlight</key>
+        <styleUrl>#line-DB4436-4488-highlight</styleUrl>
+      </Pair>
+    </StyleMap>
+    <Folder>
+      <name>Restricted Routes</name>
+      <Placemark>
+        <name>A</name>
+        <description><![CDATA[Restriction: 0                                                             Interstate 40 [Through City of Knoxville] from Exit 385 [intersection with I-75/I-640 west of Knoxville] to Exit 393 [intersection with I-640 east of Knoxville] <br><br>[Prohibition does not apply to hazardous material shipments originating at or destined to the City of Knoxville and to service points of US 129 in Blount County as verified by appropriate shipping papers, or shipments to be interlined with other carriers or to be transferred to other vehicles of the same carrier at facilities in these areas, or to vehicles which need emergency repair or warranty work performed at authorized dealers in these areas.]  ]]></description>
+        <styleUrl>#line-DB4436-4488</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>
+            -83.9709091,35.9566103,0
+            -83.9673042,35.9588335,0
+            -83.9631844,35.9589724,0
+            -83.9585495,35.9596672,0
+            -83.9551163,35.9613345,0
+            -83.9487648,35.9641134,0
+            -83.9444733,35.9630019,0
+            -83.9412117,35.9624461,0
+            -83.9364052,35.9639744,0
+            -83.932457,35.9659196,0
+            -83.9293671,35.9684204,0
+            -83.9240456,35.9705044,0
+            -83.920784,35.9725883,0
+            -83.9180374,35.9762003,0
+            -83.9180374,35.9787008,0
+            -83.9188957,35.9812012,0
+            -83.9171791,35.9834237,0
+            -83.9147758,35.9845349,0
+            -83.9084244,35.9864796,0
+            -83.9001846,35.9921743,0
+            -83.8912582,35.998563,0
+            -83.88731,36.0013406,0
+            -83.8825035,36.0037014,0
+            -83.8716888,36.008284,0
+            -83.8598442,36.0135606,0
+          </coordinates>
+        </LineString>
+      </Placemark>
+      <Placemark>
+        <name>B</name>
+        <description><![CDATA[Restriction: 1                                                             Cumberland Gap Tunnel [US 25E / State Route 32]<br><br>[Trucks that display a hazardous material placard are required to stop at the Cumberland Gap Tunnel inspection lanes. After stopping in the lane, a CGTA operator requests information from the driver such as Trucking Company name and address, DOT #, Truck license #, Truck Order # or bill of lading, origin and destination of goods, and driver's name and signature. The operator then performs a walk around inspection of the truck and looks for possible hazardous material leaks. Trucks transporting Class 1 Explosives are prohibited and are turned around at the tunnel. For further information, contact John R. Burke (cgta@vaughnmelton.com) at 606-248-0996.]  ]]></description>
+        <styleUrl>#line-DB4436-3906</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>
+            -83.6841273,36.6030226,0
+            -83.6718535,36.5953567,0
+          </coordinates>
+        </LineString>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>HRCQ/RAM Preferred Routes</name>
+      <Placemark>
+        <name>A</name>
+        <description>Designation: P                                                               Interstate 640/I-75 from Interstate 40 [exit 385 West of Knoxville] to Interstate 40 [exit 393 East of Knoxville] [In lieu of I-40 in the Knoxville area].                                                         </description>
+        <styleUrl>#line-0BA9CC-4681</styleUrl>
+        <LineString>
+          <tessellate>1</tessellate>
+          <coordinates>
+            -83.9719391,35.9584166,0
+            -83.9769173,35.9659196,0
+            -83.9800072,35.969254,0
+            -83.9794922,35.9709212,0
+            -83.9791489,35.9735608,0
+            -83.9793205,35.9771727,0
+            -83.9791489,35.9813401,0
+            -83.9752007,35.9857851,0
+            -83.9664459,35.9934243,0
+            -83.9590645,35.9993963,0
+            -83.952198,36.0049512,0
+            -83.9468765,36.0070342,0
+            -83.9406967,36.0081451,0
+            -83.9362335,36.0107835,0
+            -83.9300537,36.0149491,0
+            -83.9250755,36.0171707,0
+            -83.9221573,36.0191145,0
+            -83.9146042,36.0211971,0
+            -83.909626,36.0236962,0
+            -83.9010429,36.0275835,0
+            -83.8912582,36.0323035,0
+            -83.8879967,36.0324423,0
+            -83.8813019,36.0310541,0
+            -83.876152,36.0300824,0
+            -83.8701439,36.0298047,0
+            -83.866539,36.0295271,0
+            -83.8615608,36.0249457,0
+            -83.8603592,36.0214748,0
+            -83.8608742,36.018698,0
+            -83.8612175,36.0163376,0
+            -83.8598442,36.0135606,0
+          </coordinates>
+        </LineString>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>
