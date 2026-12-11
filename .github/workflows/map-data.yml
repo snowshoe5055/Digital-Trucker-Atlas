@@ -17,6 +17,7 @@ on:
       - scripts/fetch_ny.py
       - scripts/fetch_illinois.py
       - scripts/fetch_cities.py
+      - scripts/osm/**
       - .github/workflows/map-data.yml
 
 permissions:
@@ -52,6 +53,23 @@ jobs:
       - name: Indiana bridge clearances and extra heavy duty highways (INDOT)
         continue-on-error: true
         run: python scripts/fetch_indiana.py
+      # OpenStreetMap for New York, from Geofabrik: downloaded at most once a month, then reused
+      - name: Month for the saved OpenStreetMap copy
+        id: month
+        run: echo "m=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+      - name: Saved OpenStreetMap copy
+        uses: actions/cache@v4
+        with:
+          path: osm-cache
+          key: osm-new-york-${{ steps.month.outputs.m }}
+      - name: New York OpenStreetMap file (Geofabrik) and parkway shapes
+        continue-on-error: true
+        run: |
+          sudo apt-get update -qq > /dev/null && sudo apt-get install -y -qq osmium-tool > /dev/null
+          scripts/osm/get-osm.sh north-america/us/new-york osm-cache/new-york.osm.pbf
+          osmium tags-filter --overwrite -e scripts/osm/ny-parkway-names.txt osm-cache/new-york.osm.pbf -o /tmp/ny-parkways.osm.pbf
+          osmium export --overwrite -f geojsonseq -x print_record_separator=false --geometry-types=linestring -a type,id /tmp/ny-parkways.osm.pbf -o /tmp/ny-parkways.geojsonseq
+          wc -l /tmp/ny-parkways.geojsonseq
       - name: NYC truck routes (NYC Open Data) and NY parkway truck bans (shapes from OpenStreetMap)
         continue-on-error: true
         run: python scripts/fetch_ny.py | tee data/raw/ny-report.txt

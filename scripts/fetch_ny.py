@@ -111,7 +111,54 @@ def overpass(query):
     raise RuntimeError('all Overpass servers failed or are skipped: %s' % last_error)
 
 
+# OpenStreetMap spellings that mean the same parkway
+SAME_PARKWAY = {
+    'Bear Mountain Parkway': 'Bear Mountain State Parkway',
+    'Pelham Parkway': 'Bronx and Pelham Parkway',
+    'Franklin D. Roosevelt East River Drive': 'FDR Drive', 'Franklin D. Roosevelt Drive': 'FDR Drive',
+    'Richmond Parkway': 'Korean War Veterans Parkway',
+    'Lake Welch Drive': 'Lake Welch Parkway',
+}
+OSM_EXTRACT = '/tmp/ny-parkways.geojsonseq'   # made by the job from Geofabrik's New York file
+
+
+def parkways_from_extract():
+    """Parkway shapes from the downloaded OpenStreetMap file: no lookup servers involved."""
+    types = set(ROAD_TYPES.split('|'))
+    features, counts = [], {}
+    with open(OSM_EXTRACT) as f:
+        for line in f:
+            line = line.strip().lstrip('\x1e')
+            if not line:
+                continue
+            feat = json.loads(line)
+            props = feat.get('properties') or {}
+            if props.get('highway') not in types:
+                continue
+            name = SAME_PARKWAY.get(props.get('name', ''), props.get('name', ''))
+            coords = feat['geometry']['coordinates']
+            if len(coords) < 2:
+                continue
+            counts[name] = counts.get(name, 0) + 1
+            features.append({'type': 'Feature', 'geometry': {'type': 'LineString',
+                             'coordinates': [[round(c[0], 6), round(c[1], 6)] for c in coords]},
+                             'properties': {'name': name}})
+    if len(counts) < 20:   # a thin result means something went wrong: keep what the map has
+        raise RuntimeError('only %d parkways found in the extract' % len(counts))
+    write('data/ny-parkways.geojson', features)
+    print('NY parkways (from the OpenStreetMap file): %d road pieces' % len(features))
+    for name in sorted(counts):
+        print('  %s: %d' % (name, counts[name]))
+    missing = sorted(set(SAME_PARKWAY.get(n, n) for n in PARKWAYS + ['Ocean Parkway']) - set(counts))
+    print('  not found:', missing)
+
+
 def parkways():
+    if os.path.exists(OSM_EXTRACT):
+        try:
+            return parkways_from_extract()
+        except Exception as err:
+            print('  extract failed (%s); falling back to lookups' % err)
     # One small question per parkway name (exact-name lookups are quick); a box around New York State.
     # Names that fail (busy servers) are tried again once; if they still fail, the pieces saved last
     # time are kept, so a bad server day never erases a parkway from the map.
