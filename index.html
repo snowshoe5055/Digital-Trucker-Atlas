@@ -271,6 +271,7 @@
     map.on('moveend', loadClearances);
     map.on('moveend', () => { if (bridgesReady) loadPostedBridges(); });
     map.on('moveend', () => loadIlTruck());
+    map.on('moveend', () => loadNorthCarolina());
 
     function routeInfo(sign, name) {
       sign = (sign || '').trim();
@@ -1363,8 +1364,23 @@
     }
 
     // ---------- North Carolina (NCDOT Road Characteristics: TrkRoute and PostedRoute) ----------
-    // k: route = designated truck route, parkway / no = trucks prohibited, time = prohibited some hours,
-    // posted = secondary road posted against trucks over 13,000 lb axle weight (o = ordinance number)
+    // In 1-degree squares (data/nc-truck/X_Y.json), loaded as you pan: rows [kind, name, coords, ordinance].
+    // Kinds: route = designated truck route, parkway / no = trucks prohibited, time = prohibited some hours,
+    // posted = secondary road posted against trucks over 13,000 lb axle weight.
+    const NC_CELL = 1;          // must match NC_CELL in scripts/fetch_nc.py
+    const NC_ZOOM = 8;
+    const NC_BOX = { west: -84.4, south: 33.8, east: -75.4, north: 36.6 };
+    const ncLoads = new Map();
+    const ncData = new Map();
+    let ncReady = false;
+    const NC_RULES = {
+      route: 'NCDOT designated truck route (federally approved).',
+      parkway: 'Parkway: trucks and commercial vehicles prohibited.',
+      no: 'Trucks and commercial vehicles prohibited.',
+      time: 'Trucks and commercial vehicles prohibited during certain hours.',
+      posted: 'Posted route: trucks over 13,000 lb axle weight prohibited by ordinance.'
+    };
+
     function ncInfo(p) {
       const titles = { route: 'NC designated truck route', parkway: 'Parkway: no trucks', no: 'No trucks',
                        time: 'Trucks banned some hours', posted: 'Posted: no heavy trucks' };
@@ -1373,56 +1389,70 @@
         badge: p.k === 'route' ? 'NC' : p.k === 'posted' ? '13K' : p.k === 'time' ? 'LIMIT' : 'NO',
         title: titles[p.k] || 'North Carolina',
         name: p.n || '',
-        desc: (p.d || '') + (p.o ? ' Ordinance ' + p.o + '.' : ''),
+        desc: (NC_RULES[p.k] || '') + (p.o ? ' Ordinance ' + p.o + '.' : ''),
         note: 'Source: NCDOT Road Characteristics (quarterly). Obey posted signs.'
       };
     }
 
+    function drawNc(cells) {
+      const features = [];
+      cells.forEach(c => (ncData.get(c.key) || []).forEach(r => features.push({
+        type: 'Feature', geometry: { type: 'LineString', coordinates: r[2] }, properties: { k: r[0], n: r[1], o: r[3] }
+      })));
+      map.getSource('nc').setData({ type: 'FeatureCollection', features: features });
+    }
+
     async function loadNorthCarolina() {
-      let data;
-      try {
-        const response = await fetch('data/nc-truck.geojson');
-        if (!response.ok) return;
-        data = await response.json();
-      } catch (err) {
-        return;
+      if (!map.getSource('staa')) return;
+      if (!ncReady) {
+        map.addSource('nc', { type: 'geojson', data: EMPTY, attribution: 'NCDOT' });
+        map.addLayer({
+          id: 'nc-posted',
+          type: 'line',
+          source: 'nc',
+          minzoom: 9,
+          filter: ['==', ['get', 'k'], 'posted'],
+          paint: { 'line-color': '#5d4037', 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1.5, 14, 4],
+                   'line-dasharray': [1, 2] }
+        });
+        map.addLayer({
+          id: 'nc-routes',
+          type: 'line',
+          source: 'nc',
+          filter: ['==', ['get', 'k'], 'route'],
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: { 'line-color': '#1f6fd1', 'line-width': ['interpolate', ['linear'], ['zoom'], 8, 1.5, 14, 4],
+                   'line-opacity': 0.85 }
+        }, 'staa-lines');
+        map.addLayer({
+          id: 'nc-restricted',
+          type: 'line',
+          source: 'nc',
+          filter: ['in', ['get', 'k'], ['literal', ['parkway', 'no', 'time']]],
+          paint: { 'line-color': ['match', ['get', 'k'], 'time', '#e67e22', '#d7191c'],
+                   'line-width': ['interpolate', ['linear'], ['zoom'], 8, 2, 14, 5], 'line-dasharray': [2, 1.5] }
+        });
+        map.addLayer({
+          id: 'nc-tap',
+          type: 'line',
+          source: 'nc',
+          paint: { 'line-width': 20, 'line-opacity': 0 }
+        });
+        tapLayers.push({ id: 'nc-tap', info: ncInfo });
+        ncReady = true;
       }
-      if (!data.features || !data.features.length) return;
-      map.addSource('nc', { type: 'geojson', data: data, attribution: 'NCDOT' });
-      map.addLayer({
-        id: 'nc-posted',
-        type: 'line',
-        source: 'nc',
-        minzoom: 9,
-        filter: ['==', ['get', 'k'], 'posted'],
-        paint: { 'line-color': '#5d4037', 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1.5, 14, 4],
-                 'line-dasharray': [1, 2] }
-      });
-      map.addLayer({
-        id: 'nc-routes',
-        type: 'line',
-        source: 'nc',
-        minzoom: 6,
-        filter: ['==', ['get', 'k'], 'route'],
-        paint: { 'line-color': '#1f6fd1', 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 1.5, 14, 4] }
-      });
-      map.addLayer({
-        id: 'nc-restricted',
-        type: 'line',
-        source: 'nc',
-        minzoom: 7,
-        filter: ['in', ['get', 'k'], ['literal', ['parkway', 'no', 'time']]],
-        paint: { 'line-color': ['match', ['get', 'k'], 'time', '#e67e22', '#d7191c'],
-                 'line-width': ['interpolate', ['linear'], ['zoom'], 7, 2, 14, 5], 'line-dasharray': [2, 1.5] }
-      });
-      map.addLayer({
-        id: 'nc-tap',
-        type: 'line',
-        source: 'nc',
-        minzoom: 7,
-        paint: { 'line-width': 24, 'line-opacity': 0 }
-      });
-      tapLayers.unshift({ id: 'nc-tap', info: ncInfo });
+      if (map.getZoom() < NC_ZOOM) return;
+      const b = map.getBounds();
+      if (b.getWest() > NC_BOX.east || b.getEast() < NC_BOX.west || b.getSouth() > NC_BOX.north || b.getNorth() < NC_BOX.south) return;
+      const cells = cellsInView(NC_CELL);
+      if (cells.length > 12) return;
+      trim(ncData, new Set(cells.map(c => c.key)), 16, ncLoads);
+      drawNc(cells);
+      await Promise.allSettled(cells.map(c => loadOnce(ncLoads, c.key, async () => {
+        const response = await fetch('data/nc-truck/' + c.key.replace(',', '_') + '.json');
+        ncData.set(c.key, response.ok ? await response.json() : []);
+      })));
+      drawNc(cellsInView(NC_CELL));
     }
 
     // ---------- Illinois designated truck routes (IDOT) ----------
