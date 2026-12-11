@@ -8,6 +8,7 @@ fields can be checked before the app uses them.
 import json
 import os
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -68,6 +69,65 @@ def chicago():
         print('  hgv=%s  %s: %d' % (hgv, name, n))
 
 
+def build_chicago():
+    """Turn the saved Chicago data into the files the app reads.
+
+    data/chicago-clearances.geojson: CDOT height limits under 15 ft (points, feet).
+    data/chicago-truck.geojson: CDOT weight limits (points) and roads OpenStreetMap
+    tags as no trucks or local delivery only, plus all of Lake Shore Drive
+    (Chicago bans freight vehicles on boulevards, Lake Shore Drive included).
+    """
+    rows = json.load(open('data/raw/illinois/chicago-limits.json'))
+    clearances, truck = [], []
+
+    def num(value):
+        try:
+            return float(value)
+        except (TypeError, ValueError):
+            return 0.0
+
+    def where(r):
+        road = (r.get('start_road_name') or '').strip()
+        a, b = (r.get('start_cross_street') or '').strip(), (r.get('end_cross_street') or '').strip()
+        if a and b and a != b:
+            return '%s from %s to %s' % (road, a, b)
+        return (r.get('restriction_location_description') or '').strip() or (road + (' at ' + a if a else ''))
+
+    for r in rows:
+        lat, lon = num(r.get('start_latitude')), num(r.get('start_longitude'))
+        if not lat or not lon:
+            continue
+        category = r.get('restriction_category')
+        multi = 'Multi-Trailer' in (r.get('applicable_truck_class') or '')
+        if category == 'HEIGHT' and 0 < num(r.get('clearance_value')) < 15:
+            clearances.append({'type': 'Feature', 'geometry': {'type': 'Point', 'coordinates': [round(lon, 6), round(lat, 6)]},
+                               'properties': {'id': r.get('route_id'), 'feet': round(num(r['clearance_value']), 3),
+                                              'where': where(r), 'multi': multi}})
+        elif category == 'WEIGHT':
+            truck.append({'type': 'Feature', 'geometry': {'type': 'Point', 'coordinates': [round(lon, 6), round(lat, 6)]},
+                          'properties': {'kind': 'weight', 'limit': (r.get('load_posting') or '').strip(),
+                                         'where': where(r), 'what': (r.get('facility_name') or r.get('restriction_description') or '').strip()}})
+
+    osm = json.load(open('data/raw/illinois/chicago-osm-trucks.json'))
+    for e in osm.get('elements', []):
+        tags = e.get('tags', {})
+        hgv, name = tags.get('hgv', ''), tags.get('name', '')
+        if hgv == 'designated' or hgv in ('', 'yes') and 'Lake Shore Drive' not in name:
+            continue
+        pts = [[round(g['lon'], 6), round(g['lat'], 6)] for g in e.get('geometry', [])]
+        if len(pts) < 2:
+            continue
+        truck.append({'type': 'Feature', 'geometry': {'type': 'LineString', 'coordinates': pts},
+                      'properties': {'kind': 'local' if hgv in ('destination', 'delivery') else 'no', 'name': name}})
+
+    for path, features in (('data/chicago-clearances.geojson', clearances), ('data/chicago-truck.geojson', truck)):
+        with open(path, 'w') as f:
+            f.write('{"type":"FeatureCollection","features":[\n')
+            f.write(',\n'.join(json.dumps(x, separators=(',', ':')) for x in features))
+            f.write('\n]}\n')
+    print('Chicago: %d low clearances, %d truck restrictions' % (len(clearances), len(truck)))
+
+
 def main():
     os.makedirs('data/raw/illinois', exist_ok=True)
     layers = get(SERVICE + '/layers', {'f': 'json'})
@@ -80,24 +140,31 @@ def main():
         if kind != 'Feature Layer':
             continue
         try:
-            ids = get('%s/%s/query' % (SERVICE, lid), {'where': '1=1', 'returnIdsOnly': 'true', 'f': 'json'}).get('objectIds') or []
-            ids.sort()
+            # Page through with a plain where-query (this server refuses "ids only" questions)
             features = []
-            for i in range(0, len(ids), 500):
+            for page in range(50):
                 data = get('%s/%s/query' % (SERVICE, lid), {
-                    'objectIds': ','.join(map(str, ids[i:i + 500])), 'outFields': '*', 'outSR': '4326',
-                    'geometryPrecision': '5', 'maxAllowableOffset': '0.00005', 'f': 'geojson'})
-                features += [x for x in data.get('features', []) if x.get('geometry')]
+                    'where': '1=1', 'outFields': '*', 'outSR': '4326', 'geometryPrecision': '5',
+                    'maxAllowableOffset': '0.00005', 'resultOffset': page * 1000, 'resultRecordCount': 1000,
+                    'f': 'geojson'})
+                if 'error' in data:
+                    raise RuntimeError(json.dumps(data['error'])[:300])
+                batch = [x for x in data.get('features', []) if x.get('geometry')]
+                features += batch
+                if len(data.get('features', [])) < 1000:
+                    break
             with open('data/raw/illinois/layer-%s.geojson' % lid, 'w') as f:
                 json.dump({'type': 'FeatureCollection', 'features': features}, f, separators=(',', ':'))
             print('  saved %d features' % len(features))
+        except urllib.error.HTTPError as err:
+            print('  failed: %s %s' % (err, err.read()[:300]))
         except Exception as err:
             print('  failed: %s' % err)
 
 
 if __name__ == '__main__':
     failed = 0
-    for job in (main, chicago):
+    for job in (main, chicago, build_chicago):
         try:
             job()
         except Exception as err:

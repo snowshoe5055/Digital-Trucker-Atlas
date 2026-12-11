@@ -44,6 +44,8 @@ def main():
         print(city)
         try:
             info = get(url, {'f': 'json'})
+            if 'error' in info or ('layers' not in info and 'fields' not in info):
+                print('  server said:', json.dumps(info)[:400])
             if 'layers' in info:   # a whole service: save every feature layer
                 for layer in info['layers']:
                     print(' ', layer['id'], layer.get('name'))

@@ -216,6 +216,7 @@
       loadStateClearances();
       loadInHeavyDuty();
       loadNycTruckRoutes();
+      loadChicagoTruck();
       loadNyParkways();
     });
 
@@ -602,51 +603,77 @@
       return stateSpots.some(s => Math.abs(s.lon - spot.lon) < 0.0008 && Math.abs(s.lat - spot.lat) < 0.0006);
     }
 
+    const MAX_SIGNS = 250;   // more than this on screen gets slow on a phone
+
     function drawClearances(cells) {
       clearanceMarkers.forEach(m => m.remove());
       clearanceMarkers = [];
       const seen = new Set();
+      // Only signs on screen (plus a little margin), so dense cities like Chicago stay smooth
+      const b = map.getBounds();
+      const padX = (b.getEast() - b.getWest()) * 0.15, padY = (b.getNorth() - b.getSouth()) * 0.15;
+      const onScreen = spot => spot.lon >= b.getWest() - padX && spot.lon <= b.getEast() + padX &&
+                               spot.lat >= b.getSouth() - padY && spot.lat <= b.getNorth() + padY;
+      let spots = [];
       cells.forEach(c => {
         const state = stateClearances.get(c.key) || [];
-        [state, nbiData.get(c.key), osmData.get(c.key)].forEach(spots => (spots || []).forEach(spot => {
-          if (seen.has(spot.id) || spot.inches >= SHOW_UNDER_INCHES) return;
+        [state, nbiData.get(c.key), osmData.get(c.key)].forEach(list => (list || []).forEach(spot => {
+          if (seen.has(spot.id) || spot.inches >= SHOW_UNDER_INCHES || !onScreen(spot)) return;
           if (spot.id.startsWith('nbi') && nearStateSpot(spot, state)) return;
           seen.add(spot.id);
-          addClearanceMarker(spot);
+          spots.push(spot);
         }));
       });
+      // Too many to draw: keep the most dangerous ones and say so
+      const crowded = spots.length > MAX_SIGNS;
+      if (crowded) spots = spots.filter(spot => spot.inches < DANGER_UNDER_INCHES).slice(0, MAX_SIGNS);
+      showStatus('crowded', crowded ? 'Showing only clearances under 13\' 6". Zoom in to see all.' : '');
+      spots.forEach(addClearanceMarker);
     }
 
-    async function loadStateClearances() {
-      try {
-        const response = await fetch('data/in-clearances.geojson');
-        if (!response.ok) return;
-        const data = await response.json();
-        (data.features || []).forEach(f => {
-          const p = f.properties;
-          const [lon, lat] = f.geometry.coordinates;
-          const key = Math.floor(lon / CLEARANCE_CELL) + ',' + Math.floor(lat / CLEARANCE_CELL);
+    // Each source's file and how to turn one of its points into a clearance sign
+    const STATE_CLEARANCE_FILES = [
+      { file: 'data/in-clearances.geojson', spot: p => {
           const lines = [];
           if (p.lanes && p.lanes.length) lines.push('Lanes, left to right: ' + p.lanes.join(', '));
           if (p.left || p.right) lines.push('Edges: left ' + (p.left || '?') + ', right ' + (p.right || '?'));
           if (p.posted) lines.push('Posted on the sign: ' + feetLabel(Math.round(Number(p.posted) * 12)));
           if (p.year) lines.push('Measured ' + p.year);
-          const spot = {
+          return {
             id: 'in' + p.id,
-            lon: lon,
-            lat: lat,
             inches: Math.floor(Number(p.feet) * 12),   // round down, never show more room than there is
             where: 'On ' + (p.route || 'the road') + (p.dir ? ' (' + p.dir + ')' : '') + (p.under ? ', under ' + tidy(p.under) : ''),
             detail: lines.join('\n'),
             source: 'INDOT bridge clearances (lowest measured point)'
           };
-          if (!stateClearances.has(key)) stateClearances.set(key, []);
-          stateClearances.get(key).push(spot);
-        });
-        loadClearances();
-      } catch (err) {
-        console.log('No state clearances:', err);
+        } },
+      { file: 'data/chicago-clearances.geojson', spot: p => ({
+          id: 'chi' + p.id,
+          inches: Math.floor(Number(p.feet) * 12),
+          where: tidy(p.where),
+          detail: p.multi ? 'CDOT lists this one for multi-trailer trucks.' : '',
+          source: 'Chicago DOT height limits (viaducts, bridges, CTA tracks)'
+        }) }
+    ];
+
+    async function loadStateClearances() {
+      for (const source of STATE_CLEARANCE_FILES) {
+        try {
+          const response = await fetch(source.file);
+          if (!response.ok) continue;
+          const data = await response.json();
+          (data.features || []).forEach(f => {
+            const [lon, lat] = f.geometry.coordinates;
+            const key = Math.floor(lon / CLEARANCE_CELL) + ',' + Math.floor(lat / CLEARANCE_CELL);
+            const spot = Object.assign({ lon: lon, lat: lat }, source.spot(f.properties));
+            if (!stateClearances.has(key)) stateClearances.set(key, []);
+            stateClearances.get(key).push(spot);
+          });
+        } catch (err) {
+          console.log('No clearances from ' + source.file + ':', err);
+        }
       }
+      loadClearances();
     }
 
     async function loadClearances() {
@@ -1015,6 +1042,89 @@
         paint: { 'line-width': 24, 'line-opacity': 0 }
       });
       tapLayers.unshift({ id: 'ny-parkways-tap', info: parkwayInfo });   // a ban wins over routes next to it
+    }
+
+    // ---------- Chicago: boulevard truck ban, no-truck streets, weight limits ----------
+    // Lines: roads OpenStreetMap tags as no trucks (or local delivery only), and Lake Shore Drive.
+    // Points: CDOT weight limits. Chicago bans freight vehicles from its boulevards, Lake Shore Drive
+    // included, except to deliver at the nearest cross street (Municipal Code 9-72-020).
+    const CHICAGO_RULE = 'Chicago bans freight vehicles from boulevards, Lake Shore Drive included, except to make a delivery at the nearest cross street.';
+
+    function chicagoInfo(p) {
+      if (p.kind === 'weight') {
+        return {
+          kind: 'weight',
+          badge: (p.limit || 'LIMIT').replace(' tons', ' T'),
+          title: 'Weight limit ' + (p.limit || ''),
+          name: p.where || '',
+          desc: p.what || '',
+          note: 'Source: Chicago DOT. Obey posted signs.'
+        };
+      }
+      const local = p.kind === 'local';
+      return {
+        kind: 'restrict',
+        badge: local ? 'LOCAL' : 'NO',
+        title: local ? 'Trucks: local delivery only' : 'No trucks',
+        name: p.name || 'Chicago street',
+        desc: CHICAGO_RULE,
+        note: 'Source: OpenStreetMap contributors (from posted signs) and Chicago Municipal Code. Obey posted signs.'
+      };
+    }
+
+    async function loadChicagoTruck() {
+      let data;
+      try {
+        const response = await fetch('data/chicago-truck.geojson');
+        if (!response.ok) return;
+        data = await response.json();
+      } catch (err) {
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      map.addSource('chicago', { type: 'geojson', data: data, attribution: 'Chicago: CDOT, © OpenStreetMap contributors' });
+      map.addLayer({
+        id: 'chicago-lines',
+        type: 'line',
+        source: 'chicago',
+        minzoom: 9,
+        filter: ['==', ['geometry-type'], 'LineString'],
+        paint: {
+          // No trucks: red dashes. Local delivery only: orange dashes.
+          'line-color': ['match', ['get', 'kind'], 'local', '#e67e22', '#d7191c'],
+          'line-width': ['interpolate', ['linear'], ['zoom'], 9, 2, 14, 5],
+          'line-dasharray': [2, 1.5]
+        }
+      });
+      map.addLayer({
+        id: 'chicago-weight',
+        type: 'circle',
+        source: 'chicago',
+        minzoom: 10,
+        filter: ['==', ['geometry-type'], 'Point'],
+        paint: {
+          'circle-color': 'white', 'circle-stroke-color': 'black',
+          'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 10, 1.5, 14, 3],
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 4, 14, 8]
+        }
+      });
+      map.addLayer({
+        id: 'chicago-tap',
+        type: 'line',
+        source: 'chicago',
+        minzoom: 9,
+        filter: ['==', ['geometry-type'], 'LineString'],
+        paint: { 'line-width': 24, 'line-opacity': 0 }
+      });
+      map.addLayer({
+        id: 'chicago-weight-tap',
+        type: 'circle',
+        source: 'chicago',
+        minzoom: 10,
+        filter: ['==', ['geometry-type'], 'Point'],
+        paint: { 'circle-radius': 16, 'circle-opacity': 0 }
+      });
+      tapLayers.unshift({ id: 'chicago-weight-tap', info: chicagoInfo }, { id: 'chicago-tap', info: chicagoInfo });
     }
 
     // ---------- Indiana Extra Heavy Duty Highways (INDOT) ----------
