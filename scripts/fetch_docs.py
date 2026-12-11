@@ -3,7 +3,13 @@
 These are not used by the app directly; they're kept so the map data can be
 extracted from them and checked.
 """
+import json
+import urllib.parse
 import urllib.request
+
+# Real coordinates to line PDF maps up against: the federal National Network in New Jersey
+NN_URL = 'https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/NTAD_National_Network/FeatureServer/0/query'
+NN_AREAS = {'data/raw/nj-national-network.geojson': '-75.6,38.9,-73.88,41.36'}
 
 DOCS = {
     'data/raw/nj-large-truck-map.pdf': 'https://www.nj.gov/transportation/freight/trucking/pdf/largetruckmap.pdf',
@@ -18,6 +24,21 @@ def main():
         with open(path, 'wb') as f:
             f.write(data)
         print('%s: %d bytes' % (path, len(data)))
+    for path, box in NN_AREAS.items():
+        features = []
+        for page in range(20):
+            params = urllib.parse.urlencode({
+                'where': 'NN > 0', 'geometry': box, 'geometryType': 'esriGeometryEnvelope', 'inSR': '4326',
+                'spatialRel': 'esriSpatialRelIntersects', 'outFields': 'OBJECTID,SIGN1,LNAME', 'outSR': '4326',
+                'orderByFields': 'OBJECTID', 'resultOffset': page * 2000, 'resultRecordCount': 2000, 'f': 'geojson'})
+            with urllib.request.urlopen(NN_URL + '?' + params, timeout=180) as response:
+                data = json.load(response)
+            features += data.get('features', [])
+            if not data.get('properties', {}).get('exceededTransferLimit'):
+                break
+        with open(path, 'w') as f:
+            json.dump({'type': 'FeatureCollection', 'features': features}, f)
+        print('%s: %d road pieces' % (path, len(features)))
 
 
 if __name__ == '__main__':
