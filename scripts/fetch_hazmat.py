@@ -14,6 +14,7 @@ STATES = {
     'OH': '13WSPl5nIA9T_qPKu0V5sapW6b94',
     'PA': '1_RUhc2GpX2RMSu480F8FHDktV6A',
     'VA': '1XqZUkoRLPhiy2lhF9_dNQWJSrvE',
+    'GA': '1QXskNyti0pWh_aLr9G8EWW1rdaA',
 }
 KML = '{http://www.opengis.net/kml/2.2}'
 
