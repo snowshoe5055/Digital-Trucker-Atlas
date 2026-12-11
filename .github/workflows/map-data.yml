@@ -107,6 +107,12 @@ jobs:
               --geometry-types=linestring /tmp/ne-$st.osm.pbf -o /tmp/ne-osm-$st.geojsonseq
             echo "$st: $(wc -l < /tmp/ne-osm-$st.geojsonseq) ways"
           done
+          # Vermont numbered highways, to match the VTrans truck route PDF to real road shapes
+          osmium tags-filter --overwrite osm-cache-ne/vermont.osm.pbf \
+            'w/highway=motorway,trunk,primary,secondary,tertiary,motorway_link,trunk_link,primary_link,unclassified' \
+            -o /tmp/vt-roads.osm.pbf
+          osmium export --overwrite -f geojsonseq -x print_record_separator=false \
+            --geometry-types=linestring /tmp/vt-roads.osm.pbf -o /tmp/vt-roads.geojsonseq
       - name: Northeast truck restrictions (MA, CT, Baltimore)
         continue-on-error: true
         run: python scripts/fetch_northeast.py | tee data/raw/ne-report.txt
