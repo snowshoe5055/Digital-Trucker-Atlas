@@ -1,6 +1,15 @@
 philadelphia
   0 No_thru_Trucks
-  layer 0 failed: HTTP Error 404: Not Found
+    id list failed (HTTP Error 404: Not Found); paging instead
+  layer 0: 2737 features. sample: {"objectid": 1, "on_": "BUIST AVE", "from_": "84TH ST", "to_": "82ND ST", "year": "1972", "seg_id": 100031, "st_code": 19740, "oneway": "B", "st_name": "BUIST", "stname": "BUIST AVE", "Shape__Length": 226.42125188448566}
+philadelphia-b
+  server said: {"error": {"code": 404, "message": "Service pasda/CityPhillyStreets/MapServer not found ", "details": []}}
+  None []
+  layer 14: 0 features. sample: 
+philadelphia-c
+  server said: {"error": {"code": 404, "message": "Service not found", "details": []}}
+  None []
+  layer 14: 0 features. sample: 
 memphis (public app)
   app 319a8201b3ce4c3ea967ff801efb14a5: web map ids ['3366c02a5fd245ed8adb33f883919d9a']
   layer: Traffic Signs - Bridge Specs  https://maps.memphistn.gov/mapping/rest/services/Engineering/TrafficSigns_Services_PROD/MapServer/9
