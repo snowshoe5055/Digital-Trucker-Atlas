@@ -220,6 +220,7 @@
       loadIlTonStructures();
       loadIlTruck();
       loadNyParkways();
+      loadPhillyNoThru();
     });
 
     map.on('moveend', loadRoutes);
@@ -1128,6 +1129,51 @@
         paint: { 'circle-radius': 16, 'circle-opacity': 0 }
       });
       tapLayers.unshift({ id: 'chicago-weight-tap', info: chicagoInfo }, { id: 'chicago-tap', info: chicagoInfo });
+    }
+
+    // ---------- Philadelphia "No thru trucks" streets (City of Philadelphia) ----------
+    function phillyInfo(p) {
+      const span = p.f && p.t ? 'From ' + p.f + ' to ' + p.t : '';
+      return {
+        kind: 'restrict',
+        badge: 'NO THRU',
+        title: 'No thru trucks',
+        name: (p.n || 'Philadelphia street') + (span ? ' — ' + span : ''),
+        desc: 'Trucks may not use this street to pass through. Local pickups and deliveries on it are allowed.',
+        note: 'Source: City of Philadelphia Streets Dept.' + (p.y ? ' Posted ' + p.y + '.' : '') + ' Obey posted signs.'
+      };
+    }
+
+    async function loadPhillyNoThru() {
+      let data;
+      try {
+        const response = await fetch('data/philadelphia-no-thru.geojson');
+        if (!response.ok) return;
+        data = await response.json();
+      } catch (err) {
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      map.addSource('philly', { type: 'geojson', data: data, attribution: 'Philadelphia: City of Philadelphia' });
+      map.addLayer({
+        id: 'philly-lines',
+        type: 'line',
+        source: 'philly',
+        minzoom: 10,
+        paint: {
+          'line-color': '#d7191c',
+          'line-width': ['interpolate', ['linear'], ['zoom'], 10, 2, 14, 5],
+          'line-dasharray': [2, 1.5]
+        }
+      });
+      map.addLayer({
+        id: 'philly-tap',
+        type: 'line',
+        source: 'philly',
+        minzoom: 10,
+        paint: { 'line-width': 24, 'line-opacity': 0 }
+      });
+      tapLayers.unshift({ id: 'philly-tap', info: phillyInfo });   // a ban wins over routes next to it
     }
 
     // ---------- Illinois designated truck routes (IDOT) ----------

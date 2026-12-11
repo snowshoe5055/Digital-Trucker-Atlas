@@ -13,9 +13,6 @@ CITIES = {
     # City of Philadelphia "No thru trucks" streets: the city's own public service (OpenDataPhilly), Sep 2026.
     # The older PASDA copy is gone.
     'philadelphia': 'https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/No_thru_Trucks/FeatureServer',
-    # PASDA's copies of the same layer, in case the city's own service refuses
-    'philadelphia-b': 'https://mapservices.pasda.psu.edu/server/rest/services/pasda/CityPhillyStreets/MapServer/14',
-    'philadelphia-c': 'https://maps.pasda.psu.edu/arcgis/rest/services/pasda/CityPhillyStreets/MapServer/14',
     # Memphis truck routes: the city's map server asks for a login ("Token Required"). Its public
     # "Truck Routes & Bridge Specifications" app may use public copies; traced below (APPS).
 }
@@ -95,6 +92,40 @@ def save_layer(city, layer_url, lid):
     print('  layer %s: %d features. sample: %s' % (lid, len(features), sample))
 
 
+def nice(text):
+    """BUIST AVE -> Buist Ave, 84TH ST -> 84th St"""
+    import re
+    return re.sub(r'(\d)(St|Nd|Rd|Th)\b', lambda m: m.group(1) + m.group(2).lower(), (text or '').title())
+
+
+def build_philadelphia():
+    """data/philadelphia-no-thru.geojson: streets posted "No thru trucks" (n street, f from, t to, y year)."""
+    try:
+        with open('data/raw/cities/philadelphia-0.geojson') as f:
+            raw = json.load(f)['features']
+    except (OSError, ValueError, KeyError):
+        return
+    if len(raw) < 500:   # a thin download: keep what the map has
+        print('philadelphia: only %d streets, keeping the old file' % len(raw))
+        return
+    out = []
+    for feat in raw:
+        geom, p = feat['geometry'], feat['properties']
+        lines = [geom['coordinates']] if geom['type'] == 'LineString' else geom['coordinates']
+        for coords in lines:
+            if len(coords) < 2:
+                continue
+            props = {'n': nice(p.get('stname') or p.get('on_')),
+                     'f': nice(p.get('from_')), 't': nice(p.get('to_')),
+                     'y': p.get('year') or ''}
+            out.append(json.dumps({'type': 'Feature', 'properties': props, 'geometry': {
+                'type': 'LineString', 'coordinates': [[round(c[0], 5), round(c[1], 5)] for c in coords]}},
+                separators=(',', ':')))
+    with open('data/philadelphia-no-thru.geojson', 'w') as f:
+        f.write('{"type":"FeatureCollection","features":[\n' + ',\n'.join(out) + '\n]}\n')
+    print('philadelphia: %d no-thru-truck street pieces' % len(out))
+
+
 def main():
     os.makedirs('data/raw/cities', exist_ok=True)
     for city, url in CITIES.items():
@@ -115,6 +146,7 @@ def main():
                 save_layer(city, url, url.rsplit('/', 1)[-1])
         except Exception as err:
             print('  failed: %s' % err)
+    build_philadelphia()
     for city, app_id in APPS.items():
         print(city, '(public app)')
         try:
