@@ -13,3 +13,7 @@ memphis (public app)
     server said: {"code": 499, "message": "Token Required", "details": []}
   layer: Truck Routes - Major Streets Prohibited  https://maps.memphistn.gov/mapping/rest/services/Engineering/Engineering_Truck_Routes/MapServer/0
     server said: {"code": 499, "message": "Token Required", "details": []}
+ri-clearances (public app)
+  app 8e9646947287426cadd4ba3c476b2f05: web map ids []
+ri-semi-routes (public app)
+  app 7235be919461476ea586c15b02c59116: web map ids []

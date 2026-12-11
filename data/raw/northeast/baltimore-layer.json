@@ -1,0 +1,1112 @@
+{
+ "currentVersion": 11.3,
+ "cimVersion": "3.3.0",
+ "id": 0,
+ "name": "Baltimore City Freight Network",
+ "type": "Feature Layer",
+ "description": "Baltimore City\u2019s Freight Network consists of linear features which represent the street centerlines of the official truck routes in the City of Baltimore, Maryland. The purpose of this data is to identify through, local, and restricted truck routes within Baltimore City. These routes specify where large trucks are allowed to drive, for the use by truck operators, trucking companies, and City transportation offices. The linear geometric features of this dataset were created by merging the National Highway Freight Network (NHFN) (https://ops.fhwa.dot.gov/freight/infrastructure/nfn/index.htm) with Baltimore City's Freight Network (data provided by the Baltimore City Department of Transportation). A \u201cNHFN_ID\u201d field is provided to distinguish City freight routes that are also a part of the NHFN. Annual Average Daily Traffic (AADT) values from 2017 are provided for each line segment where applicable. AADT values and percent utilization are provided for each vehicle classification (Motorcycle, Car, Light Truck, Single Unit Truck and Combination Unit Truck). A \u201cFreight AADT\u201d field and a \u201cFreight Percent Utilization\u201d field are also provided. Freight AADT was calculated by summing Single Unit Truck (FHWA Class 5 to 7) and Combination Unit Truck (FHWA Class 8 to 13) AADT values. Freight Percent Utilization was calculated by dividing the Freight AADT by the total AADT. Light Trucks (FHWA Class 3) were intentionally excluded from the Freight AADT and Freight Percent Utilization as these vehicles are not restricted to traversing on the City\u2019s freight network. AADT data was obtained from the \u201cAnnual Average Daily Traffic - MDOT SHA Statewide AADT Lines\u201d layer on MD iMAP (https://geodata.md.gov/imap/rest/services/Transportation/MD_AnnualAverageDailyTraffic/FeatureServer/1).\n\nEvery reasonable effort has been made to ensure the accuracy of these data. The City of Baltimore, Maryland makes no representations nor warranties, either expressed or implied, regarding the accuracy of this information or its suitability for any particular purpose whatsoever. The data is licensed \"as is\" and the City of Baltimore will not be liable for its use or misuse by any party. Reliance of these data is at the risk of the user.\n\nLast updated: 10/07/2019",
+ "geometryType": "esriGeometryPolyline",
+ "sourceSpatialReference": {
+  "wkid": 102100,
+  "latestWkid": 3857,
+  "xyTolerance": 0.001,
+  "zTolerance": 0.001,
+  "mTolerance": 0.001,
+  "falseX": -20037700,
+  "falseY": -30241100,
+  "xyUnits": 10000,
+  "falseZ": 0,
+  "zUnits": 1,
+  "falseM": 0,
+  "mUnits": 1
+ },
+ "copyrightText": "MD iMAP, SHA, BCDOT, Jason Chang, jason.chang@baltimorecity.gov, Bineeta Sihota, bineeta.sihota@baltimorecity.gov, Sean Lain, SLain1@mdot.maryland.gov",
+ "parentLayer": null,
+ "subLayers": [],
+ "minScale": 0,
+ "maxScale": 0,
+ "drawingInfo": {
+  "renderer": {
+   "type": "uniqueValue",
+   "field1": "CLASS_MAP",
+   "uniqueValueGroups": [
+    {
+     "heading": "Class Map",
+     "classes": [
+      {
+       "label": "Through Truck Route",
+       "description": "Through Truck Route",
+       "symbol": {
+        "type": "esriSLS",
+        "style": "esriSLSSolid",
+        "color": [
+         230,
+         0,
+         0,
+         255
+        ],
+        "width": 1
+       },
+       "values": [
+        [
+         "Thru"
+        ],
+        [
+         "Thru Ex"
+        ],
+        [
+         "Thru Ramp"
+        ]
+       ]
+      },
+      {
+       "label": "Local Truck Route",
+       "description": "Local Truck Route",
+       "symbol": {
+        "type": "esriSLS",
+        "style": "esriSLSSolid",
+        "color": [
+         0,
+         92,
+         230,
+         255
+        ],
+        "width": 1
+       },
+       "values": [
+        [
+         "Local"
+        ]
+       ]
+      },
+      {
+       "label": "Restricted Route: Local",
+       "description": "Restricted Route: Local",
+       "symbol": {
+        "type": "esriSLS",
+        "style": "esriSLSSolid",
+        "color": [
+         0,
+         169,
+         230,
+         255
+        ],
+        "width": 1
+       },
+       "values": [
+        [
+         "Rstrct-Lcl"
+        ]
+       ]
+      },
+      {
+       "label": "Restricted Route: 7:00AM to 7:00PM",
+       "description": "Restricted Route: 7:00AM to 7:00PM",
+       "symbol": {
+        "type": "esriSLS",
+        "style": "esriSLSSolid",
+        "color": [
+         76,
+         230,
+         0,
+         255
+        ],
+        "width": 1
+       },
+       "values": [
+        [
+         "7am to 7pm"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "uniqueValueInfos": [
+    {
+     "symbol": {
+      "type": "esriSLS",
+      "style": "esriSLSSolid",
+      "color": [
+       230,
+       0,
+       0,
+       255
+      ],
+      "width": 1
+     },
+     "value": "Thru",
+     "label": "Through Truck Route"
+    },
+    {
+     "symbol": {
+      "type": "esriSLS",
+      "style": "esriSLSSolid",
+      "color": [
+       230,
+       0,
+       0,
+       255
+      ],
+      "width": 1
+     },
+     "value": "Thru Ex",
+     "label": "Through Truck Route"
+    },
+    {
+     "symbol": {
+      "type": "esriSLS",
+      "style": "esriSLSSolid",
+      "color": [
+       230,
+       0,
+       0,
+       255
+      ],
+      "width": 1
+     },
+     "value": "Thru Ramp",
+     "label": "Through Truck Route"
+    },
+    {
+     "symbol": {
+      "type": "esriSLS",
+      "style": "esriSLSSolid",
+      "color": [
+       0,
+       92,
+       230,
+       255
+      ],
+      "width": 1
+     },
+     "value": "Local",
+     "label": "Local Truck Route"
+    },
+    {
+     "symbol": {
+      "type": "esriSLS",
+      "style": "esriSLSSolid",
+      "color": [
+       0,
+       169,
+       230,
+       255
+      ],
+      "width": 1
+     },
+     "value": "Rstrct-Lcl",
+     "label": "Restricted Route: Local"
+    },
+    {
+     "symbol": {
+      "type": "esriSLS",
+      "style": "esriSLSSolid",
+      "color": [
+       76,
+       230,
+       0,
+       255
+      ],
+      "width": 1
+     },
+     "value": "7am to 7pm",
+     "label": "Restricted Route: 7:00AM to 7:00PM"
+    }
+   ],
+   "fieldDelimiter": ",",
+   "authoringInfo": {
+    "colorRamp": {
+     "type": "multipart",
+     "colorRamps": [
+      {
+       "type": "algorithmic",
+       "algorithm": "esriCIELabAlgorithm",
+       "fromColor": [
+        184,
+        143,
+        112,
+        255
+       ],
+       "toColor": [
+        184,
+        143,
+        112,
+        255
+       ]
+      },
+      {
+       "type": "algorithmic",
+       "algorithm": "esriCIELabAlgorithm",
+       "fromColor": [
+        146,
+        91,
+        240,
+        255
+       ],
+       "toColor": [
+        146,
+        91,
+        240,
+        255
+       ]
+      },
+      {
+       "type": "algorithmic",
+       "algorithm": "esriCIELabAlgorithm",
+       "fromColor": [
+        102,
+        224,
+        81,
+        255
+       ],
+       "toColor": [
+        102,
+        224,
+        81,
+        255
+       ]
+      },
+      {
+       "type": "algorithmic",
+       "algorithm": "esriCIELabAlgorithm",
+       "fromColor": [
+        93,
+        237,
+        245,
+        255
+       ],
+       "toColor": [
+        93,
+        237,
+        245,
+        255
+       ]
+      },
+      {
+       "type": "algorithmic",
+       "algorithm": "esriCIELabAlgorithm",
+       "fromColor": [
+        67,
+        98,
+        138,
+        255
+       ],
+       "toColor": [
+        67,
+        98,
+        138,
+        255
+       ]
+      },
+      {
+       "type": "algorithmic",
+       "algorithm": "esriCIELabAlgorithm",
+       "fromColor": [
+        235,
+        96,
+        175,
+        255
+       ],
+       "toColor": [
+        235,
+        96,
+        175,
+        255
+       ]
+      },
+      {
+       "type": "algorithmic",
+       "algorithm": "esriCIELabAlgorithm",
+       "fromColor": [
+        250,
+        247,
+        97,
+        255
+       ],
+       "toColor": [
+        250,
+        247,
+        97,
+        255
+       ]
+      },
+      {
+       "type": "algorithmic",
+       "algorithm": "esriCIELabAlgorithm",
+       "fromColor": [
+        74,
+        133,
+        61,
+        255
+       ],
+       "toColor": [
+        74,
+        133,
+        61,
+        255
+       ]
+      },
+      {
+       "type": "algorithmic",
+       "algorithm": "esriCIELabAlgorithm",
+       "fromColor": [
+        235,
+        104,
+        87,
+        255
+       ],
+       "toColor": [
+        235,
+        104,
+        87,
+        255
+       ]
+      },
+      {
+       "type": "algorithmic",
+       "algorithm": "esriCIELabAlgorithm",
+       "fromColor": [
+        150,
+        242,
+        178,
+        255
+       ],
+       "toColor": [
+        150,
+        242,
+        178,
+        255
+       ]
+      },
+      {
+       "type": "algorithmic",
+       "algorithm": "esriCIELabAlgorithm",
+       "fromColor": [
+        128,
+        51,
+        51,
+        255
+       ],
+       "toColor": [
+        128,
+        51,
+        51,
+        255
+       ]
+      },
+      {
+       "type": "algorithmic",
+       "algorithm": "esriCIELabAlgorithm",
+       "fromColor": [
+        138,
+        141,
+        237,
+        255
+       ],
+       "toColor": [
+        138,
+        141,
+        237,
+        255
+       ]
+      },
+      {
+       "type": "algorithmic",
+       "algorithm": "esriCIELabAlgorithm",
+       "fromColor": [
+        103,
+        61,
+        133,
+        255
+       ],
+       "toColor": [
+        103,
+        61,
+        133,
+        255
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "scaleSymbols": false,
+  "transparency": 0,
+  "labelingInfo": null
+ },
+ "defaultVisibility": true,
+ "extent": {
+  "xmin": -8539520.7666,
+  "ymin": 4750106.585500002,
+  "xmax": -8519210.714,
+  "ymax": 4775338.017200001,
+  "spatialReference": {
+   "wkid": 102100,
+   "latestWkid": 3857,
+   "xyTolerance": 0.001,
+   "zTolerance": 0.001,
+   "mTolerance": 0.001,
+   "falseX": -20037700,
+   "falseY": -30241100,
+   "xyUnits": 148923141.92838538,
+   "falseZ": -100000,
+   "zUnits": 10000,
+   "falseM": -100000,
+   "mUnits": 10000
+  }
+ },
+ "hasAttachments": false,
+ "htmlPopupType": "esriServerHTMLPopupTypeAsHTMLText",
+ "displayField": "CLASS_MAP",
+ "typeIdField": null,
+ "subtypeFieldName": null,
+ "subtypeField": null,
+ "defaultSubtypeCode": null,
+ "fields": [
+  {
+   "name": "OBJECTID_1",
+   "type": "esriFieldTypeOID",
+   "alias": "GIS Object ID",
+   "domain": null
+  },
+  {
+   "name": "TAG",
+   "type": "esriFieldTypeString",
+   "alias": "Tag",
+   "length": 15,
+   "domain": null
+  },
+  {
+   "name": "DIRPRE",
+   "type": "esriFieldTypeString",
+   "alias": "Prefix Direction",
+   "length": 2,
+   "domain": null
+  },
+  {
+   "name": "DIRSUF",
+   "type": "esriFieldTypeString",
+   "alias": "Suffix Direction",
+   "length": 2,
+   "domain": null
+  },
+  {
+   "name": "FULLNAME",
+   "type": "esriFieldTypeString",
+   "alias": "Full Name",
+   "length": 100,
+   "domain": null
+  },
+  {
+   "name": "BLOCKTEXT",
+   "type": "esriFieldTypeString",
+   "alias": "Block Text",
+   "length": 75,
+   "domain": null
+  },
+  {
+   "name": "CLASS",
+   "type": "esriFieldTypeString",
+   "alias": "Class",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "SECTOR",
+   "type": "esriFieldTypeString",
+   "alias": "Sector",
+   "length": 2,
+   "domain": null
+  },
+  {
+   "name": "PRIVATE",
+   "type": "esriFieldTypeString",
+   "alias": "Private",
+   "length": 3,
+   "domain": null
+  },
+  {
+   "name": "CLASS_MAP",
+   "type": "esriFieldTypeString",
+   "alias": "Class Map",
+   "length": 12,
+   "domain": null
+  },
+  {
+   "name": "COUNTY_ID",
+   "type": "esriFieldTypeInteger",
+   "alias": "County Code",
+   "domain": null
+  },
+  {
+   "name": "COUNTY_DES",
+   "type": "esriFieldTypeString",
+   "alias": "County Name",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "MUN_SORT",
+   "type": "esriFieldTypeInteger",
+   "alias": "Municipal Code",
+   "domain": null
+  },
+  {
+   "name": "MUNICIPALI",
+   "type": "esriFieldTypeString",
+   "alias": "Municipality Name",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "ROADNAME",
+   "type": "esriFieldTypeString",
+   "alias": "Road Name",
+   "length": 100,
+   "domain": null
+  },
+  {
+   "name": "ID_PREFIX",
+   "type": "esriFieldTypeString",
+   "alias": "Route Prefix",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "ID_RTE_NO",
+   "type": "esriFieldTypeInteger",
+   "alias": "Route Number",
+   "domain": null
+  },
+  {
+   "name": "ID_MP",
+   "type": "esriFieldTypeDouble",
+   "alias": "Milepoint",
+   "domain": null
+  },
+  {
+   "name": "BEGIN_SECT",
+   "type": "esriFieldTypeDouble",
+   "alias": "Begin Section",
+   "domain": null
+  },
+  {
+   "name": "END_SECTIO",
+   "type": "esriFieldTypeDouble",
+   "alias": "End Section",
+   "domain": null
+  },
+  {
+   "name": "STATION_DE",
+   "type": "esriFieldTypeString",
+   "alias": "Station Description",
+   "length": 92,
+   "domain": null
+  },
+  {
+   "name": "ROAD_SECTI",
+   "type": "esriFieldTypeString",
+   "alias": "Road Section",
+   "length": 100,
+   "domain": null
+  },
+  {
+   "name": "RURAL_URBA",
+   "type": "esriFieldTypeString",
+   "alias": "Rural/Urban",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "F_SYSTEM_1",
+   "type": "esriFieldTypeInteger",
+   "alias": "Functional Class Code",
+   "domain": null
+  },
+  {
+   "name": "F_SYSTEM_D",
+   "type": "esriFieldTypeString",
+   "alias": "Functional Class",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "ROUTEID",
+   "type": "esriFieldTypeString",
+   "alias": "Route ID (Legacy)",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "ROUTEID_RH",
+   "type": "esriFieldTypeString",
+   "alias": "Route ID (New)",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "MAIN_LINE",
+   "type": "esriFieldTypeInteger",
+   "alias": "Mainline Code",
+   "domain": null
+  },
+  {
+   "name": "COUNTED_FA",
+   "type": "esriFieldTypeString",
+   "alias": "Counted/Factored",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "STMP_SEQ",
+   "type": "esriFieldTypeInteger",
+   "alias": "STMP Sequence",
+   "domain": null
+  },
+  {
+   "name": "LINK",
+   "type": "esriFieldTypeString",
+   "alias": "Link to Count Details",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "LTRUCK_AAD",
+   "type": "esriFieldTypeString",
+   "alias": "Light Truck AADT percent Utilization (Truck)",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "SUTRUCK_AA",
+   "type": "esriFieldTypeString",
+   "alias": "Single Unit Truck AADT percent Utilization (Truck)",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "CUTRUCK_AA",
+   "type": "esriFieldTypeString",
+   "alias": "Combination Unit Truck AADT Percent Utlization (Truck)",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "MCYCLE_AAD",
+   "type": "esriFieldTypeString",
+   "alias": "Motorcycle AADT Percent Utilization",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "CAR_AADT_P",
+   "type": "esriFieldTypeString",
+   "alias": "Car AADT Percent Utilization",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "BUS_AADT_P",
+   "type": "esriFieldTypeString",
+   "alias": "Bus AADT Percent Utilization",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "LTRUCK_A_1",
+   "type": "esriFieldTypeString",
+   "alias": "Light Truck AADT Percent Utilization (Overall)",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "SUTRUCK__1",
+   "type": "esriFieldTypeString",
+   "alias": "Single Unit Truck AADT Percent Utilization (Overall)",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "CUTRUCK__1",
+   "type": "esriFieldTypeString",
+   "alias": "Combination Unit Truck AADT Percent Utilization (Overall)",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "TRUCK_AA_1",
+   "type": "esriFieldTypeString",
+   "alias": "Truck AADT Percent Utilization",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "PEAK_HOU_1",
+   "type": "esriFieldTypeString",
+   "alias": "Peak Hour Direction",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "NUM_LANES_",
+   "type": "esriFieldTypeString",
+   "alias": "Number of Lanes",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "K_FACTOR_A",
+   "type": "esriFieldTypeString",
+   "alias": "K Factor",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "D_FACTOR_A",
+   "type": "esriFieldTypeString",
+   "alias": "D Factor",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "NORTH_EA_1",
+   "type": "esriFieldTypeString",
+   "alias": "North/East split",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "SOUTH_WE_1",
+   "type": "esriFieldTypeString",
+   "alias": "South/West Split",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "AADT_2008_",
+   "type": "esriFieldTypeString",
+   "alias": "AADT 2008",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "AADT_2009_",
+   "type": "esriFieldTypeString",
+   "alias": "AADT 2009",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "AADT_2010_",
+   "type": "esriFieldTypeString",
+   "alias": "AADT 2010",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "AADT_2011_",
+   "type": "esriFieldTypeString",
+   "alias": "AADT 2011",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "AADT_2012_",
+   "type": "esriFieldTypeString",
+   "alias": "AADT 2012",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "AADT_2013_",
+   "type": "esriFieldTypeString",
+   "alias": "AADT 2013",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "AADT_2014_",
+   "type": "esriFieldTypeString",
+   "alias": "AADT 2014",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "AADT_2015_",
+   "type": "esriFieldTypeString",
+   "alias": "AADT 2015",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "AADT_2016_",
+   "type": "esriFieldTypeString",
+   "alias": "AADT 2016",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "AADT_ANNO",
+   "type": "esriFieldTypeString",
+   "alias": "AADT 2017",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "AAWDT_20_1",
+   "type": "esriFieldTypeString",
+   "alias": "AAWDT 2008",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "AAWDT_20_2",
+   "type": "esriFieldTypeString",
+   "alias": "AAWDT 2009",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "AAWDT_20_3",
+   "type": "esriFieldTypeString",
+   "alias": "AAWDT 2010",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "AAWDT_20_4",
+   "type": "esriFieldTypeString",
+   "alias": "AAWDT 2011",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "AAWDT_20_5",
+   "type": "esriFieldTypeString",
+   "alias": "AAWDT 2012",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "AAWDT_20_6",
+   "type": "esriFieldTypeString",
+   "alias": "AAWDT 2013",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "AAWDT_20_7",
+   "type": "esriFieldTypeString",
+   "alias": "AAWDT 2014",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "AAWDT_20_8",
+   "type": "esriFieldTypeString",
+   "alias": "AAWDT 2015",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "AAWDT_20_9",
+   "type": "esriFieldTypeString",
+   "alias": "AAWDT 2016",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "AAWDT_ANNO",
+   "type": "esriFieldTypeString",
+   "alias": "AAWDT 2017",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "MOTORCYC_1",
+   "type": "esriFieldTypeString",
+   "alias": "Motorcycle AADT 2017",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "CAR_AADT_A",
+   "type": "esriFieldTypeString",
+   "alias": "Car AADT 2017",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "BUS_AADT_A",
+   "type": "esriFieldTypeString",
+   "alias": "Bus AADT 2017",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "LIGHT_TR_1",
+   "type": "esriFieldTypeString",
+   "alias": "Light Truck AADT 2017",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "TRUCK_AA_2",
+   "type": "esriFieldTypeString",
+   "alias": "Truck AADT 2017",
+   "length": 80,
+   "domain": null
+  },
+  {
+   "name": "Single",
+   "type": "esriFieldTypeString",
+   "alias": "Single Unit Truck 2017",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "Combo",
+   "type": "esriFieldTypeString",
+   "alias": "Combination Unit Truck 2017",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "FR_AADT",
+   "type": "esriFieldTypeString",
+   "alias": "Freight AADT 2017",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "FR_PER_UTL",
+   "type": "esriFieldTypeString",
+   "alias": "Percent Freight Utilization 2017",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "Location_I",
+   "type": "esriFieldTypeString",
+   "alias": "Location ID",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "NHFN_ID",
+   "type": "esriFieldTypeString",
+   "alias": "NHFN ID",
+   "length": 50,
+   "domain": null
+  },
+  {
+   "name": "Shape",
+   "type": "esriFieldTypeGeometry",
+   "alias": "GIS Shape",
+   "domain": null
+  },
+  {
+   "name": "Shape.STLength()",
+   "type": "esriFieldTypeDouble",
+   "alias": "Shape.STLength()",
+   "domain": null
+  }
+ ],
+ "geometryField": {
+  "name": "Shape",
+  "type": "esriFieldTypeGeometry",
+  "alias": "GIS Shape"
+ },
+ "indexes": [
+  {
+   "name": "R647_pk",
+   "fields": "OBJECTID_1",
+   "isAscending": true,
+   "isUnique": true,
+   "description": ""
+  },
+  {
+   "name": "S634_idx",
+   "fields": "Shape",
+   "isAscending": true,
+   "isUnique": true,
+   "description": ""
+  }
+ ],
+ "subtypes": [],
+ "relationships": [],
+ "canModifyLayer": true,
+ "canScaleSymbols": false,
+ "hasLabels": false,
+ "capabilities": "Map,Query,Data",
+ "maxRecordCount": 3955,
+ "supportsStatistics": true,
+ "supportsExceedsLimitStatistics": true,
+ "supportsAdvancedQueries": true,
+ "supportedQueryFormats": "JSON, geoJSON, PBF",
+ "isDataVersioned": false,
+ "ownershipBasedAccessControlForFeatures": {
+  "allowOthersToQuery": true
+ },
+ "useStandardizedQueries": true,
+ "supportedSpatialRelationships": [
+  "esriSpatialRelIntersects",
+  "esriSpatialRelContains",
+  "esriSpatialRelCrosses",
+  "esriSpatialRelEnvelopeIntersects",
+  "esriSpatialRelIndexIntersects",
+  "esriSpatialRelOverlaps",
+  "esriSpatialRelTouches",
+  "esriSpatialRelWithin",
+  "esriSpatialRelRelation"
+ ],
+ "advancedQueryCapabilities": {
+  "useStandardizedQueries": true,
+  "supportsStatistics": true,
+  "supportsPercentileStatistics": true,
+  "supportsHavingClause": true,
+  "supportsOrderBy": true,
+  "supportsDistinct": true,
+  "supportsCountDistinct": true,
+  "supportsAdvancedQueryRelated": true,
+  "supportsQueryRelatedPagination": true,
+  "supportsPagination": true,
+  "supportsLod": false,
+  "supportsQueryWithLodSR": false,
+  "supportsTrueCurve": true,
+  "supportsQueryWithDatumTransformation": true,
+  "supportsReturningQueryExtent": true,
+  "supportsQueryWithDistance": true,
+  "supportsSqlExpression": true,
+  "supportsTimeRelation": true,
+  "supportsSqlFormat": false,
+  "supportsQueryAnalytic": true,
+  "supportsCurrentUserQueries": true
+ },
+ "supportsDatumTransformation": true,
+ "advancedQueryAnalyticCapabilities": {
+  "supportsLinearRegression": true,
+  "supportsAsync": false,
+  "supportsPercentileAnalytic": true
+ },
+ "dateFieldsTimeReference": null,
+ "preferredTimeReference": null,
+ "datesInUnknownTimezone": false,
+ "hasGeometryProperties": true,
+ "geometryProperties": {
+  "shapeLengthFieldName": "Shape.STLength()",
+  "units": "esriMeters",
+  "mapUnits": {
+   "uwkid": 9001
+  }
+ },
+ "hasMetadata": true,
+ "isDataArchived": false,
+ "archivingInfo": {
+  "supportsQueryWithHistoricMoment": false,
+  "startArchivingMoment": -1
+ },
+ "supportsCoordinatesQuantization": true,
+ "supportsDynamicLegends": true
+}
