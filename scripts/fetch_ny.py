@@ -18,7 +18,10 @@ NYC_URLS = [
     'https://data.cityofnewyork.us/resource/jjja-shxy.geojson?$limit=100000',
     'https://data.cityofnewyork.us/api/v3/views/jjja-shxy/query.geojson?accessType=DOWNLOAD',
 ]
-OVERPASS = 'https://overpass-api.de/api/interpreter'
+OVERPASS_SERVERS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter',
+                    'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
+                    'https://overpass.private.coffee/api/interpreter']
+TYPE_CODES = {'Through': 'T', 'Local': 'L', 'Limited Local': 'X'}   # short codes keep the file small
 
 # Parkway names as OpenStreetMap spells them. Each must match a whole name, so
 # service roads ("... Service Road") and same-named city streets elsewhere are left out.
@@ -50,9 +53,9 @@ def write(path, features):
         f.write('\n]}\n')
 
 
-def round_coords(geometry):
+def round_coords(geometry, places=6):
     def r(c):
-        return [round(c[0], 6), round(c[1], 6)] if isinstance(c[0], (int, float)) else [r(x) for x in c]
+        return [round(c[0], places), round(c[1], places)] if isinstance(c[0], (int, float)) else [r(x) for x in c]
     return {'type': geometry['type'], 'coordinates': r(geometry['coordinates'])}
 
 
@@ -71,16 +74,17 @@ def nyc_truck_routes():
         if not f.get('geometry'):
             continue
         p = {k.lower(): v for k, v in (f.get('properties') or {}).items()}
+        # s = street, t = T (through) / L (local) / X (limited local), b = borough, r = posted restriction
         props = {k: v for k, v in {
-            'street': p.get('street'), 'type': p.get('routetype'), 'boro': p.get('boroname'),
-            'restriction': p.get('restrictio'), 'reg': p.get('nyc_reg')}.items() if v not in (None, '', ' ')}
-        features.append({'type': 'Feature', 'geometry': round_coords(f['geometry']), 'properties': props})
+            's': (p.get('street') or '').title(), 't': TYPE_CODES.get(p.get('routetype'), 'L'),
+            'b': p.get('boroname'), 'r': p.get('restrictio')}.items() if v not in (None, '', ' ')}
+        features.append({'type': 'Feature', 'geometry': round_coords(f['geometry'], 5), 'properties': props})
     if not features:
         raise RuntimeError('NYC sent no routes')
     write('data/nyc-truck-routes.geojson', features)
     types = {}
     for f in features:
-        types[f['properties'].get('type')] = types.get(f['properties'].get('type'), 0) + 1
+        types[f['properties'].get('t')] = types.get(f['properties'].get('t'), 0) + 1
     print('NYC truck routes: %d pieces %s' % (len(features), types))
     print('  sample:', json.dumps(features[0]['properties']))
 
@@ -89,7 +93,18 @@ def parkways():
     names = '|'.join(n.replace('.', '\\\\.') for n in PARKWAYS + ['Ocean Parkway'])
     query = ('[out:json][timeout:180];area["ISO3166-2"="US-NY"]->.ny;'
              'way["highway"~"^(%s)$"]["name"~"^(%s)$"](area.ny);out geom;' % (ROAD_TYPES, names))
-    data = get_json(OVERPASS, urllib.parse.urlencode({'data': query}).encode())
+    data, last_error = None, None
+    for server in OVERPASS_SERVERS:
+        try:
+            data = get_json(server, urllib.parse.urlencode({'data': query}).encode())
+            print('  parkways from', server)
+            break
+        except Exception as err:
+            print('  %s failed: %s' % (server, err))
+            last_error = err
+            time.sleep(5)
+    if data is None:
+        raise RuntimeError('all Overpass servers failed: %s' % last_error)
     features, counts = [], {}
     for way in data.get('elements', []):
         pts = [[round(g['lon'], 6), round(g['lat'], 6)] for g in way.get('geometry', [])]

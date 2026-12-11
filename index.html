@@ -459,6 +459,24 @@
       return (text || '').replace(/\s+/g, ' ').trim();
     }
 
+    // The federal bridge data has MEASURED heights. Some states post a lower LEGAL height:
+    // New York (VTL 1621(c)) posts 1 ft under the measured height for anything under 14 ft,
+    // and the posted number is the legal limit. So in New York we show the legal height.
+    const POSTED_BELOW_MEASURED = {
+      '36': { under: 14 * 12, minus: 12, name: 'New York' }
+    };
+
+    function legalClearance(stateCode, measured) {
+      const rule = POSTED_BELOW_MEASURED[String(stateCode || '').replace(/^0+/, '')];
+      if (!rule || measured >= rule.under) return { inches: measured, detail: '' };
+      return {
+        inches: measured - rule.minus,
+        detail: rule.name + ' posts the legal clearance ' + (rule.minus / 12) + ' ft under the measured height. ' +
+                'Legal (on the sign): ' + feetLabel(measured - rule.minus) + '. Measured: ' + feetLabel(measured) + '. ' +
+                'The legal limit is what counts.'
+      };
+    }
+
     async function nbiClearances(c) {
       const params = new URLSearchParams({
         where: "(VERT_CLR_UND_REF_054A = 'H' AND VERT_CLR_UND_054B > 0 AND VERT_CLR_UND_054B < 4.572)" +
@@ -467,7 +485,7 @@
         geometryType: 'esriGeometryEnvelope',
         inSR: '4326',
         spatialRel: 'esriSpatialRelIntersects',
-        outFields: 'OBJECTID,VERT_CLR_UND_REF_054A,VERT_CLR_UND_054B,VERT_CLR_OVER_MT_053,FEATURES_DESC_006A,FACILITY_CARRIED_007',
+        outFields: 'OBJECTID,STATE_CODE_001,VERT_CLR_UND_REF_054A,VERT_CLR_UND_054B,VERT_CLR_OVER_MT_053,FEATURES_DESC_006A,FACILITY_CARRIED_007',
         outSR: '4326',
         resultRecordCount: 2000,
         f: 'geojson'
@@ -480,14 +498,17 @@
         const over = p.VERT_CLR_OVER_MT_053 > 0 ? p.VERT_CLR_OVER_MT_053 : 99;
         const bridge = tidy(p.FACILITY_CARRIED_007);
         const below = tidy(p.FEATURES_DESC_006A);
+        const measured = metersToInches(Math.min(under, over));
+        const legal = legalClearance(p.STATE_CODE_001, measured);
         return {
           id: 'nbi' + (p.OBJECTID !== undefined ? p.OBJECTID : f.id),
           lon: f.geometry.coordinates[0],
           lat: f.geometry.coordinates[1],
-          inches: metersToInches(Math.min(under, over)),
+          inches: legal.inches,
           where: under <= over
             ? 'On ' + below + ', under ' + bridge
             : 'On the bridge itself (' + bridge + '), overhead beams',
+          detail: legal.detail,
           source: 'FHWA National Bridge Inventory'
         };
       });
@@ -900,19 +921,21 @@
     // ---------- New York: NYC truck routes and the parkway truck ban ----------
     // NYC (NYC Open Data): trucks must stay on Through routes, and use Local routes only to reach
     // a stop in that borough. Parkways statewide: no trucks, buses, tractor-trailers or trailers.
+    // The file uses short keys: s = street, t = T / L / X, b = borough, r = posted restriction
     const NYC_TYPES = {
-      'Through': 'Through truck routes are for trucks with no stop in the borough.',
-      'Local': 'Local truck routes are for trucks with a stop in this borough. Leave by the shortest way back to a truck route.',
-      'Limited Local': 'Limited local route: extra limits apply, so check the signs.'
+      T: { name: 'Through', text: 'Through truck routes are for trucks with no stop in the borough.' },
+      L: { name: 'Local', text: 'Local truck routes are for trucks with a stop in this borough. Leave by the shortest way back to a truck route.' },
+      X: { name: 'Limited Local', text: 'Limited local route: extra limits apply, so check the signs.' }
     };
 
     function nycInfo(p) {
+      const type = NYC_TYPES[p.t] || NYC_TYPES.L;
       return {
         kind: 'va',
         badge: 'NYC',
-        title: 'NYC ' + (p.type || '') + ' truck route',
-        name: [p.street, p.boro].filter(x => x).join(', '),
-        desc: [NYC_TYPES[p.type] || '', p.restriction ? 'Restriction: ' + p.restriction : ''].filter(x => x).join('\n'),
+        title: 'NYC ' + type.name + ' truck route',
+        name: [p.s, p.b].filter(x => x).join(', '),
+        desc: [type.text, p.r ? 'Posted: ' + p.r : ''].filter(x => x).join('\n'),
         note: 'Source: NYC DOT truck route network (NYC Open Data). Off truck routes, trucks need a stop there. Obey posted signs.'
       };
     }
@@ -936,8 +959,8 @@
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: {
           // Through: strong blue. Local: lighter blue. Limited local: purple.
-          'line-color': ['match', ['get', 'type'], 'Through', '#1f6fd1', 'Limited Local', '#8e44ad', '#64a8f0'],
-          'line-width': ['interpolate', ['linear'], ['zoom'], 10, 1.5, 15, ['match', ['get', 'type'], 'Through', 6, 4]],
+          'line-color': ['match', ['get', 't'], 'T', '#1f6fd1', 'X', '#8e44ad', '#64a8f0'],
+          'line-width': ['interpolate', ['linear'], ['zoom'], 10, 1.5, 15, ['match', ['get', 't'], 'T', 6, 4]],
           'line-opacity': 0.85
         }
       }, 'staa-lines');
