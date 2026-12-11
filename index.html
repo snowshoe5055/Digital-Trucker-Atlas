@@ -74,6 +74,7 @@
 
     /* Hazmat */
     .badge.hazmat { background: #7b1fa2; color: white; border-radius: 6px; font-size: 14px; }
+    .badge.hazmat.restricted { background: white; color: #c2185b; border: 4px solid #c2185b; border-radius: 50%; font-size: 13px; padding: 9px 4px; }
     .route-desc { color: #333; font-size: 14px; white-space: pre-line; max-height: 160px; overflow-y: auto; }
     #hazmat-toggle {
       position: absolute; top: 120px; right: 10px; z-index: 1;
@@ -610,13 +611,24 @@
     // data/hazmat.geojson is made by a GitHub job from FMCSA's hazmat route maps.
     // If the file isn't there yet, the Hazmat button just stays hidden.
 
+    const HAZMAT_KINDS = {
+      'Restricted Routes': 'Hazmat restriction',
+      'NRHM Designated Routes': 'Hazmat designated route',
+      'HRCQ/RAM Preferred Routes': 'Radioactive (HRCQ) preferred route'
+    };
+
+    // FMCSA's descriptions start with a "Restriction:" code line, then the route, then details
     function hazmatInfo(p) {
+      const lines = (p.description || '').split('\n').map(line => line.trim()).filter(line => line);
+      const codes = lines.length && /^(restrictions?|designations?):/i.test(lines[0]) ? lines.shift() : '';
+      const route = lines.shift() || '';
+      const restricted = p.folder === 'Restricted Routes';
       return {
-        kind: 'hazmat',
-        badge: 'HM',
-        title: p.name || 'Hazmat route',
-        name: p.folder || '',
-        desc: (p.description || '').slice(0, 600),
+        kind: 'hazmat' + (restricted ? ' restricted' : ''),
+        badge: restricted ? 'NO' : 'HM',
+        title: HAZMAT_KINDS[p.folder] || 'Hazmat route',
+        name: route,
+        desc: [codes].concat(lines).filter(x => x).join('\n').slice(0, 800),
         note: 'Source: FMCSA hazmat route registry (' + (p.state || '') + '). Check current rules before you go.'
       };
     }
@@ -650,9 +662,13 @@
         filter: ['==', ['geometry-type'], 'LineString'],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: {
-          'line-color': '#7b1fa2',
+          // Restricted: magenta. Designated: purple. Radioactive preferred: light purple.
+          'line-color': ['match', ['get', 'folder'],
+            'Restricted Routes', '#c2185b',
+            'HRCQ/RAM Preferred Routes', '#9575cd',
+            '#7b1fa2'],
           'line-width': ['interpolate', ['linear'], ['zoom'], 5, 2, 14, 6],
-          'line-opacity': 0.85
+          'line-opacity': 0.9
         }
       });
       map.addLayer({
