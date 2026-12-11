@@ -13,6 +13,8 @@ CITIES = {
     # City of Philadelphia "No thru trucks" streets: the city's own public service (OpenDataPhilly), Sep 2026.
     # The older PASDA copy is gone.
     'philadelphia': 'https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/No_thru_Trucks/FeatureServer',
+    # SCDOT hosted layer "LocalTrafficonly" (road lines, no description): saved to see what it covers
+    'sc-local-traffic-only': 'https://gis.scdot.org/hosting/rest/services/Hosted/LocalTrafficonly/FeatureServer',
     # Memphis truck routes: the city's map server asks for a login ("Token Required"). Its public
     # "Truck Routes & Bridge Specifications" app may use public copies; traced below (APPS).
 }

@@ -103,7 +103,7 @@ jobs:
         continue-on-error: true
         run: |
           which osmium || (sudo apt-get update -qq > /dev/null && sudo apt-get install -y -qq osmium-tool > /dev/null)
-          for st in new-hampshire vermont maine delaware rhode-island connecticut virginia west-virginia north-carolina; do
+          for st in new-hampshire vermont maine delaware rhode-island connecticut virginia west-virginia north-carolina south-carolina; do
             scripts/osm/get-osm.sh north-america/us/$st osm-cache-ne/$st.osm.pbf || continue
             osmium tags-filter --overwrite osm-cache-ne/$st.osm.pbf 'w/hgv=no,destination,delivery' \
               'w/name=Merritt Parkway,Wilbur Cross Parkway' 'w/ref=WV 61,WV 74' -o /tmp/ne-$st.osm.pbf
@@ -121,7 +121,7 @@ jobs:
           fi
           # Save the copies only when every state's file is here (an empty or partial copy would be reused all month)
           all=yes
-          for st in new-hampshire vermont maine delaware rhode-island connecticut virginia west-virginia north-carolina; do
+          for st in new-hampshire vermont maine delaware rhode-island connecticut virginia west-virginia north-carolina south-carolina; do
             [ -s osm-cache-ne/$st.osm.pbf ] || all=no
           done
           echo "complete=$all" >> "$GITHUB_OUTPUT"
