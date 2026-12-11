@@ -265,6 +265,7 @@
       loadNeRestrictions();
       loadVermontRoutes();
       loadNorthCarolina();
+      loadNcRestrictions();
     });
 
     map.on('moveend', loadRoutes);
@@ -1453,6 +1454,58 @@
         ncData.set(c.key, response.ok ? await response.json() : []);
       })));
       drawNc(cellsInView(NC_CELL));
+    }
+
+    // ---------- North Carolina truck restrictions (NCDOT Truck Restriction Table, placed on roads) ----------
+    // data/nc-restrictions.geojson: "entries" holds each restriction once; each road piece has i (which
+    // entry) and k (no, length, weight). Entries: n road, c county, t type, d description, o ordinance,
+    // e effective date, a 1 = placed between the limits it names, 0 = drawn on the whole route in the county.
+    let ncEntries = [];
+
+    function ncRestrictionInfo(p) {
+      const e = ncEntries[p.i] || {};
+      const badge = p.k === 'weight' ? 'WT' : p.k === 'length' ? 'LEN' : 'NO';
+      const extra = [e.o ? 'Ordinance ' + e.o : '', e.e ? 'effective ' + e.e : ''].filter(x => x).join(', ');
+      return {
+        kind: 'restrict',
+        badge: badge,
+        title: e.t || 'Truck restriction',
+        name: (e.n || '') + (e.c ? ', ' + e.c + ' County' : ''),
+        desc: (e.d || '') + (extra ? '\n' + extra + '.' : '') +
+          (e.a === 0 ? '\nApproximate: drawn on the whole route in this county. The limits are in the description.' : ''),
+        note: 'Source: NCDOT Truck Restriction Table (Mar 2024). Obey posted signs.'
+      };
+    }
+
+    async function loadNcRestrictions() {
+      let data;
+      try {
+        const response = await fetch('data/nc-restrictions.geojson');
+        if (!response.ok) return;
+        data = await response.json();
+      } catch (err) {
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      ncEntries = data.entries || [];
+      map.addSource('nc-restrict', { type: 'geojson', data: { type: 'FeatureCollection', features: data.features },
+                                     attribution: 'NCDOT' });
+      map.addLayer({
+        id: 'nc-restrict-lines',
+        type: 'line',
+        source: 'nc-restrict',
+        minzoom: 7,
+        paint: { 'line-color': '#d7191c', 'line-width': ['interpolate', ['linear'], ['zoom'], 7, 2, 14, 5],
+                 'line-dasharray': [2, 1.5] }
+      });
+      map.addLayer({
+        id: 'nc-restrict-tap',
+        type: 'line',
+        source: 'nc-restrict',
+        minzoom: 7,
+        paint: { 'line-width': 24, 'line-opacity': 0 }
+      });
+      tapLayers.unshift({ id: 'nc-restrict-tap', info: ncRestrictionInfo });   // a ban wins over routes next to it
     }
 
     // ---------- Illinois designated truck routes (IDOT) ----------

@@ -4,12 +4,7 @@ name: NC restriction table (one-off)
 # Separate from the monthly job so it doesn't re-download every state. Reuses the monthly job's saved
 # copy of NCDOT's road file.
 on:
-  workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - scripts/nc_restrictions.py
-      - .github/workflows/nc-restrictions.yml
+  workflow_dispatch:   # run by hand (Actions tab) when NCDOT publishes a new table
 
 permissions:
   contents: write
