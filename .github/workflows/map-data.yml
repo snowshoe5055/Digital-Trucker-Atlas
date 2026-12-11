@@ -12,6 +12,7 @@ on:
       - scripts/fetch_pa_dc.py
       - scripts/fetch_bridges.py
       - scripts/fetch_manual.py
+      - scripts/fetch_docs.py
       - .github/workflows/map-data.yml
 
 permissions:
@@ -39,6 +40,9 @@ jobs:
       - name: Hand-added restrictions (road shapes from OpenStreetMap)
         continue-on-error: true
         run: python scripts/fetch_manual.py
+      - name: Source documents for hand work (PDF maps)
+        continue-on-error: true
+        run: python scripts/fetch_docs.py
       - name: Save the data to the repo
         run: |
           git config user.name "github-actions[bot]"
