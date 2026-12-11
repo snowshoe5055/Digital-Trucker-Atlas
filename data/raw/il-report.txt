@@ -16,38 +16,39 @@ Illinois: 69258 truck route pieces in 24 squares, 755 ton structures
 Chicago limits: 1808 rows
   columns: [':@computed_region_6mkv_f3dw', ':@computed_region_8hcu_yrd4', ':@computed_region_bdys_3d7i', ':@computed_region_rpca_8um6', ':@computed_region_vrxf_vc4k', 'applicable_truck_class', 'clearance_value', 'end_cross_street', 'end_latitude', 'end_location', 'end_longitude', 'end_road_name', 'facility_name', 'facility_type', 'load_posting', 'reporting_agency', 'restriction_category', 'restriction_description', 'restriction_location_description', 'route_id', 'start_cross_street', 'start_latitude', 'start_location', 'start_longitude', 'start_road_name']
   sample: {"route_id": "10764", "reporting_agency": "Chicago DOT", "restriction_description": "Boulevard - Old Rte 66 load restriction", "start_road_name": "OGDEN Ave", "start_cross_street": "Albany Ave", "end_road_name": "OGDEN Ave", "end_cross_street": "Western Ave", "restriction_category": "WEIGHT", "clearance_value": "0", "load_posting": "5 tons", "facility_type": "Boulevard", "facility_name": "Boulevard - Old Rte 66", "start_latitude": "41.85871124267578", "start_longitude": "-87.70311737060547", "end_latitude": "41.86476135253906", "end_longitude": "-87.68604278564453", "start_location": {"type": "Point", "coordinates": [-87.703117370605, 41.858711242676]}, "end_location": {"type": "Point", "coo
-Chicago OSM truck-tagged ways: 1378
-  hgv=no  : 261
+Chicago OSM truck-tagged ways: 1402
+  hgv=no  : 264
   hgv=no  North Jean Baptiste Point DuSable Lake S: 106
   hgv=no  South DuSable Lake Shore Drive: 87
   hgv=no  North LaSalle Drive: 75
-  hgv=destination  South La Grange Road: 59
-  hgv=no  Kennedy Express Reversable Lane: 48
-  hgv=-  North Lake Shore Drive: 47
+  hgv=destination  South La Grange Road: 69
+  hgv=-  North Lake Shore Drive: 48
   hgv=designated  South Lake Shore Drive: 44
   hgv=no  North Michigan Avenue: 42
   hgv=no  West Augusta Boulevard: 40
+  hgv=no  Kennedy Express Reversable Lane: 36
   hgv=destination  North Wolf Road: 34
   hgv=no  West Logan Boulevard: 32
   hgv=no  West Diversey Parkway: 32
-  hgv=no  Jackson Boulevard: 22
+  hgv=no  Jackson Boulevard: 24
   hgv=no  North Austin Boulevard: 20
   hgv=destination  North La Grange Road: 20
   hgv=destination  Wolf Road: 17
   hgv=no  Dan Ryan Expressway (Express): 15
+  hgv=no  Kennedy Express Reversible Lane: 12
+  hgv=-  Lower Jean Baptiste Point DuSable Lake S: 12
   hgv=no  North Humboldt Boulevard: 12
   hgv=no  West LaSalle Drive: 11
   hgv=no  Division Street: 10
-  hgv=-  Lower Jean Baptiste Point DuSable Lake S: 10
+  hgv=no  South Austin Boulevard: 10
   hgv=no  North Cannon Drive: 9
   hgv=no  North Stockton Drive: 9
-  hgv=no  South Austin Boulevard: 9
   hgv=no  Maple Avenue: 9
   hgv=no  East 112th Street: 8
+  hgv=destination  : 8
   hgv=no  West Jarvis Avenue: 7
   hgv=no  West Bloomingdale Avenue: 7
   hgv=no  South Coast Guard Drive: 7
-  hgv=destination  : 7
   hgv=destination  North Marine Drive: 6
   hgv=no  South Natoma Avenue: 6
   hgv=no  North Kedzie Boulevard: 6
@@ -57,9 +58,11 @@ Chicago OSM truck-tagged ways: 1378
   hgv=no  Chicago Avenue: 5
   hgv=no  South Natchez Avenue: 4
   hgv=no  South Neenah Avenue: 4
+  hgv=no  Elm Street: 4
   hgv=no  Midway Arrivals: 4
   hgv=-  East Lake Shore Drive: 4
   hgv=no  South Jean Baptiste Point DuSable Lake S: 4
+  hgv=no  West Montrose Drive: 4
   hgv=no  Palmer Street: 4
   hgv=no  North LaSalle Street: 3
   hgv=destination  Douglas Avenue: 3
@@ -67,14 +70,11 @@ Chicago OSM truck-tagged ways: 1378
   hgv=no  North Mason Avenue: 3
   hgv=no  North Prater Avenue: 3
   hgv=destination  North Ravenswood Avenue: 3
-  hgv=no  Elm Street: 3
   hgv=no  Maple Street: 3
   hgv=destination  South Center Avenue: 3
   hgv=no  West Merchandise Mart Plaza: 3
-  hgv=no  West Montrose Drive: 3
   hgv=no  West Fullerton Avenue: 3
   hgv=destination  74th Avenue: 3
   hgv=no  South Meade Avenue: 3
   hgv=no  South Michigan Avenue: 3
-  hgv=no  West Fullerton Parkway: 3
-Chicago: 1292 low clearances, 1419 truck restrictions
+Chicago: 1292 low clearances, 1443 truck restrictions
