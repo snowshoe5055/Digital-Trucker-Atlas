@@ -58,24 +58,81 @@ jobs:
         id: indiana
         continue-on-error: true
         run: python scripts/fetch_indiana.py
-      # OpenStreetMap for New York, from Geofabrik: downloaded at most once a month, then reused
-      - name: Month for the saved OpenStreetMap copy
+      # OpenStreetMap from Geofabrik, gently: each state file is downloaded at most once a month. Only the small
+      # results (truck-tagged roads, parkway shapes) are saved between runs, never the big state files, so
+      # GitHub's 10 GB storage holds the whole lower 48. Code pushes reuse this month's results; a newly added
+      # state is downloaded once; the monthly run starts fresh.
+      - name: Month for the saved OpenStreetMap results
         id: month
         run: echo "m=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
-      - name: Saved OpenStreetMap copy
-        uses: actions/cache@v4
+      - name: Saved OpenStreetMap results (this month)
+        uses: actions/cache/restore@v4
+        with:
+          path: osm-results
+          key: osm-results-${{ steps.month.outputs.m }}-none
+          restore-keys: osm-results-${{ steps.month.outputs.m }}-
+      # December 2026 only: reuse the full state files saved before this change, so nothing is downloaded twice
+      # this month. These old copies expire on their own; remove these two steps in January 2027.
+      - name: Old saved state files (Dec 2026 only)
+        if: steps.month.outputs.m == '2026-12'
+        uses: actions/cache/restore@v4
+        with:
+          path: osm-cache-ne
+          key: osm-states-10-2026-12
+          restore-keys: osm-east-wv-2026-12
+      - name: Old saved New York file (Dec 2026 only)
+        if: steps.month.outputs.m == '2026-12'
+        uses: actions/cache/restore@v4
         with:
           path: osm-cache
-          key: osm-new-york-${{ steps.month.outputs.m }}
-      - name: New York OpenStreetMap file (Geofabrik) and parkway shapes
-        id: ny_osm
+          key: osm-new-york-2026-12
+      - name: OpenStreetMap files (Geofabrik) and truck-tagged roads
+        id: osm
         continue-on-error: true
         run: |
-          sudo apt-get update -qq > /dev/null && sudo apt-get install -y -qq osmium-tool > /dev/null
-          scripts/osm/get-osm.sh north-america/us/new-york osm-cache/new-york.osm.pbf
-          osmium tags-filter --overwrite -e scripts/osm/ny-parkway-names.txt osm-cache/new-york.osm.pbf -o /tmp/ny-parkways.osm.pbf
-          osmium export --overwrite -f geojsonseq -x print_record_separator=false --geometry-types=linestring -a type,id /tmp/ny-parkways.osm.pbf -o /tmp/ny-parkways.geojsonseq
-          wc -l /tmp/ny-parkways.geojsonseq
+          which osmium || (sudo apt-get update -qq > /dev/null && sudo apt-get install -y -qq osmium-tool > /dev/null)
+          mkdir -p osm-results /tmp/osm
+          new=0
+          for st in new-york new-hampshire vermont maine delaware rhode-island connecticut virginia west-virginia north-carolina south-carolina; do
+            if [ -e osm-results/$st.done ]; then echo "$st: using this month's saved results"; continue; fi
+            pbf=/tmp/osm/$st.osm.pbf
+            for old in osm-cache-ne/$st.osm.pbf osm-cache/$st.osm.pbf; do [ -s "$old" ] && pbf="$old"; done
+            scripts/osm/get-osm.sh north-america/us/$st "$pbf" || continue
+            if [ "$st" = new-york ]; then
+              osmium tags-filter --overwrite -e scripts/osm/ny-parkway-names.txt "$pbf" -o /tmp/osm/ny-parkways.osm.pbf
+              osmium export --overwrite -f geojsonseq -x print_record_separator=false --geometry-types=linestring \
+                -a type,id /tmp/osm/ny-parkways.osm.pbf -o osm-results/ny-parkways.geojsonseq
+            else
+              osmium tags-filter --overwrite "$pbf" 'w/hgv=no,destination,delivery' \
+                'w/name=Merritt Parkway,Wilbur Cross Parkway' 'w/ref=WV 61,WV 74' -o /tmp/osm/ne-$st.osm.pbf
+              osmium export --overwrite -f geojsonseq -x print_record_separator=false \
+                --geometry-types=linestring /tmp/osm/ne-$st.osm.pbf -o osm-results/ne-osm-$st.geojsonseq
+            fi
+            if [ "$st" = vermont ]; then   # numbered highways, to match the VTrans truck route PDF to real roads
+              osmium tags-filter --overwrite "$pbf" \
+                'w/highway=motorway,trunk,primary,secondary,tertiary,motorway_link,trunk_link,primary_link,unclassified' \
+                -o /tmp/osm/vt-roads.osm.pbf
+              osmium export --overwrite -f geojsonseq -x print_record_separator=false \
+                --geometry-types=linestring /tmp/osm/vt-roads.osm.pbf -o osm-results/vt-roads.geojsonseq
+            fi
+            touch osm-results/$st.done
+            [ "$pbf" = /tmp/osm/$st.osm.pbf ] && rm -f "$pbf"   # free disk space as we go
+            new=1
+            echo "$st: done"
+          done
+          rm -rf osm-cache osm-cache-ne
+          # The scripts read the results from /tmp
+          cp osm-results/*.geojsonseq /tmp/ 2>/dev/null || true
+          for f in /tmp/ne-osm-*.geojsonseq; do [ -e "$f" ] && echo "$(basename "$f"): $(wc -l < "$f") ways"; done
+          du -sh osm-results
+          echo "new=$new" >> "$GITHUB_OUTPUT"
+      - name: Save the OpenStreetMap results
+        if: steps.osm.outputs.new == '1'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: osm-results
+          key: osm-results-${{ steps.month.outputs.m }}-${{ github.run_id }}
       - name: NYC truck routes (NYC Open Data) and NY parkway truck bans (shapes from OpenStreetMap)
         id: ny
         continue-on-error: true
@@ -84,55 +141,6 @@ jobs:
         id: illinois
         continue-on-error: true
         run: python scripts/fetch_illinois.py | tee data/raw/il-report.txt
-      # OpenStreetMap no-truck streets for states with no usable state truck data (Geofabrik,
-      # downloaded at most once a month, then reused)
-      - name: Saved OpenStreetMap copies (East)
-        id: osm_east_restore
-        uses: actions/cache/restore@v4
-        with:
-          path: osm-cache-ne
-          # Starts from the newest earlier copy, so only states added since are downloaded (be gentle with
-          # Geofabrik). osm-east-nc-2026-12 is an empty copy from a failed run, so it is not listed.
-          # The key carries the number of states, so adding a state saves a new copy that includes it.
-          key: osm-states-10-${{ steps.month.outputs.m }}   # 10 = number of states; change it when the list changes
-          restore-keys: |
-            osm-states-
-            osm-east-wv-
-            osm-northeast-
-      - name: Northeast OpenStreetMap files (Geofabrik) and no-truck streets
-        id: osm_east
-        continue-on-error: true
-        run: |
-          which osmium || (sudo apt-get update -qq > /dev/null && sudo apt-get install -y -qq osmium-tool > /dev/null)
-          for st in new-hampshire vermont maine delaware rhode-island connecticut virginia west-virginia north-carolina south-carolina; do
-            scripts/osm/get-osm.sh north-america/us/$st osm-cache-ne/$st.osm.pbf || continue
-            osmium tags-filter --overwrite osm-cache-ne/$st.osm.pbf 'w/hgv=no,destination,delivery' \
-              'w/name=Merritt Parkway,Wilbur Cross Parkway' 'w/ref=WV 61,WV 74' -o /tmp/ne-$st.osm.pbf
-            osmium export --overwrite -f geojsonseq -x print_record_separator=false \
-              --geometry-types=linestring /tmp/ne-$st.osm.pbf -o /tmp/ne-osm-$st.geojsonseq
-            echo "$st: $(wc -l < /tmp/ne-osm-$st.geojsonseq) ways"
-          done
-          # Vermont numbered highways, to match the VTrans truck route PDF to real road shapes
-          if [ -s osm-cache-ne/vermont.osm.pbf ]; then
-            osmium tags-filter --overwrite osm-cache-ne/vermont.osm.pbf \
-              'w/highway=motorway,trunk,primary,secondary,tertiary,motorway_link,trunk_link,primary_link,unclassified' \
-              -o /tmp/vt-roads.osm.pbf
-            osmium export --overwrite -f geojsonseq -x print_record_separator=false \
-              --geometry-types=linestring /tmp/vt-roads.osm.pbf -o /tmp/vt-roads.geojsonseq
-          fi
-          # Save the copies only when every state's file is here (an empty or partial copy would be reused all month)
-          all=yes
-          for st in new-hampshire vermont maine delaware rhode-island connecticut virginia west-virginia north-carolina south-carolina; do
-            [ -s osm-cache-ne/$st.osm.pbf ] || all=no
-          done
-          echo "complete=$all" >> "$GITHUB_OUTPUT"
-      - name: Save the OpenStreetMap copies (East)
-        if: steps.osm_east.outputs.complete == 'yes' && steps.osm_east_restore.outputs.cache-hit != 'true'
-        continue-on-error: true
-        uses: actions/cache/save@v4
-        with:
-          path: osm-cache-ne
-          key: osm-states-10-${{ steps.month.outputs.m }}   # 10 = number of states; change it when the list changes
       # North Carolina: NCDOT's Road Characteristics file (published quarterly), saved between runs for a month
       - name: Saved NCDOT road file
         uses: actions/cache@v4

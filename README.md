@@ -76,6 +76,8 @@ The biggest need is **state truck restriction data**. Most states only post rest
 - **Found a restriction that isn't on the map?** Open an issue with the road, where it starts and ends, what the sign says, and a source (sign photo, news release or state page). It can go in `scripts/fetch_manual.py`.
 - **Hazmat for a state not covered yet** (CT, KS, ME, MS, MO, MT, NV, NH, NJ, NC, ND, SC, SD, VT, WI have no FMCSA map): links to that state's hazmat routing rules help.
 
+**Pace:** add at most 2 new states a day, in one push, so the data job runs once. OpenStreetMap state files come from Geofabrik at most once a month each; only the small results are saved between runs (`osm-results`).
+
 **Rule for every state:** also check its big cities. Cities often have their own truck routes, through-truck bans and low-clearance lists that the state data doesn't include (`scripts/fetch_cities.py`).
 
 Please include the license or terms for any data source, since the goal is to be able to sell this app one day.
