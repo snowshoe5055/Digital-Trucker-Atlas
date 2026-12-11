@@ -1,4 +1,4 @@
-Massachusetts failed: HTTP Error 504: Gateway Timeout
+Massachusetts failed: query said {"code": 400, "message": "", "details": ["Unable to perform query. Please check your parameters."]}
   ma: only 0 new pieces, keeping 5543 from last time
   FeatureServer layers: []
   MapServer layers: []
@@ -15,9 +15,12 @@ baltimore: 3944 features
   ME OpenStreetMap truck-tagged roads: {"destination": 41, "no": 23}
   DE OpenStreetMap truck-tagged roads: {"destination": 283, "no": 4, "delivery": 2}
   RI OpenStreetMap truck-tagged roads: {"no": 488, "destination": 197, "delivery": 14}
+  CT OpenStreetMap truck-tagged roads: {"parkway": 393, "no": 537, "destination": 1043, "delivery": 20}
   osm-NH: 374 pieces
   osm-VT: 92 pieces
   osm-ME: 64 pieces
   osm-DE: 289 pieces
   osm-RI: 699 pieces
-wrote data/ne-restrictions.geojson: 11005 pieces
+  osm-CT: 1600 pieces
+  osm-CTPK: 393 pieces
+wrote data/ne-restrictions.geojson: 12998 pieces
