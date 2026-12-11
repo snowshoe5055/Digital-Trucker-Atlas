@@ -1969,6 +1969,8 @@
       const rows = [['Width', st.width], ['Height', st.height], ['Trailer', st.trailer], ['Kingpin', st.kpra],
                     ['Doubles', st.doubles], ['Overall', st.overall], ['Gross', st.gross],
                     ['Single axle', st.single], ['Tandem', st.tandem]];
+      // APU allowance only where a state rule is confirmed (state law cited, via the Energy Department's laws database)
+      if (st.apu) rows.push(['APU', st.apu.amount + (st.apu.rule ? '. ' + st.apu.rule : '') + ' (' + st.apu.cite + ')']);
       const table = el('table');
       rows.forEach(([k, v]) => { const tr = el('tr'); tr.append(el('th', k), el('td', v || '')); table.append(tr); });
       panel.append(table);
@@ -1990,7 +1992,8 @@
       legend.append(lt);
       panel.append(legend);
       const src = el('div', 'Sources: ', { class: 'src' });
-      st.sources.forEach(([label, url], i) => {
+      const links = st.sources.concat(st.apu ? [['APU rule: ' + st.apu.cite, st.apu.url]] : []);
+      links.forEach(([label, url], i) => {
         if (i) src.append(' \u00b7 ');
         src.append(el('a', label, { href: url, target: '_blank', rel: 'noopener' }));
       });
