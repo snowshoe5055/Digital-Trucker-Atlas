@@ -93,7 +93,8 @@ jobs:
           path: osm-cache-ne
           # Starts from the newest earlier copy, so only states added since are downloaded (be gentle with
           # Geofabrik). osm-east-nc-2026-12 is an empty copy from a failed run, so it is not listed.
-          key: osm-states-${{ steps.month.outputs.m }}
+          # The key carries the number of states, so adding a state saves a new copy that includes it.
+          key: osm-states-10-${{ steps.month.outputs.m }}   # 10 = number of states; change it when the list changes
           restore-keys: |
             osm-states-
             osm-east-wv-
@@ -131,7 +132,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: osm-cache-ne
-          key: osm-states-${{ steps.month.outputs.m }}
+          key: osm-states-10-${{ steps.month.outputs.m }}   # 10 = number of states; change it when the list changes
       # North Carolina: NCDOT's Road Characteristics file (published quarterly), saved between runs for a month
       - name: Saved NCDOT road file
         uses: actions/cache@v4
