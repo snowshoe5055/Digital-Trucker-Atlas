@@ -74,6 +74,7 @@
 
     /* Hazmat */
     .badge.hazmat { background: #7b1fa2; color: white; border-radius: 6px; font-size: 14px; }
+    .badge.bridge-closed { background: #d7191c; color: white; border-radius: 6px; font-size: 13px; }
     /* Weight limit sign: black on white, like the real one */
     .badge.weight { background: white; color: black; border: 3px solid black; border-radius: 4px; font-size: 13px; line-height: 1.1; padding: 5px 4px; }
     .badge.hazmat.restricted { background: white; color: #c2185b; border: 4px solid #c2185b; border-radius: 50%; font-size: 13px; padding: 9px 4px; }
@@ -209,6 +210,7 @@
       loadHazmat();
       loadPaPosted();
       loadDcTruck();
+      loadPostedBridges();
     });
 
     map.on('moveend', loadRoutes);
@@ -670,6 +672,73 @@
         paint: { 'line-width': 24, 'line-opacity': 0 }
       });
       tapLayers.push({ id: 'pa-posted-tap', info: paPostedInfo });
+    }
+
+    // ---------- Posted and closed bridges, all states (FHWA National Bridge Inventory) ----------
+    // NBI item 41: P = posted for load, R = other load restriction (speed, one truck at a time, lanes), K = closed
+    const BRIDGE_STATUS = {
+      P: { title: 'Bridge posted for weight', badge: 'LIMIT', kind: 'weight' },
+      R: { title: 'Bridge with load restriction', badge: 'LIMIT', kind: 'weight' },
+      K: { title: 'Bridge closed', badge: 'CLOSED', kind: 'bridge-closed' }
+    };
+
+    function titleCase(text) {
+      return String(text || '').toLowerCase().replace(/\b[a-z]/g, c => c.toUpperCase());
+    }
+
+    function bridgeInfo(p) {
+      const status = BRIDGE_STATUS[p.status] || BRIDGE_STATUS.P;
+      const carries = titleCase(p.carries);
+      const over = titleCase(p.over);
+      const lines = [];
+      if (p.location) lines.push(titleCase(p.location));
+      if (p.built) lines.push('Built ' + p.built);
+      if (p.status === 'R') lines.push('May be a speed limit, one truck at a time, or fewer lanes.');
+      return {
+        kind: status.kind,
+        badge: status.badge,
+        title: status.title,
+        name: [carries, over ? 'over ' + over : ''].filter(x => x).join(' '),
+        desc: lines.join('\n'),
+        note: p.status === 'K'
+          ? 'Source: FHWA National Bridge Inventory. May have reopened; check before you go.'
+          : 'Check the sign for the limit. Source: FHWA National Bridge Inventory.'
+      };
+    }
+
+    async function loadPostedBridges() {
+      let data;
+      try {
+        const response = await fetch('data/bridges-posted.geojson');
+        if (!response.ok) return;
+        data = await response.json();
+      } catch (err) {
+        console.log('No posted bridges yet:', err);
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      map.addSource('bridges-posted', { type: 'geojson', data: data, attribution: 'Posted bridges: FHWA NBI' });
+      map.addLayer({
+        id: 'bridges-posted',
+        type: 'circle',
+        source: 'bridges-posted',
+        minzoom: 9,
+        paint: {
+          // Posted: white with a black ring, like a weight-limit sign. Closed: red with a black ring.
+          'circle-color': ['match', ['get', 'status'], 'K', '#d7191c', 'white'],
+          'circle-stroke-color': 'black',
+          'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 9, 1.5, 14, 3],
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 3, 14, 8]
+        }
+      });
+      map.addLayer({
+        id: 'bridges-posted-tap',
+        type: 'circle',
+        source: 'bridges-posted',
+        minzoom: 9,
+        paint: { 'circle-radius': 16, 'circle-opacity': 0 }
+      });
+      tapLayers.unshift({ id: 'bridges-posted-tap', info: bridgeInfo });   // a tapped bridge beats the road under it
     }
 
     // ---------- DC truck restrictions (DDOT open data, CC BY 4.0) ----------
