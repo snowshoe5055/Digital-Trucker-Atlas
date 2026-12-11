@@ -1,6 +1,7 @@
 # State queue (2 states a day)
 
 Worked by the daily scheduled task, top to bottom: the first 2 unchecked lines each day.
+A line marked (SOLO DAY) is a big state and gets a day to itself: do it alone, and never pair it with the line before it.
 Tick a line (`- [x]`) and add the date and a few words when it's done. Edit the order freely.
 
 - [ ] Ohio: OpenStreetMap no-truck streets; recheck ODOT for truck bans; Columbus, Cleveland, Cincinnati (OKI freight map); APU rule
@@ -18,7 +19,7 @@ Tick a line (`- [x]`) and add the date and a few words when it's done. Edit the 
 - [ ] Iowa: Iowa DOT truck data; Des Moines
 - [ ] Minnesota: MnDOT truck data (check the GIS Commons lead); Minneapolis, St. Paul
 - [ ] Wisconsin: WisDOT designated highway maps; Milwaukee, Madison
-- [ ] Texas: TxDOT truck data; Houston, Dallas, San Antonio, Austin, El Paso
+- [ ] (SOLO DAY) Texas: TxDOT truck data; Houston, Dallas, San Antonio, Austin, El Paso
 - [ ] Oklahoma: OpenStreetMap no-truck streets; Oklahoma City, Tulsa; finish Limits panel (kingpin, doubles, overall)
 - [ ] Kansas: KDOT truck data; Wichita, Kansas City KS
 - [ ] Nebraska: NDOT truck data; Omaha, Lincoln
@@ -34,5 +35,5 @@ Tick a line (`- [x]`) and add the date and a few words when it's done. Edit the 
 - [ ] Wyoming: WYDOT truck data; Cheyenne; finish Limits panel
 - [ ] Oregon: ODOT truck data; Portland; finish Limits panel
 - [ ] Washington: WSDOT truck restrictions (data.wsdot.wa.gov TravelInfoTruckRestrictions); Seattle, Tacoma, Spokane; finish Limits panel
-- [ ] California: Caltrans truck network (STAA, California Legal, KPRA advisory routes); Los Angeles, San Francisco, San Diego, Sacramento
+- [ ] (SOLO DAY) California: Caltrans truck network (STAA, California Legal, KPRA advisory routes); Los Angeles, San Francisco, San Diego, Sacramento
 - [ ] District of Columbia: finish Limits panel
