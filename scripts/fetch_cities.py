@@ -32,6 +32,17 @@ def trace_app(city, app_id):
     text = json.dumps(app)
     import re
     ids = set(re.findall(r'"(?:itemId|webmap|map_id)"\s*:\s*"([0-9a-f]{32})"', text))
+    if not ids:   # other app kinds keep the map id under other names: check every item id in the app
+        for item in set(re.findall(r'\b([0-9a-f]{32})\b', text)) - {app_id}:
+            try:
+                kind = get('https://www.arcgis.com/sharing/rest/content/items/' + item, {'f': 'json'}).get('type')
+            except Exception:
+                continue
+            print('  item %s: %s' % (item, kind))
+            if kind == 'Web Map':
+                ids.add(item)
+        if not ids:
+            print('  app data starts: %s' % text[:600])
     print('  app %s: web map ids %s' % (app_id, sorted(ids)))
     for map_id in ids:
         try:

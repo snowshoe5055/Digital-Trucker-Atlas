@@ -130,7 +130,7 @@
     <div class="row"><span class="line" style="border-color:#64a8f0"></span>NYC local truck route</div>
     <div class="row"><span class="line" style="border-color:#8e44ad"></span>NYC limited local route</div>
     <div class="row"><span class="line dash" style="border-color:#d7191c"></span>No trucks or restricted</div>
-    <div class="row"><span class="line dash" style="border-color:#e67e22"></span>Local delivery only (Chicago)</div>
+    <div class="row"><span class="line dash" style="border-color:#e67e22"></span>Local delivery only, or banned some hours</div>
     <div class="row"><span class="line dots" style="border-color:#5d4037"></span>Weight-posted road (PA)</div>
     <div class="row"><span class="line dash" style="border-color:#2e7d32"></span>Extra heavy duty highway (IN)</div>
     <div class="row"><span class="dot" style="background:white"></span>Weight-limited bridge</div>
@@ -298,6 +298,7 @@
       loadIlTruck();
       loadNyParkways();
       loadPhillyNoThru();
+      loadNeRestrictions();
     });
 
     map.on('moveend', loadRoutes);
@@ -1269,6 +1270,72 @@
         paint: { 'line-width': 24, 'line-opacity': 0 }
       });
       tapLayers.unshift({ id: 'philly-tap', info: phillyInfo });   // a ban wins over routes next to it
+    }
+
+    // ---------- Northeast: Massachusetts, Connecticut, Baltimore (data/ne-restrictions.geojson) ----------
+    // Keys: s source (ma, ct, ctpk, bal), k kind (no, time, local, route), n name, w where, d the rule
+    const NE_SOURCES = {
+      ma: 'MassDOT road inventory (truck exclusions)',
+      ct: 'CTDOT Office of the State Traffic Administration',
+      ctpk: 'CTDOT parkway restrictions (CGS 13a-26)',
+      bal: 'Baltimore City DOT freight network'
+    };
+    function neInfo(p) {
+      const route = p.k === 'route';
+      const name = p.n || (p.s === 'bal' ? 'Baltimore street' : 'Road');
+      return {
+        kind: route ? 'va' : 'restrict',
+        badge: route ? 'TRUCK' : (p.k === 'no' ? 'NO' : 'LIMIT'),
+        title: route ? (p.d || 'Truck route')
+          : p.k === 'time' ? 'Trucks banned some hours'
+          : p.k === 'local' ? 'Local trucks only'
+          : p.s === 'ct' ? 'No thru trucks' : 'No trucks',
+        name: name + (p.w ? ' — ' + p.w : ''),
+        desc: p.d || '',
+        note: 'Source: ' + (NE_SOURCES[p.s] || 'state DOT') + '. Obey posted signs.'
+      };
+    }
+
+    async function loadNeRestrictions() {
+      let data;
+      try {
+        const response = await fetch('data/ne-restrictions.geojson');
+        if (!response.ok) return;
+        data = await response.json();
+      } catch (err) {
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      map.addSource('ne', { type: 'geojson', data: data, attribution: 'MassDOT/MassGIS, CTDOT, Baltimore City DOT' });
+      map.addLayer({
+        id: 'ne-routes',
+        type: 'line',
+        source: 'ne',
+        minzoom: 9,
+        filter: ['==', ['get', 'k'], 'route'],
+        paint: { 'line-color': '#1f6fd1', 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1.5, 14, 4] }
+      });
+      map.addLayer({
+        id: 'ne-lines',
+        type: 'line',
+        source: 'ne',
+        minzoom: 8,
+        filter: ['!=', ['get', 'k'], 'route'],
+        paint: {
+          // No trucks: red dashes. Some hours or local only: orange dashes.
+          'line-color': ['match', ['get', 'k'], 'no', '#d7191c', '#e67e22'],
+          'line-width': ['interpolate', ['linear'], ['zoom'], 8, 2, 14, 5],
+          'line-dasharray': [2, 1.5]
+        }
+      });
+      map.addLayer({
+        id: 'ne-tap',
+        type: 'line',
+        source: 'ne',
+        minzoom: 8,
+        paint: { 'line-width': 24, 'line-opacity': 0 }
+      });
+      tapLayers.unshift({ id: 'ne-tap', info: neInfo });
     }
 
     // ---------- Illinois designated truck routes (IDOT) ----------

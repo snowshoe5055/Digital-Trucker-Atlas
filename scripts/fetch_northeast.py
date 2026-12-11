@@ -18,11 +18,11 @@ import urllib.request
 
 MA_ROADS = 'https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/MassDOTRoads_gdb/FeatureServer/0'
 CT_OSTA = 'https://gisportal.dot.ct.gov/server/rest/services/OpenData/CTDOT_Office_of_the_State_Traffic_Administration_OSTA/FeatureServer'
-CT_NO_THRU = CT_OSTA + '/12'
-CT_PARKWAYS = CT_OSTA + '/11'
+CT_SERVICES = [CT_OSTA, CT_OSTA.replace('/FeatureServer', '/MapServer')]
 BALTIMORE = 'https://mdgeodata.md.gov/imap/rest/services/Transportation/MD_FreightNetwork/MapServer/0'
 OUT = 'data/ne-restrictions.geojson'
 RAW = 'data/raw/northeast'
+MA_NOT_A_BAN = {'1', '12'}   # 1 open to all vehicles, 12 a hazardous-cargo truck route (not an exclusion)
 MIN_PIECES = {'ma': 200, 'ct': 50, 'ctpk': 10, 'bal': 200}
 
 
@@ -118,25 +118,45 @@ def massachusetts():
         p = feat['properties']
         code, time = str(p.get('T_EXC_TYPE')), str(p.get('T_EXC_TIME') or '')
         counts[code] = counts.get(code, 0) + 1
+        if code in MA_NOT_A_BAN:
+            continue
         rule = types.get(code, 'Trucks excluded (type %s)' % code)
         when = times.get(time, '') if time not in ('', '0', 'None') else ''
-        if when and 'all times' not in when.lower():
+        if when.lower() in ('none',) or when.lower().startswith('24 hours'):
+            when = ''
+        if when:
             rule += ', ' + when
         town = nice(pick(p, 'MGIS_TOWN', 'CITY'))
         span = ''
         if pick(p, 'FM_ST_NAME') and pick(p, 'TO_ST_NAME'):
             span = 'from %s to %s' % (nice(p['FM_ST_NAME']), nice(p['TO_ST_NAME']))
         for coords in lines(feat['geometry']):
-            out.append({'s': 'ma', 'k': 'time' if when and 'all times' not in when.lower() else 'no',
+            out.append({'s': 'ma', 'k': 'time' if when or code == '13' else 'no',
                         'n': nice(pick(p, 'STREET_NAME', 'STREETNAME')), 'w': ', '.join(x for x in (town, span) if x),
                         'd': rule, 'c': coords})
     print('  pieces by exclusion type:', json.dumps(counts))
     return out
 
 
+def ct_layer(words):
+    """The OSTA layer whose name has these words (layer numbers have moved before)."""
+    for service in CT_SERVICES:
+        try:
+            listing = get(service, {'f': 'json'})
+        except Exception as err:
+            print('  %s: %s' % (service, err))
+            continue
+        layers = listing.get('layers') or []
+        print('  %s layers: %s' % (service.rsplit('/', 1)[-1], [(x['id'], x['name']) for x in layers]))
+        for layer in layers:
+            if all(w in layer['name'].lower() for w in words):
+                return '%s/%s' % (service, layer['id'])
+    raise RuntimeError('no CT layer named %s' % words)
+
+
 def connecticut():
     out = []
-    info, features = download('ct-no-thru', CT_NO_THRU, '1=1')
+    info, features = download('ct-no-thru', ct_layer(['thru']), '1=1')
     for feat in features:
         p = feat['properties']
         name = nice(pick(p, 'RoadName', 'StreetName', 'Street', 'Road', 'Name', 'RouteName', 'LocalName'))
@@ -152,7 +172,7 @@ def connecticut():
         for coords in lines(feat['geometry']):
             out.append({'s': 'ct', 'k': 'no', 'n': name, 'w': ', '.join(x for x in (town, span) if x),
                         'd': rule, 'c': coords})
-    info, features = download('ct-parkways', CT_PARKWAYS, '1=1')
+    info, features = download('ct-parkways', ct_layer(['parkway']), '1=1')
     for feat in features:
         p = feat['properties']
         limits = []
