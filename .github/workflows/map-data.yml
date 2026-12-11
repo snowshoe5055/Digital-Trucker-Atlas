@@ -99,9 +99,10 @@ jobs:
         continue-on-error: true
         run: |
           which osmium || (sudo apt-get update -qq > /dev/null && sudo apt-get install -y -qq osmium-tool > /dev/null)
-          for st in new-hampshire vermont maine delaware rhode-island; do
+          for st in new-hampshire vermont maine delaware rhode-island connecticut; do
             scripts/osm/get-osm.sh north-america/us/$st osm-cache-ne/$st.osm.pbf || continue
-            osmium tags-filter --overwrite osm-cache-ne/$st.osm.pbf 'w/hgv=no,destination,delivery' -o /tmp/ne-$st.osm.pbf
+            osmium tags-filter --overwrite osm-cache-ne/$st.osm.pbf 'w/hgv=no,destination,delivery' \
+              'w/name=Merritt Parkway,Wilbur Cross Parkway' -o /tmp/ne-$st.osm.pbf
             osmium export --overwrite -f geojsonseq -x print_record_separator=false \
               --geometry-types=linestring /tmp/ne-$st.osm.pbf -o /tmp/ne-osm-$st.geojsonseq
             echo "$st: $(wc -l < /tmp/ne-osm-$st.geojsonseq) ways"

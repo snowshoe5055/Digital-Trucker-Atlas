@@ -1289,7 +1289,8 @@
         title: route ? (p.d || 'Truck route')
           : p.k === 'time' ? 'Trucks banned some hours'
           : p.k === 'local' ? 'Local trucks only'
-          : p.s === 'ct' ? 'No thru trucks' : 'No trucks',
+          : p.s === 'ct' ? 'No thru trucks'
+          : (p.s === 'ctpk' || p.s === 'osm-CTPK') ? 'Parkway: no trucks' : 'No trucks',
         name: name + (p.w ? ' — ' + p.w : ''),   // OpenStreetMap pieces: w is the state
         desc: p.d || '',
         note: 'Source: ' + (NE_SOURCES[p.s] || (String(p.s).startsWith('osm') ? 'OpenStreetMap contributors (from posted signs)' : 'state DOT')) + '. Obey posted signs.'

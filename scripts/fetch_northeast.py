@@ -22,14 +22,16 @@ CT_SERVICES = [CT_OSTA, CT_OSTA.replace('/FeatureServer', '/MapServer')]
 BALTIMORE = 'https://mdgeodata.md.gov/imap/rest/services/Transportation/MD_FreightNetwork/MapServer/0'
 OUT = 'data/ne-restrictions.geojson'
 # OpenStreetMap ways tagged hgv=no/destination/delivery, cut from Geofabrik files by the data job
-OSM_STATES = {'new-hampshire': 'NH', 'vermont': 'VT', 'maine': 'ME', 'delaware': 'DE', 'rhode-island': 'RI'}
+OSM_STATES = {'new-hampshire': 'NH', 'vermont': 'VT', 'maine': 'ME', 'delaware': 'DE', 'rhode-island': 'RI',
+              'connecticut': 'CT'}   # CT's own OSTA layers now ask for a login
+CT_PARKWAY_NAMES = {'Merritt Parkway', 'Wilbur Cross Parkway'}
 OSM_FILE = '/tmp/ne-osm-%s.geojsonseq'
 ROAD_TYPES = {'motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'unclassified', 'residential', 'road',
               'living_street', 'motorway_link', 'trunk_link', 'primary_link', 'secondary_link', 'tertiary_link'}
 RAW = 'data/raw/northeast'
 MA_NOT_A_BAN = {'1', '12'}   # 1 open to all vehicles, 12 a hazardous-cargo truck route (not an exclusion)
 MIN_PIECES = {'ma': 200, 'ct': 50, 'ctpk': 10, 'bal': 200,
-              'osm-NH': 5, 'osm-VT': 5, 'osm-ME': 5, 'osm-DE': 5, 'osm-RI': 5}
+              'osm-NH': 5, 'osm-VT': 5, 'osm-ME': 5, 'osm-DE': 5, 'osm-RI': 5, 'osm-CT': 5, 'osm-CTPK': 20}
 
 
 def get(url, params):
@@ -240,7 +242,15 @@ def osm_states():
                 p = feat.get('properties') or {}
                 if p.get('highway') not in ROAD_TYPES:
                     continue
+                if code == 'CT' and p.get('name') in CT_PARKWAY_NAMES and p.get('highway') in ('motorway', 'trunk'):
+                    counts['parkway'] = counts.get('parkway', 0) + 1
+                    out.append({'s': 'osm-CTPK', 'k': 'no', 'n': p['name'], 'w': 'CT',
+                                'd': 'Connecticut parkway: no trucks or commercial vehicles. Low, narrow bridges.',
+                                'c': feat['geometry']['coordinates']})
+                    continue
                 hgv = p.get('hgv')
+                if hgv not in ('no', 'destination', 'delivery'):
+                    continue
                 kind = 'no' if hgv == 'no' else 'local'
                 counts[hgv] = counts.get(hgv, 0) + 1
                 rule = 'No trucks (signed).' if kind == 'no' else 'Trucks only for local delivery (signed).'
@@ -275,7 +285,7 @@ def main():
         for x in got:
             by_source.setdefault(x['s'], []).append(x)
         sources = {'Massachusetts': ['ma'], 'Connecticut': ['ct', 'ctpk'], 'Baltimore': ['bal'],
-                   'OpenStreetMap': ['osm-' + c for c in OSM_STATES.values()]}[name]
+                   'OpenStreetMap': ['osm-' + c for c in OSM_STATES.values()] + ['osm-CTPK']}[name]
         for s in sources:
             new = by_source.get(s, [])
             if len(new) >= MIN_PIECES[s]:
