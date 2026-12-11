@@ -86,12 +86,20 @@ jobs:
         run: python scripts/fetch_illinois.py | tee data/raw/il-report.txt
       # OpenStreetMap no-truck streets for states with no usable state truck data (Geofabrik,
       # downloaded at most once a month, then reused)
-      - name: Saved OpenStreetMap copies (Northeast)
-        uses: actions/cache@v4
+      - name: Saved OpenStreetMap copies (East)
+        id: osm_east_restore
+        uses: actions/cache/restore@v4
         with:
           path: osm-cache-ne
-          key: osm-east-nc-${{ steps.month.outputs.m }}   # new name when the state list changes, so the saved copy includes every state
+          # Starts from the newest earlier copy, so only states added since are downloaded (be gentle with
+          # Geofabrik). osm-east-nc-2026-12 is an empty copy from a failed run, so it is not listed.
+          key: osm-states-${{ steps.month.outputs.m }}
+          restore-keys: |
+            osm-states-
+            osm-east-wv-
+            osm-northeast-
       - name: Northeast OpenStreetMap files (Geofabrik) and no-truck streets
+        id: osm_east
         continue-on-error: true
         run: |
           which osmium || (sudo apt-get update -qq > /dev/null && sudo apt-get install -y -qq osmium-tool > /dev/null)
@@ -104,11 +112,26 @@ jobs:
             echo "$st: $(wc -l < /tmp/ne-osm-$st.geojsonseq) ways"
           done
           # Vermont numbered highways, to match the VTrans truck route PDF to real road shapes
-          osmium tags-filter --overwrite osm-cache-ne/vermont.osm.pbf \
-            'w/highway=motorway,trunk,primary,secondary,tertiary,motorway_link,trunk_link,primary_link,unclassified' \
-            -o /tmp/vt-roads.osm.pbf
-          osmium export --overwrite -f geojsonseq -x print_record_separator=false \
-            --geometry-types=linestring /tmp/vt-roads.osm.pbf -o /tmp/vt-roads.geojsonseq
+          if [ -s osm-cache-ne/vermont.osm.pbf ]; then
+            osmium tags-filter --overwrite osm-cache-ne/vermont.osm.pbf \
+              'w/highway=motorway,trunk,primary,secondary,tertiary,motorway_link,trunk_link,primary_link,unclassified' \
+              -o /tmp/vt-roads.osm.pbf
+            osmium export --overwrite -f geojsonseq -x print_record_separator=false \
+              --geometry-types=linestring /tmp/vt-roads.osm.pbf -o /tmp/vt-roads.geojsonseq
+          fi
+          # Save the copies only when every state's file is here (an empty or partial copy would be reused all month)
+          all=yes
+          for st in new-hampshire vermont maine delaware rhode-island connecticut virginia west-virginia north-carolina; do
+            [ -s osm-cache-ne/$st.osm.pbf ] || all=no
+          done
+          echo "complete=$all" >> "$GITHUB_OUTPUT"
+      - name: Save the OpenStreetMap copies (East)
+        if: steps.osm_east.outputs.complete == 'yes' && steps.osm_east_restore.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: osm-cache-ne
+          key: osm-states-${{ steps.month.outputs.m }}
       # North Carolina: NCDOT's Road Characteristics file (published quarterly), saved between runs for a month
       - name: Saved NCDOT road file
         uses: actions/cache@v4
@@ -128,10 +151,10 @@ jobs:
           fi
           src=/vsizip/nc-cache/NCRouteCharacteristics.gdb.zip
           ogrinfo -ro -so "$src" | head -20
-          layer=$(ogrinfo -ro -q "$src" | sed -n 's/^[0-9]*: \([^ ]*\).*/\1/p' | grep -i characteristic | head -1)
+          layer=$(ogrinfo -ro -so "$src" | sed -n 's/^Layer: \([^ ]*\).*/\1/p' | grep -i characteristic | head -1)
           echo "layer: $layer"
           ogrinfo -ro -so "$src" "$layer" | grep -i -E "trk|posted|name|route" | head -30
-          ogr2ogr -f GeoJSONSeq -t_srs EPSG:4326 -lco RS=NO \
+          ogr2ogr -f GeoJSONSeq -t_srs EPSG:4326 -dim XY -lco RS=NO \
             -where "TrkRoute IS NOT NULL OR PostedRoute IS NOT NULL" \
             /tmp/nc-truck.geojsonseq "$src" "$layer"
           python scripts/fetch_nc.py | tee data/raw/nc-report.txt
