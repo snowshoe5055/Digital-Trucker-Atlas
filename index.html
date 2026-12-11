@@ -215,6 +215,8 @@
       loadNjNetwork();
       loadStateClearances();
       loadInHeavyDuty();
+      loadNycTruckRoutes();
+      loadNyParkways();
     });
 
     map.on('moveend', loadRoutes);
@@ -893,6 +895,103 @@
         paint: { 'line-width': 24, 'line-opacity': 0 }
       });
       tapLayers.push({ id: 'nj-restricted-tap', info: njInfo }, { id: 'nj-access-tap', info: njInfo });
+    }
+
+    // ---------- New York: NYC truck routes and the parkway truck ban ----------
+    // NYC (NYC Open Data): trucks must stay on Through routes, and use Local routes only to reach
+    // a stop in that borough. Parkways statewide: no trucks, buses, tractor-trailers or trailers.
+    const NYC_TYPES = {
+      'Through': 'Through truck routes are for trucks with no stop in the borough.',
+      'Local': 'Local truck routes are for trucks with a stop in this borough. Leave by the shortest way back to a truck route.',
+      'Limited Local': 'Limited local route: extra limits apply, so check the signs.'
+    };
+
+    function nycInfo(p) {
+      return {
+        kind: 'va',
+        badge: 'NYC',
+        title: 'NYC ' + (p.type || '') + ' truck route',
+        name: [p.street, p.boro].filter(x => x).join(', '),
+        desc: [NYC_TYPES[p.type] || '', p.restriction ? 'Restriction: ' + p.restriction : ''].filter(x => x).join('\n'),
+        note: 'Source: NYC DOT truck route network (NYC Open Data). Off truck routes, trucks need a stop there. Obey posted signs.'
+      };
+    }
+
+    async function loadNycTruckRoutes() {
+      let data;
+      try {
+        const response = await fetch('data/nyc-truck-routes.geojson');
+        if (!response.ok) return;
+        data = await response.json();
+      } catch (err) {
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      map.addSource('nyc', { type: 'geojson', data: data, attribution: 'NYC truck routes: NYC DOT' });
+      map.addLayer({
+        id: 'nyc-routes',
+        type: 'line',
+        source: 'nyc',
+        minzoom: 10,
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: {
+          // Through: strong blue. Local: lighter blue. Limited local: purple.
+          'line-color': ['match', ['get', 'type'], 'Through', '#1f6fd1', 'Limited Local', '#8e44ad', '#64a8f0'],
+          'line-width': ['interpolate', ['linear'], ['zoom'], 10, 1.5, 15, ['match', ['get', 'type'], 'Through', 6, 4]],
+          'line-opacity': 0.85
+        }
+      }, 'staa-lines');
+      map.addLayer({
+        id: 'nyc-tap',
+        type: 'line',
+        source: 'nyc',
+        minzoom: 10,
+        paint: { 'line-width': 20, 'line-opacity': 0 }
+      });
+      tapLayers.push({ id: 'nyc-tap', info: nycInfo });
+    }
+
+    function parkwayInfo(p) {
+      return {
+        kind: 'restrict',
+        badge: 'NO',
+        title: 'No trucks: parkway',
+        name: p.name || 'New York parkway',
+        desc: 'New York bans trucks, box trucks (rental moving trucks too), tractor-trailers, buses and anything towing a trailer from parkways. Many have low stone bridges.',
+        note: 'Source: NYSDOT and NYC DOT parkway rules; road shapes from OpenStreetMap. Obey posted signs.'
+      };
+    }
+
+    async function loadNyParkways() {
+      let data;
+      try {
+        const response = await fetch('data/ny-parkways.geojson');
+        if (!response.ok) return;
+        data = await response.json();
+      } catch (err) {
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      map.addSource('ny-parkways', { type: 'geojson', data: data, attribution: 'NY parkways: NYSDOT, NYC DOT, © OpenStreetMap contributors' });
+      map.addLayer({
+        id: 'ny-parkways',
+        type: 'line',
+        source: 'ny-parkways',
+        minzoom: 7,
+        paint: {
+          'line-color': '#d7191c',
+          'line-width': ['interpolate', ['linear'], ['zoom'], 7, 2, 14, 6],
+          'line-dasharray': [2, 1.5]
+        }
+      });
+      map.addLayer({
+        id: 'ny-parkways-tap',
+        type: 'line',
+        source: 'ny-parkways',
+        minzoom: 7,
+        paint: { 'line-width': 24, 'line-opacity': 0 }
+      });
+      tapLayers.unshift({ id: 'ny-parkways-tap', info: parkwayInfo });   // a ban wins over routes next to it
     }
 
     // ---------- Indiana Extra Heavy Duty Highways (INDOT) ----------

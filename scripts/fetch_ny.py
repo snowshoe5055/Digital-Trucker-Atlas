@@ -1,0 +1,124 @@
+"""New York: NYC's truck route network (NYC Open Data) and the parkway truck ban.
+
+- NYC truck routes: data.cityofnewyork.us dataset jjja-shxy (Through, Local and
+  Limited Local truck routes). Trucks in NYC must stay on these routes.
+- Parkways: New York bans trucks, buses, tractor-trailers and anything towing a
+  trailer from its parkways (NYSDOT, dot.ny.gov/node/1601; NYC DOT parkway list).
+  There's no parkway map data, so the road shapes come from OpenStreetMap by name.
+
+Writes data/nyc-truck-routes.geojson and data/ny-parkways.geojson. Runs on GitHub Actions.
+"""
+import json
+import sys
+import time
+import urllib.parse
+import urllib.request
+
+NYC_URLS = [
+    'https://data.cityofnewyork.us/resource/jjja-shxy.geojson?$limit=100000',
+    'https://data.cityofnewyork.us/api/v3/views/jjja-shxy/query.geojson?accessType=DOWNLOAD',
+]
+OVERPASS = 'https://overpass-api.de/api/interpreter'
+
+# Parkway names as OpenStreetMap spells them. Each must match a whole name, so
+# service roads ("... Service Road") and same-named city streets elsewhere are left out.
+PARKWAYS = [
+    'Bear Mountain State Parkway', 'Belt Parkway', 'Bethpage State Parkway', 'Bronx and Pelham Parkway',
+    'Bronx River Parkway', 'Cross County Parkway', 'Cross Island Parkway', 'FDR Drive',
+    'Franklin D. Roosevelt East River Drive', 'Grand Central Parkway', 'Harlem River Drive',
+    'Henry Hudson Parkway', 'Hutchinson River Parkway', 'Jackie Robinson Parkway', 'Korean War Veterans Parkway',
+    'Lake Ontario State Parkway', 'Lake Welch Parkway', 'Laurelton Parkway', 'Loop Parkway',
+    'Meadowbrook State Parkway', 'Montauk Point State Parkway', 'Mosholu Parkway', 'Niagara Scenic Parkway',
+    'Northern State Parkway', 'Palisades Interstate Parkway', 'Robert Moses Causeway', 'Sagtikos State Parkway',
+    'Saw Mill River Parkway', 'Seven Lakes Drive', 'Shore Parkway', 'Southern Parkway', 'Southern State Parkway',
+    'Sprain Brook Parkway', 'Sunken Meadow State Parkway', 'Taconic State Parkway', 'Wantagh State Parkway',
+]
+# Ocean Parkway is a parkway on Long Island and in Brooklyn (both banned); added separately below
+ROAD_TYPES = 'motorway|motorway_link|trunk|trunk_link|primary|primary_link|secondary|secondary_link|tertiary|tertiary_link|unclassified'
+
+
+def get_json(url, data=None):
+    request = urllib.request.Request(url, data=data, headers={'User-Agent': 'Digital-Trucker-Atlas data job'})
+    with urllib.request.urlopen(request, timeout=300) as response:
+        return json.load(response)
+
+
+def write(path, features):
+    with open(path, 'w') as f:
+        f.write('{"type":"FeatureCollection","features":[\n')
+        f.write(',\n'.join(json.dumps(x, separators=(',', ':')) for x in features))
+        f.write('\n]}\n')
+
+
+def round_coords(geometry):
+    def r(c):
+        return [round(c[0], 6), round(c[1], 6)] if isinstance(c[0], (int, float)) else [r(x) for x in c]
+    return {'type': geometry['type'], 'coordinates': r(geometry['coordinates'])}
+
+
+def nyc_truck_routes():
+    data, last_error = None, None
+    for url in NYC_URLS:
+        try:
+            data = get_json(url)
+            break
+        except Exception as err:
+            last_error = err
+    if not data:
+        raise RuntimeError('NYC download failed: %s' % last_error)
+    features = []
+    for f in data.get('features', []):
+        if not f.get('geometry'):
+            continue
+        p = {k.lower(): v for k, v in (f.get('properties') or {}).items()}
+        props = {k: v for k, v in {
+            'street': p.get('street'), 'type': p.get('routetype'), 'boro': p.get('boroname'),
+            'restriction': p.get('restrictio'), 'reg': p.get('nyc_reg')}.items() if v not in (None, '', ' ')}
+        features.append({'type': 'Feature', 'geometry': round_coords(f['geometry']), 'properties': props})
+    if not features:
+        raise RuntimeError('NYC sent no routes')
+    write('data/nyc-truck-routes.geojson', features)
+    types = {}
+    for f in features:
+        types[f['properties'].get('type')] = types.get(f['properties'].get('type'), 0) + 1
+    print('NYC truck routes: %d pieces %s' % (len(features), types))
+    print('  sample:', json.dumps(features[0]['properties']))
+
+
+def parkways():
+    names = '|'.join(n.replace('.', '\\\\.') for n in PARKWAYS + ['Ocean Parkway'])
+    query = ('[out:json][timeout:180];area["ISO3166-2"="US-NY"]->.ny;'
+             'way["highway"~"^(%s)$"]["name"~"^(%s)$"](area.ny);out geom;' % (ROAD_TYPES, names))
+    data = get_json(OVERPASS, urllib.parse.urlencode({'data': query}).encode())
+    features, counts = [], {}
+    for way in data.get('elements', []):
+        pts = [[round(g['lon'], 6), round(g['lat'], 6)] for g in way.get('geometry', [])]
+        if len(pts) < 2:
+            continue
+        name = way['tags'].get('name', '')
+        counts[name] = counts.get(name, 0) + 1
+        features.append({'type': 'Feature', 'geometry': {'type': 'LineString', 'coordinates': pts},
+                         'properties': {'name': name, 'ref': way['tags'].get('ref', '')}})
+    if not features:
+        raise RuntimeError('no parkways found')
+    write('data/ny-parkways.geojson', features)
+    print('NY parkways: %d road pieces' % len(features))
+    for name in sorted(set(PARKWAYS + ['Ocean Parkway'])):
+        print('  %s: %d' % (name, counts.get(name, 0)))
+
+
+def main():
+    failed = 0
+    for job in (nyc_truck_routes, parkways):
+        try:
+            job()
+        except Exception as err:
+            print('%s failed: %s' % (job.__name__, err))
+            failed += 1
+        time.sleep(2)
+    if failed == 2:
+        sys.exit(1)
+
+
+if __name__ == '__main__':
+    main()

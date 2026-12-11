@@ -14,6 +14,7 @@ on:
       - scripts/fetch_manual.py
       - scripts/fetch_docs.py
       - scripts/fetch_indiana.py
+      - scripts/fetch_ny.py
       - .github/workflows/map-data.yml
 
 permissions:
@@ -44,6 +45,9 @@ jobs:
       - name: Indiana bridge clearances and extra heavy duty highways (INDOT)
         continue-on-error: true
         run: python scripts/fetch_indiana.py
+      - name: NYC truck routes (NYC Open Data) and NY parkway truck bans (shapes from OpenStreetMap)
+        continue-on-error: true
+        run: python scripts/fetch_ny.py | tee data/raw/ny-report.txt
       - name: Source documents for hand work (PDF maps)
         continue-on-error: true
         run: python scripts/fetch_docs.py
