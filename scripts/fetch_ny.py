@@ -40,9 +40,9 @@ PARKWAYS = [
 ROAD_TYPES = 'motorway|motorway_link|trunk|trunk_link|primary|primary_link|secondary|secondary_link|tertiary|tertiary_link|unclassified'
 
 
-def get_json(url, data=None):
+def get_json(url, data=None, timeout=300):
     request = urllib.request.Request(url, data=data, headers={'User-Agent': 'Digital-Trucker-Atlas data job'})
-    with urllib.request.urlopen(request, timeout=300) as response:
+    with urllib.request.urlopen(request, timeout=timeout) as response:
         return json.load(response)
 
 
@@ -93,7 +93,7 @@ def overpass(query):
     last_error = None
     for server in OVERPASS_SERVERS:
         try:
-            return get_json(server, urllib.parse.urlencode({'data': query}).encode())
+            return get_json(server, urllib.parse.urlencode({'data': query}).encode(), timeout=90)
         except Exception as err:
             last_error = err
             time.sleep(3)
