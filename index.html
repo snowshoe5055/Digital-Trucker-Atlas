@@ -96,8 +96,8 @@
     }
     #key-toggle[aria-expanded="true"] { background: #12304f; color: white; }
     #key {
-      position: absolute; top: 320px; right: 10px; z-index: 2;
-      max-width: 260px; max-height: calc(100% - 350px); overflow-y: auto;
+      position: absolute; top: 370px; right: 10px; z-index: 2;
+      max-width: 260px; max-height: calc(100% - 400px); overflow-y: auto;
       background: white; border-radius: 10px; padding: 10px 12px;
       box-shadow: 0 4px 16px rgba(0,0,0,0.25); font: 13px sans-serif;
     }
@@ -118,6 +118,14 @@
       box-shadow: 0 1px 4px rgba(0,0,0,0.3);
     }
     #limits-toggle[aria-pressed="true"] { background: #2e5d1f; color: white; }
+    /* Zoomed-out STAA routes on or off */
+    #overview-toggle {
+      position: absolute; top: 320px; right: 10px; z-index: 1;
+      background: white; color: #b35500; border: 2px solid #b35500; border-radius: 8px;
+      font: bold 14px sans-serif; padding: 8px 10px; min-height: 40px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+    #overview-toggle[aria-pressed="true"] { background: #b35500; color: white; }
     #state-panel {
       position: absolute; left: 10px; right: 10px; bottom: 30px; z-index: 3;
       max-width: 460px; max-height: 60%; overflow-y: auto; margin: 0 auto;
@@ -150,6 +158,7 @@
   <button id="hazmat-toggle" type="button" aria-pressed="false" hidden>Hazmat</button>
   <button id="key-toggle" type="button" aria-expanded="false" aria-controls="key">Key</button>
   <button id="limits-toggle" type="button" aria-pressed="false">Limits</button>
+  <button id="overview-toggle" type="button" aria-pressed="false" title="Show STAA routes when zoomed out">Far view</button>
   <div id="state-panel" hidden></div>
   <div id="key" hidden>
     <h3>Map key</h3>
@@ -169,6 +178,7 @@
     <div class="row"><span class="line" style="border-color:#7b1fa2"></span>Hazmat route (Hazmat button)</div>
     <div class="row"><span class="line" style="border-color:#c2185b"></span>Hazmat restricted</div>
     <div class="row"><span class="line" style="border-color:#3d3d3d"></span>State border</div>
+    <div class="row"><span class="line" style="border-color:#ff7a00;border-top-width:2px"></span>Federal STAA route, zoomed out (rough, turn off with Far view)</div>
     <div class="row"><span class="sign" style="color:#2e5d1f;font-weight:bold">Limits</span>Tap the button, then a state, for its size and weight limits</div>
     <div class="when" id="data-date">Saved map data: date unknown</div>
     <div class="when">Not for navigation. Always obey posted signs.</div>
@@ -297,6 +307,7 @@
       loadNorthCarolina();
       loadNcRestrictions();
       showStateBorders();
+      startOverview();
     });
 
     map.on('moveend', loadRoutes);
@@ -479,7 +490,7 @@
       if (map.getZoom() < MIN_ZOOM) {
         latestRequest++;
         map.getSource('staa').setData(EMPTY);
-        showStatus('routes', 'Zoom in to see STAA routes');
+        showStatus('routes', overviewOn ? 'Zoomed out: rough STAA routes. Zoom in for exact ones' : 'Zoom in to see STAA routes');
         return;
       }
       const cells = cellsInView(ROUTE_CELL);
@@ -1965,6 +1976,56 @@
       'line-width': ['interpolate', ['linear'], ['zoom'], 3, 1, 6, 1.8, 10, 2.6, 14, 3.2],
       'line-opacity': 0.75
     };
+
+    // ---------- Far view: a simplified copy of the federal STAA network (data/staa-overview.geojson) ----------
+    // Shown only below MIN_ZOOM, where the full-detail routes don't load. About 2 MB, downloaded only
+    // when the button is on. Lines are smoothed to about 500 m, so they show where routes go, not exact roads.
+    let overviewOn = true;
+    let overviewLoading = null;
+
+    function setOverview(on) {
+      overviewOn = on;
+      document.getElementById('overview-toggle').setAttribute('aria-pressed', on ? 'true' : 'false');
+      try { localStorage.setItem('overviewOn', on ? '1' : '0'); } catch (err) {}
+      if (on && !map.getLayer('staa-overview')) {
+        overviewLoading = overviewLoading || addOverview();
+      } else if (map.getLayer('staa-overview')) {
+        map.setLayoutProperty('staa-overview', 'visibility', on ? 'visible' : 'none');
+      }
+      if (map.getZoom() < MIN_ZOOM) {
+        showStatus('routes', on ? 'Zoomed out: rough STAA routes. Zoom in for exact ones' : 'Zoom in to see STAA routes');
+      }
+    }
+
+    async function addOverview() {
+      try {
+        const response = await fetch('data/staa-overview.geojson');
+        if (!response.ok) return;
+        const data = await response.json();
+        if (map.getLayer('staa-overview')) return;
+        map.addSource('staa-overview', { type: 'geojson', data: data, attribution: 'STAA routes: USDOT/FHWA' });
+        map.addLayer({
+          id: 'staa-overview', type: 'line', source: 'staa-overview', maxzoom: MIN_ZOOM,
+          layout: { 'line-cap': 'round', 'line-join': 'round', visibility: overviewOn ? 'visible' : 'none' },
+          paint: {
+            'line-color': '#ff7a00',
+            'line-width': ['interpolate', ['linear'], ['zoom'], 3, 0.6, 6, 1.4, 8, 2.2],
+            'line-opacity': 0.8
+          }
+        }, map.getLayer('staa-lines') ? 'staa-lines' : undefined);
+      } catch (err) {
+        console.log('No far view routes:', err);
+      } finally {
+        overviewLoading = null;
+      }
+    }
+
+    function startOverview() {
+      let on = true;
+      try { on = localStorage.getItem('overviewOn') !== '0'; } catch (err) {}
+      document.getElementById('overview-toggle').addEventListener('click', () => setOverview(!overviewOn));
+      setOverview(on);
+    }
 
     async function showStateBorders() {
       const below = map.getLayer('staa-lines') ? 'staa-lines' : undefined;
