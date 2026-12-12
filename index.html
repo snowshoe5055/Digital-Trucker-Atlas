@@ -168,6 +168,7 @@
     <div class="row"><span class="clearance danger sign">12' 8"</span>Under 13' 6"</div>
     <div class="row"><span class="line" style="border-color:#7b1fa2"></span>Hazmat route (Hazmat button)</div>
     <div class="row"><span class="line" style="border-color:#c2185b"></span>Hazmat restricted</div>
+    <div class="row"><span class="line" style="border-color:#3d3d3d"></span>State border</div>
     <div class="row"><span class="sign" style="color:#2e5d1f;font-weight:bold">Limits</span>Tap the button, then a state, for its size and weight limits</div>
     <div class="when" id="data-date">Saved map data: date unknown</div>
     <div class="when">Not for navigation. Always obey posted signs.</div>
@@ -295,6 +296,7 @@
       loadVermontRoutes();
       loadNorthCarolina();
       loadNcRestrictions();
+      showStateBorders();
     });
 
     map.on('moveend', loadRoutes);
@@ -1949,13 +1951,50 @@
       return null;
     }
 
+    // State borders, always shown. Zoomed in (6+): the base map's own state boundaries (admin_level 4 in the
+    // OpenMapTiles "boundary" layer), which follow the true border. Zoomed out: the simplified Census outlines.
+    // (The base style's boundary_3 layer also draws county lines, so it is left alone.)
+    const BORDER_PAINT = {
+      'line-color': '#3d3d3d',
+      'line-width': ['interpolate', ['linear'], ['zoom'], 3, 1, 6, 1.8, 10, 2.6, 14, 3.2],
+      'line-opacity': 0.75
+    };
+
+    async function showStateBorders() {
+      const below = map.getLayer('staa-lines') ? 'staa-lines' : undefined;
+      let tilesFrom = 0;
+      if (map.getSource('openmaptiles')) {
+        map.addLayer({
+          id: 'state-borders', type: 'line', source: 'openmaptiles', 'source-layer': 'boundary', minzoom: 6,
+          filter: ['all', ['==', ['get', 'admin_level'], 4], ['!=', ['get', 'maritime'], 1]],
+          layout: { 'line-join': 'round' }, paint: BORDER_PAINT
+        }, below);
+        tilesFrom = 6;
+      }
+      try {
+        const response = await fetch('data/states.geojson');
+        if (!response.ok) return;
+        stateShapes = stateShapes || await response.json();
+        if (!map.getSource('state-shapes')) map.addSource('state-shapes', { type: 'geojson', data: stateShapes });
+        const layer = { id: 'state-borders-far', type: 'line', source: 'state-shapes', paint: BORDER_PAINT };
+        if (tilesFrom) layer.maxzoom = tilesFrom;
+        map.addLayer(layer, below);
+      } catch (err) {
+        console.log('No state outlines:', err);
+      }
+    }
+
     async function loadLimitsData() {
       if (stateLimits && stateShapes) return true;
       try {
-        const [a, b] = await Promise.all([fetch('data/state-limits.json'), fetch('data/states.geojson')]);
-        if (!a.ok || !b.ok) return false;
+        const a = await fetch('data/state-limits.json');
+        if (!a.ok) return false;
         stateLimits = await a.json();
-        stateShapes = await b.json();
+        if (!stateShapes) {
+          const b = await fetch('data/states.geojson');
+          if (!b.ok) return false;
+          stateShapes = await b.json();
+        }
         if (!map.getSource('state-shapes')) {
           map.addSource('state-shapes', { type: 'geojson', data: stateShapes });
           map.addLayer({ id: 'state-lines', type: 'line', source: 'state-shapes', layout: { visibility: 'none' },
