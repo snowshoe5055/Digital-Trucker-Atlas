@@ -29,6 +29,12 @@ limit, exceptions, and the big cities with their own rules). A short plain sente
 or "None found". The EPA's compilation of anti-idling rules can be a starting point, but it may be dated, so
 confirm with the state's current law. States done before Dec 12 get these in the backfill days.
 
+**Low clearances, state and city (added Dec 12):** the federal bridge inventory often misses railroad bridges
+over local streets. For every state, look for the state DOT's own posted-height or clearance layer (like NYSDOT's
+Commercial Vehicle Data Feed or INDOT's clearances), and for each big city, its own low-clearance or underpass
+list (like Chicago's height limits or San Francisco's "Clearance Heights - Bridges and Underpasses", data.sf.gov
+eb2x-6eay, PDDL). Add them to STATE_CLEARANCE_FILES in index.html; they replace the federal sign at the same bridge.
+
 **Kingpin rule, search tip (added Dec 11):** before marking a state's kingpin (`kpra`) as "Not set", search
 for "kingpin", "king pin", "wheelbase" AND "bridge law" (many states and drivers call it the bridge law), and
 read the state DOT's motor carrier or truck size handbook, not just the statute. Maryland's 41 ft rule is only
@@ -65,7 +71,7 @@ in its SHA handbook (Ch. XII C.3), not in the length statute.
 - [ ] Wyoming: WYDOT truck data; Cheyenne; finish Limits panel
 - [ ] Oregon (lead: ODOT state chain-up areas, PDF only, 2016: https://egov.oregon.gov/odot/Documents/state_chainup_areas_2016_reduced.pdf): ODOT truck data; Portland; finish Limits panel
 - [ ] Washington (lead: WSDOT statewide GIS layers catalog https://wsdot.wa.gov/about/transportation-data/statewide-gis-maps-data-layers): WSDOT truck restrictions (data.wsdot.wa.gov TravelInfoTruckRestrictions); Seattle, Tacoma, Spokane; finish Limits panel
-- [ ] (SOLO DAY) California (leads: Caltrans chain control areas/signs https://cwwp2.dot.ca.gov/documentation/cc/cc.htm, Caltrans Agricultural_Inspection_Stations https://gisdata.dot.ca.gov/arcgis/rest/services/CHhighway/Agricultural_Inspection_Stations/FeatureServer/0, CDFA border protection stations): Caltrans truck network (STAA, California Legal, KPRA advisory routes); Los Angeles, San Francisco, San Diego, Sacramento
+- [ ] (SOLO DAY) California (leads: San Francisco clearance heights data.sf.gov eb2x-6eay; Caltrans chain control areas/signs https://cwwp2.dot.ca.gov/documentation/cc/cc.htm, Caltrans Agricultural_Inspection_Stations https://gisdata.dot.ca.gov/arcgis/rest/services/CHhighway/Agricultural_Inspection_Stations/FeatureServer/0, CDFA border protection stations): Caltrans truck network (STAA, California Legal, KPRA advisory routes); Los Angeles, San Francisco, San Diego, Sacramento
 - [ ] District of Columbia: finish Limits panel
 - [ ] New York official stops (no map work yet): Text Stops (data.ny.gov c3dv-qqzw, 90 places), Rest Areas Across NY (qebf-4fd8, with truck spaces and open/closed), Thruway Travel Plazas and Parking/Rest Areas (mj5h-8ei4). First read the OPEN-NY Terms of Use (https://data.ny.gov/download/77gx-ii52/application/pdf) and confirm they allow use in a free public app; if yes, add them to scripts/build_stops.py (official data wins over OpenStreetMap within 400 m)
 - [ ] New York leads (Dec 12): NYSDOT CommVehicleDataFeed layer 2 "Parkways" has official commercial-vehicle restrictions (CV_RESTRICTIONS): compare with our OpenStreetMap parkway shapes and use it if it's complete; layer 0 Posted Load Bridges (weight postings, more current than NBI). NYC Bridge Strike Data (data.gov) could mark frequently struck bridges
