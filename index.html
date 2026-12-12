@@ -2119,6 +2119,9 @@
                     ['Doubles', st.doubles], ['Overall', st.overall], ['Gross', st.gross],
                     ['Single axle', st.single], ['Tandem', st.tandem]];
       // APU allowance only where a state rule is confirmed (state law cited, via the Energy Department's laws database)
+      // Chain law and seasonal (frost law) weight limits, filled in state by state
+      if (st.chain) rows.push(['Chains', st.chain]);
+      if (st.frost) rows.push(['Spring weight', st.frost]);
       if (st.apu) rows.push(['APU', st.apu.amount + (st.apu.rule ? '. ' + st.apu.rule : '') + ' (' + st.apu.cite + ')']);
       const table = el('table');
       rows.forEach(([k, v]) => { const tr = el('tr'); tr.append(el('th', k), el('td', v || '')); table.append(tr); });

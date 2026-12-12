@@ -4,6 +4,12 @@ Worked by the daily scheduled task, top to bottom: the first 2 unchecked lines e
 A line marked (SOLO DAY) is a big state and gets a day to itself: do it alone, and never pair it with the line before it.
 Tick a line (`- [x]`) and add the date and a few words when it's done. Edit the order freely.
 
+**Every state, every day (added Dec 11):** also look up the state's chain law (when and where chains
+are required, which vehicles) and its seasonal or spring frost-law weight limits (dates, roads, how much
+weight is cut). Put them in `data/state-limits.json` under that state as `"chain"` and `"frost"` (a short
+plain sentence each, cited in `sources`), or `"None found"` when the state has none. Only from the state's
+statute or DOT page, like the rest of the limits. The Limits panel shows both rows.
+
 - [ ] Ohio: OpenStreetMap no-truck streets; recheck ODOT for truck bans; Columbus, Cleveland, Cincinnati (OKI freight map); APU rule
 - [ ] Pennsylvania: OpenStreetMap no-truck streets (local town bans); Pittsburgh
 - [ ] Kentucky: KYTC truck data; Louisville, Lexington; APU rule
@@ -37,3 +43,6 @@ Tick a line (`- [x]`) and add the date and a few words when it's done. Edit the 
 - [ ] Washington: WSDOT truck restrictions (data.wsdot.wa.gov TravelInfoTruckRestrictions); Seattle, Tacoma, Spokane; finish Limits panel
 - [ ] (SOLO DAY) California: Caltrans truck network (STAA, California Legal, KPRA advisory routes); Los Angeles, San Francisco, San Diego, Sacramento
 - [ ] District of Columbia: finish Limits panel
+- [ ] Backfill chain and frost laws (no map work) for states done before Dec 11: New York, New Jersey, Connecticut, Rhode Island, Massachusetts
+- [ ] Backfill chain and frost laws: Vermont, New Hampshire, Maine, Delaware, Maryland
+- [ ] Backfill chain and frost laws: Virginia, West Virginia, North Carolina, South Carolina, Indiana, Illinois

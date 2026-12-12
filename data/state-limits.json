@@ -45,6 +45,14 @@
    "Most weight allowed: whole truck, one axle, and a tandem pair."
   ],
   [
+   "Chains",
+   "When and where the state requires tire chains (or other traction devices) on trucks."
+  ],
+  [
+   "Spring weight",
+   "Seasonal (frost law) weight cuts during spring thaw: lower axle or gross limits on posted roads for a few weeks."
+  ],
+  [
    "APU",
    "Extra weight allowed for a working APU or other idle reduction equipment. Federal law allows up to 550 lb; each state sets its own amount and paperwork. Shown only where confirmed."
   ]
