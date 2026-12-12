@@ -193,7 +193,7 @@
   <div id="search">
     <form role="search" autocomplete="off">
       <input id="search-input" type="search" inputmode="search" enterkeyhint="search"
-             placeholder="Search a city, address or place" aria-label="Search for a place"
+             placeholder="Search a place, address or coordinates" aria-label="Search for a place, address or coordinates"
              aria-controls="search-results" aria-autocomplete="list">
       <button id="search-clear" type="button" aria-label="Clear search" hidden>&times;</button>
     </form>
@@ -2161,7 +2161,11 @@
     // ---------- Search bar: Photon (komoot), a free place search built on OpenStreetMap ----------
     // Suggests places as you type (after 3 letters, waiting for a short pause so the free server isn't
     // asked on every key), leaning toward what's on screen. Needs a signal. US only.
+    // Exact street addresses also go to the US Census Bureau's address finder (free, government) when
+    // Photon has no match for that house number. It only allows browser requests as JSONP.
+    // Coordinates typed into the box (decimal, or degrees-minutes-seconds) need no lookup at all.
     const PHOTON = 'https://photon.komoot.io/api/';
+    const CENSUS = 'https://geocoding.geo.census.gov/geocoder/locations/onelineaddress';
     const US_BOX = '-170,15,-60,72';
     const searchInput = document.getElementById('search-input');
     const searchList = document.getElementById('search-results');
@@ -2175,6 +2179,62 @@
       const sub = [p.name && street, p.city !== main && p.city, p.state !== main && p.state, p.postcode]
         .filter(Boolean).join(', ');
       return { main, sub };
+    }
+
+    // "40.4406, -79.9959", "40.4406 N 79.9959 W", "40°26'46\"N 79°58'56\"W", "40 26 46 N 79 58 56 W"
+    function parseCoords(text) {
+      const t = text.trim().toUpperCase().replace(/[°º'′"″]/g, ' ').replace(/\s+/g, ' ');
+      const part = '(-?\\d+(?:\\.\\d+)?)(?: (\\d+(?:\\.\\d+)?))?(?: (\\d+(?:\\.\\d+)?))? ?([NSEW])?';
+      const m = t.match(new RegExp('^' + part + ' ?,? ?' + part + '$'));
+      if (!m) return null;
+      const toDeg = (d, mi, se) => {
+        const v = Math.abs(parseFloat(d)) + (mi ? parseFloat(mi) / 60 : 0) + (se ? parseFloat(se) / 3600 : 0);
+        return d.startsWith('-') ? -v : v;
+      };
+      let lat = toDeg(m[1], m[2], m[3]), lon = toDeg(m[5], m[6], m[7]);
+      const h1 = m[4], h2 = m[8];
+      if (h1 === 'E' || h1 === 'W' || h2 === 'N' || h2 === 'S') { [lat, lon] = [lon, lat]; }   // longitude typed first
+      if ((h1 || h2) && ['S'].includes(h1)) lat = -Math.abs(lat);
+      if ([h1, h2].includes('W')) lon = -Math.abs(lon);
+      // Truckers often leave off the minus: in the US the longitude is always west
+      if (lon > 60 && ![h1, h2].includes('E')) lon = -lon;
+      if (Math.abs(lat) > 90 || Math.abs(lon) > 180 || (m[2] && parseFloat(m[2]) >= 60) || (m[6] && parseFloat(m[6]) >= 60)) return null;
+      return [lon, lat];
+    }
+
+    function coordsHit(c) {
+      return { type: 'Feature', geometry: { type: 'Point', coordinates: c },
+               properties: { name: c[1].toFixed(5) + ', ' + c[0].toFixed(5), state: 'Coordinates', coords: true } };
+    }
+
+    // JSONP: the Census Bureau's address finder doesn't allow ordinary browser requests
+    let jsonpCount = 0;
+    function jsonp(url, timeoutMs) {
+      return new Promise((resolve, reject) => {
+        const name = '__censusCallback' + (++jsonpCount);
+        const script = document.createElement('script');
+        const done = () => { delete window[name]; script.remove(); clearTimeout(timer); };
+        const timer = setTimeout(() => { done(); reject(new Error('timeout')); }, timeoutMs);
+        window[name] = data => { done(); resolve(data); };
+        script.onerror = () => { done(); reject(new Error('failed')); };
+        script.src = url + '&format=jsonp&callback=' + name;
+        document.head.appendChild(script);
+      });
+    }
+
+    async function censusLookup(text) {
+      const url = CENSUS + '?' + new URLSearchParams({ address: text, benchmark: 'Public_AR_Current' });
+      const data = await jsonp(url, 8000);
+      const matches = ((data || {}).result || {}).addressMatches || [];
+      return matches.slice(0, 3).map(m => {
+        const a = m.addressComponents || {};
+        // The Census Bureau answers in capitals: "1200 INDUSTRIAL PKWY" -> "1200 Industrial Pkwy"
+        const nice = t => (t || '').toLowerCase().replace(/\b([a-z])/g, c => c.toUpperCase());
+        const parts = m.matchedAddress.split(', ');
+        return { type: 'Feature', geometry: { type: 'Point', coordinates: [m.coordinates.x, m.coordinates.y] },
+                 properties: { name: nice(parts[0]), city: nice(parts[1]), state: a.state || parts[2],
+                               postcode: a.zip || parts[3], exact: true, source: 'US Census Bureau' } };
+      });
     }
 
     function showSearchNote(text) {
@@ -2195,7 +2255,8 @@
         const li = document.createElement('li');
         li.setAttribute('role', 'option');
         const b = document.createElement('div'); b.className = 'main'; b.textContent = main;
-        const s = document.createElement('div'); s.className = 'sub'; s.textContent = sub;
+        const s = document.createElement('div'); s.className = 'sub';
+        s.textContent = sub + (f.properties.source ? ' \u00b7 ' + f.properties.source : '');
         li.append(b, s);
         li.addEventListener('mousedown', e => e.preventDefault());   // keep the keyboard open until picked
         li.addEventListener('click', () => pickHit(i));
@@ -2203,11 +2264,15 @@
       });
       const credit = document.createElement('li');
       credit.className = 'credit';
-      credit.textContent = 'Search by Photon (komoot) \u00b7 \u00a9 OpenStreetMap contributors';
+      credit.textContent = hits.every(f => f.properties.coords) ? 'Coordinates you typed' :
+        'Search by Photon (komoot) \u00b7 \u00a9 OpenStreetMap contributors' +
+        (hits.some(f => f.properties.source) ? ' \u00b7 US Census Bureau' : '');
       searchList.appendChild(credit);
     }
 
     async function runSearch(text) {
+      const typed = parseCoords(text);
+      if (typed) { ++searchSeq; showHits([coordsHit(typed)]); return; }
       const c = map.getCenter();
       const params = new URLSearchParams({ q: text, limit: 6, lang: 'en', bbox: US_BOX,
                                            lat: c.lat.toFixed(3), lon: c.lng.toFixed(3) });
@@ -2219,7 +2284,17 @@
         const response = await fetch(PHOTON + '?' + key);
         if (!response.ok) throw new Error('HTTP ' + response.status);
         const data = await response.json();
-        const hits = (data.features || []).filter(f => !f.properties.countrycode || f.properties.countrycode === 'US');
+        let hits = (data.features || []).filter(f => !f.properties.countrycode || f.properties.countrycode === 'US');
+        // A street address ("1200 Industrial Pkwy, Carlisle PA"): if Photon didn't find that house number,
+        // ask the Census Bureau too, and put its matches first
+        const house = text.match(/^\s*(\d+[A-Za-z]?)\s+\S/);
+        if (house && !hits.some(f => f.properties.housenumber === house[1])) {
+          if (seq === searchSeq && hits.length) showHits(hits);
+          try {
+            const census = await censusLookup(text);
+            hits = census.concat(hits);
+          } catch (err) { /* Census didn't answer: keep Photon's results */ }
+        }
         searchCache.set(key, hits);
         if (seq === searchSeq) showHits(hits);
       } catch (err) {
@@ -2233,15 +2308,15 @@
       const p = f.properties;
       const [lon, lat] = f.geometry.coordinates;
       const { main, sub } = placeLabel(p);
-      searchInput.value = main;
+      searchInput.value = p.coords ? p.name : main;
       searchList.innerHTML = '';
       searchInput.blur();
-      if (p.extent && !p.housenumber) {
+      if (p.extent && !p.housenumber && !p.exact) {
         // A city, county or state: show the whole thing
         const [w, n, e, s] = p.extent;
         map.fitBounds([[w, s], [e, n]], { padding: 40, maxZoom: 15 });
       } else {
-        map.flyTo({ center: [lon, lat], zoom: p.housenumber || p.street ? 16 : 14 });
+        map.flyTo({ center: [lon, lat], zoom: p.housenumber || p.street || p.coords || p.exact ? 16 : 14 });
       }
       if (searchMarker) searchMarker.remove();
       const popup = new maplibregl.Popup({ offset: 30 }).setText(main + (sub ? ' \u00b7 ' + sub : ''));
