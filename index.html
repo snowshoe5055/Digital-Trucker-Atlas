@@ -178,7 +178,7 @@
     <div class="row"><span class="line" style="border-color:#7b1fa2"></span>Hazmat route (Hazmat button)</div>
     <div class="row"><span class="line" style="border-color:#c2185b"></span>Hazmat restricted</div>
     <div class="row"><span class="line" style="border-color:#3d3d3d"></span>State border</div>
-    <div class="row"><span class="line" style="border-color:#ff7a00;border-top-width:2px"></span>Federal STAA route, zoomed out (rough, turn off with Far view)</div>
+    <div class="row"><span class="line" style="border-color:#ff7a00;border-top-width:2px"></span>Federal STAA route, rough (zoomed out; turn off with Far view)</div>
     <div class="row"><span class="sign" style="color:#2e5d1f;font-weight:bold">Limits</span>Tap the button, then a state, for its size and weight limits</div>
     <div class="when" id="data-date">Saved map data: date unknown</div>
     <div class="when">Not for navigation. Always obey posted signs.</div>
@@ -493,21 +493,20 @@
       if (!map.getSource('staa')) return;
       // Too far out to load: clear the map, so pieces loaded earlier somewhere else don't linger
       // (they made the routes look patchy until you zoomed in again).
-      if (map.getZoom() < MIN_ZOOM) {
+      // Too far out, or a big screen (desktop) showing more squares than is sensible to load:
+      // the far view's rough routes fill in until you zoom in a little.
+      const cells = map.getZoom() < MIN_ZOOM ? [] : cellsInView(ROUTE_CELL);
+      if (!cells.length || cells.length > MAX_ROUTE_CELLS) {
         latestRequest++;
         routesDrawn = '';
         map.getSource('staa').setData(EMPTY);
-        showStatus('routes', overviewOn ? 'Zoomed out: rough STAA routes. Zoom in for exact ones' : 'Zoom in to see STAA routes');
+        fullRoutesShown = false;
+        updateOverview();
+        showStatus('routes', overviewOn ? 'Rough STAA routes. Zoom in for exact ones' : 'Zoom in to see STAA routes');
         return;
       }
-      const cells = cellsInView(ROUTE_CELL);
-      if (cells.length > MAX_ROUTE_CELLS) {
-        latestRequest++;
-        routesDrawn = '';
-        map.getSource('staa').setData(EMPTY);
-        showStatus('routes', 'Zoom in a little to load STAA routes');
-        return;
-      }
+      fullRoutesShown = true;
+      updateOverview();
 
       const thisRequest = ++latestRequest;
       trim(routeData, new Set(cells.map(c => c.key)), 150, routeLoads);
@@ -1995,18 +1994,22 @@
     // when the button is on. Lines are smoothed to about 500 m, so they show where routes go, not exact roads.
     let overviewOn = true;
     let overviewLoading = null;
+    let fullRoutesShown = false;   // set by loadRoutes; the far view fills in whenever the full routes aren't loaded
+
+    function updateOverview() {
+      if (map.getLayer('staa-overview')) {
+        map.setLayoutProperty('staa-overview', 'visibility', overviewOn && !fullRoutesShown ? 'visible' : 'none');
+      }
+    }
 
     function setOverview(on) {
       overviewOn = on;
       document.getElementById('overview-toggle').setAttribute('aria-pressed', on ? 'true' : 'false');
       try { localStorage.setItem('overviewOn', on ? '1' : '0'); } catch (err) {}
-      if (on && !map.getLayer('staa-overview')) {
-        overviewLoading = overviewLoading || addOverview();
-      } else if (map.getLayer('staa-overview')) {
-        map.setLayoutProperty('staa-overview', 'visibility', on ? 'visible' : 'none');
-      }
-      if (map.getZoom() < MIN_ZOOM) {
-        showStatus('routes', on ? 'Zoomed out: rough STAA routes. Zoom in for exact ones' : 'Zoom in to see STAA routes');
+      if (on && !map.getLayer('staa-overview')) overviewLoading = overviewLoading || addOverview();
+      updateOverview();
+      if (!fullRoutesShown) {
+        showStatus('routes', on ? 'Rough STAA routes. Zoom in for exact ones' : 'Zoom in to see STAA routes');
       }
     }
 
@@ -2018,11 +2021,11 @@
         if (map.getLayer('staa-overview')) return;
         map.addSource('staa-overview', { type: 'geojson', data: data, attribution: 'STAA routes: USDOT/FHWA' });
         map.addLayer({
-          id: 'staa-overview', type: 'line', source: 'staa-overview', maxzoom: MIN_ZOOM,
-          layout: { 'line-cap': 'round', 'line-join': 'round', visibility: overviewOn ? 'visible' : 'none' },
+          id: 'staa-overview', type: 'line', source: 'staa-overview',
+          layout: { 'line-cap': 'round', 'line-join': 'round', visibility: overviewOn && !fullRoutesShown ? 'visible' : 'none' },
           paint: {
             'line-color': '#ff7a00',
-            'line-width': ['interpolate', ['linear'], ['zoom'], 3, 0.6, 6, 1.4, 8, 2.2],
+            'line-width': ['interpolate', ['linear'], ['zoom'], 3, 0.6, 6, 1.4, 8, 2.2, 10, 3],
             'line-opacity': 0.8
           }
         }, map.getLayer('staa-lines') ? 'staa-lines' : undefined);
