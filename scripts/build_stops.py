@@ -23,7 +23,7 @@ There is no official national list of weigh stations (FMCSA and FHWA publish non
 dataset is traffic-counting sensors, not scales). Location only: whether a scale is open is not public data.
 
 Writes data/weigh-stations.geojson and data/rest-areas.geojson (points; s state, n name, d direction,
-o operator, src source, plus for rest areas k = rest|plaza|text|parking, p = truck spaces, t = 1 if toilets).
+o operator, src source; data/truck-stops.geojson adds b brand; plus for rest areas k = rest|plaza|text|parking, p = truck spaces, t = 1 if toilets).
 States with no results file this run keep their points from the last run, so a state is never dropped
 because its file wasn't downloaded. OpenStreetMap data (c) OpenStreetMap contributors, ODbL.
 """
@@ -35,6 +35,11 @@ import re
 
 WEIGH_OUT = 'data/weigh-stations.geojson'
 REST_OUT = 'data/rest-areas.geojson'
+STOP_OUT = 'data/truck-stops.geojson'
+# Private truck stops: no government source lists them, so OpenStreetMap only (truck diesel tagged, or a
+# truck stop chain). CAT scale locations are NOT used: CAT Scale's terms forbid redistributing them.
+TRUCK_BRANDS = {"love's", 'pilot', 'flying j', 'petro', 'ta', 'ta express', 'travelcenters of america',
+                'road ranger', 'sapp bros.', 'bosselman travel center', 'kenly 95', 'iowa 80', "roady's", 'ambest'}
 IN_GLOB = '/tmp/stops-*.geojsonseq'
 OFFICIAL_DIR = 'data/official-stops'
 FEDERAL_PARKING = 'data/truck-parking.geojson'
@@ -74,7 +79,7 @@ def meters(a, b):
 
 
 def read_state(path):
-    weigh, rest = [], []
+    weigh, rest, stops = [], [], []
     for line in open(path):
         line = line.strip().lstrip('\x1e')
         if not line:
@@ -88,7 +93,13 @@ def read_state(path):
         item = {'xy': xy, 'n': name, 'd': tags.get('direction') or tags.get('destination:direction') or '',
                 'o': tags.get('operator', '')}
         hw = tags.get('highway')
-        if tags.get('service') == 'weigh_station' or hw == 'weigh_station':
+        brand = tags.get('brand', '')
+        if (tags.get('fuel:HGV_diesel') == 'yes' or tags.get('amenity') == 'truck_stop'
+                or brand.lower() in TRUCK_BRANDS) and hw not in ('rest_area',):
+            spaces = tags.get('capacity:hgv') or ''
+            stops.append(dict(item, k='stop', b=brand, p=spaces if spaces.isdigit() else '',
+                              n=name or brand))
+        elif tags.get('service') == 'weigh_station' or hw == 'weigh_station':
             weigh.append(dict(item, sure=True))
         elif tags.get('amenity') == 'weighbridge':
             weigh.append(dict(item, sure=bool(STATION_NAME.search(name))))
@@ -98,7 +109,7 @@ def read_state(path):
                         p=spaces if spaces.isdigit() else '',
                         t=1 if tags.get('toilets') in ('yes', 'designated') or tags.get('amenity') == 'toilets' else 0)
             rest.append(item)
-    return merge(weigh, keep_unsure=False), merge(rest)
+    return merge(weigh, keep_unsure=False), merge(rest), merge(stops)
 
 
 def merge(items, keep_unsure=True):
@@ -108,7 +119,7 @@ def merge(items, keep_unsure=True):
     for it in items:
         near = next((p for p in places if p.get('k') == it.get('k') and meters(p['xy'], it['xy']) < MERGE_M), None)
         if near:
-            for key in ('n', 'd', 'o', 'p'):
+            for key in ('n', 'd', 'o', 'p', 'b'):
                 if not near.get(key) and it.get(key):
                     near[key] = it[key]
             near['sure'] = near.get('sure', True) or it.get('sure', True)
@@ -121,7 +132,7 @@ def merge(items, keep_unsure=True):
 
 def feature(p, st):
     props = {'s': st, 'src': 'osm'}
-    for key in ('k', 'n', 'd', 'o', 'p', 't'):
+    for key in ('k', 'n', 'b', 'd', 'o', 'p', 't'):
         if p.get(key):
             props[key] = p[key]
     return {'type': 'Feature', 'properties': props,
@@ -146,30 +157,34 @@ def main():
     files = sorted(glob.glob(IN_GLOB))
     if not files:
         print('No OpenStreetMap stops results this run: keeping the saved OpenStreetMap points')
-    weigh, rest, done = [], [], set()
-    print('State  weigh stations  rest areas  plazas  text stops')
+    weigh, rest, stops, done = [], [], [], set()
+    print('State  weigh stations  rest areas  plazas  text stops  truck stops')
     for path in files:
         slug = os.path.basename(path)[len('stops-'):-len('.geojsonseq')]
         st = codes.get(slug)
         if not st:
             print('  unknown state file %s, skipped' % path)
             continue
-        w, r = read_state(path)
+        w, r, t = read_state(path)
         done.add(st)
+        stops += [feature(p, st) for p in t]
         weigh += [feature(p, st) for p in w]
         rest += [feature(p, st) for p in r]
         print('%-5s  %14d  %10d  %6d  %10d' % (st, len(w), sum(1 for p in r if p['k'] == 'rest'),
                                                sum(1 for p in r if p['k'] == 'plaza'),
-                                               sum(1 for p in r if p['k'] == 'text')))
+                                               sum(1 for p in r if p['k'] == 'text')) + '  %11d' % len(t))
     kept_w = old_features(WEIGH_OUT, done)
     kept_r = old_features(REST_OUT, done)
+    kept_t = old_features(STOP_OUT, done)
     if kept_w or kept_r:
         print('Kept from the last run (no file this run): %s' %
               ', '.join(sorted({f['properties']['s'] for f in kept_w + kept_r})))
     weigh, rest = official(weigh + kept_w, 'weigh'), official(federal(rest + kept_r), 'rest')
     write(WEIGH_OUT, weigh)
     write(REST_OUT, rest)
-    print('Total: %d weigh stations, %d rest areas, plazas and parking' % (len(weigh), len(rest)))
+    stops = official(stops + kept_t, 'stop')
+    write(STOP_OUT, stops)
+    print('Total: %d weigh stations, %d rest areas, plazas and parking, %d truck stops' % (len(weigh), len(rest), len(stops)))
 
 
 def federal(feats):
