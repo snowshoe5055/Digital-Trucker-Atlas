@@ -6,6 +6,8 @@ It runs in the browser and installs to a phone's home screen (Chrome: **⋮ menu
 
 **Free and open source, forever.** No ads, no fees, nothing for sale. The code is GPL v3, so anyone can use it, host their own copy or improve it, and every copy stays open source (see [License](#license)).
 
+**Built for drivers and dispatchers, so detail comes first.** We never cut detail to save space. Online, everything shows at full detail. Offline, you save the area or route you need at full detail instead of the whole country.
+
 > **Not for navigation or enforcement.** This map is built from public data that can be out of date or slightly off. Always obey posted signs.
 
 **Status:** personal testing. VDOT declined use of its truck route data (Dec 2026), so it has been removed; Virginia uses only open sources.
