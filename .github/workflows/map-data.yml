@@ -101,6 +101,7 @@ jobs:
               'nwr/highway=weigh_station,rest_area,services' 'nwr/name=*Text Stop' 'nwr/name=*Texting Zone' \
               'nwr/fuel:HGV_diesel=yes' 'nwr/amenity=truck_stop' \
               "nwr/brand=Love's,Pilot,Flying J,Petro,TA,TA Express,TravelCenters of America,Road Ranger,Sapp Bros.,Bosselman Travel Center,Kenly 95,Iowa 80,Roady's,AmBest,Ambest" \
+              'nwr/brand=Blue Beacon,Blue Beacon Truck Wash,Truck-O-Mat,Speedco' 'nwr/name=*Truck Wash' \
               -o /tmp/osm/stops-$2.osm.pbf
             osmium export --overwrite -f geojsonseq -x print_record_separator=false \
               /tmp/osm/stops-$2.osm.pbf -o osm-results/stops-$2.geojsonseq

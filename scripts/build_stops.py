@@ -23,7 +23,7 @@ There is no official national list of weigh stations (FMCSA and FHWA publish non
 dataset is traffic-counting sensors, not scales). Location only: whether a scale is open is not public data.
 
 Writes data/weigh-stations.geojson and data/rest-areas.geojson (points; s state, n name, d direction,
-o operator, src source; data/truck-stops.geojson adds b brand; plus for rest areas k = rest|plaza|text|parking, p = truck spaces, t = 1 if toilets).
+o operator, src source; data/truck-stops.geojson adds b brand and k stop|wash (truck washes); plus for rest areas k = rest|plaza|text|parking, p = truck spaces, t = 1 if toilets).
 States with no results file this run keep their points from the last run, so a state is never dropped
 because its file wasn't downloaded. OpenStreetMap data (c) OpenStreetMap contributors, ODbL.
 """
@@ -38,6 +38,7 @@ REST_OUT = 'data/rest-areas.geojson'
 STOP_OUT = 'data/truck-stops.geojson'
 # Private truck stops: no government source lists them, so OpenStreetMap only (truck diesel tagged, or a
 # truck stop chain). CAT scale locations are NOT used: CAT Scale's terms forbid redistributing them.
+TRUCK_WASH = re.compile(r'truck wash|blue beacon|truck-o-mat', re.I)
 TRUCK_BRANDS = {"love's", 'pilot', 'flying j', 'petro', 'ta', 'ta express', 'travelcenters of america',
                 'road ranger', 'sapp bros.', 'bosselman travel center', 'kenly 95', 'iowa 80', "roady's", 'ambest'}
 IN_GLOB = '/tmp/stops-*.geojsonseq'
@@ -94,7 +95,9 @@ def read_state(path):
                 'o': tags.get('operator', '')}
         hw = tags.get('highway')
         brand = tags.get('brand', '')
-        if (tags.get('fuel:HGV_diesel') == 'yes' or tags.get('amenity') == 'truck_stop'
+        if TRUCK_WASH.search(name) or TRUCK_WASH.search(brand):
+            stops.append(dict(item, k='wash', b=brand, n=name or brand))
+        elif (tags.get('fuel:HGV_diesel') == 'yes' or tags.get('amenity') == 'truck_stop'
                 or brand.lower() in TRUCK_BRANDS) and hw not in ('rest_area',):
             spaces = tags.get('capacity:hgv') or ''
             stops.append(dict(item, k='stop', b=brand, p=spaces if spaces.isdigit() else '',
@@ -114,7 +117,7 @@ def read_state(path):
 
 def merge(items, keep_unsure=True):
     """Pieces of one place (ramp, scale, building, parking lot) closer than MERGE_M become one point."""
-    items.sort(key=lambda i: (not i.get('sure', True), not i['n']))
+    items.sort(key=lambda i: (not i.get('sure', True), not i['n']))   # 'k' keeps washes and truck stops apart
     places = []
     for it in items:
         near = next((p for p in places if p.get('k') == it.get('k') and meters(p['xy'], it['xy']) < MERGE_M), None)
