@@ -1,0 +1,38 @@
+name: Truck parking (one-off)
+
+# FHWA Jason's Law truck parking sites from BTS NTAD (public domain). Changes rarely, so run by hand,
+# or when this file or its script changes. Separate from the monthly job.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/truck-parking.yml
+      - scripts/fetch_truck_parking.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: map-data
+
+jobs:
+  truck-parking:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download the truck parking sites
+        run: python -u scripts/fetch_truck_parking.py
+      - name: Save to the repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/truck-parking.geojson
+          git diff --cached --quiet && exit 0
+          git commit -m "Truck parking sites (FHWA Jason's Law survey)"
+          git pull --rebase origin main
+          git push
