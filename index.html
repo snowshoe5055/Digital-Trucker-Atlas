@@ -15,12 +15,40 @@
     html, body { margin: 0; height: 100%; }
     #map { height: 100%; }
     #status {
-      position: absolute; top: 10px; left: 10px; z-index: 1;
+      position: absolute; top: 62px; left: 10px; z-index: 1;
       background: white; padding: 6px 10px; border-radius: 6px;
       font: 14px sans-serif; box-shadow: 0 1px 4px rgba(0,0,0,0.3);
       white-space: pre-line;
     }
     #status:empty { display: none; }
+
+    /* Search bar (top left, clear of the zoom buttons on the right) */
+    #search {
+      position: absolute; top: 10px; left: 10px; right: 60px; max-width: 440px; z-index: 4;
+      font: 16px sans-serif;
+    }
+    #search form {
+      display: flex; background: white; border-radius: 10px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3); overflow: hidden;
+    }
+    #search input {
+      flex: 1; min-width: 0; border: 0; padding: 11px 12px; font: 16px sans-serif; background: none;
+    }
+    #search input:focus { outline: none; }
+    #search input::-webkit-search-cancel-button { display: none; }
+    #search-clear { border: 0; background: none; font-size: 22px; padding: 0 12px; color: #555; }
+    #search-results {
+      list-style: none; margin: 6px 0 0; padding: 0; background: white; border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.25); overflow: hidden;
+    }
+    #search-results:empty { display: none; }
+    #search-results li { padding: 10px 12px; border-top: 1px solid #eee; cursor: pointer; }
+    #search-results li:first-child { border-top: 0; }
+    #search-results li.active, #search-results li:hover { background: #eef3ff; }
+    #search-results .main { font-weight: bold; }
+    #search-results .sub { color: #555; font-size: 13px; }
+    #search-results .note { cursor: default; color: #555; font-size: 13px; }
+    #search-results .credit { cursor: default; color: #777; font-size: 11px; padding: 6px 12px; background: #fafafa; }
 
     /* Popup box */
     .maplibregl-popup-content {
@@ -162,6 +190,15 @@
 </head>
 <body>
   <div id="map"></div>
+  <div id="search">
+    <form role="search" autocomplete="off">
+      <input id="search-input" type="search" inputmode="search" enterkeyhint="search"
+             placeholder="Search a city, address or place" aria-label="Search for a place"
+             aria-controls="search-results" aria-autocomplete="list">
+      <button id="search-clear" type="button" aria-label="Clear search" hidden>&times;</button>
+    </form>
+    <ul id="search-results" role="listbox"></ul>
+  </div>
   <div id="status"></div>
   <button id="hazmat-toggle" type="button" aria-pressed="false" hidden>Hazmat</button>
   <button id="key-toggle" type="button" aria-expanded="false" aria-controls="key">Key</button>
@@ -2120,6 +2157,135 @@
         overviewLoading = null;
       }
     }
+
+    // ---------- Search bar: Photon (komoot), a free place search built on OpenStreetMap ----------
+    // Suggests places as you type (after 3 letters, waiting for a short pause so the free server isn't
+    // asked on every key), leaning toward what's on screen. Needs a signal. US only.
+    const PHOTON = 'https://photon.komoot.io/api/';
+    const US_BOX = '-170,15,-60,72';
+    const searchInput = document.getElementById('search-input');
+    const searchList = document.getElementById('search-results');
+    const searchClear = document.getElementById('search-clear');
+    const searchCache = new Map();
+    let searchTimer = null, searchSeq = 0, searchHits = [], searchActive = -1, searchMarker = null;
+
+    function placeLabel(p) {
+      const street = [p.housenumber, p.street].filter(Boolean).join(' ');
+      const main = p.name || street || p.city || p.county || p.state || 'Place';
+      const sub = [p.name && street, p.city !== main && p.city, p.state !== main && p.state, p.postcode]
+        .filter(Boolean).join(', ');
+      return { main, sub };
+    }
+
+    function showSearchNote(text) {
+      searchList.innerHTML = '';
+      const li = document.createElement('li');
+      li.className = 'note';
+      li.textContent = text;
+      searchList.appendChild(li);
+    }
+
+    function showHits(hits) {
+      searchHits = hits;
+      searchActive = -1;
+      searchList.innerHTML = '';
+      if (!hits.length) { showSearchNote('No places found. Try a city and state, like "Breezewood PA".'); return; }
+      hits.forEach((f, i) => {
+        const { main, sub } = placeLabel(f.properties);
+        const li = document.createElement('li');
+        li.setAttribute('role', 'option');
+        const b = document.createElement('div'); b.className = 'main'; b.textContent = main;
+        const s = document.createElement('div'); s.className = 'sub'; s.textContent = sub;
+        li.append(b, s);
+        li.addEventListener('mousedown', e => e.preventDefault());   // keep the keyboard open until picked
+        li.addEventListener('click', () => pickHit(i));
+        searchList.appendChild(li);
+      });
+      const credit = document.createElement('li');
+      credit.className = 'credit';
+      credit.textContent = 'Search by Photon (komoot) \u00b7 \u00a9 OpenStreetMap contributors';
+      searchList.appendChild(credit);
+    }
+
+    async function runSearch(text) {
+      const c = map.getCenter();
+      const params = new URLSearchParams({ q: text, limit: 6, lang: 'en', bbox: US_BOX,
+                                           lat: c.lat.toFixed(3), lon: c.lng.toFixed(3) });
+      const key = params.toString();
+      const seq = ++searchSeq;
+      if (searchCache.has(key)) { showHits(searchCache.get(key)); return; }
+      if (!navigator.onLine) { showSearchNote('Search needs a signal.'); return; }
+      try {
+        const response = await fetch(PHOTON + '?' + key);
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const data = await response.json();
+        const hits = (data.features || []).filter(f => !f.properties.countrycode || f.properties.countrycode === 'US');
+        searchCache.set(key, hits);
+        if (seq === searchSeq) showHits(hits);
+      } catch (err) {
+        if (seq === searchSeq) showSearchNote('Search isn\u2019t working right now. Check your signal and try again.');
+      }
+    }
+
+    function pickHit(i) {
+      const f = searchHits[i];
+      if (!f) return;
+      const p = f.properties;
+      const [lon, lat] = f.geometry.coordinates;
+      const { main, sub } = placeLabel(p);
+      searchInput.value = main;
+      searchList.innerHTML = '';
+      searchInput.blur();
+      if (p.extent && !p.housenumber) {
+        // A city, county or state: show the whole thing
+        const [w, n, e, s] = p.extent;
+        map.fitBounds([[w, s], [e, n]], { padding: 40, maxZoom: 15 });
+      } else {
+        map.flyTo({ center: [lon, lat], zoom: p.housenumber || p.street ? 16 : 14 });
+      }
+      if (searchMarker) searchMarker.remove();
+      const popup = new maplibregl.Popup({ offset: 30 }).setText(main + (sub ? ' \u00b7 ' + sub : ''));
+      searchMarker = new maplibregl.Marker({ color: '#c8102e' }).setLngLat([lon, lat]).setPopup(popup).addTo(map);
+    }
+
+    function clearSearch() {
+      searchInput.value = '';
+      searchList.innerHTML = '';
+      searchHits = [];
+      searchClear.hidden = true;
+      if (searchMarker) { searchMarker.remove(); searchMarker = null; }
+    }
+
+    function moveActive(step) {
+      const items = [...searchList.querySelectorAll('li[role=option]')];
+      if (!items.length) return;
+      searchActive = (searchActive + step + items.length) % items.length;
+      items.forEach((li, i) => li.classList.toggle('active', i === searchActive));
+    }
+
+    searchInput.addEventListener('input', () => {
+      const text = searchInput.value.trim();
+      searchClear.hidden = !searchInput.value;
+      clearTimeout(searchTimer);
+      if (text.length < 3) { searchList.innerHTML = ''; searchHits = []; return; }
+      searchTimer = setTimeout(() => runSearch(text), 450);
+    });
+    searchInput.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown') { e.preventDefault(); moveActive(1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); moveActive(-1); }
+      else if (e.key === 'Escape') { searchList.innerHTML = ''; searchInput.blur(); }
+    });
+    document.querySelector('#search form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const text = searchInput.value.trim();
+      if (text.length < 2) return;
+      if (searchHits.length) { pickHit(Math.max(searchActive, 0)); return; }
+      clearTimeout(searchTimer);
+      await runSearch(text);
+      if (searchHits.length) pickHit(0);
+    });
+    searchClear.addEventListener('click', () => { clearSearch(); searchInput.focus(); });
+    map.on('click', () => { searchList.innerHTML = ''; });
 
     function startOverview() {
       let on = true;
