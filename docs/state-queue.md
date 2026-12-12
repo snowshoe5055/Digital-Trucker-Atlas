@@ -10,11 +10,12 @@ weight is cut). Put them in `data/state-limits.json` under that state as `"chain
 plain sentence each, cited in `sources`), or `"None found"` when the state has none. Only from the state's
 statute or DOT page, like the rest of the limits. The Limits panel shows both rows.
 
-**Rest areas, service plazas, truck parking, weigh stations (added Dec 12): the STATE'S OWN DATA FIRST.**
+**Rest areas, service plazas, truck parking, weigh stations, runaway truck ramps (added Dec 12): the STATE'S OWN DATA FIRST.**
 For every state, look for what the state itself publishes: rest areas, travel/service plazas, text stops,
-truck parking (including TPIMS live-parking sites), weigh stations / ports of entry. State DOT or turnpike open
+truck parking (including TPIMS live-parking sites), weigh stations / ports of entry, runaway truck ramps
+(no federal list exists; e.g. Utah's UDOT ATOM layer 14 "RUNAWAY TRUCK"). State DOT or turnpike open
 data, GIS layers or official lists. If it's openly licensed, add a fetch to the state's script that writes
-`data/official-stops/<ST>-rest.geojson` and/or `<ST>-weigh.geojson` (points; keys k rest|plaza|text|parking,
+`data/official-stops/<ST>-rest.geojson`, `<ST>-weigh.geojson` and/or `<ST>-ramp.geojson` (points; keys k rest|plaza|text|parking,
 n name, d direction, p truck spaces, t toilets, src source name). `scripts/build_stops.py` then uses ONLY the
 state's data for that state and leaves OpenStreetMap out. OpenStreetMap is the fallback: it fills in automatically
 for states (or layers) with no official data, from the state file the job already downloads, so keep every state
@@ -50,9 +51,9 @@ in its SHA handbook (Ch. XII C.3), not in the length statute.
 - [ ] Colorado: CDOT truck data (chain law corridors are seasonal, not permanent); Denver
 - [ ] New Mexico: NMDOT truck data; Albuquerque; finish Limits panel
 - [ ] Arizona: ADOT truck data; Phoenix, Tucson; finish Limits panel
-- [ ] Utah: UDOT truck data; Salt Lake City; finish Limits panel
+- [ ] Utah (lead: UDOT ATOM layer 14, runaway truck lanes): UDOT truck data; Salt Lake City; finish Limits panel
 - [ ] Nevada: NDOT truck data; Las Vegas, Reno; finish Limits panel
-- [ ] Idaho: ITD truck data (129,000 lb routes); Boise; finish Limits panel
+- [ ] Idaho (lead: ITD GDWarehouse/Freight_And_Rail has VerticalClearance, WeightCapacity, DesignatedRoutes129k layers): ITD truck data (129,000 lb routes); Boise; finish Limits panel
 - [ ] Montana: MDT truck data; Billings; finish Limits panel
 - [ ] Wyoming: WYDOT truck data; Cheyenne; finish Limits panel
 - [ ] Oregon: ODOT truck data; Portland; finish Limits panel
