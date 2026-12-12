@@ -95,8 +95,24 @@ jobs:
           mkdir -p osm-results /tmp/osm
           new=0
           failed=""
+          # Weigh stations, truck scales, rest areas and service plazas, from the same state file (no extra download)
+          stops() {
+            osmium tags-filter --overwrite "$1" 'nwr/service=weigh_station' 'nwr/amenity=weighbridge' \
+              'nwr/highway=weigh_station,rest_area,services' -o /tmp/osm/stops-$2.osm.pbf
+            osmium export --overwrite -f geojsonseq -x print_record_separator=false \
+              /tmp/osm/stops-$2.osm.pbf -o osm-results/stops-$2.geojsonseq
+          }
           for st in new-york new-hampshire vermont maine delaware rhode-island connecticut virginia west-virginia north-carolina south-carolina ohio pennsylvania; do
-            if [ -e osm-results/$st.done ]; then echo "$st: using this month's saved results"; continue; fi
+            if [ -e osm-results/$st.done ]; then
+              # Saved before weigh stations were added: pick them out of an old saved copy if there is one,
+              # otherwise they come with next month's download
+              if [ ! -e osm-results/stops-$st.geojsonseq ]; then
+                for old in osm-cache-ne/$st.osm.pbf osm-cache/$st.osm.pbf; do
+                  if [ -s "$old" ]; then stops "$old" $st && new=1 && echo "$st: weigh stations and rest areas added"; break; fi
+                done
+              fi
+              echo "$st: using this month's saved results"; continue
+            fi
             pbf=/tmp/osm/$st.osm.pbf
             for old in osm-cache-ne/$st.osm.pbf osm-cache/$st.osm.pbf; do [ -s "$old" ] && pbf="$old"; done
             scripts/osm/get-osm.sh north-america/us/$st "$pbf" || { failed="$failed $st"; continue; }
@@ -117,6 +133,7 @@ jobs:
               osmium export --overwrite -f geojsonseq -x print_record_separator=false \
                 --geometry-types=linestring /tmp/osm/vt-roads.osm.pbf -o osm-results/vt-roads.geojsonseq
             fi
+            stops "$pbf" $st || echo "$st: weigh stations and rest areas could not be picked out"
             touch osm-results/$st.done
             [ "$pbf" = /tmp/osm/$st.osm.pbf ] && rm -f "$pbf"   # free disk space as we go
             new=1
@@ -138,6 +155,10 @@ jobs:
         with:
           path: osm-results
           key: osm-results-${{ steps.month.outputs.m }}-${{ github.run_id }}
+      - name: Weigh stations, rest areas and service plazas (OpenStreetMap)
+        id: stops
+        continue-on-error: true
+        run: python scripts/build_stops.py | tee data/raw/stops-report.txt
       - name: NYC truck routes (NYC Open Data) and NY parkway truck bans (shapes from OpenStreetMap)
         id: ny
         continue-on-error: true

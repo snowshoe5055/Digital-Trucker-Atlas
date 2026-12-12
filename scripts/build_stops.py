@@ -1,0 +1,161 @@
+"""Weigh stations, rest areas and service plazas from each state's OpenStreetMap file.
+
+The monthly job already downloads one OpenStreetMap file per state (Geofabrik) for the no-truck streets. From the
+same file it picks out these tags into /tmp/stops-<state>.geojsonseq (no extra downloads):
+  service=weigh_station   the road through a highway weigh station (the most reliable US tag)
+  highway=weigh_station   an older, rarer tag for the same thing
+  amenity=weighbridge     a truck scale; also used for quarry, farm and landfill scales, so one is kept only if
+                          it's named like a highway station or sits next to a weigh_station road
+  highway=rest_area       a rest area
+  highway=services        a service plaza / travel plaza on a highway (e.g. the PA Turnpike plazas)
+There is no official national list of weigh stations (FMCSA and FHWA publish none; the federal Weigh-in-Motion
+dataset is traffic-counting sensors, not scales). Location only: whether a scale is open is not public data.
+
+Writes data/weigh-stations.geojson and data/rest-areas.geojson (points; s state, n name, d direction,
+o operator, plus for rest areas k = rest|plaza, p = truck spaces if tagged, t = 1 if toilets).
+States with no results file this run keep their points from the last run, so a state is never dropped
+because its file wasn't downloaded. OpenStreetMap data (c) OpenStreetMap contributors, ODbL.
+"""
+import glob
+import json
+import math
+import os
+import re
+
+WEIGH_OUT = 'data/weigh-stations.geojson'
+REST_OUT = 'data/rest-areas.geojson'
+IN_GLOB = '/tmp/stops-*.geojsonseq'
+STATION_NAME = re.compile(r'weigh|port of entry|inspection|truck scale|scale house|\bscales?\b', re.I)
+MERGE_M = 400
+
+
+def state_codes():
+    codes = {}
+    for f in json.load(open('data/states.geojson'))['features']:
+        p = f['properties']
+        codes[p['NAME'].lower().replace(' ', '-')] = p['STUSPS']
+    return codes
+
+
+def centre(geom):
+    t, c = geom['type'], geom['coordinates']
+    if t == 'Point':
+        return c[:2]
+    if t == 'LineString':
+        pts = c
+    elif t == 'Polygon':
+        pts = c[0]
+    elif t == 'MultiPolygon':
+        pts = [p for poly in c for p in poly[0]]
+    elif t == 'MultiLineString':
+        pts = [p for line in c for p in line]
+    else:
+        return None
+    return [sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)]
+
+
+def meters(a, b):
+    dx = (a[0] - b[0]) * 111320 * math.cos(math.radians((a[1] + b[1]) / 2))
+    return math.hypot(dx, (a[1] - b[1]) * 110540)
+
+
+def read_state(path):
+    weigh, rest = [], []
+    for line in open(path):
+        line = line.strip().lstrip('\x1e')
+        if not line:
+            continue
+        f = json.loads(line)
+        tags = f.get('properties') or {}
+        xy = centre(f['geometry'])
+        if not xy:
+            continue
+        name = tags.get('name', '')
+        item = {'xy': xy, 'n': name, 'd': tags.get('direction') or tags.get('destination:direction') or '',
+                'o': tags.get('operator', '')}
+        hw = tags.get('highway')
+        if tags.get('service') == 'weigh_station' or hw == 'weigh_station':
+            weigh.append(dict(item, sure=True))
+        elif tags.get('amenity') == 'weighbridge':
+            weigh.append(dict(item, sure=bool(STATION_NAME.search(name))))
+        elif hw in ('rest_area', 'services'):
+            spaces = tags.get('capacity:hgv') or ''
+            item.update(k='rest' if hw == 'rest_area' else 'plaza',
+                        p=spaces if spaces.isdigit() else '',
+                        t=1 if tags.get('toilets') in ('yes', 'designated') or tags.get('amenity') == 'toilets' else 0)
+            rest.append(item)
+    return merge(weigh, keep_unsure=False), merge(rest)
+
+
+def merge(items, keep_unsure=True):
+    """Pieces of one place (ramp, scale, building, parking lot) closer than MERGE_M become one point."""
+    items.sort(key=lambda i: (not i.get('sure', True), not i['n']))
+    places = []
+    for it in items:
+        near = next((p for p in places if p.get('k') == it.get('k') and meters(p['xy'], it['xy']) < MERGE_M), None)
+        if near:
+            for key in ('n', 'd', 'o', 'p'):
+                if not near.get(key) and it.get(key):
+                    near[key] = it[key]
+            near['sure'] = near.get('sure', True) or it.get('sure', True)
+            near['t'] = max(near.get('t', 0), it.get('t', 0))
+        else:
+            places.append(dict(it))
+    # A lone truck scale with no highway-style name is most likely a quarry, farm or landfill scale
+    return [p for p in places if keep_unsure or p.get('sure', True)]
+
+
+def feature(p, st):
+    props = {'s': st}
+    for key in ('k', 'n', 'd', 'o', 'p', 't'):
+        if p.get(key):
+            props[key] = p[key]
+    return {'type': 'Feature', 'properties': props,
+            'geometry': {'type': 'Point', 'coordinates': [round(p['xy'][0], 5), round(p['xy'][1], 5)]}}
+
+
+def old_features(path, skip_states):
+    if not os.path.exists(path):
+        return []
+    return [f for f in json.load(open(path))['features'] if f['properties']['s'] not in skip_states]
+
+
+def write(path, feats):
+    feats.sort(key=lambda f: (f['properties']['s'], f['geometry']['coordinates'][1]))
+    with open(path, 'w') as f:
+        f.write('{"type":"FeatureCollection","features":[\n' +
+                ',\n'.join(json.dumps(x, separators=(',', ':')) for x in feats) + '\n]}\n')
+
+
+def main():
+    codes = state_codes()
+    files = sorted(glob.glob(IN_GLOB))
+    if not files:
+        print('No stops results this run: keeping the saved files as they are')
+        return
+    weigh, rest, done = [], [], set()
+    print('State  weigh stations  rest areas  plazas')
+    for path in files:
+        slug = os.path.basename(path)[len('stops-'):-len('.geojsonseq')]
+        st = codes.get(slug)
+        if not st:
+            print('  unknown state file %s, skipped' % path)
+            continue
+        w, r = read_state(path)
+        done.add(st)
+        weigh += [feature(p, st) for p in w]
+        rest += [feature(p, st) for p in r]
+        print('%-5s  %14d  %10d  %6d' % (st, len(w), sum(1 for p in r if p['k'] == 'rest'),
+                                         sum(1 for p in r if p['k'] == 'plaza')))
+    kept_w = old_features(WEIGH_OUT, done)
+    kept_r = old_features(REST_OUT, done)
+    if kept_w or kept_r:
+        print('Kept from the last run (no file this run): %s' %
+              ', '.join(sorted({f['properties']['s'] for f in kept_w + kept_r})))
+    write(WEIGH_OUT, weigh + kept_w)
+    write(REST_OUT, rest + kept_r)
+    print('Total: %d weigh stations, %d rest areas and plazas' % (len(weigh) + len(kept_w), len(rest) + len(kept_r)))
+
+
+if __name__ == '__main__':
+    main()

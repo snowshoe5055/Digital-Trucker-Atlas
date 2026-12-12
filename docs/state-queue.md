@@ -10,6 +10,12 @@ weight is cut). Put them in `data/state-limits.json` under that state as `"chain
 plain sentence each, cited in `sources`), or `"None found"` when the state has none. Only from the state's
 statute or DOT page, like the rest of the limits. The Limits panel shows both rows.
 
+**Weigh stations and rest areas (added Dec 12):** these come automatically from OpenStreetMap once a state is in
+the monthly job's OpenStreetMap loop (`scripts/build_stops.py`), so keep every state in that loop. Also check the
+state DOT's open data for an official weigh station, port of entry, rest area or truck parking layer; if one is
+openly licensed, note it in the tracker (it may be better than OpenStreetMap). Note in the report how many weigh
+stations and rest areas the state got. Location only: open/closed status is not public data.
+
 **Kingpin rule, search tip (added Dec 11):** before marking a state's kingpin (`kpra`) as "Not set", search
 for "kingpin", "king pin", "wheelbase" AND "bridge law" (many states and drivers call it the bridge law), and
 read the state DOT's motor carrier or truck size handbook, not just the statute. Maryland's 41 ft rule is only
