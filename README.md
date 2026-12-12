@@ -82,7 +82,7 @@ The biggest need is **state truck restriction data**. Most states only post rest
 
 **Rule for every state:** also check its big cities. Cities often have their own truck routes, through-truck bans and low-clearance lists that the state data doesn't include (`scripts/fetch_cities.py`).
 
-Please include the license or terms for any data source, since the goal is to be able to sell this app one day.
+Please include the license or terms for any data source, this need to be open source forever. 
 
 ## License
 
