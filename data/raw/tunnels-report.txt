@@ -1,0 +1,9 @@
+National Tunnel Inventory: 580 tunnels written to data/tunnels.geojson
+
+height_restriction_l10: 1 x349, 0 x231
+hazardous_material_restriction_: 0 x445, 1 x135
+other_restrictions_l12: 0 x546, 1 x34
+tunnel_load_posting_status_l4: A x571, K x6, R x2, P x1
+clearance (raw): 14 x30, 16.5 x25, 14.2 x21, 14.5 x21, 15 x19, 16.6 x19, 13.5 x16, 16.3 x15, 14.1 x15, 14.6 x13, 14.4 x13, 14.3 x12, 13.3 x12, 15.5 x12, 13.8 x12, 13.9 x11, 16.2 x10, 15.6 x10, 16.4 x10, 16 x10, 16.8 x10, 14.9 x9, 12.7 x9, 14.8 x9, 12 x8
+
+By state: CA 108, WA 64, MA 48, CO 43, NC 29, PA 29, DC 18, VA 17, OR 15, TN 14, HI 12, NY 12, MI 11, TX 11, WV 11, ID 10, KY 10, WY 10, UT 8, AZ 7, SD 7, IN 6, MN 6, NV 6, OK 6, IL 5, MD 5, MT 5, NJ 5, WI 5, AL 4, AK 4, FL 4, PR 4, CT 3, GA 3, NE 3, NM 3, AR 2, LA 2, IA 1, KS 1, MO 1, OH 1, RI 1
