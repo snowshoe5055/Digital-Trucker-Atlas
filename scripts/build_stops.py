@@ -1,6 +1,12 @@
-"""Weigh stations, rest areas and service plazas from each state's OpenStreetMap file.
+"""Weigh stations, rest areas, service plazas and truck parking: the state's own data first, OpenStreetMap
+only where the state publishes none.
 
-The monthly job already downloads one OpenStreetMap file per state (Geofabrik) for the no-truck streets. From the
+1. OFFICIAL STATE DATA (primary). A state's fetch script saves what the state itself publishes (rest areas,
+   travel plazas, text stops, truck parking, weigh stations / ports of entry) to data/official-stops/<ST>-rest.geojson
+   and/or data/official-stops/<ST>-weigh.geojson: points with the short keys below plus src (the source's name).
+   When a state has an official file for a layer, that layer uses ONLY the official file for that state, and
+   OpenStreetMap is left out there.
+2. OPENSTREETMAP (fallback, only for states and layers with no official file). The monthly job already downloads one OpenStreetMap file per state (Geofabrik) for the no-truck streets. From the
 same file it picks out these tags into /tmp/stops-<state>.geojsonseq (no extra downloads):
   service=weigh_station   the road through a highway weigh station (the most reliable US tag)
   highway=weigh_station   an older, rarer tag for the same thing
@@ -14,7 +20,7 @@ There is no official national list of weigh stations (FMCSA and FHWA publish non
 dataset is traffic-counting sensors, not scales). Location only: whether a scale is open is not public data.
 
 Writes data/weigh-stations.geojson and data/rest-areas.geojson (points; s state, n name, d direction,
-o operator, plus for rest areas k = rest|plaza|text, p = truck spaces if tagged, t = 1 if toilets).
+o operator, src source, plus for rest areas k = rest|plaza|text|parking, p = truck spaces, t = 1 if toilets).
 States with no results file this run keep their points from the last run, so a state is never dropped
 because its file wasn't downloaded. OpenStreetMap data (c) OpenStreetMap contributors, ODbL.
 """
@@ -27,6 +33,7 @@ import re
 WEIGH_OUT = 'data/weigh-stations.geojson'
 REST_OUT = 'data/rest-areas.geojson'
 IN_GLOB = '/tmp/stops-*.geojsonseq'
+OFFICIAL_DIR = 'data/official-stops'
 STATION_NAME = re.compile(r'weigh|port of entry|inspection|truck scale|scale house|\bscales?\b', re.I)
 TEXT_STOP = re.compile(r'text(ing)? (stop|zone)', re.I)
 MERGE_M = 400
@@ -109,7 +116,7 @@ def merge(items, keep_unsure=True):
 
 
 def feature(p, st):
-    props = {'s': st}
+    props = {'s': st, 'src': 'osm'}
     for key in ('k', 'n', 'd', 'o', 'p', 't'):
         if p.get(key):
             props[key] = p[key]
@@ -134,8 +141,7 @@ def main():
     codes = state_codes()
     files = sorted(glob.glob(IN_GLOB))
     if not files:
-        print('No stops results this run: keeping the saved files as they are')
-        return
+        print('No OpenStreetMap stops results this run: keeping the saved OpenStreetMap points')
     weigh, rest, done = [], [], set()
     print('State  weigh stations  rest areas  plazas  text stops')
     for path in files:
@@ -156,9 +162,26 @@ def main():
     if kept_w or kept_r:
         print('Kept from the last run (no file this run): %s' %
               ', '.join(sorted({f['properties']['s'] for f in kept_w + kept_r})))
-    write(WEIGH_OUT, weigh + kept_w)
-    write(REST_OUT, rest + kept_r)
-    print('Total: %d weigh stations, %d rest areas and plazas' % (len(weigh) + len(kept_w), len(rest) + len(kept_r)))
+    weigh, rest = official(weigh + kept_w, 'weigh'), official(rest + kept_r, 'rest')
+    write(WEIGH_OUT, weigh)
+    write(REST_OUT, rest)
+    print('Total: %d weigh stations, %d rest areas, plazas and parking' % (len(weigh), len(rest)))
+
+
+def official(feats, layer):
+    """Swap in each state's own data where it exists: that state's points for this layer come only from it."""
+    for path in sorted(glob.glob(os.path.join(OFFICIAL_DIR, '*-%s.geojson' % layer))):
+        st = os.path.basename(path).split('-')[0].upper()
+        own = json.load(open(path))['features']
+        if not own:
+            print('%s %s: official file is empty, keeping OpenStreetMap' % (st, layer))
+            continue
+        for f in own:
+            f['properties']['s'] = st
+            f['properties'].setdefault('src', 'state')
+        feats = [f for f in feats if f['properties']['s'] != st] + own
+        print("%s %s: %d from the state's own data (OpenStreetMap left out)" % (st, layer, len(own)))
+    return feats
 
 
 if __name__ == '__main__':

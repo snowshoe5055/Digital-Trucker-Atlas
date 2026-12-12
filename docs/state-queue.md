@@ -10,11 +10,16 @@ weight is cut). Put them in `data/state-limits.json` under that state as `"chain
 plain sentence each, cited in `sources`), or `"None found"` when the state has none. Only from the state's
 statute or DOT page, like the rest of the limits. The Limits panel shows both rows.
 
-**Weigh stations and rest areas (added Dec 12):** these come automatically from OpenStreetMap once a state is in
-the monthly job's OpenStreetMap loop (`scripts/build_stops.py`), so keep every state in that loop. Also check the
-state DOT's open data for an official weigh station, port of entry, rest area or truck parking layer; if one is
-openly licensed, note it in the tracker (it may be better than OpenStreetMap). Note in the report how many weigh
-stations and rest areas the state got. Location only: open/closed status is not public data.
+**Rest areas, service plazas, truck parking, weigh stations (added Dec 12): the STATE'S OWN DATA FIRST.**
+For every state, look for what the state itself publishes: rest areas, travel/service plazas, text stops,
+truck parking (including TPIMS live-parking sites), weigh stations / ports of entry. State DOT or turnpike open
+data, GIS layers or official lists. If it's openly licensed, add a fetch to the state's script that writes
+`data/official-stops/<ST>-rest.geojson` and/or `<ST>-weigh.geojson` (points; keys k rest|plaza|text|parking,
+n name, d direction, p truck spaces, t toilets, src source name). `scripts/build_stops.py` then uses ONLY the
+state's data for that state and leaves OpenStreetMap out. OpenStreetMap is the fallback: it fills in automatically
+for states (or layers) with no official data, from the state file the job already downloads, so keep every state
+in the OpenStreetMap loop. Report for each state which source each layer came from and the counts. Location only:
+whether a scale is open is not public data.
 
 **Kingpin rule, search tip (added Dec 11):** before marking a state's kingpin (`kpra`) as "Not set", search
 for "kingpin", "king pin", "wheelbase" AND "bridge law" (many states and drivers call it the bridge law), and
