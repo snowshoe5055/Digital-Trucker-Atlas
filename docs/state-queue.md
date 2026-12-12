@@ -22,6 +22,13 @@ for states (or layers) with no official data, from the state file the job alread
 in the OpenStreetMap loop. Report for each state which source each layer came from and the counts. Location only:
 whether a scale is open is not public data.
 
+**Truck speed limits, truck lane rules, idling rules (added Dec 12):** for every state, from its own law or DOT
+page, add to `data/state-limits.json` as `"speed"` (truck speed limits where lower than cars, e.g. "55 mph on
+all roads"), `"lanes"` (left-lane or lane restrictions for trucks, where and how signed) and `"idle"` (idling
+limit, exceptions, and the big cities with their own rules). A short plain sentence each, cited in `sources`,
+or "None found". The EPA's compilation of anti-idling rules can be a starting point, but it may be dated, so
+confirm with the state's current law. States done before Dec 12 get these in the backfill days.
+
 **Kingpin rule, search tip (added Dec 11):** before marking a state's kingpin (`kpra`) as "Not set", search
 for "kingpin", "king pin", "wheelbase" AND "bridge law" (many states and drivers call it the bridge law), and
 read the state DOT's motor carrier or truck size handbook, not just the statute. Maryland's 41 ft rule is only
@@ -61,8 +68,8 @@ in its SHA handbook (Ch. XII C.3), not in the length statute.
 - [ ] (SOLO DAY) California (leads: Caltrans chain control areas/signs https://cwwp2.dot.ca.gov/documentation/cc/cc.htm, Caltrans Agricultural_Inspection_Stations https://gisdata.dot.ca.gov/arcgis/rest/services/CHhighway/Agricultural_Inspection_Stations/FeatureServer/0, CDFA border protection stations): Caltrans truck network (STAA, California Legal, KPRA advisory routes); Los Angeles, San Francisco, San Diego, Sacramento
 - [ ] District of Columbia: finish Limits panel
 - [ ] New York official stops (no map work yet): Text Stops (data.ny.gov c3dv-qqzw, 90 places), Rest Areas Across NY (qebf-4fd8, with truck spaces and open/closed), Thruway Travel Plazas and Parking/Rest Areas (mj5h-8ei4). First read the OPEN-NY Terms of Use (https://data.ny.gov/download/77gx-ii52/application/pdf) and confirm they allow use in a free public app; if yes, add them to scripts/build_stops.py (official data wins over OpenStreetMap within 400 m)
-- [ ] Backfill chain and frost laws (no map work) for states done before Dec 11: New York, New Jersey, Connecticut, Rhode Island, Massachusetts
-- [ ] Backfill chain and frost laws: Vermont, New Hampshire, Maine, Delaware, Maryland
-- [ ] Backfill chain and frost laws: Virginia, West Virginia, North Carolina, South Carolina, Indiana, Illinois
+- [ ] Backfill chain and frost laws, truck speed, truck lanes and idling (no map work) for states done before Dec 12 (incl. Ohio, Pennsylvania): New York, New Jersey, Connecticut, Rhode Island, Massachusetts
+- [ ] Backfill chain and frost laws, truck speed, truck lanes and idling: Vermont, New Hampshire, Maine, Delaware, Maryland
+- [ ] Backfill chain and frost laws, truck speed, truck lanes and idling: Virginia, West Virginia, North Carolina, South Carolina, Indiana, Illinois
 - [ ] Pennsylvania runaway truck ramps (owner: PA has several on state routes, e.g. PA 93 in Carbon County, that OpenStreetMap may miss): look for PennDOT's own data first (PennShare open data portal, PASDA PennDOT layers when that server is back up, the RMS roadway inventory / straight line diagrams); if none is public, list the ramps from PennDOT pages and check each one is in data/escape-ramps.geojson after January's run
 - [ ] Recheck kingpin rules marked "Not set" with the search tip above: Delaware, Massachusetts, North Carolina, West Virginia, Indiana, Ohio (states still in the queue get rechecked on their own day)

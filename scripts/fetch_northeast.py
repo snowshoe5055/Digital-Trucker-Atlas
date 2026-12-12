@@ -12,6 +12,7 @@ one line per road piece with short keys:
 A thin download keeps the pieces saved last time for that source.
 """
 import json
+import re
 import os
 import urllib.parse
 import urllib.request
@@ -27,7 +28,8 @@ OSM_STATES = {'new-hampshire': 'NH', 'vermont': 'VT', 'maine': 'ME', 'delaware':
               'virginia': 'VA',      # VDOT declined use of its truck route layer (Dec 2026)
               'west-virginia': 'WV', 'north-carolina': 'NC',
               'south-carolina': 'SC',
-              'ohio': 'OH', 'pennsylvania': 'PA'}
+              'ohio': 'OH', 'pennsylvania': 'PA',
+              'new-york': 'NY'}      # NY: posted limits only (its no-truck streets come from NYC data and the parkways)
 # OpenStreetMap streets go into 1-degree map squares (data/osm-truck/X_Y.json, plus index.json listing the
 # squares), so the phone loads only what's on screen. Rows: [kind, name, coords, state, rule].
 # CTPK = the Merritt and Wilbur Cross Parkways. Massachusetts, Baltimore and WV511 stay in ne-restrictions.
@@ -46,13 +48,15 @@ WV_BANS = [
 ]
 CT_PARKWAY_NAMES = {'Merritt Parkway', 'Wilbur Cross Parkway'}
 OSM_FILE = '/tmp/ne-osm-%s.geojsonseq'
+# Posted limits mapped from signs (weight, axle, length, width, hazmat, time-of-day bans), same state files
+LIMITS_FILE = '/tmp/limits-%s.geojsonseq'
 ROAD_TYPES = {'motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'unclassified', 'residential', 'road',
               'living_street', 'motorway_link', 'trunk_link', 'primary_link', 'secondary_link', 'tertiary_link'}
 RAW = 'data/raw/northeast'
 MA_NOT_A_BAN = {'1', '12'}   # 1 open to all vehicles, 12 a hazardous-cargo truck route (not an exclusion)
 MIN_PIECES = {'ma': 200, 'ct': 50, 'ctpk': 10, 'bal': 200,
               'osm-NH': 5, 'osm-VT': 5, 'osm-ME': 5, 'osm-DE': 5, 'osm-RI': 5, 'osm-CT': 5, 'osm-CTPK': 20, 'osm-VA': 5, 'osm-WV': 5, 'osm-NC': 5, 'osm-SC': 5,
-              'osm-OH': 5, 'osm-PA': 5, 'wv511': 5}
+              'osm-OH': 5, 'osm-PA': 5, 'osm-NY': 5, 'wv511': 5}
 
 
 def get(url, params, tries=3):
@@ -273,14 +277,106 @@ def baltimore():
     return out
 
 
+def num_unit(v):
+    m = re.match(r'^\s*([\d.]+)\s*([a-zA-Z\'"]*)', str(v))
+    return (float(m.group(1)), m.group(2).lower()) if m else (None, '')
+
+
+def weight_text(v):
+    n, unit = num_unit(v)
+    if n is None:
+        return str(v)
+    if unit in ('st',):
+        return '%g tons' % n
+    if unit in ('lbs', 'lb'):
+        return '{:,.0f} lb'.format(n)
+    if unit in ('kg',):
+        return '{:,.0f} lb'.format(n * 2.20462)
+    return '%g t (about %g tons)' % (n, round(n * 1.10231, 1))   # OpenStreetMap's default unit is metric tonnes
+
+
+def size_text(v):
+    s = str(v).strip()
+    if "'" in s or 'ft' in s:
+        return s.replace('ft', "'").replace(' ', '')
+    n, unit = num_unit(s)
+    if n is None:
+        return s
+    feet = n * 3.28084
+    return "%d'%d\"" % (int(feet), round((feet - int(feet)) * 12)) if round((feet - int(feet)) * 12) < 12 else "%d'" % (int(feet) + 1)
+
+
+def limit_rule(p):
+    """Plain-words text for the posted limits on one road piece; '' if none."""
+    parts = []
+    w = p.get('maxweight:hgv') or p.get('maxweight')
+    if w and w not in ('none', 'default'):
+        parts.append('Weight limit %s.' % weight_text(w))
+    if p.get('maxaxleload'):
+        parts.append('Axle limit %s.' % weight_text(p['maxaxleload']))
+    ln = p.get('maxlength:hgv') or p.get('maxlength')
+    if ln and ln not in ('none', 'default'):
+        parts.append('Length limit %s.' % size_text(ln))
+    if p.get('maxwidth') and p['maxwidth'] not in ('none', 'default'):
+        parts.append('Width limit %s.' % size_text(p['maxwidth']))
+    if p.get('hazmat') == 'no':
+        parts.append('No hazardous materials.')
+    return ' '.join(parts)
+
+
+DAYS = {'Mo': 'Mon', 'Tu': 'Tue', 'We': 'Wed', 'Th': 'Thu', 'Fr': 'Fri', 'Sa': 'Sat', 'Su': 'Sun', 'PH': 'holidays'}
+
+
+def when_text(w):
+    """OpenStreetMap opening-hours style to plain words: 'Mo-Fr 07:00-19:00' -> 'Mon-Fri 7 AM-7 PM'."""
+    def clock(m):
+        h, mi = int(m.group(1)), m.group(2)
+        ampm = 'AM' if h % 24 < 12 else 'PM'
+        h12 = h % 12 or 12
+        return '%d%s %s' % (h12, '' if mi == '00' else ':' + mi, ampm)
+    w = re.sub(r'\b(Mo|Tu|We|Th|Fr|Sa|Su|PH)\b', lambda m: DAYS[m.group(1)], w)
+    w = re.sub(r'\b(\d{1,2}):(\d{2})\b', clock, w)
+    return w.replace('-', '\u2013')
+
+
+def osm_limits(state, code, out, counts):
+    """Posted limits (not already a no-truck street): kind 'time' for hour bans, 'limit' for the rest."""
+    path = LIMITS_FILE % state
+    if not os.path.exists(path):
+        return
+    with open(path) as f:
+        for line in f:
+            line = line.strip().lstrip('\x1e')
+            if not line:
+                continue
+            feat = json.loads(line)
+            p = feat.get('properties') or {}
+            if p.get('highway') not in ROAD_TYPES or p.get('hgv') in ('no', 'destination', 'delivery'):
+                continue   # no-truck streets come from the main file, with their limits added there
+            rule = limit_rule(p)
+            cond = p.get('hgv:conditional', '')
+            if cond.startswith('no') and '@' in cond:
+                when = cond.split('@', 1)[1].strip().strip('()')
+                kind = 'time'
+                rule = ('No trucks %s (signed).' % when_text(when) + (' ' + rule if rule else '')).strip()
+            elif rule:
+                kind = 'limit'
+            else:
+                continue
+            counts[kind] = counts.get(kind, 0) + 1
+            out.append({'s': 'osm-' + code, 'k': kind, 'n': p.get('name') or p.get('ref') or '',
+                        'w': code, 'd': rule, 'c': feat['geometry']['coordinates']})
+
+
 def osm_states():
     out = []
     for state, code in OSM_STATES.items():
         path = OSM_FILE % state
-        if not os.path.exists(path):
-            print('  %s: no OpenStreetMap file' % code)
-            continue
         counts = {}
+        osm_limits(state, code, out, counts)
+        if not os.path.exists(path):
+            print('  %s: no OpenStreetMap no-truck file; posted limits: %s' % (code, json.dumps(counts)))
+            continue
         with open(path) as f:
             for line in f:
                 line = line.strip().lstrip('\x1e')
@@ -312,8 +408,9 @@ def osm_states():
                 kind = 'no' if hgv == 'no' else 'local'
                 counts[hgv] = counts.get(hgv, 0) + 1
                 rule = 'No trucks (signed).' if kind == 'no' else 'Trucks only for local delivery (signed).'
-                if p.get('maxweight'):
-                    rule += ' Weight limit %s.' % p['maxweight']
+                extra = limit_rule(p)
+                if extra:
+                    rule += ' ' + extra
                 out.append({'s': 'osm-' + code, 'k': kind, 'n': p.get('name') or p.get('ref') or '',
                             'w': code, 'd': rule, 'c': feat['geometry']['coordinates']})
         print('  %s OpenStreetMap truck-tagged roads: %s' % (code, json.dumps(counts)))

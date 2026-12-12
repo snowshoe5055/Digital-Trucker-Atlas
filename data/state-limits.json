@@ -45,6 +45,18 @@
    "Most weight allowed: whole truck, one axle, and a tandem pair."
   ],
   [
+   "Truck speed",
+   "Speed limits that are lower for trucks than for cars, where the state sets them."
+  ],
+  [
+   "Truck lanes",
+   "Where trucks must keep out of the left lane or use certain lanes."
+  ],
+  [
+   "Idling",
+   "How long a parked truck may idle, statewide and in cities with their own rules, and any exceptions (sleeper berth, temperature)."
+  ],
+  [
    "Chains",
    "When and where the state requires tire chains (or other traction devices) on trucks."
   ],

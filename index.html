@@ -214,7 +214,7 @@
     <div class="row"><span class="line" style="border-color:#8e44ad"></span>NYC limited local route</div>
     <div class="row"><span class="line dash" style="border-color:#d7191c"></span>No trucks or restricted</div>
     <div class="row"><span class="line dash" style="border-color:#e67e22"></span>Local delivery only, or banned some hours</div>
-    <div class="row"><span class="line dots" style="border-color:#5d4037"></span>Weight-posted road (PA, NC)</div>
+    <div class="row"><span class="line dots" style="border-color:#5d4037"></span>Posted weight, length or width limit, or no hazmat (tap for details)</div>
     <div class="row"><span class="line dash" style="border-color:#2e7d32"></span>Extra heavy duty highway (IN)</div>
     <div class="row"><span class="line dots" style="border-color:#8d6e63"></span>Permit needed for long trucks (VT)</div>
     <div class="row"><span class="dot" style="background:white"></span>Weight-limited bridge</div>
@@ -1361,6 +1361,7 @@
         badge: route ? 'TRUCK' : (p.k === 'no' ? 'NO' : 'LIMIT'),
         title: route ? (p.d || 'Truck route')
           : p.k === 'time' ? 'Trucks banned some hours'
+          : p.k === 'limit' ? 'Posted limit'
           : p.k === 'local' ? 'Local trucks only'
           : p.s === 'ct' ? 'No thru trucks'
           : p.s === 'wv511' ? (p.d || 'Truck restriction').replace(/\.$/, '')
@@ -1568,9 +1569,10 @@
       drawNc(cellsInView(NC_CELL));
     }
 
-    // ---------- OpenStreetMap no-truck streets in map squares (13 states: NH to SC, OH, PA) ----------
+    // ---------- OpenStreetMap no-truck streets and posted limits in map squares ----------
     // data/osm-truck/X_Y.json, 1-degree squares, rows [kind, name, coords, state, rule]; kind no = no trucks,
-    // local = local delivery only. data/osm-truck/index.json lists the squares that exist, so the app
+    // local = local delivery only, time = trucks banned some hours, limit = posted weight/axle/length/width
+    // limit or no hazmat. data/osm-truck/index.json lists the squares that exist, so the app
     // never asks for empty ones. State CTPK = the Merritt and Wilbur Cross Parkways.
     const OSM_SQ_CELL = 1;      // must match SQ_CELL in scripts/fetch_northeast.py
     const OSM_SQ_ZOOM = 8;
@@ -1600,11 +1602,25 @@
           id: 'osmsq-lines',
           type: 'line',
           source: 'osmsq',
+          filter: ['!=', ['get', 'k'], 'limit'],
           paint: {
-            // No trucks: red dashes. Local delivery only: orange dashes.
+            // No trucks: red dashes. Local delivery only, or banned some hours: orange dashes.
             'line-color': ['match', ['get', 'k'], 'no', '#d7191c', '#e67e22'],
             'line-width': ['interpolate', ['linear'], ['zoom'], 8, 2, 14, 5],
             'line-dasharray': [2, 1.5]
+          }
+        });
+        // Posted weight, axle, length or width limit, or no hazmat (mapped from signs): brown dots
+        map.addLayer({
+          id: 'osmsq-limits',
+          type: 'line',
+          source: 'osmsq',
+          filter: ['==', ['get', 'k'], 'limit'],
+          layout: { 'line-cap': 'round' },
+          paint: {
+            'line-color': '#5d4037',
+            'line-width': ['interpolate', ['linear'], ['zoom'], 8, 2.5, 14, 6],
+            'line-dasharray': [0.1, 2]
           }
         });
         map.addLayer({
@@ -2481,6 +2497,9 @@
                     ['Single axle', st.single], ['Tandem', st.tandem]];
       // APU allowance only where a state rule is confirmed (state law cited, via the Energy Department's laws database)
       // Chain law and seasonal (frost law) weight limits, filled in state by state
+      if (st.speed) rows.push(['Truck speed', st.speed]);
+      if (st.lanes) rows.push(['Truck lanes', st.lanes]);
+      if (st.idle) rows.push(['Idling', st.idle]);
       if (st.chain) rows.push(['Chains', st.chain]);
       if (st.frost) rows.push(['Spring weight', st.frost]);
       if (st.apu) rows.push(['APU', st.apu.amount + (st.apu.rule ? '. ' + st.apu.rule : '') + ' (' + st.apu.cite + ')']);
