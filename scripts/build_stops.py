@@ -6,7 +6,10 @@ only where the state publishes none.
    and/or data/official-stops/<ST>-weigh.geojson: points with the short keys below plus src (the source's name).
    When a state has an official file for a layer, that layer uses ONLY the official file for that state, and
    OpenStreetMap is left out there.
-2. OPENSTREETMAP (fallback, only for states and layers with no official file). The monthly job already downloads one OpenStreetMap file per state (Geofabrik) for the no-truck streets. From the
+2. FEDERAL (rest areas only, for states with no official file): FHWA's Jason's Law truck parking survey
+   (data/truck-parking.geojson, public domain): public rest areas, welcome centers and turnpike plazas with
+   truck space counts. OpenStreetMap rest areas within 400 m of one of these are left out as duplicates.
+3. OPENSTREETMAP (fallback, only for what the state and federal data don't have). The monthly job already downloads one OpenStreetMap file per state (Geofabrik) for the no-truck streets. From the
 same file it picks out these tags into /tmp/stops-<state>.geojsonseq (no extra downloads):
   service=weigh_station   the road through a highway weigh station (the most reliable US tag)
   highway=weigh_station   an older, rarer tag for the same thing
@@ -34,6 +37,7 @@ WEIGH_OUT = 'data/weigh-stations.geojson'
 REST_OUT = 'data/rest-areas.geojson'
 IN_GLOB = '/tmp/stops-*.geojsonseq'
 OFFICIAL_DIR = 'data/official-stops'
+FEDERAL_PARKING = 'data/truck-parking.geojson'
 STATION_NAME = re.compile(r'weigh|port of entry|inspection|truck scale|scale house|\bscales?\b', re.I)
 TEXT_STOP = re.compile(r'text(ing)? (stop|zone)', re.I)
 MERGE_M = 400
@@ -162,10 +166,32 @@ def main():
     if kept_w or kept_r:
         print('Kept from the last run (no file this run): %s' %
               ', '.join(sorted({f['properties']['s'] for f in kept_w + kept_r})))
-    weigh, rest = official(weigh + kept_w, 'weigh'), official(rest + kept_r, 'rest')
+    weigh, rest = official(weigh + kept_w, 'weigh'), official(federal(rest + kept_r), 'rest')
     write(WEIGH_OUT, weigh)
     write(REST_OUT, rest)
     print('Total: %d weigh stations, %d rest areas, plazas and parking' % (len(weigh), len(rest)))
+
+
+def federal(feats):
+    """FHWA truck parking sites first; OpenStreetMap rest areas only where the survey has nothing within 400 m."""
+    if not os.path.exists(FEDERAL_PARKING):
+        return feats
+    fed = []
+    for f in json.load(open(FEDERAL_PARKING))['features']:
+        p = dict(f['properties'])
+        if str(p.get('m', '')).upper() in ('NA', 'N/A', ''):
+            p.pop('m', None)
+        p.update(k='rest', src='fhwa')
+        fed.append({'type': 'Feature', 'properties': p, 'geometry': f['geometry']})
+    by_state = {}
+    for f in fed:
+        by_state.setdefault(f['properties']['s'], []).append(f['geometry']['coordinates'])
+    kept = [f for f in feats if f['properties'].get('src') != 'osm' or
+            not any(meters(f['geometry']['coordinates'], c) < MERGE_M for c in by_state.get(f['properties']['s'], []))]
+    kept = [f for f in kept if f['properties'].get('src') != 'fhwa']   # the old run's copies
+    print('Federal truck parking: %d sites; %d OpenStreetMap rest areas left out as duplicates'
+          % (len(fed), len(feats) - len(kept)))
+    return kept + fed
 
 
 def official(feats, layer):
