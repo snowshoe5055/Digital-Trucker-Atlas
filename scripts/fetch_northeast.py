@@ -28,9 +28,10 @@ OSM_STATES = {'new-hampshire': 'NH', 'vermont': 'VT', 'maine': 'ME', 'delaware':
               'west-virginia': 'WV', 'north-carolina': 'NC',
               'south-carolina': 'SC',
               'ohio': 'OH', 'pennsylvania': 'PA'}
-# States added from Dec 12, 2026 on go into 1-degree map squares (data/osm-truck/X_Y.json) instead of
-# data/ne-restrictions.geojson, which is already near 10 MB. Rows: [kind, name, coords, state, rule].
-SQUARED = {'OH', 'PA'}
+# OpenStreetMap streets go into 1-degree map squares (data/osm-truck/X_Y.json, plus index.json listing the
+# squares), so the phone loads only what's on screen. Rows: [kind, name, coords, state, rule].
+# CTPK = the Merritt and Wilbur Cross Parkways. Massachusetts, Baltimore and WV511 stay in ne-restrictions.
+SQUARED = set(OSM_STATES.values()) | {'CTPK'}
 SQ_DIR = 'data/osm-truck'
 SQ_CELL = 1   # degrees; must match OSM_SQ_CELL in index.html
 # WV511 "Commercial Restrictions" notice (WVDOH): truck length bans on whole stretches of state routes.
@@ -332,7 +333,7 @@ def old_squared():
     rows = {}
     if os.path.isdir(SQ_DIR):
         for name in sorted(os.listdir(SQ_DIR)):
-            if name.endswith('.json'):
+            if name.endswith('.json') and name != 'index.json':
                 with open(os.path.join(SQ_DIR, name)) as f:
                     for r in json.load(f):
                         rows.setdefault(r[3], []).append(r)
@@ -350,13 +351,15 @@ def write_squares(rows_by_state):
             cells.setdefault(key, []).append(r)
     os.makedirs(SQ_DIR, exist_ok=True)
     for name in os.listdir(SQ_DIR):
-        if name.endswith('.json') and name[:-5] not in cells:
+        if name.endswith('.json') and name != 'index.json' and name[:-5] not in cells:
             os.remove(os.path.join(SQ_DIR, name))
     total = 0
     for key, rows in sorted(cells.items()):
         with open('%s/%s.json' % (SQ_DIR, key), 'w') as f:
             f.write('[\n' + ',\n'.join(json.dumps(r, separators=(',', ':')) for r in rows) + '\n]\n')
         total += os.path.getsize('%s/%s.json' % (SQ_DIR, key))
+    with open('%s/index.json' % SQ_DIR, 'w') as f:
+        json.dump(sorted(cells), f)
     print('wrote %s: %d squares, %.1f MB' % (SQ_DIR, len(cells), total / 1e6))
 
 
@@ -387,7 +390,10 @@ def main():
                                      for x in new if len(x['c']) >= 2]
                     print('  %s: %d pieces (map squares)' % (s, len(new)))
                 else:
-                    squared[code] = old_sq.get(code, [])
+                    squared[code] = old_sq.get(code) or [
+                        [x['properties'].get('k', 'no'), x['properties'].get('n', ''), x['geometry']['coordinates'],
+                         code, x['properties'].get('d', '')]
+                        for x in old if x['properties'].get('s') == s]
                     print('  %s: only %d new pieces, keeping %d from last time (map squares)'
                           % (s, len(new), len(squared[code])))
                 continue
