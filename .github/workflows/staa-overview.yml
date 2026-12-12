@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - .github/workflows/staa-overview.yml
+      - scripts/fetch_staa_overview.py
 
 permissions:
   contents: write
