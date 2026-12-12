@@ -67,6 +67,9 @@ self.addEventListener('fetch', event => {
     } else {
       event.respondWith(cacheFirst(request, TILES, MAX_TILES));
     }
+  } else if (url.hostname === 'basemap.nationalmap.gov') {
+    // Satellite photos (USGS): they don't change, so keep them with the map pieces
+    event.respondWith(cacheFirst(request, TILES, MAX_TILES));
   } else if (DATA_HOSTS.includes(url.hostname)) {
     // All Overpass servers give the same answer, so save it under one name
     const key = OVERPASS_HOSTS.includes(url.hostname)

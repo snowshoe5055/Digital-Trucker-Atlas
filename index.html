@@ -118,6 +118,14 @@
       box-shadow: 0 1px 4px rgba(0,0,0,0.3);
     }
     #limits-toggle[aria-pressed="true"] { background: #2e5d1f; color: white; }
+    /* Satellite (aerial photo) view, bottom left above the scale */
+    #satellite-toggle {
+      position: absolute; bottom: 40px; left: 10px; z-index: 1;
+      background: white; color: #1b4d3e; border: 2px solid #1b4d3e; border-radius: 8px;
+      font: bold 14px sans-serif; padding: 8px 10px; min-height: 40px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+    #satellite-toggle[aria-pressed="true"] { background: #1b4d3e; color: white; }
     /* Zoomed-out STAA routes on or off */
     #overview-toggle {
       position: absolute; top: 320px; right: 10px; z-index: 1;
@@ -158,6 +166,7 @@
   <button id="hazmat-toggle" type="button" aria-pressed="false" hidden>Hazmat</button>
   <button id="key-toggle" type="button" aria-expanded="false" aria-controls="key">Key</button>
   <button id="limits-toggle" type="button" aria-pressed="false">Limits</button>
+  <button id="satellite-toggle" type="button" aria-pressed="false" title="Aerial photos under the map">Satellite</button>
   <button id="overview-toggle" type="button" aria-pressed="false" title="Show STAA routes when zoomed out">Far view</button>
   <div id="state-panel" hidden></div>
   <div id="key" hidden>
@@ -179,6 +188,7 @@
     <div class="row"><span class="line" style="border-color:#c2185b"></span>Hazmat restricted</div>
     <div class="row"><span class="line" style="border-color:#3d3d3d"></span>State border</div>
     <div class="row"><span class="line" style="border-color:#ff7a00;border-top-width:2px"></span>Federal STAA route, rough (zoomed out; turn off with Far view)</div>
+    <div class="row"><span class="sign" style="color:#1b4d3e;font-weight:bold">Sat.</span>Satellite button: aerial photos (USGS), sharp to about street level</div>
     <div class="row"><span class="sign" style="color:#2e5d1f;font-weight:bold">Limits</span>Tap the button, then a state, for its size and weight limits</div>
     <div class="when" id="data-date">Saved map data: date unknown</div>
     <div class="when">Not for navigation. Always obey posted signs.</div>
@@ -308,6 +318,7 @@
       loadNcRestrictions();
       showStateBorders();
       startOverview();
+      startSatellite();
     });
 
     map.on('moveend', loadRoutes);
@@ -2041,6 +2052,41 @@
       try { on = localStorage.getItem('overviewOn') !== '0'; } catch (err) {}
       document.getElementById('overview-toggle').addEventListener('click', () => setOverview(!overviewOn));
       setOverview(on);
+    }
+
+    // ---------- Satellite view: USGS The National Map aerial photos (USDA NAIP, about 1 m), public domain ----------
+    // Drawn above the base map's land and water but under its roads, names and all our truck layers,
+    // so it reads like a hybrid view. Sharp to about zoom 16; closer in it just gets bigger (softer).
+    const SATELLITE_TILES = 'https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}';
+    let satelliteOn = false;
+
+    function setSatellite(on) {
+      satelliteOn = on;
+      document.getElementById('satellite-toggle').setAttribute('aria-pressed', on ? 'true' : 'false');
+      try { localStorage.setItem('satelliteOn', on ? '1' : '0'); } catch (err) {}
+      const layers = (map.getStyle() || {}).layers || [];
+      if (on && !map.getLayer('satellite')) {
+        if (!map.getSource('satellite')) {
+          map.addSource('satellite', {
+            type: 'raster', tiles: [SATELLITE_TILES], tileSize: 256, maxzoom: 16,
+            attribution: 'Aerial imagery: USDA NAIP, USGS The National Map'
+          });
+        }
+        // Under the first road, building or label layer of the base map
+        const first = layers.find(l => l.type === 'symbol' || ['transportation', 'building'].includes(l['source-layer']));
+        map.addLayer({ id: 'satellite', type: 'raster', source: 'satellite', paint: { 'raster-opacity': 1 } }, first && first.id);
+      }
+      if (map.getLayer('satellite')) map.setLayoutProperty('satellite', 'visibility', on ? 'visible' : 'none');
+      // The base map's drawn buildings would cover the real rooftops
+      layers.filter(l => l['source-layer'] === 'building')
+        .forEach(l => map.setLayoutProperty(l.id, 'visibility', on ? 'none' : 'visible'));
+    }
+
+    function startSatellite() {
+      let on = false;
+      try { on = localStorage.getItem('satelliteOn') === '1'; } catch (err) {}
+      document.getElementById('satellite-toggle').addEventListener('click', () => setSatellite(!satelliteOn));
+      if (on) setSatellite(true);
     }
 
     async function showStateBorders() {
