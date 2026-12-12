@@ -804,6 +804,28 @@
     }
 
     // Each source's file and how to turn one of its points into a clearance sign
+    // NYSDOT names roads under parkway and ramp bridges by internal codes ("908M", "907A907AX5M22117"):
+    // say what they are instead
+    function nyRoad(name) {
+      const n = tidy(name);
+      const code = n.match(/^(9\d\d[A-Z]{1,2})/);
+      if (code) return 'a parkway or ramp (NYSDOT route ' + code[1] + ')';
+      return n || 'the road';
+    }
+
+    function nySpot(p) {
+      return {
+        id: 'ny' + p.id,
+        inches: Math.floor(Number(p.feet) * 12 + 1e-6),   // 11.75 ft = 11' 9"
+        where: p.under ? 'On ' + nyRoad(p.crossed) + ', under ' + nyRoad(p.carried)
+                       : 'On the bridge itself (' + nyRoad(p.carried) + ')',
+        detail: [p.place, p.county ? p.county.charAt(0) + p.county.slice(1).toLowerCase() + ' County' : '',
+                 p.owner ? 'Owner: ' + p.owner : ''].filter(x => x).join(' \u00b7 ') +
+                '\nPosted (legal) clearance from NYSDOT.',
+        source: 'NYSDOT posted bridge heights (Commercial Vehicle Data Feed)'
+      };
+    }
+
     const STATE_CLEARANCE_FILES = [
       { file: 'data/in-clearances.geojson', spot: p => {
           const lines = [];
@@ -821,16 +843,7 @@
         } },
       // NYSDOT posted (legal) heights, incl. railroad bridges over local streets (NYC, Long Island).
       // Already the number on the sign, so New York's 1-ft rule is NOT applied again.
-      { file: 'data/ny-clearances.geojson', spot: p => ({
-          id: 'ny' + p.id,
-          inches: Math.floor(Number(p.feet) * 12 + 1e-6),   // 11.75 ft = 11' 9"
-          where: p.under ? 'On ' + (p.crossed || 'the road') + ', under ' + (p.carried || 'a bridge')
-                         : 'On the bridge itself (' + (p.carried || 'the road') + ')',
-          detail: [p.place, p.county ? p.county.charAt(0) + p.county.slice(1).toLowerCase() + ' County' : '',
-                   p.owner ? 'Owner: ' + p.owner : ''].filter(x => x).join(' \u00b7 ') +
-                  '\nPosted (legal) clearance from NYSDOT.',
-          source: 'NYSDOT posted bridge heights (Commercial Vehicle Data Feed)'
-        }) },
+      { file: 'data/ny-clearances.geojson', spot: p => nySpot(p) },
       { file: 'data/chicago-clearances.geojson', spot: p => ({
           id: 'chi' + p.id,
           inches: Math.floor(Number(p.feet) * 12),
