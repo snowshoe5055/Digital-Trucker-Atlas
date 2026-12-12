@@ -1,14 +1,11 @@
 name: Weigh stations (one-off)
 
 # Builds data/weigh-stations.geojson from OpenStreetMap in ONE Overpass request for the whole US.
-# Separate from the monthly job; runs when this file or its script changes, or by hand.
+# Separate from the monthly job.
+# Run by hand only (Actions tab -> Weigh stations -> Run workflow). Dec 12 2026: the public Overpass servers
+# were too slow for this (the per-state run hit the 1-hour limit), so don't rerun it on a schedule.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - .github/workflows/weigh-stations.yml
-      - scripts/fetch_weigh_stations.py
 
 permissions:
   contents: write
@@ -26,7 +23,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Ask OpenStreetMap for every weigh station
-        run: python scripts/fetch_weigh_stations.py
+        run: python -u scripts/fetch_weigh_stations.py
       - name: Save to the repo
         run: |
           git config user.name "github-actions[bot]"
