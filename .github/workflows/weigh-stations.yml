@@ -1,0 +1,38 @@
+name: Weigh stations (one-off)
+
+# Builds data/weigh-stations.geojson from OpenStreetMap in ONE Overpass request for the whole US.
+# Separate from the monthly job; runs when this file or its script changes, or by hand.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/weigh-stations.yml
+      - scripts/fetch_weigh_stations.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: map-data
+
+jobs:
+  weigh-stations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Ask OpenStreetMap for every weigh station
+        run: python scripts/fetch_weigh_stations.py
+      - name: Save to the repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/weigh-stations.geojson data/raw/weigh-stations-report.txt
+          git diff --cached --quiet && exit 0
+          git commit -m "Weigh stations from OpenStreetMap"
+          git pull --rebase origin main
+          git push
