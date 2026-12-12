@@ -72,22 +72,25 @@ def get(params):
 
 def main():
     out = []
+    last = 0
     for page in range(2000):
-        data = get({'where': '1=1', 'outFields': 'OBJECTID', 'orderByFields': 'OBJECTID', 'outSR': '4326', 'f': 'geojson',
-                    'maxAllowableOffset': '0.01', 'geometryPrecision': '3',
-                    'resultOffset': page * PAGE, 'resultRecordCount': PAGE})
+        # Ask for the next pieces after the last id seen; the server stops answering big offsets.
+        data = get({'where': 'NN > 0 AND OBJECTID > %d' % last, 'outFields': 'OBJECTID', 'orderByFields': 'OBJECTID',
+                    'outSR': '4326', 'f': 'geojson', 'maxAllowableOffset': '0.01', 'geometryPrecision': '3',
+                    'resultRecordCount': PAGE})
         got = data.get('features', [])
+        before = last
         for f in got:
+            last = max(last, (f.get('properties') or {}).get('OBJECTID') or f.get('id') or 0)
             g = f.get('geometry')
             if not g:
                 continue
             parts = [g['coordinates']] if g['type'] == 'LineString' else g['coordinates']
             for part in parts:
                 if len(part) >= 2:
-                    out.append(part)
-        print('page %d: %d features' % (page, len(got)))
-        if len(got) < PAGE and not data.get('exceededTransferLimit') and \
-                not (data.get('properties') or {}).get('exceededTransferLimit'):
+                    out.append([p[:2] for p in part])
+        print('page %d: %d features, up to id %d' % (page, len(got), last))
+        if not got or last == before:
             break
         time.sleep(1)
     print('downloaded %d pieces' % len(out))
