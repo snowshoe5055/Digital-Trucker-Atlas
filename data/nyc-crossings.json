@@ -1,0 +1,225 @@
+{
+ "about": "Truck rules at the river crossings into and around New York City, from the agencies that run them. Checked 2026-12-12. Heights are the posted limits. Obey posted signs: rules change (e.g. Holland Tunnel truck limits are 'until further notice').",
+ "sources": [
+  [
+   "MTA Bridges and Tunnels: trucks and commercial vehicles",
+   "https://www.mta.info/bridges-and-tunnels/trucks-commercial-vehicle-information"
+  ],
+  [
+   "Port Authority Truckers' Guide (Apr 2026)",
+   "https://www.panynj.gov/content/dam/bridges-tunnels/truckers-guides/Truckers%20Guide_Eng_Apr%202026.pdf"
+  ],
+  [
+   "Port Authority Truckers' Resources",
+   "https://panynj.gov/bridges-tunnels/en/trucker-resources.html"
+  ]
+ ],
+ "crossings": [
+  {
+   "n": "George Washington Bridge",
+   "by": "Port Authority",
+   "c": [
+    -73.9527,
+    40.8517
+   ],
+   "h": "13' 6\" (upper and lower levels)",
+   "w": "10 ft",
+   "rules": [
+    "All trucks must use the UPPER level.",
+    "No propane on the lower level.",
+    "Trucks for Fort Lee streets: use the I-95 Express Lane / Upper Level Exit 73 approach, not the Lower Level Exit 73 approach."
+   ],
+   "src": 1
+  },
+  {
+   "n": "Lincoln Tunnel",
+   "by": "Port Authority",
+   "c": [
+    -74.011,
+    40.7621
+   ],
+   "h": "13' 0\"",
+   "w": "8' 6\"",
+   "rules": [
+    "No trucks in the center tube.",
+    "No propane."
+   ],
+   "src": 1
+  },
+  {
+   "n": "Holland Tunnel",
+   "by": "Port Authority",
+   "c": [
+    -74.021,
+    40.727
+   ],
+   "h": "12' 6\"",
+   "w": "8 ft",
+   "rules": [
+    "Until further notice: only 2- and 3-axle single-unit trucks. NO tractor-trailers, no 3-axle dual-unit trucks, no trucks with 4 or more axles.",
+    "No propane."
+   ],
+   "src": 1
+  },
+  {
+   "n": "Goethals Bridge",
+   "by": "Port Authority",
+   "c": [
+    -74.1965,
+    40.6352
+   ],
+   "h": "13' 6\"",
+   "w": "8' 6\"",
+   "rules": [],
+   "src": 1
+  },
+  {
+   "n": "Bayonne Bridge",
+   "by": "Port Authority",
+   "c": [
+    -74.142,
+    40.6417
+   ],
+   "h": "13' 6\"",
+   "w": "8' 6\"",
+   "rules": [
+    "The Port Authority marks Bayonne's height and width with extra restrictions: check its Truckers' Guide."
+   ],
+   "src": 1
+  },
+  {
+   "n": "Outerbridge Crossing",
+   "by": "Port Authority",
+   "c": [
+    -74.2465,
+    40.5252
+   ],
+   "h": "13' 6\"",
+   "w": "8' 6\"",
+   "rules": [],
+   "src": 1
+  },
+  {
+   "n": "Verrazzano-Narrows Bridge",
+   "by": "MTA",
+   "c": [
+    -74.0447,
+    40.6066
+   ],
+   "h": "Lower level: 13' 7\" westbound, 13' 6\" eastbound. Upper level: 14' 6\" westbound, 14' 5\" eastbound",
+   "w": "9' 6\"",
+   "rules": [
+    "Hazmat: MTA hazardous materials regulations apply."
+   ],
+   "src": 0
+  },
+  {
+   "n": "Robert F. Kennedy Bridge",
+   "by": "MTA",
+   "c": [
+    -73.927,
+    40.78
+   ],
+   "h": "Harlem River lift span: 12' 11\" from Manhattan, 14' 0\" to Manhattan. Bronx truss spans: 13' 3\" from the Bronx, 14' 0\" to the Bronx. Queens span: 15' 2\" from Queens, 14' 9\" to Queens",
+   "w": "9' 6\"",
+   "rules": [
+    "Hazmat: MTA hazardous materials regulations apply."
+   ],
+   "src": 0
+  },
+  {
+   "n": "Throgs Neck Bridge",
+   "by": "MTA",
+   "c": [
+    -73.793,
+    40.801
+   ],
+   "h": "15' 2\" Bronx-bound, 14' 11\" Queens-bound",
+   "w": "9' 6\"",
+   "rules": [
+    "Trucks over 80,000 lb, or not meeting the state bridge formula: center lane only, 30 mph max."
+   ],
+   "src": 0
+  },
+  {
+   "n": "Bronx-Whitestone Bridge",
+   "by": "MTA",
+   "c": [
+    -73.829,
+    40.801
+   ],
+   "h": "15' 0\" Bronx-bound, 15' 1\" Queens-bound",
+   "w": "9' 6\"",
+   "rules": [],
+   "src": 0
+  },
+  {
+   "n": "Henry Hudson Bridge",
+   "by": "MTA",
+   "c": [
+    -73.9217,
+    40.8775
+   ],
+   "h": "12' 0\"",
+   "w": "",
+   "rules": [
+    "NO TRUCKS at any time."
+   ],
+   "src": 0,
+   "ban": 1
+  },
+  {
+   "n": "Marine Parkway-Gil Hodges Memorial Bridge",
+   "by": "MTA",
+   "c": [
+    -73.8851,
+    40.5735
+   ],
+   "h": "Northbound 14' 1\" (westbound Beach Channel Dr), 15' 1\" (eastbound). Southbound 15' 1\" (westbound), 12' 11\" (eastbound)",
+   "w": "9' 6\"",
+   "rules": [],
+   "src": 0
+  },
+  {
+   "n": "Cross Bay Veterans Memorial Bridge",
+   "by": "MTA",
+   "c": [
+    -73.8205,
+    40.5974
+   ],
+   "h": "Northbound 15' 2\" from 94 St; 13' 10\" / 14' 1\" from Beach Channel Dr (west/east). Southbound 15' 2\" to 95 St; 15' 2\" / 14' 0\" to Beach Channel Dr (west/east)",
+   "w": "9' 6\"",
+   "rules": [],
+   "src": 0
+  },
+  {
+   "n": "Queens Midtown Tunnel",
+   "by": "MTA",
+   "c": [
+    -73.964,
+    40.744
+   ],
+   "h": "12' 1\"",
+   "w": "8' 6\"",
+   "rules": [
+    "ALL hazardous materials prohibited."
+   ],
+   "src": 0
+  },
+  {
+   "n": "Hugh L. Carey Tunnel (Brooklyn-Battery)",
+   "by": "MTA",
+   "c": [
+    -74.014,
+    40.696
+   ],
+   "h": "12' 1\"",
+   "w": "8' 6\"",
+   "rules": [
+    "ALL hazardous materials prohibited."
+   ],
+   "src": 0
+  }
+ ],
+ "all_mta": "All MTA crossings: 22,400 lb single axle, 36,000 lb two axles, 80,000 lb gross."
+}

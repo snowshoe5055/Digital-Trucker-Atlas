@@ -869,13 +869,29 @@
    "single": "22,400 lb",
    "tandem": "36,000 lb (axles under 8 ft apart)",
    "notes": [
-    "New York City sets its own limits; 53 ft trailers are not allowed there under state law.",
+    "New York City (NYC DOT): tractor-trailers up to 55 ft long, 8 ft wide, 13' 6\" high on interstates and truck routes; single-unit trucks up to 35 ft.",
+   "NYC: 53 ft trailers only on I-95, I-695, I-295 and I-495 where they cross the city between the Bronx-Westchester and Queens-Nassau lines. STAA trucks with 48 ft trailers: interstates and truck routes, and no more than 1 mile from the exit unless moving household goods.",
+   "NYC: trucks must stay on the truck route network (Through and Local routes) to the intersection nearest the destination. No parkways.",
+   "NYC parking: no more than 3 hours in one place; no commercial parking on residential streets 9 PM to 5 AM.",
+   "Manhattan Congestion Relief Zone (south of and including 60th St, not the FDR Drive or West Side Highway): small trucks $14.40, large trucks $21.60 at peak (weekdays 5 AM-9 PM, weekends 9 AM-9 PM); $3.60 and $5.40 overnight. Rates rise in later years.",
     "Low parkway bridges: commercial vehicles are banned on parkways."
    ],
    "sources": [
     [
      "NY Vehicle and Traffic Law 385",
      "https://www.nysenate.gov/legislation/laws/VAT/385"
+    ],
+    [
+     "NYC DOT size and weight restrictions",
+     "https://www.nyc.gov/html/dot/html/motorist/sizewt.shtml"
+    ],
+    [
+     "NYC DOT truck driver FAQ",
+     "https://www.nyc.gov/html/dot/html/motorist/truck-driver-faq.shtml"
+    ],
+    [
+     "MTA Congestion Relief Zone toll",
+     "https://www.mta.info/fares-tolls/tolls/congestion-relief-zone/about"
     ]
    ],
    "apu": {

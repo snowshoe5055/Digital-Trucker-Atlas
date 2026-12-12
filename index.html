@@ -182,6 +182,8 @@
 
     /* Blue badge for state and city truck routes */
     .badge.va { background: #1f6fd1; color: white; border-radius: 6px; font-size: 14px; }
+    .badge.crossing { background: #263238; color: white; border-radius: 6px; font-size: 11px; max-width: 64px; white-space: normal; line-height: 1.2; }
+    .badge.crossing.ban { background: #d7191c; }
     .badge.restrict {
       background: white; color: #d7191c; border: 4px solid #d7191c;
       border-radius: 50%; font-size: 13px; padding: 9px 4px;
@@ -226,6 +228,7 @@
     <div class="row"><span class="line" style="border-color:#3d3d3d"></span>State border</div>
     <div class="row"><span class="line" style="border-color:#ff7a00;border-top-width:2px"></span>Federal STAA route, rough (zoomed out; turn off with Far view)</div>
     <div class="row"><span class="sign" style="color:#1b4d3e;font-weight:bold">Sat.</span>Satellite button: aerial photos (USGS), sharp to about street level</div>
+    <div class="row"><span class="sign" style="color:#263238;font-size:20px;line-height:1">&#9679;</span>NYC river crossing: tap for height, width, truck and hazmat rules (red = no trucks)</div>
     <div class="row"><span class="sign" style="color:#2e5d1f;font-weight:bold">Limits</span>Tap the button, then a state, for its size and weight limits</div>
     <div class="when" id="data-date">Saved map data: date unknown</div>
     <div class="when">Not for navigation. Always obey posted signs.</div>
@@ -354,6 +357,7 @@
       loadNorthCarolina();
       loadOsmSquares();
       loadNcRestrictions();
+      loadNycCrossings();
       showStateBorders();
       startOverview();
       startSatellite();
@@ -1678,6 +1682,51 @@
         osmSqData.set(c.key, response.ok ? await response.json() : []);
       })));
       drawOsmSq(cellsInView(OSM_SQ_CELL).filter(inBox));
+    }
+
+    // ---------- NYC river crossings: truck rules from the MTA and the Port Authority ----------
+    // data/nyc-crossings.json, checked by hand against the agencies' own pages (dated in the file).
+    let nycCrossingSources = [];
+
+    function nycCrossingInfo(p) {
+      const src = nycCrossingSources[p.src] || [];
+      return {
+        kind: p.ban ? 'crossing ban' : 'crossing',
+        badge: p.ban ? 'NO TRUCKS' : (/tunnel/i.test(p.n) ? 'TUNNEL' : 'BRIDGE'),
+        title: p.n,
+        name: 'Height: ' + p.h + (p.w ? ' \u00b7 Width: ' + p.w : ''),
+        desc: p.rules || '',
+        note: 'Source: ' + (src[0] || p.by) + ' (checked ' + p.checked + '). Obey posted signs.'
+      };
+    }
+
+    async function loadNycCrossings() {
+      let data;
+      try {
+        const response = await fetch('data/nyc-crossings.json');
+        if (!response.ok) return;
+        data = await response.json();
+      } catch (err) {
+        return;
+      }
+      nycCrossingSources = data.sources || [];
+      const checked = ((data.about || '').match(/Checked (\d{4}-\d{2}-\d{2})/) || [])[1] || '';
+      const features = (data.crossings || []).map(x => ({
+        type: 'Feature', geometry: { type: 'Point', coordinates: x.c },
+        properties: { n: x.n, by: x.by, h: x.h, w: x.w || '', ban: x.ban ? 1 : 0, src: x.src, checked: checked,
+                      rules: (x.rules || []).concat(x.by === 'MTA' && data.all_mta ? [data.all_mta] : []).join('\n') }
+      }));
+      map.addSource('nyc-crossings', { type: 'geojson', data: { type: 'FeatureCollection', features: features },
+                                       attribution: 'MTA, Port Authority of NY & NJ' });
+      map.addLayer({
+        id: 'nyc-crossings', type: 'circle', source: 'nyc-crossings', minzoom: 8,
+        paint: {
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, 6, 14, 11],
+          'circle-color': ['case', ['==', ['get', 'ban'], 1], '#d7191c', '#263238'],
+          'circle-stroke-color': '#ffffff', 'circle-stroke-width': 2
+        }
+      });
+      tapLayers.unshift({ id: 'nyc-crossings', info: nycCrossingInfo });
     }
 
     // ---------- North Carolina truck restrictions (NCDOT Truck Restriction Table, placed on roads) ----------
