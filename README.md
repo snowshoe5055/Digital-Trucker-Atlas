@@ -4,6 +4,8 @@ A phone atlas for truck drivers: a zoomable map of truck routes, restrictions, l
 
 It runs in the browser and installs to a phone's home screen (Chrome: **⋮ menu → Add to Home screen**). Areas you've viewed are saved, so they still work with no signal.
 
+**Free and open source, forever.** No ads, no fees, nothing for sale. The code is GPL v3, so anyone can use it, host their own copy or improve it, and every copy stays open source (see [License](#license)).
+
 > **Not for navigation or enforcement.** This map is built from public data that can be out of date or slightly off. Always obey posted signs.
 
 **Status:** personal testing. VDOT declined use of its truck route data (Dec 2026), so it has been removed; Virginia uses only open sources.
@@ -83,7 +85,7 @@ The biggest need is **state truck restriction data**. Most states only post rest
 
 **Rule for every state:** also check its big cities. Cities often have their own truck routes, through-truck bans and low-clearance lists that the state data doesn't include (`scripts/fetch_cities.py`).
 
-Please include the license or terms for any data source, this need to be open source forever. 
+Please include the license or terms for any data source. This project is free and open source, and it will stay that way: only use data that can be shared freely.
 
 ## License
 
