@@ -15,8 +15,8 @@ for "kingpin", "king pin", "wheelbase" AND "bridge law" (many states and drivers
 read the state DOT's motor carrier or truck size handbook, not just the statute. Maryland's 41 ft rule is only
 in its SHA handbook (Ch. XII C.3), not in the length statute.
 
-- [ ] Ohio: OpenStreetMap no-truck streets; recheck ODOT for truck bans; Columbus, Cleveland, Cincinnati (OKI freight map); APU rule
-- [ ] Pennsylvania: OpenStreetMap no-truck streets (local town bans); Pittsburgh
+- [x] Ohio: OpenStreetMap no-truck streets; recheck ODOT for truck bans; Columbus, Cleveland, Cincinnati (OKI freight map); APU rule. Done 2026-12-12: OpenStreetMap no-truck streets (map squares); ODOT and the cities have no truck restriction layers; OKI freight layers have no license; no APU allowance in Ohio law; Limits panel weights, chains, thaw cuts
+- [x] Pennsylvania: OpenStreetMap no-truck streets (local town bans); Pittsburgh. Done 2026-12-12: OpenStreetMap no-truck streets (map squares); Pittsburgh/WPRDC has no truck data; Limits panel axle weights, chains (winter tiers), spring postings
 - [ ] Kentucky: KYTC truck data; Louisville, Lexington; APU rule
 - [ ] Michigan: MDOT truck network/restrictions (seasonal weight is not permanent); Detroit, Grand Rapids; APU rule
 - [ ] Georgia: OpenStreetMap no-truck streets; Atlanta Freight ATL ordinance; Savannah

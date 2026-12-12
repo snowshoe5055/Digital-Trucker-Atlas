@@ -1,4 +1,4 @@
-"""Northeast truck restrictions: Massachusetts, Connecticut and Baltimore.
+"""Northeast truck restrictions: Massachusetts, Connecticut and Baltimore, plus OpenStreetMap no-truck streets.
 
 - Massachusetts: MassDOT road inventory (MassGIS "MassDOT Roads"), roads where trucks are excluded
   (T_EXC_TYPE other than "open to all vehicles"): DCR parkways, Storrow Drive, town truck exclusions, Boston.
@@ -26,7 +26,13 @@ OSM_STATES = {'new-hampshire': 'NH', 'vermont': 'VT', 'maine': 'ME', 'delaware':
               'connecticut': 'CT',   # CT's own OSTA layers now ask for a login
               'virginia': 'VA',      # VDOT declined use of its truck route layer (Dec 2026)
               'west-virginia': 'WV', 'north-carolina': 'NC',
-              'south-carolina': 'SC'}
+              'south-carolina': 'SC',
+              'ohio': 'OH', 'pennsylvania': 'PA'}
+# States added from Dec 12, 2026 on go into 1-degree map squares (data/osm-truck/X_Y.json) instead of
+# data/ne-restrictions.geojson, which is already near 10 MB. Rows: [kind, name, coords, state, rule].
+SQUARED = {'OH', 'PA'}
+SQ_DIR = 'data/osm-truck'
+SQ_CELL = 1   # degrees; must match OSM_SQ_CELL in index.html
 # WV511 "Commercial Restrictions" notice (WVDOH): truck length bans on whole stretches of state routes.
 # Shapes come from the West Virginia OpenStreetMap file; boxes keep each to the stretch the notice names.
 WV_BANS = [
@@ -44,7 +50,8 @@ ROAD_TYPES = {'motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'unclassi
 RAW = 'data/raw/northeast'
 MA_NOT_A_BAN = {'1', '12'}   # 1 open to all vehicles, 12 a hazardous-cargo truck route (not an exclusion)
 MIN_PIECES = {'ma': 200, 'ct': 50, 'ctpk': 10, 'bal': 200,
-              'osm-NH': 5, 'osm-VT': 5, 'osm-ME': 5, 'osm-DE': 5, 'osm-RI': 5, 'osm-CT': 5, 'osm-CTPK': 20, 'osm-VA': 5, 'osm-WV': 5, 'osm-NC': 5, 'osm-SC': 5, 'wv511': 5}
+              'osm-NH': 5, 'osm-VT': 5, 'osm-ME': 5, 'osm-DE': 5, 'osm-RI': 5, 'osm-CT': 5, 'osm-CTPK': 20, 'osm-VA': 5, 'osm-WV': 5, 'osm-NC': 5, 'osm-SC': 5,
+              'osm-OH': 5, 'osm-PA': 5, 'wv511': 5}
 
 
 def get(url, params, tries=3):
@@ -320,9 +327,44 @@ def old_pieces():
         return []
 
 
+def old_squared():
+    """Rows saved last time in the map squares, by state."""
+    rows = {}
+    if os.path.isdir(SQ_DIR):
+        for name in sorted(os.listdir(SQ_DIR)):
+            if name.endswith('.json'):
+                with open(os.path.join(SQ_DIR, name)) as f:
+                    for r in json.load(f):
+                        rows.setdefault(r[3], []).append(r)
+    return rows
+
+
+def write_squares(rows_by_state):
+    """One file per 1-degree square, by the middle point of each road piece."""
+    import math
+    cells = {}
+    for rows in rows_by_state.values():
+        for r in rows:
+            mid = r[2][len(r[2]) // 2]
+            key = '%d_%d' % (math.floor(mid[0] / SQ_CELL), math.floor(mid[1] / SQ_CELL))
+            cells.setdefault(key, []).append(r)
+    os.makedirs(SQ_DIR, exist_ok=True)
+    for name in os.listdir(SQ_DIR):
+        if name.endswith('.json') and name[:-5] not in cells:
+            os.remove(os.path.join(SQ_DIR, name))
+    total = 0
+    for key, rows in sorted(cells.items()):
+        with open('%s/%s.json' % (SQ_DIR, key), 'w') as f:
+            f.write('[\n' + ',\n'.join(json.dumps(r, separators=(',', ':')) for r in rows) + '\n]\n')
+        total += os.path.getsize('%s/%s.json' % (SQ_DIR, key))
+    print('wrote %s: %d squares, %.1f MB' % (SQ_DIR, len(cells), total / 1e6))
+
+
 def main():
     os.makedirs(RAW, exist_ok=True)
     old = old_pieces()
+    old_sq = old_squared()
+    squared = {}
     pieces = []
     for name, job in (('Massachusetts', massachusetts), ('Connecticut', connecticut), ('Baltimore', baltimore),
                       ('OpenStreetMap', osm_states)):
@@ -338,6 +380,17 @@ def main():
                    'OpenStreetMap': ['osm-' + c for c in OSM_STATES.values()] + ['osm-CTPK', 'wv511']}[name]
         for s in sources:
             new = by_source.get(s, [])
+            code = s[4:] if s.startswith('osm-') else ''
+            if code in SQUARED:
+                if len(new) >= MIN_PIECES[s]:
+                    squared[code] = [[x['k'], x['n'], [[round(c[0], 5), round(c[1], 5)] for c in x['c']], code, x['d']]
+                                     for x in new if len(x['c']) >= 2]
+                    print('  %s: %d pieces (map squares)' % (s, len(new)))
+                else:
+                    squared[code] = old_sq.get(code, [])
+                    print('  %s: only %d new pieces, keeping %d from last time (map squares)'
+                          % (s, len(new), len(squared[code])))
+                continue
             if len(new) >= MIN_PIECES[s]:
                 pieces += [{'type': 'Feature', 'properties': {k: v for k, v in x.items() if k != 'c' and v},
                             'geometry': {'type': 'LineString',
@@ -348,6 +401,8 @@ def main():
                 kept = [x for x in old if x['properties'].get('s') == s]
                 pieces += kept
                 print('  %s: only %d new pieces, keeping %d from last time' % (s, len(new), len(kept)))
+    if any(squared.values()):
+        write_squares(squared)
     if not pieces:
         print('nothing to write')
         return

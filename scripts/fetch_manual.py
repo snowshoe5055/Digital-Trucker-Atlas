@@ -8,7 +8,10 @@ import time
 import urllib.parse
 import urllib.request
 
-OVERPASS = 'https://overpass-api.de/api/interpreter'
+# Tried in turn: one server's bad gateway (502) or busy reply shouldn't fail the whole step
+OVERPASS_SERVERS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter',
+                    'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
+                    'https://overpass.private.coffee/api/interpreter']
 
 RESTRICTIONS = [
     {
@@ -28,9 +31,19 @@ RESTRICTIONS = [
 
 def overpass(query):
     body = urllib.parse.urlencode({'data': '[out:json][timeout:60];' + query}).encode()
-    request = urllib.request.Request(OVERPASS, data=body, headers={'User-Agent': 'Digital-Trucker-Atlas data job'})
-    with urllib.request.urlopen(request, timeout=120) as response:
-        return json.load(response)
+    last_error = None
+    for attempt in range(2):
+        for server in OVERPASS_SERVERS:
+            try:
+                request = urllib.request.Request(server, data=body,
+                                                 headers={'User-Agent': 'Digital-Trucker-Atlas data job'})
+                with urllib.request.urlopen(request, timeout=120) as response:
+                    return json.load(response)
+            except Exception as err:
+                last_error = err
+                print('  %s: %s' % (server, err))
+        time.sleep(30)
+    raise RuntimeError('all Overpass servers failed: %s' % last_error)
 
 
 def main():

@@ -78,7 +78,8 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: osm-cache-ne
-          key: osm-states-10-2026-12
+          # osm-states-2026-12 is the copy that exists (9 states, NH to NC); osm-states-10 was never saved
+          key: osm-states-2026-12
           restore-keys: osm-east-wv-2026-12
       - name: Old saved New York file (Dec 2026 only)
         if: steps.month.outputs.m == '2026-12'
@@ -93,11 +94,12 @@ jobs:
           which osmium || (sudo apt-get update -qq > /dev/null && sudo apt-get install -y -qq osmium-tool > /dev/null)
           mkdir -p osm-results /tmp/osm
           new=0
-          for st in new-york new-hampshire vermont maine delaware rhode-island connecticut virginia west-virginia north-carolina south-carolina; do
+          failed=""
+          for st in new-york new-hampshire vermont maine delaware rhode-island connecticut virginia west-virginia north-carolina south-carolina ohio pennsylvania; do
             if [ -e osm-results/$st.done ]; then echo "$st: using this month's saved results"; continue; fi
             pbf=/tmp/osm/$st.osm.pbf
             for old in osm-cache-ne/$st.osm.pbf osm-cache/$st.osm.pbf; do [ -s "$old" ] && pbf="$old"; done
-            scripts/osm/get-osm.sh north-america/us/$st "$pbf" || continue
+            scripts/osm/get-osm.sh north-america/us/$st "$pbf" || { failed="$failed $st"; continue; }
             if [ "$st" = new-york ]; then
               osmium tags-filter --overwrite -e scripts/osm/ny-parkway-names.txt "$pbf" -o /tmp/osm/ny-parkways.osm.pbf
               osmium export --overwrite -f geojsonseq -x print_record_separator=false --geometry-types=linestring \
@@ -126,6 +128,9 @@ jobs:
           for f in /tmp/ne-osm-*.geojsonseq; do [ -e "$f" ] && echo "$(basename "$f"): $(wc -l < "$f") ways"; done
           du -sh osm-results
           echo "new=$new" >> "$GITHUB_OUTPUT"
+          # A state that could not be downloaded marks the step failed (opens an issue), instead of quietly
+          # leaving its streets off the map; the next run tries it again
+          if [ -n "$failed" ]; then echo "Could not download:$failed"; exit 1; fi
       - name: Save the OpenStreetMap results
         if: steps.osm.outputs.new == '1'
         continue-on-error: true
@@ -168,7 +173,7 @@ jobs:
             -where "TrkRoute IS NOT NULL OR PostedRoute IS NOT NULL" \
             /tmp/nc-truck.geojsonseq "$src" "$layer"
           python scripts/fetch_nc.py | tee data/raw/nc-report.txt
-      - name: Northeast truck restrictions (MA, CT, Baltimore)
+      - name: Northeast truck restrictions (MA, CT, Baltimore) and OpenStreetMap no-truck streets
         id: northeast
         continue-on-error: true
         run: python scripts/fetch_northeast.py | tee data/raw/ne-report.txt

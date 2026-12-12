@@ -315,6 +315,7 @@
       loadNeRestrictions();
       loadVermontRoutes();
       loadNorthCarolina();
+      loadOsmSquares();
       loadNcRestrictions();
       showStateBorders();
       startOverview();
@@ -326,6 +327,7 @@
     map.on('moveend', () => { if (bridgesReady) loadPostedBridges(); });
     map.on('moveend', () => loadIlTruck());
     map.on('moveend', () => loadNorthCarolina());
+    map.on('moveend', () => loadOsmSquares());
 
     function routeInfo(sign, name) {
       sign = (sign || '').trim();
@@ -1526,6 +1528,70 @@
         ncData.set(c.key, response.ok ? await response.json() : []);
       })));
       drawNc(cellsInView(NC_CELL));
+    }
+
+    // ---------- OpenStreetMap no-truck streets in map squares (Ohio, Pennsylvania; states added from Dec 2026) ----------
+    // data/osm-truck/X_Y.json, 1-degree squares, rows [kind, name, coords, state, rule]; kind no = no trucks,
+    // local = local delivery only. Older states are in data/ne-restrictions.geojson instead.
+    const OSM_SQ_CELL = 1;      // must match SQ_CELL in scripts/fetch_northeast.py
+    const OSM_SQ_ZOOM = 8;
+    const OSM_SQ_BOXES = [
+      { west: -84.9, south: 38.3, east: -80.5, north: 42.4 },   // Ohio
+      { west: -80.6, south: 39.7, east: -74.6, north: 42.3 }    // Pennsylvania
+    ];
+    const osmSqLoads = new Map();
+    const osmSqData = new Map();
+    let osmSqReady = false;
+
+    function osmSqInfo(p) {
+      return neInfo({ s: 'osm-' + p.st, k: p.k, n: p.n, w: p.st, d: p.d });
+    }
+
+    function drawOsmSq(cells) {
+      const features = [];
+      cells.forEach(c => (osmSqData.get(c.key) || []).forEach(r => features.push({
+        type: 'Feature', geometry: { type: 'LineString', coordinates: r[2] },
+        properties: { k: r[0], n: r[1], st: r[3], d: r[4] }
+      })));
+      map.getSource('osmsq').setData({ type: 'FeatureCollection', features: features });
+    }
+
+    async function loadOsmSquares() {
+      if (!map.getSource('staa')) return;
+      if (!osmSqReady) {
+        map.addSource('osmsq', { type: 'geojson', data: EMPTY, attribution: '© OpenStreetMap contributors' });
+        map.addLayer({
+          id: 'osmsq-lines',
+          type: 'line',
+          source: 'osmsq',
+          paint: {
+            // No trucks: red dashes. Local delivery only: orange dashes.
+            'line-color': ['match', ['get', 'k'], 'no', '#d7191c', '#e67e22'],
+            'line-width': ['interpolate', ['linear'], ['zoom'], 8, 2, 14, 5],
+            'line-dasharray': [2, 1.5]
+          }
+        });
+        map.addLayer({
+          id: 'osmsq-tap',
+          type: 'line',
+          source: 'osmsq',
+          paint: { 'line-width': 24, 'line-opacity': 0 }
+        });
+        tapLayers.unshift({ id: 'osmsq-tap', info: osmSqInfo });   // a ban wins over routes next to it
+        osmSqReady = true;
+      }
+      if (map.getZoom() < OSM_SQ_ZOOM) { drawOsmSq([]); return; }
+      const inBox = c => OSM_SQ_BOXES.some(x => c.west < x.east && c.east > x.west && c.south < x.north && c.north > x.south);
+      const cells = cellsInView(OSM_SQ_CELL).filter(inBox);
+      if (!cells.length) { drawOsmSq([]); return; }
+      if (cells.length > 12) { drawOsmSq([]); return; }
+      trim(osmSqData, new Set(cells.map(c => c.key)), 16, osmSqLoads);
+      drawOsmSq(cells);
+      await Promise.allSettled(cells.map(c => loadOnce(osmSqLoads, c.key, async () => {
+        const response = await fetch('data/osm-truck/' + c.key.replace(',', '_') + '.json');
+        osmSqData.set(c.key, response.ok ? await response.json() : []);
+      })));
+      drawOsmSq(cellsInView(OSM_SQ_CELL).filter(inBox));
     }
 
     // ---------- North Carolina truck restrictions (NCDOT Truck Restriction Table, placed on roads) ----------

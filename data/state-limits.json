@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "federal": {
   "title": "Federal rules on Interstates and the National Network",
   "lines": [
@@ -930,21 +930,37 @@
    "width": "102 in",
    "height": "13' 6\"",
    "trailer": "53 ft",
-   "kpra": "Not set in state law",
+   "kpra": "Not set in state law (none in ORC 5577.05 or ODOT's legal size and weight sheet OS-8)",
    "doubles": "28' 6\" each trailer",
    "overall": "No limit for a tractor with a 53 ft trailer; 65 ft for other combinations",
-   "gross": "80,000 lb on Interstates (federal)",
-   "single": "20,000 lb on Interstates (federal)",
-   "tandem": "34,000 lb on Interstates (federal)",
+   "gross": "80,000 lb on all roads",
+   "single": "20,000 lb",
+   "tandem": "34,000 lb on Interstates. Other roads: 24,000 lb if 4 ft or less apart; over 4 ft apart, 34,000 lb plus 1,000 lb per foot over 4 ft, up to 40,000 lb",
    "notes": [
-    "Ohio Turnpike has its own rules and permits."
+    "Ohio Turnpike has its own rules and permits.",
+    "Tire load: 650 lb per inch of tire width.",
+    "No APU weight allowance found in Ohio law."
    ],
    "sources": [
     [
      "Ohio Revised Code 5577.05 (size)",
      "https://codes.ohio.gov/ohio-revised-code/section-5577.05"
+    ],
+    [
+     "Ohio Revised Code 5577.04 (weight)",
+     "https://codes.ohio.gov/ohio-revised-code/section-5577.04"
+    ],
+    [
+     "Ohio Revised Code 5577.07 (thaw weight cuts)",
+     "https://codes.ohio.gov/ohio-revised-code/section-5577.07"
+    ],
+    [
+     "ODOT legal size and weight (form OS-8)",
+     "https://dam.assets.ohio.gov/image/upload/transportation.ohio.gov/permits/special-hauling/os-8.pdf"
     ]
-   ]
+   ],
+   "chain": "None found: Ohio law has no chain requirement for trucks.",
+   "frost": "During thaws ODOT may cut weights on state highways by up to 25%, and counties on their roads by up to 50%, with signs up at least a day ahead. No set dates."
   },
   "OK": {
    "name": "Oklahoma",
@@ -1013,8 +1029,8 @@
    "doubles": "28' 6\" each trailer; doubles only on the National Network and approved connectors",
    "overall": "No overall limit listed for a tractor-semitrailer; set by the 53 ft trailer and 41 ft kingpin limits",
    "gross": "80,000 lb",
-   "single": "20,000 lb (non-steer axles over 73,280 lb gross); steer axle 20,000 lb",
-   "tandem": "34,000 lb on Interstates (federal bridge formula)",
+   "single": "Steer axle 20,000 lb; other axles 22,400 lb if more than 8 ft apart (18,000 lb if under 6 ft), but 20,000 lb on a combination over 73,280 lb",
+   "tandem": "34,000 lb on Interstates (federal). Other roads: 34,000 lb per pair only for combinations over 73,280 lb with at least 36 ft from first to last axle; otherwise by axle spacing",
    "notes": [
     "Wheel load limit 800 lb per inch of tire width.",
     "Since Act 31 of 2018, every unposted road is open to STAA trucks.",
@@ -1029,6 +1045,22 @@
     [
      "67 Pa. Code 601.5 (Turnpike hazmat)",
      "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/067/chapter601/s601.5.html"
+    ],
+    [
+     "75 Pa.C.S. 4943 (axle weights)",
+     "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.049.043.000..HTM"
+    ],
+    [
+     "75 Pa.C.S. 4902 (posted roads)",
+     "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.049.002.000..HTM"
+    ],
+    [
+     "75 Pa.C.S. 4525 (tire chains)",
+     "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.045.025.000..HTM"
+    ],
+    [
+     "PennDOT winter vehicle restrictions",
+     "https://www.pa.gov/agencies/penndot/traveling-in-pa/winter/winter-event-vehicle-restrictions.html"
     ]
    ],
    "apu": {
@@ -1036,7 +1068,9 @@
     "rule": "Qualified idle reduction equipment; the extra weight offsets the equipment.",
     "cite": "75 Pa.C.S. 4941, 4945",
     "url": "https://afdc.energy.gov/fuels/laws/IR?state=pa"
-   }
+   },
+   "chain": "Not required by state law (chains are allowed in snow and ice). In storms PennDOT's winter tiers can ban empty or light trucks and doubles from Interstates, or allow them only with chains or traction devices: check 511PA.",
+   "frost": "No set dates or statewide cut. PennDOT and towns post single roads (mostly early spring) at a set tonnage, with signs at each end; local deliveries may be allowed. Seasonal postings are on the map as brown dots marked Seasonal."
   },
   "RI": {
    "name": "Rhode Island",
