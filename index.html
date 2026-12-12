@@ -200,7 +200,7 @@
     let latestRequest = 0;
     let latestClearanceRequest = 0;
     let currentPopup = null;
-    let clearanceMarkers = [];
+    let clearanceMarkers = new Map();   // spot id -> sign on the map
     const statusLines = {};
 
     const map = new maplibregl.Map({
@@ -471,7 +471,13 @@
       return features;
     }
 
+    let routesDrawn = '';
     function drawRoutes(cells) {
+      // Following your location moves the map every second or so. Skip the redraw if the same squares,
+      // with the same data, are already on the map: redrawing thousands of lines that often is slow on a phone.
+      const drawn = cells.map(c => c.key + ':' + (routeData.has(c.key) ? routeData.get(c.key).length : '-')).join('|');
+      if (drawn === routesDrawn) return;
+      routesDrawn = drawn;
       const seen = new Set();
       const features = [];
       cells.forEach(c => (routeData.get(c.key) || []).forEach(f => {
@@ -489,6 +495,7 @@
       // (they made the routes look patchy until you zoomed in again).
       if (map.getZoom() < MIN_ZOOM) {
         latestRequest++;
+        routesDrawn = '';
         map.getSource('staa').setData(EMPTY);
         showStatus('routes', overviewOn ? 'Zoomed out: rough STAA routes. Zoom in for exact ones' : 'Zoom in to see STAA routes');
         return;
@@ -496,6 +503,7 @@
       const cells = cellsInView(ROUTE_CELL);
       if (cells.length > MAX_ROUTE_CELLS) {
         latestRequest++;
+        routesDrawn = '';
         map.getSource('staa').setData(EMPTY);
         showStatus('routes', 'Zoom in a little to load STAA routes');
         return;
@@ -662,6 +670,11 @@
       throw lastError;
     }
 
+    function clearClearanceMarkers() {
+      clearanceMarkers.forEach(m => m.remove());
+      clearanceMarkers = new Map();
+    }
+
     function addClearanceMarker(spot) {
       const danger = spot.inches < DANGER_UNDER_INCHES;
       const label = feetLabel(spot.inches);
@@ -677,7 +690,7 @@
           note: 'Source: ' + spot.source + '. Always obey posted signs.'
         }));
       });
-      clearanceMarkers.push(new maplibregl.Marker({ element: sign }).setLngLat([spot.lon, spot.lat]).addTo(map));
+      clearanceMarkers.set(spot.id + '@' + spot.inches, new maplibregl.Marker({ element: sign }).setLngLat([spot.lon, spot.lat]).addTo(map));
     }
 
     // The free Overpass servers only allow a couple of questions at once, so ask one at a time
@@ -704,8 +717,6 @@
     const MAX_SIGNS = 250;   // more than this on screen gets slow on a phone
 
     function drawClearances(cells) {
-      clearanceMarkers.forEach(m => m.remove());
-      clearanceMarkers = [];
       const seen = new Set();
       // Only signs on screen (plus a little margin), so dense cities like Chicago stay smooth
       const b = map.getBounds();
@@ -737,7 +748,10 @@
                        : 'Showing only clearances under 13\' 6". Zoom in to see all.') : '',
         partial ? 'Some railroad and tunnel clearances here may be missing (too many to load).' : ''
       ].filter(x => x).join('\n'));
-      spots.forEach(addClearanceMarker);
+      // Only change what's different, so signs don't flicker or rebuild every time the map moves
+      const wanted = new Set(spots.map(spot => spot.id + '@' + spot.inches));
+      clearanceMarkers.forEach((m, id) => { if (!wanted.has(id)) { m.remove(); clearanceMarkers.delete(id); } });
+      spots.forEach(spot => { if (!clearanceMarkers.has(spot.id + '@' + spot.inches)) addClearanceMarker(spot); });
     }
 
     // Each source's file and how to turn one of its points into a clearance sign
@@ -791,8 +805,7 @@
 
       const cells = map.getZoom() >= CLEARANCE_ZOOM ? cellsInView(CLEARANCE_CELL) : [];
       if (!cells.length || cells.length > MAX_CLEARANCE_CELLS) {
-        clearanceMarkers.forEach(m => m.remove());
-        clearanceMarkers = [];
+        clearClearanceMarkers();
         showStatus('clearances', map.getZoom() >= MIN_ZOOM ? 'Zoom in more to see low clearances' : '');
         return;
       }
@@ -2062,8 +2075,9 @@
           if (!b.ok) return false;
           stateShapes = await b.json();
         }
-        if (!map.getSource('state-shapes')) {
-          map.addSource('state-shapes', { type: 'geojson', data: stateShapes });
+        // The state borders code usually made this source already, so check for the layers, not the source
+        if (!map.getSource('state-shapes')) map.addSource('state-shapes', { type: 'geojson', data: stateShapes });
+        if (!map.getLayer('state-picked')) {
           map.addLayer({ id: 'state-lines', type: 'line', source: 'state-shapes', layout: { visibility: 'none' },
                          paint: { 'line-color': '#2e5d1f', 'line-width': 2, 'line-opacity': 0.6 } });
           map.addLayer({ id: 'state-picked', type: 'fill', source: 'state-shapes', layout: { visibility: 'none' },

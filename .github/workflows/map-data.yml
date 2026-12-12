@@ -148,6 +148,7 @@ jobs:
           path: nc-cache
           key: ncdot-routechar-${{ steps.month.outputs.m }}
       - name: North Carolina truck routes and restrictions (NCDOT)
+        id: nc
         continue-on-error: true
         run: |
           which ogr2ogr || (sudo apt-get update -qq > /dev/null && sudo apt-get install -y -qq gdal-bin > /dev/null)
@@ -168,6 +169,7 @@ jobs:
             /tmp/nc-truck.geojsonseq "$src" "$layer"
           python scripts/fetch_nc.py | tee data/raw/nc-report.txt
       - name: Northeast truck restrictions (MA, CT, Baltimore)
+        id: northeast
         continue-on-error: true
         run: python scripts/fetch_northeast.py | tee data/raw/ne-report.txt
       - name: Big-city truck data
@@ -187,16 +189,17 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # Another run may have saved newer files since this one started. Bring in the latest repo,
-          # then put this run's freshly downloaded data on top, so the save never conflicts.
+          # Other changes may have been saved since this run started (hand edits, other jobs). Bring in the
+          # latest repo, then put back ONLY the files this run changed, so nothing else in data/ gets undone.
           git add -A data
           if git diff --cached --quiet; then echo "No data changes"; exit 0; fi
+          git diff --cached --name-only --diff-filter=d -z > /tmp/changed.txt
+          git diff --cached --name-only --diff-filter=D -z > /tmp/deleted.txt
           git stash
           git pull --rebase origin main
-          # Clear data/ first, so files this run deleted (like a map square with no posted bridges left)
-          # stay deleted instead of coming back from the older copy
-          git rm -r -q data
-          git checkout stash@{0} -- data
+          # Files this run deleted (like a map square with no posted bridges left) stay deleted
+          if [ -s /tmp/deleted.txt ]; then xargs -0 git rm -q --ignore-unmatch -- < /tmp/deleted.txt; fi
+          if [ -s /tmp/changed.txt ]; then xargs -0 git checkout stash@{0} -- < /tmp/changed.txt; fi
           git stash drop
           git add -A data
           git diff --cached --quiet || git commit -m "Update map data"
