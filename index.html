@@ -474,12 +474,18 @@
 
     async function loadRoutes() {
       if (!map.getSource('staa')) return;
+      // Too far out to load: clear the map, so pieces loaded earlier somewhere else don't linger
+      // (they made the routes look patchy until you zoomed in again).
       if (map.getZoom() < MIN_ZOOM) {
+        latestRequest++;
+        map.getSource('staa').setData(EMPTY);
         showStatus('routes', 'Zoom in to see STAA routes');
         return;
       }
       const cells = cellsInView(ROUTE_CELL);
       if (cells.length > MAX_ROUTE_CELLS) {
+        latestRequest++;
+        map.getSource('staa').setData(EMPTY);
         showStatus('routes', 'Zoom in a little to load STAA routes');
         return;
       }
@@ -952,9 +958,9 @@
         tapLayers.unshift({ id: 'bridges-posted-tap', info: bridgeInfo });   // a tapped bridge beats the road under it
         bridgesReady = true;
       }
-      if (map.getZoom() < BRIDGE_ZOOM) return;
+      if (map.getZoom() < BRIDGE_ZOOM) return;   // the layers are hidden below this zoom
       const cells = cellsInView(BRIDGE_CELL);
-      if (cells.length > 12) return;
+      if (cells.length > 12) { drawBridges([]); return; }   // clear leftovers from elsewhere
       trim(bridgeData, new Set(cells.map(c => c.key)), 60, bridgeLoads);
       drawBridges(cells);
       await Promise.allSettled(cells.map(c => loadOnce(bridgeLoads, c.key, () => loadBridgeCell(c))));
@@ -1474,11 +1480,11 @@
         tapLayers.push({ id: 'nc-tap', info: ncInfo });
         ncReady = true;
       }
-      if (map.getZoom() < NC_ZOOM) return;
+      if (map.getZoom() < NC_ZOOM) { drawNc([]); return; }   // clear leftovers from elsewhere
       const b = map.getBounds();
       if (b.getWest() > NC_BOX.east || b.getEast() < NC_BOX.west || b.getSouth() > NC_BOX.north || b.getNorth() < NC_BOX.south) return;
       const cells = cellsInView(NC_CELL);
-      if (cells.length > 12) return;
+      if (cells.length > 12) { drawNc([]); return; }
       trim(ncData, new Set(cells.map(c => c.key)), 16, ncLoads);
       drawNc(cells);
       await Promise.allSettled(cells.map(c => loadOnce(ncLoads, c.key, async () => {
@@ -1599,7 +1605,7 @@
       const b = map.getBounds();
       if (b.getWest() > IL_BOX.east || b.getEast() < IL_BOX.west || b.getSouth() > IL_BOX.north || b.getNorth() < IL_BOX.south) return;
       const cells = cellsInView(IL_CELL);
-      if (cells.length > 30) return;
+      if (cells.length > 30) { drawIlTruck([]); return; }   // clear leftovers from elsewhere
       trim(ilData, new Set(cells.map(c => c.key)), 40, ilLoads);
       drawIlTruck(cells);
       await Promise.allSettled(cells.map(c => loadOnce(ilLoads, c.key, async () => {
