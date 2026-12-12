@@ -95,10 +95,11 @@ jobs:
           mkdir -p osm-results /tmp/osm
           new=0
           failed=""
-          # Weigh stations, truck scales, rest areas and service plazas, from the same state file (no extra download)
+          # Weigh stations, truck scales, rest areas, service plazas and NY text stops, from the same state file (no extra download)
           stops() {
             osmium tags-filter --overwrite "$1" 'nwr/service=weigh_station' 'nwr/amenity=weighbridge' \
-              'nwr/highway=weigh_station,rest_area,services' -o /tmp/osm/stops-$2.osm.pbf
+              'nwr/highway=weigh_station,rest_area,services' 'nwr/name=*Text Stop' 'nwr/name=*Texting Zone' \
+              -o /tmp/osm/stops-$2.osm.pbf
             osmium export --overwrite -f geojsonseq -x print_record_separator=false \
               /tmp/osm/stops-$2.osm.pbf -o osm-results/stops-$2.geojsonseq
           }

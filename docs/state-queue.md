@@ -54,6 +54,7 @@ in its SHA handbook (Ch. XII C.3), not in the length statute.
 - [ ] Washington: WSDOT truck restrictions (data.wsdot.wa.gov TravelInfoTruckRestrictions); Seattle, Tacoma, Spokane; finish Limits panel
 - [ ] (SOLO DAY) California: Caltrans truck network (STAA, California Legal, KPRA advisory routes); Los Angeles, San Francisco, San Diego, Sacramento
 - [ ] District of Columbia: finish Limits panel
+- [ ] New York official stops (no map work yet): Text Stops (data.ny.gov c3dv-qqzw, 90 places), Rest Areas Across NY (qebf-4fd8, with truck spaces and open/closed), Thruway Travel Plazas and Parking/Rest Areas (mj5h-8ei4). First read the OPEN-NY Terms of Use (https://data.ny.gov/download/77gx-ii52/application/pdf) and confirm they allow use in a free public app; if yes, add them to scripts/build_stops.py (official data wins over OpenStreetMap within 400 m)
 - [ ] Backfill chain and frost laws (no map work) for states done before Dec 11: New York, New Jersey, Connecticut, Rhode Island, Massachusetts
 - [ ] Backfill chain and frost laws: Vermont, New Hampshire, Maine, Delaware, Maryland
 - [ ] Backfill chain and frost laws: Virginia, West Virginia, North Carolina, South Carolina, Indiana, Illinois

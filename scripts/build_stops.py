@@ -8,11 +8,13 @@ same file it picks out these tags into /tmp/stops-<state>.geojsonseq (no extra d
                           it's named like a highway station or sits next to a weigh_station road
   highway=rest_area       a rest area
   highway=services        a service plaza / travel plaza on a highway (e.g. the PA Turnpike plazas)
+  name "Text Stop" / "Texting Zone"   New York's text stops, which may be tagged as a rest area, a parking
+                          lot or nothing else at all
 There is no official national list of weigh stations (FMCSA and FHWA publish none; the federal Weigh-in-Motion
 dataset is traffic-counting sensors, not scales). Location only: whether a scale is open is not public data.
 
 Writes data/weigh-stations.geojson and data/rest-areas.geojson (points; s state, n name, d direction,
-o operator, plus for rest areas k = rest|plaza, p = truck spaces if tagged, t = 1 if toilets).
+o operator, plus for rest areas k = rest|plaza|text, p = truck spaces if tagged, t = 1 if toilets).
 States with no results file this run keep their points from the last run, so a state is never dropped
 because its file wasn't downloaded. OpenStreetMap data (c) OpenStreetMap contributors, ODbL.
 """
@@ -26,6 +28,7 @@ WEIGH_OUT = 'data/weigh-stations.geojson'
 REST_OUT = 'data/rest-areas.geojson'
 IN_GLOB = '/tmp/stops-*.geojsonseq'
 STATION_NAME = re.compile(r'weigh|port of entry|inspection|truck scale|scale house|\bscales?\b', re.I)
+TEXT_STOP = re.compile(r'text(ing)? (stop|zone)', re.I)
 MERGE_M = 400
 
 
@@ -78,9 +81,9 @@ def read_state(path):
             weigh.append(dict(item, sure=True))
         elif tags.get('amenity') == 'weighbridge':
             weigh.append(dict(item, sure=bool(STATION_NAME.search(name))))
-        elif hw in ('rest_area', 'services'):
+        elif hw in ('rest_area', 'services') or TEXT_STOP.search(name):
             spaces = tags.get('capacity:hgv') or ''
-            item.update(k='rest' if hw == 'rest_area' else 'plaza',
+            item.update(k='text' if TEXT_STOP.search(name) else 'rest' if hw == 'rest_area' else 'plaza',
                         p=spaces if spaces.isdigit() else '',
                         t=1 if tags.get('toilets') in ('yes', 'designated') or tags.get('amenity') == 'toilets' else 0)
             rest.append(item)
@@ -134,7 +137,7 @@ def main():
         print('No stops results this run: keeping the saved files as they are')
         return
     weigh, rest, done = [], [], set()
-    print('State  weigh stations  rest areas  plazas')
+    print('State  weigh stations  rest areas  plazas  text stops')
     for path in files:
         slug = os.path.basename(path)[len('stops-'):-len('.geojsonseq')]
         st = codes.get(slug)
@@ -145,8 +148,9 @@ def main():
         done.add(st)
         weigh += [feature(p, st) for p in w]
         rest += [feature(p, st) for p in r]
-        print('%-5s  %14d  %10d  %6d' % (st, len(w), sum(1 for p in r if p['k'] == 'rest'),
-                                         sum(1 for p in r if p['k'] == 'plaza')))
+        print('%-5s  %14d  %10d  %6d  %10d' % (st, len(w), sum(1 for p in r if p['k'] == 'rest'),
+                                               sum(1 for p in r if p['k'] == 'plaza'),
+                                               sum(1 for p in r if p['k'] == 'text')))
     kept_w = old_features(WEIGH_OUT, done)
     kept_r = old_features(REST_OUT, done)
     if kept_w or kept_r:
