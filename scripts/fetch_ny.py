@@ -6,7 +6,12 @@
   trailer from its parkways (NYSDOT, dot.ny.gov/node/1601; NYC DOT parkway list).
   There's no parkway map data, so the road shapes come from OpenStreetMap by name.
 
-Writes data/nyc-truck-routes.geojson and data/ny-parkways.geojson. Runs on GitHub Actions.
+- Posted clearances: NYSDOT's Commercial Vehicle Data Feed, layer 1 "Posted Height Bridges" (1,100+ bridges
+  statewide, including railroad bridges over local streets in NYC and on Long Island that the federal
+  bridge inventory often leaves out). Heights are the POSTED (legal) clearance in decimal feet (11.75 = 11'9").
+
+Writes data/nyc-truck-routes.geojson, data/ny-parkways.geojson and data/ny-clearances.geojson.
+Runs on GitHub Actions.
 """
 import json
 import os
@@ -209,16 +214,57 @@ def parkways():
         print('  %s: %d %s' % (name, len(found.get(name, [])) or len(kept.get(name, [])), status))
 
 
+NYSDOT_HEIGHTS = 'https://gisportalny.dot.ny.gov/hostingny/rest/services/CommVehicleDataFeed/MapServer/1/query'
+
+
+def ny_clearances():
+    """NYSDOT posted heights. Keeps last time's file if the download fails or comes back short."""
+    fields = ('BIN,CARRIED_1,CROSSED_1,LOCATION,COUNTY_NAME,PRIMARY_OWNER,POSTED_VRT_CLRNC_ON,'
+              'POSTED_VRT_CLRNC_UNDER,LATITUDE,LONGITUDE')
+    rows, offset = [], 0
+    while True:
+        data = get_json(NYSDOT_HEIGHTS + '?' + urllib.parse.urlencode({
+            'where': 'POSTED_VRT_CLRNC_UNDER > 0 OR POSTED_VRT_CLRNC_ON > 0', 'outFields': fields,
+            'returnGeometry': 'false', 'orderByFields': 'OBJECTID', 'resultOffset': offset,
+            'resultRecordCount': 2000, 'f': 'json'}))
+        got = [f['attributes'] for f in data.get('features', [])]
+        rows += got
+        if len(got) < 2000:
+            break
+        offset += 2000
+    features = []
+    for r in rows:
+        heights = [h for h in (r.get('POSTED_VRT_CLRNC_UNDER'), r.get('POSTED_VRT_CLRNC_ON')) if h and 0 < h < 30]
+        lat, lon = r.get('LATITUDE'), r.get('LONGITUDE')
+        if not heights or not lat or not lon:
+            continue
+        under = (r.get('POSTED_VRT_CLRNC_UNDER') or 0) > 0 and r['POSTED_VRT_CLRNC_UNDER'] == min(heights)
+        owner = (r.get('PRIMARY_OWNER') or '').split(' - ', 1)[-1]
+        features.append({'type': 'Feature', 'geometry': {'type': 'Point', 'coordinates': [round(lon, 6), round(lat, 6)]},
+                         'properties': {'id': r.get('BIN'), 'feet': min(heights), 'under': under,
+                                        'carried': (r.get('CARRIED_1') or '').strip(), 'crossed': (r.get('CROSSED_1') or '').strip(),
+                                        'place': (r.get('LOCATION') or '').strip(), 'county': (r.get('COUNTY_NAME') or '').strip(),
+                                        'owner': owner}})
+    if len(features) < 500:
+        print('NY posted clearances: only %d, keeping last time\'s file' % len(features))
+        return
+    write('data/ny-clearances.geojson', features)
+    rail = sum(1 for f in features if 'railroad' in f['properties']['owner'].lower())
+    nyc = sum(1 for f in features if f['properties']['county'] in ('NEW YORK', 'KINGS', 'QUEENS', 'BRONX', 'RICHMOND'))
+    li = sum(1 for f in features if f['properties']['county'] in ('NASSAU', 'SUFFOLK'))
+    print('NY posted clearances: %d bridges (%d railroad-owned; NYC %d, Long Island %d)' % (len(features), rail, nyc, li))
+
+
 def main():
     failed = 0
-    for job in (nyc_truck_routes, parkways):
+    for job in (nyc_truck_routes, parkways, ny_clearances):
         try:
             job()
         except Exception as err:
             print('%s failed: %s' % (job.__name__, err))
             failed += 1
         time.sleep(2)
-    if failed == 2:
+    if failed == 3:
         sys.exit(1)
 
 

@@ -819,6 +819,18 @@
             source: 'INDOT bridge clearances (lowest measured point)'
           };
         } },
+      // NYSDOT posted (legal) heights, incl. railroad bridges over local streets (NYC, Long Island).
+      // Already the number on the sign, so New York's 1-ft rule is NOT applied again.
+      { file: 'data/ny-clearances.geojson', spot: p => ({
+          id: 'ny' + p.id,
+          inches: Math.floor(Number(p.feet) * 12 + 1e-6),   // 11.75 ft = 11' 9"
+          where: p.under ? 'On ' + (p.crossed || 'the road') + ', under ' + (p.carried || 'a bridge')
+                         : 'On the bridge itself (' + (p.carried || 'the road') + ')',
+          detail: [p.place, p.county ? p.county.charAt(0) + p.county.slice(1).toLowerCase() + ' County' : '',
+                   p.owner ? 'Owner: ' + p.owner : ''].filter(x => x).join(' \u00b7 ') +
+                  '\nPosted (legal) clearance from NYSDOT.',
+          source: 'NYSDOT posted bridge heights (Commercial Vehicle Data Feed)'
+        }) },
       { file: 'data/chicago-clearances.geojson', spot: p => ({
           id: 'chi' + p.id,
           inches: Math.floor(Number(p.feet) * 12),

@@ -1,0 +1,32 @@
+name: NY posted clearances (one-off)
+
+# NYSDOT posted bridge heights, run by hand. The monthly job refreshes them too (scripts/fetch_ny.py).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: map-data
+
+jobs:
+  ny-clearances:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download NYSDOT posted heights
+        run: cd scripts && python -u -c "import os; os.chdir('..'); import sys; sys.path.insert(0, 'scripts'); import fetch_ny; fetch_ny.ny_clearances()"
+      - name: Save to the repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ny-clearances.geojson
+          git diff --cached --quiet && exit 0
+          git commit -m "NY posted clearances (NYSDOT)"
+          git pull --rebase origin main
+          git push
