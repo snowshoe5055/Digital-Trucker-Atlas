@@ -10,6 +10,11 @@ weight is cut). Put them in `data/state-limits.json` under that state as `"chain
 plain sentence each, cited in `sources`), or `"None found"` when the state has none. Only from the state's
 statute or DOT page, like the rest of the limits. The Limits panel shows both rows.
 
+**Kingpin rule, search tip (added Dec 11):** before marking a state's kingpin (`kpra`) as "Not set", search
+for "kingpin", "king pin", "wheelbase" AND "bridge law" (many states and drivers call it the bridge law), and
+read the state DOT's motor carrier or truck size handbook, not just the statute. Maryland's 41 ft rule is only
+in its SHA handbook (Ch. XII C.3), not in the length statute.
+
 - [ ] Ohio: OpenStreetMap no-truck streets; recheck ODOT for truck bans; Columbus, Cleveland, Cincinnati (OKI freight map); APU rule
 - [ ] Pennsylvania: OpenStreetMap no-truck streets (local town bans); Pittsburgh
 - [ ] Kentucky: KYTC truck data; Louisville, Lexington; APU rule
@@ -46,3 +51,4 @@ statute or DOT page, like the rest of the limits. The Limits panel shows both ro
 - [ ] Backfill chain and frost laws (no map work) for states done before Dec 11: New York, New Jersey, Connecticut, Rhode Island, Massachusetts
 - [ ] Backfill chain and frost laws: Vermont, New Hampshire, Maine, Delaware, Maryland
 - [ ] Backfill chain and frost laws: Virginia, West Virginia, North Carolina, South Carolina, Indiana, Illinois
+- [ ] Recheck kingpin rules marked "Not set" with the search tip above: Delaware, Massachusetts, North Carolina, West Virginia, Indiana, Ohio (states still in the queue get rechecked on their own day)

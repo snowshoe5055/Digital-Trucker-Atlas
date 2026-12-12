@@ -544,7 +544,7 @@
    "width": "102 in (96 in through the Baltimore Harbor Tunnel)",
    "height": "13' 6\"",
    "trailer": "48 ft by state law; 53 ft allowed on the National Network",
-   "kpra": "Not set in state law",
+   "kpra": "41 ft for semitrailers over 48 ft (kingpin to center of rear tandem); kingpin no more than 4 ft from the trailer front",
    "doubles": "28 ft each trailer; designated highways only (or within 1 mile for terminals and services)",
    "overall": "No limit for a tractor with one semitrailer; 62 ft for a truck with a trailer; 55 ft for other combinations",
    "gross": "80,000 lb",
@@ -560,7 +560,7 @@
      "https://mgaleg.maryland.gov/2026RS/Statute_Web/gtr/24-104.1.pdf"
     ],
     [
-     "MDOT SHA motor carrier handbook",
+     "MDOT SHA motor carrier handbook (kingpin: Ch. XII C.3, p. 74)",
      "https://roads.maryland.gov/OOTS/motorcarrierhandbook.pdf"
     ]
    ],
