@@ -33,7 +33,7 @@ in its SHA handbook (Ch. XII C.3), not in the length statute.
 - [ ] Michigan: MDOT truck network/restrictions (seasonal weight is not permanent); Detroit, Grand Rapids; APU rule
 - [ ] Georgia: OpenStreetMap no-truck streets; Atlanta Freight ATL ordinance; Savannah
 - [ ] Tennessee: OpenStreetMap no-truck streets; Nashville, Memphis (city data needs a login), Knoxville, Chattanooga
-- [ ] Florida: FDOT truck data; Miami, Tampa, Orlando, Jacksonville
+- [ ] Florida (lead: agricultural interdiction stations, where trucks must stop: find FDACS's official list/GIS): FDOT truck data; Miami, Tampa, Orlando, Jacksonville
 - [ ] Alabama: ALDOT truck data; Birmingham, Montgomery, Mobile
 - [ ] Mississippi: MDOT truck data; Jackson
 - [ ] Louisiana: DOTD truck data; New Orleans, Baton Rouge; APU rule
@@ -56,8 +56,8 @@ in its SHA handbook (Ch. XII C.3), not in the length statute.
 - [ ] Idaho (lead: ITD GDWarehouse/Freight_And_Rail has VerticalClearance, WeightCapacity, DesignatedRoutes129k layers): ITD truck data (129,000 lb routes); Boise; finish Limits panel
 - [ ] Montana: MDT truck data; Billings; finish Limits panel
 - [ ] Wyoming: WYDOT truck data; Cheyenne; finish Limits panel
-- [ ] Oregon: ODOT truck data; Portland; finish Limits panel
-- [ ] Washington: WSDOT truck restrictions (data.wsdot.wa.gov TravelInfoTruckRestrictions); Seattle, Tacoma, Spokane; finish Limits panel
+- [ ] Oregon (lead: ODOT state chain-up areas, PDF only, 2016: https://egov.oregon.gov/odot/Documents/state_chainup_areas_2016_reduced.pdf): ODOT truck data; Portland; finish Limits panel
+- [ ] Washington (lead: WSDOT statewide GIS layers catalog https://wsdot.wa.gov/about/transportation-data/statewide-gis-maps-data-layers): WSDOT truck restrictions (data.wsdot.wa.gov TravelInfoTruckRestrictions); Seattle, Tacoma, Spokane; finish Limits panel
 - [ ] (SOLO DAY) California: Caltrans truck network (STAA, California Legal, KPRA advisory routes); Los Angeles, San Francisco, San Diego, Sacramento
 - [ ] District of Columbia: finish Limits panel
 - [ ] New York official stops (no map work yet): Text Stops (data.ny.gov c3dv-qqzw, 90 places), Rest Areas Across NY (qebf-4fd8, with truck spaces and open/closed), Thruway Travel Plazas and Parking/Rest Areas (mj5h-8ei4). First read the OPEN-NY Terms of Use (https://data.ny.gov/download/77gx-ii52/application/pdf) and confirm they allow use in a free public app; if yes, add them to scripts/build_stops.py (official data wins over OpenStreetMap within 400 m)
