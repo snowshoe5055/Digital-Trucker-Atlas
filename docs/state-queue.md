@@ -64,4 +64,5 @@ in its SHA handbook (Ch. XII C.3), not in the length statute.
 - [ ] Backfill chain and frost laws (no map work) for states done before Dec 11: New York, New Jersey, Connecticut, Rhode Island, Massachusetts
 - [ ] Backfill chain and frost laws: Vermont, New Hampshire, Maine, Delaware, Maryland
 - [ ] Backfill chain and frost laws: Virginia, West Virginia, North Carolina, South Carolina, Indiana, Illinois
+- [ ] Pennsylvania runaway truck ramps (owner: PA has several on state routes, e.g. PA 93 in Carbon County, that OpenStreetMap may miss): look for PennDOT's own data first (PennShare open data portal, PASDA PennDOT layers when that server is back up, the RMS roadway inventory / straight line diagrams); if none is public, list the ramps from PennDOT pages and check each one is in data/escape-ramps.geojson after January's run
 - [ ] Recheck kingpin rules marked "Not set" with the search tip above: Delaware, Massachusetts, North Carolina, West Virginia, Indiana, Ohio (states still in the queue get rechecked on their own day)
