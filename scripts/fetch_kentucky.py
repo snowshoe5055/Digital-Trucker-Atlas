@@ -6,10 +6,10 @@ updated weekly), public ArcGIS map service:
 KYTC data is provided as is and may be viewed, copied, distributed and used (KYTC DataMart disclaimer).
 
 Fields used (KYTC HIS metadata, transportation.ky.gov/Planning/Documents/TR.pdf and TW.pdf):
-  NATL_Truck_Network_Comm_Veh_Acc / NATL_Truck_Network_Route_Desc  truck network:
+  NATL_Truck_Network_Comm_Veh_Acc  truck network (the service gives the words, e.g. "No Trucks Allowed"):
       1 federal designated truck route, 2 state designated truck route, 3 parkway, no trucks allowed,
       4 not a designated truck route, 5 no trucks allowed
-  Truck_Weight_Limit_Class / Truck_Weight_Route_Description  weight class (603 KAR 5:066):
+  Truck_Weight_Limit_Class  weight class (603 KAR 5:066; the service gives e.g. "44 000 lbs maximum"):
       AAA 80,000 lb, AA 62,000 lb, A 44,000 lb, C 36,000 lb gross
 
 Only roads that differ from the normal are kept: designated truck routes (blue), no-trucks roads (red)
@@ -29,11 +29,12 @@ import urllib.request
 
 URL = ('https://kygisserver.ky.gov/arcgis/rest/services/WGS84WM_Services/'
        'Ky_AllRoad_Assets_Flattened_WGS84WM/MapServer/0/query')
-NET, NET_DESC = 'NATL_Truck_Network_Comm_Veh_Acc', 'NATL_Truck_Network_Route_Desc'
-WT, WT_DESC = 'Truck_Weight_Limit_Class', 'Truck_Weight_Route_Description'
+NET = 'NATL_Truck_Network_Comm_Veh_Acc'
+WT = 'Truck_Weight_Limit_Class'
 OUT_DIR = 'data/ky-truck'
 KY_CELL = 1          # must match KY_CELL in index.html
 PAGE = 2000          # the service's maxRecordCount
+SIMPLIFY = 0.00003   # degrees (about 3 m), as for North Carolina
 MIN_ROWS = 300       # fewer than this means a broken download: keep last month's squares
 NET_CODES = {
     '1': ('route', 'Federal designated truck route (National Truck Network).'),
@@ -65,32 +66,42 @@ def get(params, tries=3):
     raise RuntimeError('KYTC service did not answer')
 
 
-def distinct(field, desc):
-    data = get({'where': '1=1', 'outFields': field + ',' + desc, 'returnDistinctValues': 'true',
+def distinct(field):
+    data = get({'where': '1=1', 'outFields': field, 'returnDistinctValues': 'true',
                 'returnGeometry': 'false', 'f': 'json'})
-    return [((f['attributes'].get(field) or '').strip(), (f['attributes'].get(desc) or '').strip())
-            for f in data.get('features', [])]
+    return sorted({(f['attributes'].get(field) or '').strip() for f in data.get('features', [])})
 
 
-def net_kind(value, desc):
-    """(kind, rule) for a truck network value, or None for roads that are not special."""
+def net_kind(value):
+    """(kind, rule) for a truck network value, or None for roads that are not special.
+    The service gives the words (e.g. "Federal Designated Truck Route"); the description field is only
+    the stretch of road ("From KY 348 to US 641"), so it is not used for the rule."""
     code = value.split()[0].rstrip('.-:') if value else ''
     if code in NET_CODES:
         return NET_CODES[code]
-    text = (value + ' ' + desc).lower()
-    said = (desc or value).rstrip('.') + ' (KYTC truck network).'
+    text = value.lower()
+    if 'parkway' in text and 'no truck' in text:
+        return NET_CODES['3']
     if 'no truck' in text:
-        return 'no', said
+        return NET_CODES['5']
     if 'designated' in text and 'not' not in text:
-        return 'route', said
+        return NET_CODES['1'] if 'federal' in text else NET_CODES['2']
     return None
 
 
-def weight_rule(value, desc):
+def weight_rule(value):
+    """Rule for a weight class under 80,000 lb. Values look like "44 000 lbs maximum" (or a class letter)."""
+    digits = ''.join(ch for ch in value if ch.isdigit())
+    if digits:
+        lb = int(digits)
+        if lb >= 80000 or lb < 1000:
+            return None
+        letter = {62000: 'AA', 44000: 'A', 36000: 'C'}.get(lb)
+        return 'KYTC weight class%s: %s lb gross limit.' % (' ' + letter if letter else '', format(lb, ','))
     cls = value.upper().replace('CLASS', '').strip()
     if cls in ('', 'AAA'):
         return None
-    return WEIGHT_RULES.get(cls) or ('KYTC weight class %s%s.' % (cls, (': ' + desc) if desc else ''))
+    return WEIGHT_RULES.get(cls) or 'KYTC weight class %s.' % cls
 
 
 def pages(where, fields):
@@ -105,6 +116,30 @@ def pages(where, fields):
             return
         offset += len(feats)
         time.sleep(1)   # be gentle with KYTC's server
+
+
+def simplify(pts, tol=SIMPLIFY):
+    """Douglas-Peucker: drops only points that don't change the drawn line (same as fetch_nc.py)."""
+    if len(pts) < 3:
+        return pts
+    keep = [False] * len(pts)
+    keep[0] = keep[-1] = True
+    stack = [(0, len(pts) - 1)]
+    while stack:
+        a, b = stack.pop()
+        (x0, y0), (x1, y1) = pts[a], pts[b]
+        dx, dy = x1 - x0, y1 - y0
+        norm = (dx * dx + dy * dy) ** 0.5
+        best, idx = 0, None
+        for i in range(a + 1, b):
+            x, y = pts[i]
+            d = abs(dy * (x - x0) - dx * (y - y0)) / norm if norm else ((x - x0) ** 2 + (y - y0) ** 2) ** 0.5
+            if d > best:
+                best, idx = d, i
+        if idx is not None and best > tol:
+            keep[idx] = True
+            stack += [(a, idx), (idx, b)]
+    return [p for p, k in zip(pts, keep) if k]
 
 
 def lines(geom):
@@ -153,12 +188,12 @@ def quote(values):
 
 
 def main():
-    nets = distinct(NET, NET_DESC)
+    nets = distinct(NET)
     print('truck network values:', json.dumps(nets))
-    weights = distinct(WT, WT_DESC)
+    weights = distinct(WT)
     print('weight class values:', json.dumps(weights))
-    net_rules = {v: net_kind(v, d) for v, d in nets if v and net_kind(v, d)}
-    wt_rules = {v: weight_rule(v, d) for v, d in weights if v and weight_rule(v, d)}
+    net_rules = {v: net_kind(v) for v in nets if v and net_kind(v)}
+    wt_rules = {v: weight_rule(v) for v in weights if v and weight_rule(v)}
     print('kept network values:', json.dumps(net_rules))
     print('kept weight values:', json.dumps(wt_rules))
     clauses = []
@@ -189,6 +224,7 @@ def main():
             for coords in lines(feat.get('geometry')):
                 pts = [[round(c[0], 5), round(c[1], 5)] for c in coords]
                 pts = [q for i, q in enumerate(pts) if i == 0 or q != pts[i - 1]]
+                pts = simplify(pts)
                 if len(pts) >= 2:
                     rows.append([kind, name, pts, rule])
     print('road pieces read: %d; by kind: %s' % (seen, json.dumps(counts)))
