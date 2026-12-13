@@ -38,3 +38,4 @@ NY parkways (from the OpenStreetMap file): 4831 road pieces
   Taconic State Parkway: 626
   Wantagh State Parkway: 89
   not found: []
+NY posted clearances: 1122 bridges (299 railroad-owned; NYC 310, Long Island 223)

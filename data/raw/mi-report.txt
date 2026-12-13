@@ -1,0 +1,4 @@
+MDOT rest areas: 74
+by type: {"Safety Rest Area/Welcome Center": 14, "Safety Rest Area": 60}
+with FHWA truck space counts: 68
+wrote data/official-stops/MI-rest.geojson: 74 points

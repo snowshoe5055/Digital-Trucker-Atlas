@@ -1,11 +1,12 @@
 [
-["local","Byrd Street",[[-79.11229,34.49983],[-79.11331,34.49896],[-79.11351,34.4988],[-79.11411,34.49826]],"NC","Trucks only for local delivery (signed). Weight limit 13000 lbs."],
-["local","South Main Street",[[-79.11503,34.48446],[-79.11515,34.48493],[-79.11522,34.48552],[-79.11517,34.48639],[-79.11506,34.48726],[-79.11495,34.48822],[-79.11485,34.48918],[-79.11485,34.48932],[-79.11477,34.48983],[-79.11473,34.49014],[-79.11465,34.49086],[-79.11457,34.49159],[-79.11445,34.49248],[-79.11435,34.49325]],"NC","Trucks only for local delivery (signed). Weight limit 13000 lbs."],
-["local","Main Street",[[-79.11435,34.49325],[-79.11433,34.49336],[-79.1142,34.49422]],"NC","Trucks only for local delivery (signed). Weight limit 13000 lbs."],
+["limit","Lake View Road",[[-79.11358,34.48194],[-79.11389,34.48241],[-79.11417,34.48284],[-79.11464,34.48357],[-79.11473,34.48376],[-79.11503,34.48446]],"NC","Weight limit 13,000 lb."],
+["local","Byrd Street",[[-79.11229,34.49983],[-79.11331,34.49896],[-79.11351,34.4988],[-79.11411,34.49826]],"NC","Trucks only for local delivery (signed). Weight limit 13,000 lb."],
+["local","South Main Street",[[-79.11503,34.48446],[-79.11515,34.48493],[-79.11522,34.48552],[-79.11517,34.48639],[-79.11506,34.48726],[-79.11495,34.48822],[-79.11485,34.48918],[-79.11485,34.48932],[-79.11477,34.48983],[-79.11473,34.49014],[-79.11465,34.49086],[-79.11457,34.49159],[-79.11445,34.49248],[-79.11435,34.49325]],"NC","Trucks only for local delivery (signed). Weight limit 13,000 lb."],
+["local","Main Street",[[-79.11435,34.49325],[-79.11433,34.49336],[-79.1142,34.49422]],"NC","Trucks only for local delivery (signed). Weight limit 13,000 lb."],
 ["local","Anne Street",[[-79.04664,34.61914],[-79.04438,34.6201],[-79.04417,34.62022]],"NC","Trucks only for local delivery (signed)."],
-["local","Main Street",[[-79.1142,34.49422],[-79.11416,34.49463],[-79.11418,34.4953],[-79.11421,34.49575]],"NC","Trucks only for local delivery (signed). Weight limit 13000 lbs."],
-["local","Main Street",[[-79.11433,34.4978],[-79.11433,34.49776],[-79.11431,34.49744],[-79.11425,34.49639],[-79.11423,34.49611],[-79.11421,34.49575]],"NC","Trucks only for local delivery (signed). Weight limit 13000 lbs."],
-["local","Byrd Street",[[-79.11433,34.4978],[-79.11428,34.49794],[-79.11411,34.49826]],"NC","Trucks only for local delivery (signed). Weight limit 13000 lbs."],
-["local","Main Street",[[-79.11436,34.49812],[-79.11433,34.4978]],"NC","Trucks only for local delivery (signed). Weight limit 13000 lbs."],
-["local","Byrd Street",[[-79.11411,34.49826],[-79.1142,34.49822],[-79.1143,34.49817],[-79.11436,34.49812]],"NC","Trucks only for local delivery (signed). Weight limit 13000 lbs."]
+["local","Main Street",[[-79.1142,34.49422],[-79.11416,34.49463],[-79.11418,34.4953],[-79.11421,34.49575]],"NC","Trucks only for local delivery (signed). Weight limit 13,000 lb."],
+["local","Main Street",[[-79.11433,34.4978],[-79.11433,34.49776],[-79.11431,34.49744],[-79.11425,34.49639],[-79.11423,34.49611],[-79.11421,34.49575]],"NC","Trucks only for local delivery (signed). Weight limit 13,000 lb."],
+["local","Byrd Street",[[-79.11433,34.4978],[-79.11428,34.49794],[-79.11411,34.49826]],"NC","Trucks only for local delivery (signed). Weight limit 13,000 lb."],
+["local","Main Street",[[-79.11436,34.49812],[-79.11433,34.4978]],"NC","Trucks only for local delivery (signed). Weight limit 13,000 lb."],
+["local","Byrd Street",[[-79.11411,34.49826],[-79.1142,34.49822],[-79.1143,34.49817],[-79.11436,34.49812]],"NC","Trucks only for local delivery (signed). Weight limit 13,000 lb."]
 ]

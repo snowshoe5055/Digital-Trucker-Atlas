@@ -15,31 +15,37 @@ baltimore: 3944 features
   sample: {"FULLNAME": "FRANCIS SCOTT KEY BR", "ROADNAME": "BALTIMORE BELTWAY", "BLOCKTEXT": " ", "CLASS_MAP": "Thru Ex"}
   Baltimore classes: {"Thru Ex": 287, "Thru": 2187, "Local": 884, "Thru Ramp": 295, "7am to 7pm": 244, "Rstrct-Lcl": 47}
   bal: 3944 pieces
-  NH OpenStreetMap truck-tagged roads: {"no": 182, "destination": 187, "delivery": 5}
-  VT OpenStreetMap truck-tagged roads: {"destination": 25, "no": 66, "delivery": 1}
-  ME OpenStreetMap truck-tagged roads: {"destination": 41, "no": 23}
-  DE OpenStreetMap truck-tagged roads: {"destination": 283, "no": 4, "delivery": 2}
-  RI OpenStreetMap truck-tagged roads: {"no": 488, "destination": 197, "delivery": 14}
-  CT OpenStreetMap truck-tagged roads: {"parkway": 393, "no": 537, "destination": 1043, "delivery": 20}
-  VA OpenStreetMap truck-tagged roads: {"no": 2285, "destination": 2412, "delivery": 18}
-  WV OpenStreetMap truck-tagged roads: {"no": 192, "destination": 42, "WV 61": 19, "delivery": 3, "WV 74": 22}
-  NC OpenStreetMap truck-tagged roads: {"no": 1581, "destination": 1271, "delivery": 3}
+  NH OpenStreetMap truck-tagged roads: {"limit": 159, "time": 3, "no": 182, "destination": 187, "delivery": 5}
+  VT OpenStreetMap truck-tagged roads: {"limit": 406, "destination": 25, "no": 66, "delivery": 1}
+  ME OpenStreetMap truck-tagged roads: {"limit": 609, "destination": 41, "no": 23}
+  DE OpenStreetMap truck-tagged roads: {"time": 1, "limit": 15, "destination": 283, "no": 4, "delivery": 2}
+  RI OpenStreetMap truck-tagged roads: {"limit": 67, "no": 488, "destination": 197, "delivery": 14}
+  CT OpenStreetMap truck-tagged roads: {"limit": 90, "parkway": 393, "no": 537, "destination": 1043, "delivery": 20}
+  VA OpenStreetMap truck-tagged roads: {"limit": 1097, "time": 22, "no": 2285, "destination": 2412, "delivery": 18}
+  WV OpenStreetMap truck-tagged roads: {"time": 12, "limit": 131, "no": 192, "destination": 42, "WV 61": 19, "delivery": 3, "WV 74": 22}
+  NC OpenStreetMap truck-tagged roads: {"limit": 855, "time": 39, "no": 1581, "destination": 1271, "delivery": 3}
   SC OpenStreetMap truck-tagged roads: {"destination": 315, "no": 124, "delivery": 49}
   OH OpenStreetMap truck-tagged roads: {"no": 2170, "destination": 1720, "delivery": 5}
   PA OpenStreetMap truck-tagged roads: {"destination": 3062, "delivery": 214, "no": 1244}
-  osm-NH: 374 pieces (map squares)
-  osm-VT: 92 pieces (map squares)
-  osm-ME: 64 pieces (map squares)
-  osm-DE: 289 pieces (map squares)
-  osm-RI: 699 pieces (map squares)
-  osm-CT: 1600 pieces (map squares)
-  osm-VA: 4715 pieces (map squares)
-  osm-WV: 237 pieces (map squares)
-  osm-NC: 2855 pieces (map squares)
+  KY OpenStreetMap truck-tagged roads: {"limit": 15076, "destination": 178, "no": 156}
+  MI OpenStreetMap truck-tagged roads: {"limit": 261, "time": 21, "no": 4514, "destination": 383, "delivery": 19}
+  NY: no OpenStreetMap no-truck file; posted limits: {"limit": 2099, "time": 46}
+  osm-NH: 536 pieces (map squares)
+  osm-VT: 498 pieces (map squares)
+  osm-ME: 673 pieces (map squares)
+  osm-DE: 305 pieces (map squares)
+  osm-RI: 766 pieces (map squares)
+  osm-CT: 1690 pieces (map squares)
+  osm-VA: 5834 pieces (map squares)
+  osm-WV: 380 pieces (map squares)
+  osm-NC: 3749 pieces (map squares)
   osm-SC: 488 pieces (map squares)
   osm-OH: 3895 pieces (map squares)
   osm-PA: 4520 pieces (map squares)
+  osm-KY: 15410 pieces (map squares)
+  osm-MI: 5198 pieces (map squares)
+  osm-NY: 2145 pieces (map squares)
   osm-CTPK: 393 pieces (map squares)
   wv511: 41 pieces
-wrote data/osm-truck: 99 squares, 8.3 MB
+wrote data/osm-truck: 164 squares, 35.4 MB
 wrote data/ne-restrictions.geojson: 9264 pieces
