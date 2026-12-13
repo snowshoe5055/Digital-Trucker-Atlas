@@ -42,8 +42,9 @@ in its SHA handbook (Ch. XII C.3), not in the length statute.
 
 - [x] Ohio: OpenStreetMap no-truck streets; recheck ODOT for truck bans; Columbus, Cleveland, Cincinnati (OKI freight map); APU rule. Done 2026-12-12: OpenStreetMap no-truck streets (map squares); ODOT and the cities have no truck restriction layers; OKI freight layers have no license; no APU allowance in Ohio law; Limits panel weights, chains, thaw cuts
 - [x] Pennsylvania: OpenStreetMap no-truck streets (local town bans); Pittsburgh. Done 2026-12-12: OpenStreetMap no-truck streets (map squares); Pittsburgh/WPRDC has no truck data; Limits panel axle weights, chains (winter tiers), spring postings
-- [ ] Kentucky: KYTC truck data; Louisville, Lexington; APU rule
-- [ ] Michigan: MDOT truck network/restrictions (seasonal weight is not permanent); Detroit, Grand Rapids; APU rule
+- [x] Kentucky: KYTC truck data; Louisville, Lexington; APU rule. Done 2026-12-13: KYTC truck network (designated routes, no-truck roads) and weight classes in map squares; OpenStreetMap no-truck streets; Louisville and Lexington have no truck data; Limits panel complete incl. 400 lb APU, speed, lanes, idling
+- [x] Michigan: MDOT truck network/restrictions (seasonal weight is not permanent); Detroit, Grand Rapids; APU rule. Done 2026-12-13: MDOT's truck map layer is the seasonal network only, so OpenStreetMap no-truck streets; MDOT rest areas (official stops); Detroit/Grand Rapids no GIS (SEMCOG truck routes need license check); no APU allowance; Limits panel complete incl. spring cuts, speed, lanes
+- [ ] Michigan/Kentucky leads (Dec 13): SEMCOG All-Season Truck Routes (Detroit area) if its copyright license allows reuse; Detroit's Oct 2025 Southwest truck ban streets (detroitmi.gov/node/98251) could go in fetch_manual.py; KYTC rest areas are only on a test server (test-maps.kytc.ky.gov RestAreaLocations): use it when a production copy appears
 - [ ] Georgia: OpenStreetMap no-truck streets; Atlanta Freight ATL ordinance; Savannah
 - [ ] Tennessee: OpenStreetMap no-truck streets; Nashville, Memphis (city data needs a login), Knoxville, Chattanooga
 - [ ] Florida (lead: agricultural interdiction stations, where trucks must stop: find FDACS's official list/GIS): FDOT truck data; Miami, Tampa, Orlando, Jacksonville

@@ -18,6 +18,8 @@ on:
       - scripts/fetch_cities.py
       - scripts/fetch_northeast.py
       - scripts/fetch_nc.py
+      - scripts/fetch_kentucky.py
+      - scripts/fetch_michigan.py
       - scripts/osm/**
       - .github/workflows/map-data.yml
 
@@ -114,7 +116,7 @@ jobs:
             osmium export --overwrite -f geojsonseq -x print_record_separator=false \
               /tmp/osm/stops-$2.osm.pbf -o osm-results/stops-$2.geojsonseq
           }
-          for st in new-york new-hampshire vermont maine delaware rhode-island connecticut virginia west-virginia north-carolina south-carolina ohio pennsylvania; do
+          for st in new-york new-hampshire vermont maine delaware rhode-island connecticut virginia west-virginia north-carolina south-carolina ohio pennsylvania kentucky michigan; do
             if [ -e osm-results/$st.done ]; then
               # Saved before weigh stations were added: pick them out of an old saved copy if there is one,
               # otherwise they come with next month's download
@@ -172,6 +174,11 @@ jobs:
         with:
           path: osm-results
           key: osm-results-${{ steps.month.outputs.m }}-${{ github.run_id }}
+      # Before the stops step, which uses a state's own rest area file ahead of OpenStreetMap
+      - name: Michigan rest areas and welcome centers (MDOT)
+        id: michigan
+        continue-on-error: true
+        run: python scripts/fetch_michigan.py | tee data/raw/mi-report.txt
       - name: Weigh stations, rest areas and service plazas (OpenStreetMap)
         id: stops
         continue-on-error: true
@@ -211,6 +218,10 @@ jobs:
             -where "TrkRoute IS NOT NULL OR PostedRoute IS NOT NULL" \
             /tmp/nc-truck.geojsonseq "$src" "$layer"
           python scripts/fetch_nc.py | tee data/raw/nc-report.txt
+      - name: Kentucky truck network and weight classes (KYTC)
+        id: kentucky
+        continue-on-error: true
+        run: python scripts/fetch_kentucky.py | tee data/raw/ky-report.txt
       - name: Northeast truck restrictions (MA, CT, Baltimore) and OpenStreetMap no-truck streets
         id: northeast
         continue-on-error: true

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "federal": {
   "title": "Federal rules on Interstates and the National Network",
   "lines": [
@@ -478,25 +478,68 @@
   },
   "KY": {
    "name": "Kentucky",
-   "width": "102 in on Interstates and designated highways; 96 in on other state roads",
+   "width": "102 in on the National Truck Network and designated highways (and up to 15 miles from an Interstate or parkway exit); 96 in on other state roads",
    "height": "13' 6\" (car haulers 14 ft)",
-   "trailer": "53 ft on Interstates and designated highways",
-   "kpra": "Not set",
-   "doubles": "28 ft each trailer",
-   "overall": "No limit on designated highways; 65 ft for a vehicle with a trailer on other state roads",
-   "gross": "80,000 lb",
-   "single": "20,000 lb (and no more than 700 lb per inch of tire width)",
-   "tandem": "34,000 lb",
+   "trailer": "53 ft semitrailer on the National Truck Network and designated highways; a 48 ft trailer may have 5 ft of rear overhang",
+   "kpra": "Not set: no kingpin or wheelbase limit in KRS 189.222, 603 KAR 5:070 or KYTC's legal dimensions page",
+   "doubles": "28 ft each trailer, no more than two trailers, on the National Truck Network and designated highways",
+   "overall": "No overall limit on the National Truck Network and designated highways; 65 ft for a truck with a trailer on other state roads (single trucks 45 ft)",
+   "gross": "80,000 lb on Interstates and AAA roads; lower on state roads by weight class: AA 62,000 lb, A 44,000 lb (map: brown dots)",
+   "single": "20,000 lb, and no more than 700 lb per inch of tire width",
+   "tandem": "34,000 lb (axles 42 to 96 in apart)",
    "notes": [
-    "Tridem: 48,000 lb.",
-    "STAA trucks may run up to 5 miles off designated state highways (15 miles from Interstate and parkway exits)."
+    "Tridem: 48,000 lb (axles 42 to 120 in apart).",
+    "Off Interstates: 5% axle tolerance (gross still 80,000 lb); 10% for haulers of crushed stone, coal, asphalt, concrete, livestock, feed and farm products (KRS 189.222).",
+    "Coal haul: trucks with a KYTC extended-weight decal may run heavier on the Extended Weight Coal Haul system (up to 120,000 lb for a 5-axle tractor-semitrailer, KRS 177.9771).",
+    "Milk haulers: up to 90,000 lb on non-Interstate state highways.",
+    "STAA trucks may run up to 5 miles off designated state highways (1 mile on non-state roads; 15 miles from Interstate and parkway exits).",
+    "On the map: KYTC designated truck routes (blue), roads KYTC lists as no trucks (red dashes), and state roads with a weight class under 80,000 lb (brown dots)."
    ],
    "sources": [
     [
      "KYTC legal dimensions",
      "https://drive.ky.gov/Motor-Carriers/Overweight-Over-Dimensional/Pages/OWOD-Legal-Dimensions.aspx"
+    ],
+    [
+     "KRS 189.222 (size, weight, APU)",
+     "https://apps.legislature.ky.gov/law/Statutes/statute.aspx?id=57660"
+    ],
+    [
+     "603 KAR 5:070 (designated highways, access)",
+     "https://apps.legislature.ky.gov/law/kar/titles/603/005/070/"
+    ],
+    [
+     "603 KAR 5:066 (weight classes)",
+     "https://apps.legislature.ky.gov/law/kar/titles/603/005/066/"
+    ],
+    [
+     "KRS 189.390 (speed limits)",
+     "https://law.justia.com/codes/kentucky/chapter-189/section-189-390"
+    ],
+    [
+     "KRS 189.340 (lanes, following distance)",
+     "https://law.justia.com/codes/kentucky/chapter-189/section-189-340/"
+    ],
+    [
+     "KRS 189.190 (tire chains)",
+     "https://law.justia.com/codes/kentucky/2016/chapter-189/section-.190/"
+    ],
+    [
+     "KRS 177.9771 (coal haul extended weight)",
+     "https://law.justia.com/codes/kentucky/2014/chapter-177/section-177.9771/"
     ]
-   ]
+   ],
+   "speed": "None found: no lower truck limit. 65 mph on Interstates and parkways (70 mph on posted stretches), 55 mph on other highways.",
+   "lanes": "On roads with 3 or more lanes each way, tractor-trailers may not use the far left lane except to enter or exit, to make room for merging traffic, or when conditions require (KRS 189.340). Trucks keep at least 250 ft behind other vehicles outside towns.",
+   "idle": "None found: no statewide idling limit.",
+   "chain": "None found: Kentucky law sets no chain requirement (KRS 189.190 only sets chain size and bans chains on bare pavement).",
+   "frost": "None found: no statewide spring weight cuts in Kentucky law.",
+   "apu": {
+    "amount": "400 lb",
+    "rule": "Added to the weight limits for a vehicle with an auxiliary power unit.",
+    "cite": "KRS 189.222(12)",
+    "url": "https://afdc.energy.gov/fuels/laws/IR?state=ky"
+   }
   },
   "LA": {
    "name": "Louisiana",
@@ -612,24 +655,68 @@
   },
   "MI": {
    "name": "Michigan",
-   "width": "102 in",
+   "width": "96 in; 102 in on highways designated by MDOT, a county road commission or a town",
    "height": "13' 6\"",
-   "trailer": "50 ft on any road; 53 ft on designated highways",
-   "kpra": "Not set in state law",
-   "doubles": "28' 6\" each (no overall limit) on designated highways; 59 ft overall elsewhere",
-   "overall": "No limit for a tractor-semitrailer; 59 ft for a truck with a trailer",
-   "gross": "80,000 lb on Interstates; Michigan allows heavier multi-axle trucks on state roads",
-   "single": "20,000 lb on Interstates (federal)",
-   "tandem": "34,000 lb on Interstates (federal)",
+   "trailer": "50 ft on any road; 53 ft on designated highways (towns may bar stops by trailers over 50 ft off designated routes)",
+   "kpra": "Not set: Michigan's 2017 wheelbase rule (37.5 to 40.5 ft kingpin to rear axle for trailers over 50 ft) was repealed in 2018 (2018 PA 35)",
+   "doubles": "28' 6\" each trailer (or 58 ft for both together), no overall limit, on designated highways; 59 ft overall elsewhere",
+   "overall": "No limit for a tractor-semitrailer; truck with a trailer 59 ft (65 ft on designated highways); single truck 40 ft",
+   "gross": "80,000 lb on Interstates. State roads: by axle count and spacing, up to 11 axles (MDOT's theoretical maximum 164,000 lb)",
+   "single": "20,000 lb on Interstates; 18,000 lb on other roads (axles 9 ft or more apart)",
+   "tandem": "34,000 lb on Interstates. Other roads: 13,000 lb per axle when axles are 3.5 to 9 ft apart; 16,000 lb per axle (one tandem, two on a 5-axle tractor-semitrailer) on highways designated for heavier loads",
    "notes": [
-    "Towns may ban stops by trailers over 50 ft off designated routes."
+    "Michigan has no APU weight allowance in MCL 257.722 (natural gas and battery trucks get up to 2,000 lb).",
+    "Axles under 3.5 ft apart: 9,000 lb each. Use MDOT's T-1 loading table for long combinations.",
+    "Towns may ban stops by trailers over 50 ft off designated routes.",
+    "Detroit: through-truck ban on many Southwest Detroit streets since Oct 2025 (trucks use Fort St, Michigan Ave and other signed routes)."
    ],
    "sources": [
     [
-     "MCL 257.719 (length)",
-     "https://www.legislature.mi.gov/documents/mcl/pdf/MCL-257-719.pdf"
+     "MCL 257.719 (length, height)",
+     "https://renderpdf.legislature.mi.gov/documents/mcl/pdf/MCL-257-719.pdf"
+    ],
+    [
+     "MCL 257.717 (width)",
+     "https://zeus-milenia.legislature.mi.gov/documents/mcl/pdf/MCL-257-717.pdf"
+    ],
+    [
+     "MCL 257.722 (axle weights, spring cuts)",
+     "https://renderpdf.legislature.mi.gov/documents/mcl/pdf/MCL-257-722.pdf"
+    ],
+    [
+     "MCL 257.627 (truck speed)",
+     "https://ombudsman.legislature.mi.gov/documents/mcl/pdf/MCL-257-627.pdf"
+    ],
+    [
+     "MCL 257.634 (truck lanes)",
+     "https://ombudsman.legislature.mi.gov/documents/mcl/pdf/MCL-257-634.pdf"
+    ],
+    [
+     "MCL 257.710 (tire chains)",
+     "https://ombudsman.legislature.mi.gov/documents/mcl/pdf/MCL-257-710.pdf"
+    ],
+    [
+     "2017 wheelbase rule repeal (Senate analysis, HB 4956)",
+     "https://archive.legislature.mi.gov/documents/2017-2018/billanalysis/Senate/htm/2017-SFA-4956-L.htm"
+    ],
+    [
+     "MDOT spring weight restrictions",
+     "https://www.michigan.gov/mdot/business/truckers/spring-weight-restrictions"
+    ],
+    [
+     "MDOT truck weight brochure",
+     "https://www.michigan.gov/documents/mdot/MDOT_TruckWeightBrochure_418682_7.pdf"
+    ],
+    [
+     "Detroit Southwest truck restrictions",
+     "https://detroitmi.gov/node/98251"
     ]
-   ]
+   ],
+   "speed": "Trucks of 10,000 lb or more and tractor-trailers: 65 mph on freeways and state trunk lines where cars may go faster (MCL 257.627). 35 mph while spring weight cuts are on.",
+   "lanes": "On freeways with 3 or more lanes each way, trucks over 10,000 lb and tractor-trailers must use the 2 right lanes, except before a left exit or for a hazard (MCL 257.634).",
+   "idle": "None statewide. Detroit's ordinance limits diesel idling to 5 minutes in any hour (time stuck in traffic does not count).",
+   "chain": "None found: chains are allowed when needed for snow or ice (MCL 257.710) but not required.",
+   "frost": "Each spring (March to May, dates set by MDOT from frost depths) axle weights are cut 25% on concrete roads and 35% on others, 35 mph limit; all-season routes (green and gold on MDOT's Truck Operators Map) are exempt. Counties post their own roads. Check MDOT's bulletins."
   },
   "MN": {
    "name": "Minnesota",
@@ -870,10 +957,10 @@
    "tandem": "36,000 lb (axles under 8 ft apart)",
    "notes": [
     "New York City (NYC DOT): tractor-trailers up to 55 ft long, 8 ft wide, 13' 6\" high on interstates and truck routes; single-unit trucks up to 35 ft.",
-   "NYC: 53 ft trailers only on I-95, I-695, I-295 and I-495 where they cross the city between the Bronx-Westchester and Queens-Nassau lines. STAA trucks with 48 ft trailers: interstates and truck routes, and no more than 1 mile from the exit unless moving household goods.",
-   "NYC: trucks must stay on the truck route network (Through and Local routes) to the intersection nearest the destination. No parkways.",
-   "NYC parking: no more than 3 hours in one place; no commercial parking on residential streets 9 PM to 5 AM.",
-   "Manhattan Congestion Relief Zone (south of and including 60th St, not the FDR Drive or West Side Highway): small trucks $14.40, large trucks $21.60 at peak (weekdays 5 AM-9 PM, weekends 9 AM-9 PM); $3.60 and $5.40 overnight. Rates rise in later years.",
+    "NYC: 53 ft trailers only on I-95, I-695, I-295 and I-495 where they cross the city between the Bronx-Westchester and Queens-Nassau lines. STAA trucks with 48 ft trailers: interstates and truck routes, and no more than 1 mile from the exit unless moving household goods.",
+    "NYC: trucks must stay on the truck route network (Through and Local routes) to the intersection nearest the destination. No parkways.",
+    "NYC parking: no more than 3 hours in one place; no commercial parking on residential streets 9 PM to 5 AM.",
+    "Manhattan Congestion Relief Zone (south of and including 60th St, not the FDR Drive or West Side Highway): small trucks $14.40, large trucks $21.60 at peak (weekdays 5 AM-9 PM, weekends 9 AM-9 PM); $3.60 and $5.40 overnight. Rates rise in later years.",
     "Low parkway bridges: commercial vehicles are banned on parkways."
    ],
    "sources": [

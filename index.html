@@ -355,6 +355,7 @@
       loadNeRestrictions();
       loadVermontRoutes();
       loadNorthCarolina();
+      loadKentucky();
       loadOsmSquares();
       loadNcRestrictions();
       loadNycCrossings();
@@ -368,6 +369,7 @@
     map.on('moveend', () => { if (bridgesReady) loadPostedBridges(); });
     map.on('moveend', () => loadIlTruck());
     map.on('moveend', () => loadNorthCarolina());
+    map.on('moveend', () => loadKentucky());
     map.on('moveend', () => loadOsmSquares());
 
     function routeInfo(sign, name) {
@@ -1596,6 +1598,101 @@
         ncData.set(c.key, response.ok ? await response.json() : []);
       })));
       drawNc(cellsInView(NC_CELL));
+    }
+
+    // ---------- Kentucky (KYTC Highway Information System: truck network and weight classes) ----------
+    // In 1-degree squares (data/ky-truck/X_Y.json; index.json lists them), loaded as you pan:
+    // rows [kind, name, coords, rule]. Kinds: route = federal or state designated truck route,
+    // no = no trucks allowed (KYTC truck network), weight = state road with a weight class under AAA (80,000 lb).
+    const KY_CELL = 1;          // must match KY_CELL in scripts/fetch_kentucky.py
+    const KY_ZOOM = 8;
+    let kyIndex = null;
+    const kyLoads = new Map();
+    const kyData = new Map();
+    let kyReady = false;
+
+    function kyInfo(p) {
+      const titles = { route: 'KY designated truck route', no: 'No trucks', weight: 'Weight-limited road' };
+      const lb = (p.r || '').match(/(\d\d),000 lb/);   // weight class: 62,000 lb shows as 62K
+      const badge = p.k === 'route' ? 'KY' : p.k === 'no' ? 'NO' : lb ? lb[1] + 'K' : 'LIMIT';
+      return {
+        kind: p.k === 'route' ? 'va' : 'restrict',
+        badge: badge,
+        title: titles[p.k] || 'Kentucky',
+        name: p.n || '',
+        desc: p.r || '',
+        note: 'Source: KYTC Highway Information System (updated weekly). Obey posted signs.'
+      };
+    }
+
+    function drawKy(cells) {
+      const features = [];
+      cells.forEach(c => (kyData.get(c.key) || []).forEach(r => features.push({
+        type: 'Feature', geometry: { type: 'LineString', coordinates: r[2] }, properties: { k: r[0], n: r[1], r: r[3] }
+      })));
+      map.getSource('ky').setData({ type: 'FeatureCollection', features: features });
+    }
+
+    async function loadKentucky() {
+      if (!map.getSource('staa')) return;
+      if (!kyReady) {
+        map.addSource('ky', { type: 'geojson', data: EMPTY, attribution: 'KYTC' });
+        map.addLayer({
+          id: 'ky-weight',
+          type: 'line',
+          source: 'ky',
+          minzoom: 9,
+          filter: ['==', ['get', 'k'], 'weight'],
+          layout: { 'line-cap': 'round' },
+          paint: { 'line-color': '#5d4037', 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 2, 14, 5],
+                   'line-dasharray': [0.1, 2] }
+        });
+        map.addLayer({
+          id: 'ky-routes',
+          type: 'line',
+          source: 'ky',
+          filter: ['==', ['get', 'k'], 'route'],
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: { 'line-color': '#1f6fd1', 'line-width': ['interpolate', ['linear'], ['zoom'], 8, 1.5, 14, 4],
+                   'line-opacity': 0.85 }
+        }, 'staa-lines');
+        map.addLayer({
+          id: 'ky-restricted',
+          type: 'line',
+          source: 'ky',
+          filter: ['==', ['get', 'k'], 'no'],
+          paint: { 'line-color': '#d7191c', 'line-width': ['interpolate', ['linear'], ['zoom'], 8, 2, 14, 5],
+                   'line-dasharray': [2, 1.5] }
+        });
+        map.addLayer({
+          id: 'ky-tap',
+          type: 'line',
+          source: 'ky',
+          paint: { 'line-width': 20, 'line-opacity': 0 }
+        });
+        tapLayers.push({ id: 'ky-tap', info: kyInfo });
+        kyReady = true;
+      }
+      if (map.getZoom() < KY_ZOOM) { drawKy([]); return; }
+      if (!kyIndex) {
+        try {
+          const response = await fetch('data/ky-truck/index.json');
+          if (!response.ok) return;
+          kyIndex = new Set(await response.json());
+        } catch (err) {
+          return;   // no signal and no saved copy: try again on the next move
+        }
+      }
+      const inBox = c => kyIndex.has(c.key.replace(',', '_'));
+      const cells = cellsInView(KY_CELL).filter(inBox);
+      if (!cells.length || cells.length > 12) { drawKy([]); return; }
+      trim(kyData, new Set(cells.map(c => c.key)), 16, kyLoads);
+      drawKy(cells);
+      await Promise.allSettled(cells.map(c => loadOnce(kyLoads, c.key, async () => {
+        const response = await fetch('data/ky-truck/' + c.key.replace(',', '_') + '.json');
+        kyData.set(c.key, response.ok ? await response.json() : []);
+      })));
+      drawKy(cellsInView(KY_CELL).filter(inBox));
     }
 
     // ---------- OpenStreetMap no-truck streets and posted limits in map squares ----------
