@@ -11,6 +11,7 @@ RI                  1           4       0           0            1             0
 VT                  2          23       2           0            1             4
 VA                 48          38      23           0           46            10
 WV                 10          16       3           0            6            11
-Federal truck parking: 1915 sites; 272 OpenStreetMap rest areas left out as duplicates
+Kept from the last run (no file this run): AL, AR, AZ, CA, CO, FL, GA, IA, ID, IL, IN, KS, LA, MA, MD, MN, MO, MS, MT, ND, NE, NJ, NM, NV, OH, OK, OR, PA, SC, SD, TN, TX, UT, WA, WI, WY
+Federal truck parking: 1915 sites; 1794 OpenStreetMap rest areas left out as duplicates
 MI rest: 74 from the state's own data (OpenStreetMap left out)
 Total: 253 weigh stations, 2181 rest areas, plazas and parking, 237 truck stops, 51 escape ramps
