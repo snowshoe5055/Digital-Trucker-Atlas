@@ -51,7 +51,7 @@ Permission letters from agencies and companies are kept in [docs/permissions](do
 | Humped railroad crossings (data ready, not on the map yet) | US (23,342 crossings) | [FRA Highway-Rail Crossing Inventory](https://catalog.data.gov/dataset/crossing-inventory-data-form-71-current): open, at-grade crossings with Low Ground Clearance (W10-5) signs posted. A hump with no sign isn't in the data | Public (federal) | `data/humped-crossings.geojson` | By hand (`freight-places` job) |
 | Intermodal terminals (data ready, not on the map yet) | US (241 truck-rail container ramps, 404 air cargo sites) | [BTS NTAD Intermodal Freight Facilities](https://catalog.data.gov/dataset/intermodal-freight-facilities-rail-tofc-cofc) (rail TOFC/COFC with name, address, railroad, access road; air-to-truck by airport code) | Public domain | `data/intermodal.geojson` | By hand (`freight-places` job) |
 | Vermont Truck Routes (blue), permit-needed state highways (brown dots), VT-108 Smugglers' Notch, VT-9 chain-up area | VT | [VTrans Truck Routes map, Nov 2022 (PDF)](https://maps.vtrans.vermont.gov/Maps/Publications/Maps/Truck_Routes_2022.pdf), lined up with Vermont State Plane and used to label OpenStreetMap highway shapes (`scripts/extract_vt_pdf.py`, run by hand) | VTrans public map; shapes ODbL | `data/vt-truck-routes.geojson` | By hand |
-| New Jersey Access Network (blue) and restricted roads (red dashes) | NJ | [NJDOT Large Truck Map (PDF, Jan 2024)](data/raw/nj-large-truck-map.pdf), see [NJDOT truck routing](https://www.nj.gov/transportation/freight/trucking/routing.shtm) | NJDOT public map; traced from the PDF, so lines can sit slightly off the road | `data/nj-truck-network.geojson` | By hand: `scripts/extract_nj_pdf.py` |
+| New Jersey Access Network (blue), National Network and restricted roads (red dashes) | NJ (397 Access Network, 20 National Network and 147 restricted segments, with route names, mileposts and reasons) | NJDOT GIS Unit shapefiles, sent Dec 2026 (`data/raw/njdot/`), see [NJDOT truck routing](https://www.nj.gov/transportation/freight/trucking/routing.shtm) | Open source data per [NJDOT's letter](docs/permissions/NJDOT-truck-network-2026-12-14.pdf) | `data/nj-truck-network.geojson` | By hand: `scripts/convert_njdot_shapefiles.py` when NJDOT sends an update |
 | Indiana measured clearances (in the yellow / red signs) | IN | [INDOT bridge clearances](https://gis.indot.in.gov/ro/rest/services/DOT/INDOT_RH_BRIDGE_CLEARANCE/MapServer/0) (lane-by-lane, posted height) | INDOT: as-is, reference only | `data/in-clearances.geojson` (under 15 ft 6 in only) | Monthly job |
 | Indiana Extra Heavy Duty Highways (green dashes) | IN | [INDOT Extra Heavy Duty Highways](https://gisdata.in.gov/server/rest/services/Hosted/Extra_Heavy_Duty_Highways/FeatureServer/0) | INDOT: as-is, reference only | `data/in-heavy-duty.geojson` | Monthly job |
 | NYC truck routes (blue: Through, light blue: Local, purple: Limited Local) | NYC | [NYC DOT truck routes, NYC Open Data](https://data.cityofnewyork.us/d/jjja-shxy) | NYC Open Data terms (free use) | `data/nyc-truck-routes.geojson` | Monthly job |
@@ -66,7 +66,7 @@ Permission letters from agencies and companies are kept in [docs/permissions](do
 
 ### Source documents
 
-- [NJDOT Large Truck Map (PDF)](data/raw/nj-large-truck-map.pdf): the source for New Jersey's networks.
+- [NJDOT Large Truck Map (PDF)](data/raw/nj-large-truck-map.pdf): the printed version of the New Jersey networks; the map now uses NJDOT's own shapefiles in `data/raw/njdot/`.
 - `data/raw/hazmat-*.kml`: FMCSA's hazmat maps as downloaded. `data/raw/hazmat-report.txt` lists each state's route count and center point, to catch a wrong map link.
 - `data/raw/nj-national-network.geojson`: New Jersey's federal routes, used to line up the NJ PDF.
 
@@ -91,7 +91,7 @@ A GitHub job (`.github/workflows/map-data.yml`) runs on the 1st of each month, b
 | `nc_restrictions.py` | NCDOT Truck Restriction Table: `export` in the `nc-restrictions` job, `build` by hand |
 | `fetch_docs.py` | Source PDFs and the federal routes used to line them up |
 
-`extract_nj_pdf.py` is run by hand when NJDOT publishes a new map.
+`convert_njdot_shapefiles.py` is run by hand when NJDOT sends updated shapefiles (`extract_nj_pdf.py`, the old PDF tracer, is kept because the Vermont tracer reuses its math).
 
 ## Want to help?
 

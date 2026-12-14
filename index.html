@@ -1071,22 +1071,33 @@
       drawBridges(cellsInView(BRIDGE_CELL));
     }
 
-    // ---------- New Jersey large-truck networks (traced from NJDOT's Large Truck Map PDF) ----------
-    // scripts/extract_nj_pdf.py. Lines are placed by lining the PDF up with real roads, so they can sit
-    // a little off the real road (usually about 10 m, sometimes a few hundred).
-    const NJ_NOTE = 'Source: NJDOT Large Truck Map (Jan 2024), traced from the PDF, so the line may sit slightly off the road. Obey posted signs.';
+    // ---------- New Jersey large-truck networks (NJDOT GIS shapefiles) ----------
+    // scripts/convert_njdot_shapefiles.py. Sent by NJDOT's GIS Unit in Dec 2026 as open source data
+    // (letter in docs/permissions), so the lines follow NJDOT's own road centerlines.
+    const NJ_NOTE = 'Source: NJDOT GIS Unit (NJ Access Network, Dec 2026). Obey posted signs.';
+    function njDetails(p) {
+      const bits = [];
+      if (p.where) bits.push(p.where);
+      if (p.mp) bits.push('Mileposts ' + p.mp);
+      if (p.why) bits.push('Reason: ' + p.why);
+      return bits.join('\n');
+    }
     function njInfo(p) {
+      const route = p.route || 'New Jersey';
+      const details = njDetails(p);
       if (p.network === 'restricted') {
-        return { kind: 'restrict', badge: 'NO', title: 'NJ: trucks restricted',
-                 name: 'Restricted for 102-inch wide trucks and double trailers',
-                 desc: 'Only for the shortest route to a terminal, food, fuel, rest or repairs.', note: NJ_NOTE };
+        return { kind: 'restrict', badge: 'NO', title: 'NJ: trucks restricted', name: route,
+                 desc: 'Restricted for 102-inch wide trucks and double trailers. Only for the shortest route to a terminal, food, fuel, rest or repairs.' +
+                       (details ? '\n' + details : ''),
+                 note: NJ_NOTE };
       }
       if (p.network === 'national') {
-        return { kind: 'other', badge: 'STAA', title: 'National Network', name: 'New Jersey', note: NJ_NOTE };
+        return { kind: 'other', badge: 'STAA', title: 'National Network (NJ)', name: route,
+                 desc: details || undefined, note: NJ_NOTE };
       }
-      return { kind: 'va', badge: 'NJ', title: 'NJ Access Network',
-               name: 'Allowed for 102-inch wide trucks and double trailers',
-               desc: 'Off these and the National Network, only the shortest route to a terminal, food, fuel, rest or repairs.',
+      return { kind: 'va', badge: 'NJ', title: 'NJ Access Network', name: route,
+               desc: 'Allowed for 102-inch wide trucks and double trailers. Off these and the National Network, only the shortest route to a terminal, food, fuel, rest or repairs.' +
+                     (details ? '\n' + details : ''),
                note: NJ_NOTE };
     }
 

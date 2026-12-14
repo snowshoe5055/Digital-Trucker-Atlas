@@ -9,7 +9,7 @@ here, unless the data is already public domain or openly licensed.
 
 | Agency or company | Data | Status | Asked | File |
 |---|---|---|---|---|
-| NJDOT (GIS Unit) | NJ Access Network and Trucks Restricted roads (geodatabase) | Data offered; permission letter requested | Dec 2026 | |
+| NJDOT (GIS Unit) | NJ Access Network, National Network and Trucks Prohibited shapefiles | **Granted**: open source data, may be used in the Atlas (letter from Tom Rafferty, GIS Supervisor) | Dec 2026 | [NJDOT-truck-network-2026-12-14.pdf](NJDOT-truck-network-2026-12-14.pdf) |
 | VDOT | Truck restrictions data | Declined; not used | Dec 2026 | |
 | PennDOT | Truck restrictions data | Waiting for reply | Dec 2026 | |
 | ODOT (Ohio) | Truck restrictions data | Waiting for reply | Dec 2026 | |
