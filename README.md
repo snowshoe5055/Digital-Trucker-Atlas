@@ -14,6 +14,8 @@ It runs in the browser and installs to a phone's home screen (Chrome: **⋮ menu
 
 ## Where the data comes from
 
+Permission letters from agencies and companies are kept in [docs/permissions](docs/permissions/README.md).
+
 | Layer on the map | Area | Source | License / terms | File in this repo | How it updates |
 |---|---|---|---|---|---|
 | STAA routes (orange lines) | All states | [FHWA National Network](https://catalog.data.gov/dataset/national-network) | Public domain (CC0). Not for navigation or enforcement. | Loaded live | Live from FHWA |

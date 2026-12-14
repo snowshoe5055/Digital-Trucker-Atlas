@@ -1,0 +1,19 @@
+# Permissions
+
+Letters and emails that give the Atlas permission to use a data source.
+Each signed letter or saved email goes in this folder as a PDF, named
+`<agency>-<data>-<date>.pdf` (for example `NJDOT-truck-network-2026-12.pdf`).
+
+Data from a source below is only added to the app once its permission is
+here, unless the data is already public domain or openly licensed.
+
+| Agency or company | Data | Status | Asked | File |
+|---|---|---|---|---|
+| NJDOT (GIS Unit) | NJ Access Network and Trucks Restricted roads (geodatabase) | Data offered; permission letter requested | Dec 2026 | |
+| VDOT | Truck restrictions data | Declined; not used | Dec 2026 | |
+| PennDOT | Truck restrictions data | Waiting for reply | Dec 2026 | |
+| ODOT (Ohio) | Truck restrictions data | Waiting for reply | Dec 2026 | |
+| CTDOT | Truck restrictions data | Waiting for reply | Dec 2026 | |
+| RIDOT | Truck restrictions data | Waiting for reply | Dec 2026 | |
+| CAT Scale | Scale locations | Waiting for reply; not used (terms forbid redistribution) | Dec 2026 | |
+| Blue Beacon | Truck wash locations | Waiting for reply; not used | Dec 2026 | |
