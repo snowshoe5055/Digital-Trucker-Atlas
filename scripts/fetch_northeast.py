@@ -18,13 +18,18 @@ import urllib.parse
 import urllib.request
 
 MA_ROADS = 'https://services1.arcgis.com/hGdibHYSPO59RG1h/ArcGIS/rest/services/MassDOTRoads_gdb/FeatureServer/0'
-CT_OSTA = 'https://gisportal.dot.ct.gov/server/rest/services/OpenData/CTDOT_Office_of_the_State_Traffic_Administration_OSTA/FeatureServer'
-CT_SERVICES = [CT_OSTA, CT_OSTA.replace('/FeatureServer', '/MapServer')]
+# CTDOT OSTA moved its layers to ArcGIS Online (Dec 2026). Use is allowed with credit to CTDOT OSTA
+# (email from CTDOT OSTA, Dec 15, 2026; docs/permissions). The old portal (now login only) is the fallback.
+CT_OSTA = ('https://services1.arcgis.com/FCaUeJ5SOVtImake/arcgis/rest/services/'
+           'CTDOT_Office_of_the_State_Traffic_Administration_OSTA/FeatureServer')
+CT_OLD = 'https://gisportal.dot.ct.gov/server/rest/services/OpenData/CTDOT_Office_of_the_State_Traffic_Administration_OSTA/FeatureServer'
+CT_SERVICES = [CT_OSTA, CT_OLD, CT_OLD.replace('/FeatureServer', '/MapServer')]
+TIME_OF_DAY = re.compile(r'\d{1,2}(:\d\d)?\s*(AM|PM)', re.I)
 BALTIMORE = 'https://mdgeodata.md.gov/imap/rest/services/Transportation/MD_FreightNetwork/MapServer/0'
 OUT = 'data/ne-restrictions.geojson'
 # OpenStreetMap ways tagged hgv=no/destination/delivery, cut from Geofabrik files by the data job
 OSM_STATES = {'new-hampshire': 'NH', 'vermont': 'VT', 'maine': 'ME', 'delaware': 'DE', 'rhode-island': 'RI',
-              'connecticut': 'CT',   # CT's own OSTA layers now ask for a login
+              'connecticut': 'CT',   # town bans OpenStreetMap has; CTDOT OSTA's own layers are used too (ct, ctpk)
               'virginia': 'VA',      # town bans; VDOT's own routes and restrictions are in data/va-truck
               'west-virginia': 'WV', 'north-carolina': 'NC',
               'south-carolina': 'SC',
@@ -226,15 +231,22 @@ def connecticut():
         name = nice(pick(p, 'RoadName', 'StreetName', 'Street', 'Road', 'Name', 'RouteName', 'LocalName'))
         town = nice(pick(p, 'Town', 'TownName', 'Municipality', 'City'))
         span = ''
-        frm, to = pick(p, 'FromStreet', 'From', 'FromRoad', 'Limits_From'), pick(p, 'ToStreet', 'To', 'ToRoad', 'Limits_To')
+        frm = pick(p, 'FromLocation', 'FromStreet', 'From', 'FromRoad', 'Limits_From')
+        to = pick(p, 'ToLocation', 'ToStreet', 'To', 'ToRoad', 'Limits_To')
         if frm and to:
             span = 'from %s to %s' % (nice(frm), nice(to))
         rule = 'No thru trucks (CGS 14-298). Local deliveries allowed.'
         extra = pick(p, 'Restriction', 'Regulation', 'Comments', 'Description')
         if extra:
-            rule += ' ' + nice(extra)
+            text = ' '.join(str(extra).split())
+            if text.isupper():   # "THROUGH TRUCK PROHIBITION FROM 9 PM-6 AM" -> "Through truck prohibition from 9 PM-6 AM"
+                text = re.sub(r'\b(am|pm)\b', lambda m: m.group(1).upper(), text[0] + text[1:].lower())
+            rule += ' ' + text + ('' if text.endswith('.') else '.')
+        if p.get('OSTANumber'):
+            rule += ' OSTA approval ' + str(p['OSTANumber']).strip() + '.'
+        kind = 'time' if extra and TIME_OF_DAY.search(str(extra)) else 'no'
         for coords in lines(feat['geometry']):
-            out.append({'s': 'ct', 'k': 'no', 'n': name, 'w': ', '.join(x for x in (town, span) if x),
+            out.append({'s': 'ct', 'k': kind, 'n': name, 'w': ', '.join(x for x in (town, span) if x),
                         'd': rule, 'c': coords})
     info, features = download('ct-parkways', ct_layer(['parkway']), '1=1')
     for feat in features:
@@ -245,11 +257,11 @@ def connecticut():
                                  ('GrossVehicleWeightRestriction', 'weight', 'lbs')):
             if p.get(key) not in (None, '', ' '):
                 limits.append('%s %s %s' % (label, p[key], unit))
-        rule = nice(p.get('ParkwayRegulation')) or 'Parkway: commercial vehicles prohibited.'
+        rule = 'Parkway: no commercial vehicles.'
         if limits:
             rule += ' Limits: ' + ', '.join(limits) + '.'
-        if p.get('Comments'):
-            rule += ' ' + nice(p['Comments'])
+        if p.get('ParkwayRegulation'):
+            rule += ' (' + nice(p['ParkwayRegulation']) + ')'
         for coords in lines(feat['geometry']):
             out.append({'s': 'ctpk', 'k': 'no', 'n': nice(p.get('ParkwayName')) or 'Parkway', 'w': '',
                         'd': rule, 'c': coords})
@@ -470,6 +482,7 @@ def main():
     old_sq = old_squared()
     squared = {}
     pieces = []
+    official_ctpk = False
     for name, job in (('Massachusetts', massachusetts), ('Connecticut', connecticut), ('Baltimore', baltimore),
                       ('OpenStreetMap', osm_states)):
         try:
@@ -480,10 +493,17 @@ def main():
         by_source = {}
         for x in got:
             by_source.setdefault(x['s'], []).append(x)
+        if name == 'Connecticut':
+            official_ctpk = len(by_source.get('ctpk', [])) >= MIN_PIECES['ctpk']
         sources = {'Massachusetts': ['ma'], 'Connecticut': ['ct', 'ctpk'], 'Baltimore': ['bal'],
                    'OpenStreetMap': ['osm-' + c for c in OSM_STATES.values()] + ['osm-CTPK', 'wv511']}[name]
         for s in sources:
             new = by_source.get(s, [])
+            # CTDOT's own parkway layer replaces the OpenStreetMap parkway shapes when it downloads
+            if s == 'osm-CTPK' and official_ctpk:
+                squared['CTPK'] = []
+                print('  osm-CTPK: left out (CTDOT parkway layer used instead)')
+                continue
             code = s[4:] if s.startswith('osm-') else ''
             if code in SQUARED:
                 if len(new) >= MIN_PIECES[s]:

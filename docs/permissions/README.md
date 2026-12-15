@@ -12,8 +12,8 @@ here, unless the data is already public domain or openly licensed.
 | NJDOT (GIS Unit) | NJ Access Network, National Network and Trucks Prohibited shapefiles | **Granted**: open source data, may be used in the Atlas (letter from Tom Rafferty, GIS Supervisor) | Dec 2026 | [NJDOT-truck-network-2026-12-14.pdf](NJDOT-truck-network-2026-12-14.pdf) |
 | VDOT | Designated Truck Routes and Restrictions layer | **Granted** Dec 15 (Ellen Porter, Legal Operations Manager): may be used in the free, open-source Atlas. Conditions, accepted by the owner: data provided "as is", no warranties, all risk on the user and VDOT not liable to us or anyone using it through the Atlas; VDOT's logo may not be used; credit not required (we credit VDOT anyway). Earlier "no" (Dec 11) came from the general call desk | Dec 2026 | [VDOT-truck-routes-2026-12-15.pdf](VDOT-truck-routes-2026-12-15.pdf) |
 | PennDOT | Truck restrictions data | Waiting for reply | Dec 2026 | |
-| ODOT (Ohio) | Truck restrictions data | Waiting for reply | Dec 2026 | |
-| CTDOT | Truck restrictions data | Waiting for reply | Dec 2026 | |
+| ODOT (Ohio) | State highways where 102-inch / STAA trucks are prohibited | **No data exists** (Dec 15, Ian Kidner, ODOT Chief Data Officer): ODOT keeps no database of 102-inch restrictions; pointed to the OHGO work zone feed (live events, API key needed) | Dec 2026 | |
+| CTDOT (OSTA) | No Thru Trucks and Parkway Restrictions layers | **Granted** Dec 15 (Benjamin Berman, Transportation Engineer, OSTA): the layers moved to a public ArcGIS Online service and may be used in the app with credit to CTDOT OSTA | Dec 2026 | [CTDOT-OSTA-truck-layers-2026-12-15.pdf](CTDOT-OSTA-truck-layers-2026-12-15.pdf) |
 | RIDOT | Truck restrictions data | Waiting for reply | Dec 2026 | |
 | CAT Scale | Scale locations | Waiting for reply; not used (terms forbid redistribution) | Dec 2026 | |
 | Blue Beacon | Truck wash locations | Waiting for reply; not used | Dec 2026 | |

@@ -26,7 +26,8 @@ URL = 'https://services2.arcgis.com/nf3p7v7Zy4fTOh6M/arcgis/rest/services/Flat_S
 OUT = 'data/tn-clearances.geojson'
 PAGE = 2000
 MIN_SPOTS = 50          # fewer means a broken download: keep the old file
-HEIGHT = re.compile(r'(\d{1,2})\s*[_ ]*\s*(?:FT|\')[\s_\-]*(?:(\d{1,2})\s*[_ ]*\s*(?:IN|"))?', re.I)
+HEIGHT = re.compile(r'(\d{1,2})\s*[_ ]*\s*(?:FT|F|\')[\s_\-]*(?:(\d{1,2})\s*[_ ]*\s*(?:IN|"))?', re.I)
+BARE = re.compile(r'^\s*(\d{1,2})\s*[-_ ]\s*(\d{1,2})\b')   # "13-8", "14 3": feet and inches
 
 
 def get(params, tries=3):
@@ -60,7 +61,7 @@ def rows(where, fields):
 
 
 def feet(text):
-    m = HEIGHT.search(text or '')
+    m = HEIGHT.search(text or '') or BARE.search(text or '')
     if not m:
         return None
     ft, inch = int(m.group(1)), int(m.group(2) or 0)
