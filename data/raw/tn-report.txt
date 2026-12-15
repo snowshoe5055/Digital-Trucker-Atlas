@@ -1,5 +1,5 @@
 other truck signs in the inventory (not drawn): {"MUTCD LIKE 'R5-2%'": 705, "MUTCD LIKE 'R12%'": 381}
-low clearance signs at structures: 288; left out: {"W12-2A roadside (advance)": 74}
-heights not readable: 21, e.g. ["10_F-5_IN", "10_F-5_IN", "13-8", "14-1", "13-9", "13-9", "14 3", "17-0", "14_IN-0_IN", "14-2"]
-after merging signs at the same structure: 216 spots; under 13' 6": 48
+low clearance signs at structures: 302; left out: {"W12-2A roadside (advance)": 74}
+heights not readable: 7, e.g. ["14_IN-0_IN", "CLEARANCE; 20_FT-2_IN", "CLEARANCE; 20_FT 6_IN", "(CROSSROAD)", "(15) FT (3) IN", "(15) FT (3) IN", "14; 0"]
+after merging signs at the same structure: 222 spots; under 13' 6": 50
 wrote data/tn-clearances.geojson

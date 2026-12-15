@@ -5,11 +5,16 @@ ma-roads: 5543 features
   exclusion times: {"4": "6AM to 6PM, 7 Days", "5": "6AM to 7PM, 7 Days", "6": "6AM to 10PM, 7 Days", "7": "7AM to 6PM, 7 Days", "8": "7AM to 11PM, 7 Days", "9": "4PM to 6PM", "10": "6PM to 6AM, 7 Days", "11": "7PM to 7AM, 7 Days", "12": "8PM to 6AM, 7 Days", "13": "8PM to 7AM, 7 Days", "14": "9PM to 6AM, 7 Days", "15": "9PM to 7AM, 7 Days", "16": "10PM to 6AM, 7 Days", "1": "None", "2": "24 Hours, 7 Days", "3": "5AM to 8PM, 7 Days", "17": "11PM to 6AM, 7 Days", "18": "11PM to 6AM, NB Only, 7 Days", "19": "11PM to 7AM, 7 Days", "20": "8AM to 930AM and 2PM to 330PM, School Days Only"}
   pieces by exclusion type: {"2": 4222, "10": 19, "13": 593, "7": 54, "4": 301, "6": 13, "12": 264, "3": 7, "11": 8, "8": 14, "5": 48}
   ma: 5279 pieces
-  FeatureServer layers: []
-  MapServer layers: []
-Connecticut failed: no CT layer named ['thru']
-  ct: only 0 new pieces, keeping 0 from last time
-  ctpk: only 0 new pieces, keeping 0 from last time
+  FeatureServer layers: [(1, 'Certificate/Admin Decision Issued'), (2, 'Certificate Pending'), (3, 'Certificate/Admin Decision Under Review'), (4, 'Partial/Revisions Under Review'), (5, 'Extension/Reinstatement Under Review'), (6, 'All Major Traffic Generators'), (8, 'School Zone Speed Limits'), (9, 'State Highway Speed Limits'), (10, 'Local Road Speed Limits'), (11, 'Parkway Restrictions'), (12, 'No Thru Trucks')]
+ct-no-thru: 734 features
+  fields: ['ApprovedDate', 'Comments', 'CreationDate', 'Creator', 'EditDate', 'Editor', 'FromLocation', 'FromMilePoint', 'GlobalID', 'Highway', 'OBJECTID', 'OSTANumber', 'RoadName', 'RouteID', 'SectionLength', 'Shape__Length', 'SnapshotYear', 'ToLocation', 'ToMilePoint', 'Town', 'created_date', 'created_user', 'last_edited_date', 'last_edited_user']
+  sample: {"OBJECTID": 289159, "Town": "NAUGATUCK", "Highway": null, "RouteID": "0870176", "RoadName": "NEUMANN ST", "FromMilePoint": 0, "FromLocation": "RUBBER AV", "ToMilePoint": 0.1, "ToLocation": "FIELD ST", "SectionLength": 0.1, "OSTANumber": "087-0003-02", "ApprovedDate": 971755200000, "Comments": null, "SnapshotYear": null, "created_user": null, "created_date": null, "last_edited_user": null, "last_edited_date": null, "GlobalID": "0009db3c-5e84-46a2-ae4d-846995fdfb2e", "CreationDate": 1787312723527, "Creator": "Elizabeth.Congo_CTDOT", "EditDate": 1787312723527, "Editor": "Elizabeth.Congo_CTDOT", 
+  FeatureServer layers: [(1, 'Certificate/Admin Decision Issued'), (2, 'Certificate Pending'), (3, 'Certificate/Admin Decision Under Review'), (4, 'Partial/Revisions Under Review'), (5, 'Extension/Reinstatement Under Review'), (6, 'All Major Traffic Generators'), (8, 'School Zone Speed Limits'), (9, 'State Highway Speed Limits'), (10, 'Local Road Speed Limits'), (11, 'Parkway Restrictions'), (12, 'No Thru Trucks')]
+ct-parkways: 175 features
+  fields: ['Comments', 'FromMilePoint', 'GlobalID', 'GrossVehicleWeightRestriction', 'OBJECTID', 'ParkwayName', 'ParkwayRegulation', 'RouteID', 'Shape__Length', 'SnapshotYear', 'ToMilePoint', 'VehicleHeightRestriction', 'VehicleLengthRestriction', 'VehicleWidthRestriction', 'created_date', 'created_user', 'last_edited_date', 'last_edited_user']
+  sample: {"OBJECTID": 526, "RouteID": "15-S-196", "FromMilePoint": 0, "ToMilePoint": 0.07, "ParkwayRegulation": "CONNECTICUT GENERAL STATUTES SECTION 13A-26; REGULATIONS OF CONNECTICUT STATE AGENCIES SECTION 14-298-249", "ParkwayName": "MERRITT PARKWAY", "Comments": "HIGHWAY DESIGNATED AS A 'PARKWAY.' COMMERCIAL MOTOR VEHICLES ARE PROHIBITED FROM ENTRY UPON AND USE OF THE HIGHWAY RIGHT OF WAY OF THOSE LIMITED ACCESS STATE HIGHWAYS DESIGNATED AS PARKWAYS.", "VehicleHeightRestriction": "8", "VehicleLengthRestriction": "24", "VehicleWidthRestriction": "7.5", "GrossVehicleWeightRestriction": "7500", "Snaps
+  ct: 734 pieces
+  ctpk: 175 pieces
 baltimore: 3944 features
   fields: ['BLOCKTEXT', 'CLASS_MAP', 'FULLNAME', 'ROADNAME']
   sample: {"FULLNAME": "FRANCIS SCOTT KEY BR", "ROADNAME": "BALTIMORE BELTWAY", "BLOCKTEXT": " ", "CLASS_MAP": "Thru Ex"}
@@ -49,7 +54,7 @@ baltimore: 3944 features
   osm-GA: 4644 pieces (map squares)
   osm-TN: 2718 pieces (map squares)
   osm-NY: 2145 pieces (map squares)
-  osm-CTPK: 393 pieces (map squares)
+  osm-CTPK: left out (CTDOT parkway layer used instead)
   wv511: 41 pieces
-wrote data/osm-truck: 193 squares, 38.3 MB
-wrote data/ne-restrictions.geojson: 9264 pieces
+wrote data/osm-truck: 193 squares, 38.2 MB
+wrote data/ne-restrictions.geojson: 10173 pieces
