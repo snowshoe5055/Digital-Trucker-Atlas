@@ -17,5 +17,5 @@ here, unless the data is already public domain or openly licensed.
 | RIDOT | Truck restrictions data | Waiting for reply | Dec 2026 | |
 | CAT Scale | Scale locations | Waiting for reply; not used (terms forbid redistribution) | Dec 2026 | |
 | Blue Beacon | Truck wash locations | Waiting for reply; not used | Dec 2026 | |
-| GDOT | Posted and Restricted Bridges (load postings, vertical clearances); rest areas and welcome centers | Email drafted Dec 15 (not sent yet; no address found, To left blank). GDOT's terms: "may not be altered, transformed or sold without written consent" | Dec 2026 | |
-| Columbus, GA (Consolidated Government) | Streets - Truck Routes layer | Email drafted Dec 15 (not sent yet; no address found, To left blank). No license published | Dec 2026 | |
+| GDOT | Posted and Restricted Bridges (load postings, vertical clearances); rest areas and welcome centers | Email drafted Dec 15 to openrecords@dot.ga.gov (GDOT Office of Legal Services), not sent yet. GDOT's terms: "may not be altered, transformed or sold without written consent" | Dec 2026 | |
+| Columbus, GA (Consolidated Government) | Streets - Truck Routes layer | Email drafted Dec 15 to engineeringdept@columbusga.org (Department of Engineering), not sent yet. No license published | Dec 2026 | |
