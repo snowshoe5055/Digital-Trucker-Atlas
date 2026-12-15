@@ -35,6 +35,14 @@ Commercial Vehicle Data Feed or INDOT's clearances), and for each big city, its 
 list (like Chicago's height limits or San Francisco's "Clearance Heights - Bridges and Underpasses", data.sf.gov
 eb2x-6eay, PDDL). Add them to STATE_CLEARANCE_FILES in index.html; they replace the federal sign at the same bridge.
 
+**Clearance locations, approximate note (added Dec 15):** tapping a clearance shows its coordinates with a Copy
+button (for Street View). Federal bridge inventory (NBI) points and OpenStreetMap road (way) clearances also say
+"Approximate location" (`coordsApproximate()` in index.html). Whenever a state's or city's own clearance data with
+accurate bridge locations is added (STATE_CLEARANCE_FILES), make sure it replaces the NBI sign at that bridge so the
+approximate note goes away there: check that `nearStateSpot()` catches the matching NBI points (widen the distance
+for that source if its points sit a little off the NBI ones), and never mark the new source approximate. If a
+source turns out to be only roughly placed, add it to `coordsApproximate()` instead.
+
 **Kingpin rule, search tip (added Dec 11):** before marking a state's kingpin (`kpra`) as "Not set", search
 for "kingpin", "king pin", "wheelbase" AND "bridge law" (many states and drivers call it the bridge law), and
 read the state DOT's motor carrier or truck size handbook, not just the statute. Maryland's 41 ft rule is only
