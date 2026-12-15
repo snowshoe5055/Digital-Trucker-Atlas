@@ -1307,20 +1307,52 @@
   },
   "TN": {
    "name": "Tennessee",
-   "width": "102 in (8' 6\")",
+   "width": "102 in on Interstates, designated federal-aid highways and the state highway system (96 in base limit on other roads)",
    "height": "13' 6\"",
-   "trailer": "50 ft from kingpin to rear of trailer; if 48 ft or less, kingpin to rear axle 41 ft max",
-   "kpra": "41 ft (TDOT FAQ)",
-   "doubles": "28' 6\" each trailer",
-   "overall": "Straight truck 45 ft; truck with trailer 65 ft",
-   "gross": "80,000 lb",
-   "single": "20,000 lb",
-   "tandem": "34,000 lb",
+   "trailer": "52 ft from the kingpin to the rear of the trailer (a standard 53 ft van fits)",
+   "kpra": "41 ft to the center of the tandem (44 ft to a single rear axle) when the trailer is over 48 ft; not for livestock, vehicle or vehicle-parts haulers",
+   "doubles": "28' 6\" each trailer, on the National Network only; no doubles on designated scenic highways",
+   "overall": "No overall limit for a tractor-semitrailer; straight truck 45 ft; straight truck with trailer 65 ft",
+   "gross": "80,000 lb (on Interstates also the federal bridge formula)",
+   "single": "20,000 lb on all roads",
+   "tandem": "34,000 lb on all roads (two tandems 34,000 lb each if first to last axle is 36 ft or more)",
    "notes": [
-    "Livestock and car/vehicle haulers: 52 ft; poles and logs: 75 ft.",
-    "US-129 'Tail of the Dragon': no vehicles over 30 ft."
+    "Trucks using the 102 in width and 13' 6\" height allowances must take the shortest reasonable route between the qualifying highways and terminals; access to food, fuel, repairs and rest at interchanges may not be denied (no fixed 1-mile rule).",
+    "Axle limits are strictly enforced (no general tolerance). Off Interstates, logging, sand, coal, farm and similar trucks get a 10% margin.",
+    "Livestock and vehicle haulers: kingpin rule does not apply. Single-piece poles, logs or timber up to 75 ft without a permit. Stinger-steered car carriers 80 ft on the National Network.",
+    "US-129 'Tail of the Dragon': no vehicles over 30 ft (map: red dashes).",
+    "TDOT's permit FAQ still shows the old 50 ft trailer rule; the statute was changed to 52 ft on Nov 1, 2020.",
+    "On the map: no-truck streets from OpenStreetMap, and TDOT's posted low clearance signs on state routes."
    ],
    "sources": [
+    [
+     "Tenn. Code 55-7-201 (length, kingpin)",
+     "https://law.justia.com/codes/tennessee/title-55/chapter-7/part-2/section-55-7-201/"
+    ],
+    [
+     "Tenn. Code 55-7-202 (width, height, access)",
+     "https://law.justia.com/codes/tennessee/title-55/chapter-7/part-2/section-55-7-202/"
+    ],
+    [
+     "Tenn. Code 55-7-203 (weight, APU)",
+     "https://law.justia.com/codes/tennessee/2021/title-55/chapter-7/part-2/section-55-7-203"
+    ],
+    [
+     "Tenn. Code 55-8-152 (speed)",
+     "https://law.justia.com/codes/tennessee/2017/title-55/chapter-8/part-1/section-55-8-152/"
+    ],
+    [
+     "Tenn. Code 55-8-195 (truck lanes)",
+     "https://law.justia.com/codes/tennessee/2021/title-55/chapter-8/part-1/section-55-8-195/"
+    ],
+    [
+     "Tenn. Comp. R. & Regs. 1680-10-02-.03 (truck lane rules)",
+     "https://www.law.cornell.edu/regulations/tennessee/Tenn-Comp-R-Regs-1680-10-02-.03"
+    ],
+    [
+     "Tenn. Code 55-9-106 (tires and chains)",
+     "https://law.justia.com/codes/tennessee/2018/title-55/chapter-9/part-1/section-55-9-106/"
+    ],
     [
      "TDOT oversize/overweight permit FAQ",
      "https://www.tn.gov/tdot/traffic-operations-division/oversize---overweight-permits/frequently-asked-questions.html"
@@ -1328,10 +1360,15 @@
    ],
    "apu": {
     "amount": "550 lb (or the federal maximum, if higher)",
-    "rule": "No more than the unit's weight; be able to demonstrate the equipment.",
+    "rule": "Added to the gross and axle limits; be able to show the device is on the truck.",
     "cite": "Tenn. Code 55-7-203",
     "url": "https://afdc.energy.gov/fuels/laws/IR?state=tn"
-   }
+   },
+   "speed": "None found: same limits as cars (up to 70 mph on 4+ lane controlled-access highways). Obey any posted truck speed signs.",
+   "lanes": "On Interstates and divided controlled-access highways with 3 or more lanes each way, tractor-trailers must stay in the two right lanes where signs are posted, except to pass (Tenn. Code 55-8-195). Fine up to $50.",
+   "idle": "None found: no statewide idling limit, and no city truck idling rule found for Nashville, Memphis, Knoxville or Chattanooga.",
+   "chain": "None found: no chain law. Chains are allowed when needed for snow or ice; studded tires are banned on vehicles over 9,000 lb (Tenn. Code 55-9-106).",
+   "frost": "None found: no seasonal or spring weight cuts in Tennessee law."
   },
   "TX": {
    "name": "Texas",

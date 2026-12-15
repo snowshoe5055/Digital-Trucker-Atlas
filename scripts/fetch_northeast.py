@@ -32,6 +32,7 @@ OSM_STATES = {'new-hampshire': 'NH', 'vermont': 'VT', 'maine': 'ME', 'delaware':
               'kentucky': 'KY',      # KYTC truck network and weight classes are in data/ky-truck; this adds town bans
               'michigan': 'MI',      # MDOT publishes only seasonal (spring) weight maps; Detroit/Grand Rapids no GIS
               'georgia': 'GA',       # GDOT's GIS terms forbid altering the data; Atlanta/Savannah have no truck GIS
+              'tennessee': 'TN',     # TDOT has no truck route layer; Memphis's layer has no license (asked); TDOT clearances in data/tn-clearances
               'new-york': 'NY'}      # NY: posted limits only (its no-truck streets come from NYC data and the parkways)
 # OpenStreetMap streets go into 1-degree map squares (data/osm-truck/X_Y.json, plus index.json listing the
 # squares), so the phone loads only what's on screen. Rows: [kind, name, coords, state, rule].
@@ -59,7 +60,7 @@ RAW = 'data/raw/northeast'
 MA_NOT_A_BAN = {'1', '12'}   # 1 open to all vehicles, 12 a hazardous-cargo truck route (not an exclusion)
 MIN_PIECES = {'ma': 200, 'ct': 50, 'ctpk': 10, 'bal': 200,
               'osm-NH': 5, 'osm-VT': 5, 'osm-ME': 5, 'osm-DE': 5, 'osm-RI': 5, 'osm-CT': 5, 'osm-CTPK': 20, 'osm-VA': 5, 'osm-WV': 5, 'osm-NC': 5, 'osm-SC': 5,
-              'osm-OH': 5, 'osm-PA': 5, 'osm-KY': 5, 'osm-MI': 5, 'osm-GA': 5, 'osm-NY': 5, 'wv511': 5}
+              'osm-OH': 5, 'osm-PA': 5, 'osm-KY': 5, 'osm-MI': 5, 'osm-GA': 5, 'osm-TN': 5, 'osm-NY': 5, 'wv511': 5}
 
 
 def get(url, params, tries=3):

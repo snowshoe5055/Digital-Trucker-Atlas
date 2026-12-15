@@ -852,6 +852,15 @@
       // NYSDOT posted (legal) heights, incl. railroad bridges over local streets (NYC, Long Island).
       // Already the number on the sign, so New York's 1-ft rule is NOT applied again.
       { file: 'data/ny-clearances.geojson', spot: p => nySpot(p) },
+      // TDOT sign inventory: posted low clearance signs at the structure (W12-2, overhead W12-2A)
+      { file: 'data/tn-clearances.geojson', spot: p => ({
+          id: 'tn' + p.id,
+          inches: Math.round(Number(p.feet) * 12),   // the number on the sign
+          where: (p.cross ? 'On the side road at ' : 'On ') + (p.route || 'a state route') +
+                 (p.county ? ', ' + p.county + ' County' : ''),
+          detail: 'Posted height on TDOT\'s low clearance sign' + (p.cross ? ' (the sign faces the side road).' : '.'),
+          source: 'TDOT sign inventory (Division of Asset Management)'
+        }) },
       { file: 'data/chicago-clearances.geojson', spot: p => ({
           id: 'chi' + p.id,
           inches: Math.floor(Number(p.feet) * 12),

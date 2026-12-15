@@ -19,3 +19,4 @@ here, unless the data is already public domain or openly licensed.
 | Blue Beacon | Truck wash locations | Waiting for reply; not used | Dec 2026 | |
 | GDOT | Posted and Restricted Bridges (load postings, vertical clearances); rest areas and welcome centers | Waiting for reply: emailed Dec 15 to openrecords@dot.ga.gov (GDOT Office of Legal Services). GDOT's terms: "may not be altered, transformed or sold without written consent" | Dec 2026 | |
 | Columbus, GA (Consolidated Government) | Streets - Truck Routes layer | Waiting for reply: emailed Dec 15 to engineeringdept@columbusga.org (Department of Engineering). No license published | Dec 2026 | |
+| City of Memphis (Engineering) | Engineering_Truck_Routes layers (truck routes, prohibited streets) | Email drafted Dec 15, To left blank (no email address published; Engineering main office 901-636-6700). No license published | Dec 2026 | |
