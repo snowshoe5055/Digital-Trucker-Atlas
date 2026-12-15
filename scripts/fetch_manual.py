@@ -7,15 +7,18 @@ text and kind: 'no' (no trucks, red dashes) or 'local' (no through trucks / loca
 Three ways an entry picks its road pieces:
   query + end_name     a road query, cut off at a named place (the Tail of the Dragon)
   street + frm + to    one city street from one cross street to another: the street's shape between the
-                       two crossings (found by Overpass as shared nodes), within 60 m of the line between them
+                       two crossings (shared nodes), within 60 m of the line between them. All streets of
+                       one box come in a single Overpass query
   ring                 roads inside a ring road (Atlanta's I-285): points inside the ring, leaving out the
                        last 400 m before the ring so the interchanges themselves aren't marked
-An entry that finds nothing keeps its pieces from the last file, so a busy server never drops a restriction.
+An entry that finds nothing keeps its pieces from the last file, so a busy server never drops a restriction;
+the whole step gives Overpass at most 15 minutes.
 OpenStreetMap data (c) OpenStreetMap contributors, ODbL.
 """
 import json
 import math
 import os
+import re
 import time
 import urllib.parse
 import urllib.request
@@ -93,20 +96,26 @@ RESTRICTIONS = [
 ]
 
 
+START = time.time()
+BUDGET = 15 * 60   # seconds for the whole step; after that, entries keep their pieces from the last file
+
+
 def overpass(query):
-    body = urllib.parse.urlencode({'data': '[out:json][timeout:90];' + query}).encode()
+    body = urllib.parse.urlencode({'data': '[out:json][timeout:60];' + query}).encode()
     last_error = None
     for attempt in range(2):
         for server in OVERPASS_SERVERS:
+            if time.time() - START > BUDGET:
+                raise RuntimeError('out of time for Overpass (%d s)' % BUDGET)
             try:
                 request = urllib.request.Request(server, data=body,
                                                  headers={'User-Agent': 'Digital-Trucker-Atlas data job'})
-                with urllib.request.urlopen(request, timeout=150) as response:
+                with urllib.request.urlopen(request, timeout=75) as response:
                     return json.load(response)
             except Exception as err:
                 last_error = err
                 print('  %s: %s' % (server, err))
-        time.sleep(30)
+        time.sleep(20)
     raise RuntimeError('all Overpass servers failed: %s' % last_error)
 
 
@@ -155,14 +164,37 @@ def by_end(item):
     return pieces
 
 
-def crossing(item, other):
+STREET_CACHE = {}
+
+
+def street_ways(item):
+    """All named streets of every entry in the same box, in one query (kept for the other entries)."""
+    box = item['box']
+    if box not in STREET_CACHE:
+        names = '|'.join(sorted({x for e in RESTRICTIONS if e.get('box') == box and 'street' in e
+                                 for x in (e['street'], e['frm'], e['to'])}))
+        q = 'way["highway"]["name"~"%s",i]%s;out body geom;' % (names, box_text(box))
+        STREET_CACHE[box] = [w for w in overpass(q)['elements'] if w['type'] == 'way']
+        print('  %d named street ways in the box' % len(STREET_CACHE[box]))
+    return STREET_CACHE[box]
+
+
+def named(ways, pattern):
+    rx = re.compile(pattern, re.I)
+    return [w for w in ways if rx.search((w.get('tags') or {}).get('name', ''))]
+
+
+def crossing(street, cross):
     """Middle of the nodes the street shares with the cross street (two for a divided road)."""
-    q = ('way["highway"]["name"~"%s",i]%s->.s;way["highway"]["name"~"%s",i]%s->.o;node(w.s)(w.o);out;'
-         % (item['street'], box_text(item['box']), other, box_text(item['box'])))
-    nodes = [e for e in overpass(q)['elements'] if e['type'] == 'node']
-    if not nodes:
+    where = {}
+    for w in street:
+        for nid, g in zip(w.get('nodes', []), w.get('geometry', [])):
+            where[nid] = (g['lon'], g['lat'])
+    other = {nid for w in cross for nid in w.get('nodes', [])}
+    pts = [where[n] for n in where if n in other]
+    if not pts:
         return None
-    return [sum(n['lon'] for n in nodes) / len(nodes), sum(n['lat'] for n in nodes) / len(nodes)], len(nodes)
+    return [sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)], len(pts)
 
 
 def between(points, a, b, side=60, slack=15):
@@ -184,17 +216,16 @@ def between(points, a, b, side=60, slack=15):
 
 
 def by_street(item):
-    a = crossing(item, item['frm'])
-    time.sleep(2)
-    b = crossing(item, item['to'])
+    ways = street_ways(item)
+    street = named(ways, item['street'])
+    a = crossing(street, [w for w in named(ways, item['frm']) if w not in street])
+    b = crossing(street, [w for w in named(ways, item['to']) if w not in street])
     if not a or not b:
         print('  cross street not found: from %s, to %s' % ('ok' if a else 'MISSING', 'ok' if b else 'MISSING'))
         return []
     print('  from %s (%d nodes) to %s (%d nodes)' % (a[0], a[1], b[0], b[1]))
-    time.sleep(2)
-    ways = overpass('way["highway"]["name"~"%s",i]%s;out geom;' % (item['street'], box_text(item['box'])))['elements']
     pieces = []
-    for way in ways:
+    for way in street:
         pts = way_points(way)
         pieces += runs(pts, between(pts, a[0], b[0]))
     return pieces
@@ -233,8 +264,11 @@ def inside(p, poly):
 
 
 def by_ring(item, gap=400):
-    box = box_text(item['box'])
-    ring_ways = overpass('way["highway"="motorway"]["ref"~"%s"]%s;out geom;' % (item['ring'], box))['elements']
+    q = 'way["highway"="motorway"]["ref"~"%s|%s"]%s;out geom;' % (item['ring'], item['roads'], box_text(item['box']))
+    found = overpass(q)['elements']
+    ring_rx, road_rx = re.compile(item['ring']), re.compile(item['roads'])
+    ring_ways = [w for w in found if ring_rx.search((w.get('tags') or {}).get('ref', ''))]
+    ways = [w for w in found if w not in ring_ways and road_rx.search((w.get('tags') or {}).get('ref', ''))]
     ring_pts = [p for w in ring_ways for p in way_points(w)]
     if len(ring_pts) < 50:
         print('  ring road not found (%d points)' % len(ring_pts))
@@ -242,19 +276,15 @@ def by_ring(item, gap=400):
     poly = hull(ring_pts)
     lat0 = sum(p[1] for p in ring_pts) / len(ring_pts)
     ring_xy = [xy(p, lat0) for p in ring_pts[::3]]
-    time.sleep(2)
-    ways = overpass('way["highway"="motorway"]["ref"~"%s"]%s;out geom;' % (item['roads'], box))['elements']
     pieces = []
     for way in ways:
-        if any(r in (way.get('tags') or {}).get('ref', '') for r in ('I 285',)):
-            continue
         pts = way_points(way)
         keep = []
         for p in pts:
             px, py = xy(p, lat0)
             keep.append(inside(p, poly) and min(math.hypot(px - rx, py - ry) for rx, ry in ring_xy) > gap)
         pieces += runs(pts, keep)
-    print('  ring %d points, %d roads ways' % (len(ring_pts), len(ways)))
+    print('  ring %d points, %d road ways' % (len(ring_pts), len(ways)))
     return pieces
 
 
