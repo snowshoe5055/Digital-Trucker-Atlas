@@ -1,0 +1,4 @@
+KYTC rest areas: 27
+by type: {"Rest Area": 16, "Trucker Rest Haven": 4, "Welcome Center": 6, "Service Center": 1}
+with FHWA truck space counts: 27
+wrote data/official-stops/KY-rest.geojson: 27 points
