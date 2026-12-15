@@ -107,6 +107,10 @@
     .badge.weight { background: white; color: black; border: 3px solid black; border-radius: 4px; font-size: 13px; line-height: 1.1; padding: 5px 4px; }
     .badge.hazmat.restricted { background: white; color: #c2185b; border: 4px solid #c2185b; border-radius: 50%; font-size: 13px; padding: 9px 4px; }
     .route-desc { color: #333; font-size: 14px; white-space: pre-line; max-height: 160px; overflow-y: auto; }
+    .coords { margin-top: 6px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .coords-text { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; color: #222; user-select: all; -webkit-user-select: all; }
+    .coords-copy { font-size: 14px; padding: 6px 12px; border: 1px solid #888; border-radius: 6px; background: #f4f4f4; color: #222; cursor: pointer; }
+    .coords-note { color: #888; font-size: 12px; width: 100%; }
     #hazmat-toggle {
       position: absolute; top: 170px; right: 10px; z-index: 1;
       background: white; color: #7b1fa2; border: 2px solid #7b1fa2; border-radius: 8px;
@@ -732,20 +736,63 @@
       clearanceMarkers = new Map();
     }
 
+    // Coordinates under a clearance, with a Copy button, to paste into Google or Apple Maps (e.g. for Street View).
+    // Federal bridge inventory points and OpenStreetMap roads (ways) are only roughly placed: say so.
+    function coordsApproximate(spot) {
+      return spot.id.startsWith('nbi') || spot.id.startsWith('osmway');
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+      return new Promise((resolve, reject) => {
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.append(area);
+        area.select();
+        const ok = document.execCommand && document.execCommand('copy');
+        area.remove();
+        ok ? resolve() : reject(new Error('copy not allowed'));
+      });
+    }
+
+    function coordsLine(spot) {
+      const text = spot.lat.toFixed(5) + ', ' + spot.lon.toFixed(5);
+      const line = make('div', 'coords', '');
+      const button = make('button', 'coords-copy', 'Copy');
+      button.type = 'button';
+      button.addEventListener('click', (e) => {
+        e.stopPropagation();
+        copyText(text).then(() => { button.textContent = 'Copied'; },
+                            () => { button.textContent = 'Press and hold the numbers to copy'; });
+        setTimeout(() => { button.textContent = 'Copy'; }, 2500);
+      });
+      line.append(make('span', 'coords-text', text), button);
+      if (coordsApproximate(spot)) {
+        line.append(make('div', 'coords-note',
+          'Approximate location: the bridge may be up to a few hundred feet away. Check the spot on the map or in Street View.'));
+      }
+      return line;
+    }
+
     function addClearanceMarker(spot) {
       const danger = spot.inches < DANGER_UNDER_INCHES;
       const label = feetLabel(spot.inches);
       const sign = make('div', 'clearance' + (danger ? ' danger' : ''), label);
       sign.addEventListener('click', (e) => {
         e.stopPropagation();
-        openPopup([spot.lon, spot.lat], popupContent({
+        const box = popupContent({
           kind: 'clearance' + (danger ? ' danger' : ''),
           badge: label,
           title: 'Low clearance',
           name: spot.where,
           desc: spot.detail || '',
           note: 'Source: ' + spot.source + '. Always obey posted signs.'
-        }));
+        });
+        box.querySelector('.route-words').append(coordsLine(spot));
+        openPopup([spot.lon, spot.lat], box);
       });
       clearanceMarkers.set(spot.id + '@' + spot.inches, new maplibregl.Marker({ element: sign }).setLngLat([spot.lon, spot.lat]).addTo(map));
     }
