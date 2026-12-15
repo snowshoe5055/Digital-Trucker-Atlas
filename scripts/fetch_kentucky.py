@@ -18,6 +18,12 @@ printed in the report, so a change in KYTC's coding shows up there.
 
 Writes 1-degree map squares data/ky-truck/X_Y.json, rows [kind, name, coords, rule]:
 kind route, no, weight. A thin download keeps the squares from last time.
+
+`python scripts/fetch_kentucky.py rest` (run before build_stops.py) writes KYTC's own rest areas, welcome
+centers and trucker rest havens to data/official-stops/KY-rest.geojson, from KYTC Division of Planning's
+"Rest Area Locations" layer on ArcGIS Online (the production copy of the test-maps.kytc.ky.gov service):
+  https://services2.arcgis.com/CcI36Pduqd0OR4W9/arcgis/rest/services/Rest_Area_Locations/FeatureServer/0
+Truck space counts come from the FHWA truck parking survey within 400 m, as for Michigan. Location only.
 """
 import json
 import math
@@ -250,5 +256,74 @@ def main():
     print('wrote %s: %d lines in %d squares, %.1f MB' % (OUT_DIR, len(rows), len(cells), total / 1e6))
 
 
+REST_URL = ('https://services2.arcgis.com/CcI36Pduqd0OR4W9/arcgis/rest/services/'
+            'Rest_Area_Locations/FeatureServer/0/query')
+REST_OUT = 'data/official-stops/KY-rest.geojson'
+FEDERAL = 'data/truck-parking.geojson'
+# KYTC Facility_Type -> build_stops.py kind; trucker rest havens are truck parking
+REST_KINDS = {'rest area': 'rest', 'welcome center': 'rest', 'service center': 'plaza',
+              'trucker rest haven': 'parking'}
+
+
+def meters(a, b):
+    dx = (a[0] - b[0]) * 111320 * math.cos(math.radians((a[1] + b[1]) / 2))
+    dy = (a[1] - b[1]) * 110540
+    return math.hypot(dx, dy)
+
+
+def rest():
+    params = {'where': '1=1', 'outFields': 'DESCRIPTION,Facility_Type', 'returnGeometry': 'true',
+              'outSR': '4326', 'f': 'geojson'}
+    data = None
+    for attempt in range(3):
+        try:
+            request = urllib.request.Request(REST_URL + '?' + urllib.parse.urlencode(params),
+                                             headers={'User-Agent': 'Digital-Trucker-Atlas data job'})
+            with urllib.request.urlopen(request, timeout=120) as response:
+                data = json.load(response)
+            if 'error' in data:
+                raise RuntimeError(data['error'])
+            break
+        except Exception as err:
+            print('  try %d failed: %s' % (attempt + 1, err))
+            data = None
+            time.sleep(20)
+    if data is None:
+        raise RuntimeError('KYTC rest area service did not answer')
+    feats = data.get('features', [])
+    print('KYTC rest areas: %d' % len(feats))
+    fed = [f for f in json.load(open(FEDERAL))['features'] if f['properties'].get('s') == 'KY']
+    counts, out = {}, []
+    for f in feats:
+        p = f.get('properties') or {}
+        g = f.get('geometry') or {}
+        if g.get('type') != 'Point':
+            continue
+        ftype = (p.get('Facility_Type') or '').strip()
+        counts[ftype or '(blank)'] = counts.get(ftype or '(blank)', 0) + 1
+        c = [round(g['coordinates'][0], 5), round(g['coordinates'][1], 5)]
+        kind = REST_KINDS.get(ftype.lower(), 'rest')
+        props = {'k': kind, 'n': (p.get('DESCRIPTION') or ftype or 'Rest area').strip(), 'src': 'KYTC'}
+        if kind == 'rest':
+            props['t'] = 1
+        near = [x for x in fed if meters(c, x['geometry']['coordinates']) < 400]
+        if near and near[0]['properties'].get('p'):
+            props['p'] = near[0]['properties']['p']
+        out.append({'type': 'Feature', 'properties': props, 'geometry': {'type': 'Point', 'coordinates': c}})
+    print('by type:', json.dumps(counts))
+    print('with FHWA truck space counts: %d' % sum(1 for x in out if 'p' in x['properties']))
+    if len(out) < 15:
+        print('only %d points; keeping the old file' % len(out))
+        return
+    os.makedirs(os.path.dirname(REST_OUT), exist_ok=True)
+    with open(REST_OUT, 'w') as f:
+        json.dump({'type': 'FeatureCollection', 'features': out}, f, separators=(',', ':'))
+    print('wrote %s: %d points' % (REST_OUT, len(out)))
+
+
 if __name__ == '__main__':
-    main()
+    import sys
+    if sys.argv[1:] == ['rest']:
+        rest()
+    else:
+        main()

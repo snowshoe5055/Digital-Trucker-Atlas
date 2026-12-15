@@ -117,7 +117,7 @@ jobs:
             osmium export --overwrite -f geojsonseq -x print_record_separator=false \
               /tmp/osm/stops-$2.osm.pbf -o osm-results/stops-$2.geojsonseq
           }
-          for st in new-york new-hampshire vermont maine delaware rhode-island connecticut virginia west-virginia north-carolina south-carolina ohio pennsylvania kentucky michigan; do
+          for st in new-york new-hampshire vermont maine delaware rhode-island connecticut virginia west-virginia north-carolina south-carolina ohio pennsylvania kentucky michigan georgia; do
             if [ -e osm-results/$st.done ]; then
               # Saved before weigh stations were added: pick them out of an old saved copy if there is one,
               # otherwise they come with next month's download
@@ -180,6 +180,10 @@ jobs:
         id: michigan
         continue-on-error: true
         run: python scripts/fetch_michigan.py | tee data/raw/mi-report.txt
+      - name: Kentucky rest areas, welcome centers and trucker rest havens (KYTC)
+        id: kentucky_rest
+        continue-on-error: true
+        run: python scripts/fetch_kentucky.py rest | tee data/raw/ky-rest-report.txt
       - name: Weigh stations, rest areas and service plazas (OpenStreetMap)
         id: stops
         continue-on-error: true

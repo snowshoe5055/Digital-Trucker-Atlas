@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-15",
  "federal": {
   "title": "Federal rules on Interstates and the National Network",
   "lines": [
@@ -307,38 +307,82 @@
   },
   "GA": {
    "name": "Georgia",
-   "width": "102 in",
-   "height": "13' 6\" (car haulers 14 ft on Interstates)",
-   "trailer": "53 ft (unless posted shorter)",
-   "kpra": "Not set in state law",
-   "doubles": "28 ft each trailer",
-   "overall": "No limit on Interstate and NHS routes; 100 ft on other roads unless posted",
-   "gross": "80,000 lb",
-   "single": "20,000 lb on Interstates (federal)",
-   "tandem": "34,000 lb on Interstates (federal)",
+   "width": "102 in on any road (mirrors and safety devices not counted)",
+   "height": "13' 6\" (car haulers 14 ft on Interstates and the ramps and streets giving reasonable access to them)",
+   "trailer": "53 ft semitrailer unless a shorter limit is posted",
+   "kpra": "Not set: no kingpin or wheelbase limit in O.C.G.A. 32-6-24 or 32-6-26, GDOT's permit pages or the DPS truck code summary (bridge formula still applies off Interstates)",
+   "doubles": "28 ft each trailer (twin 28.5 ft trailers: 65 ft overall on the NHS, 67.5 ft on other designated routes)",
+   "overall": "No overall limit for standard combinations on Interstates and NHS routes; 100 ft on other roads unless posted",
+   "gross": "80,000 lb on state highways (4-axle trucks 70,000 lb off Interstates); county roads 56,000 lb except to pick up or deliver",
+   "single": "20,340 lb on all roads (Interstates included)",
+   "tandem": "34,000 lb on Interstates; 40,680 lb on other roads",
    "notes": [
-    "State routes are open to 53 ft trailers unless a length restriction is posted; access off the State Designated System is limited to 1 mile unless signed."
+    "Access off the State Designated System: 1 mile or less unless signed (GDOT permit pages).",
+    "Forest products, poultry, feed, aggregates and other listed loads may carry 23,000 lb single / 46,000 lb tandem on non-Interstate roads (O.C.G.A. 32-6-26(g)); some farm and certified hauls get a 5 to 10% tolerance within set distances.",
+    "No through trucks inside I-285 on I-75, I-85, I-20 or GA 400, except to pick up or deliver, or to reach a terminal, repair shop or home inside the Perimeter. Fine $150 ($1,000 in a declared winter weather emergency).",
+    "On the map: no-truck streets from OpenStreetMap (red / orange dashes) and the I-285 through-truck ban (orange dashes). GDOT's posted bridge and clearance maps are not used: GDOT's terms forbid altering the data without written consent."
    ],
    "sources": [
     [
      "O.C.G.A. 32-6-24 (length)",
-     "https://law.justia.com/codes/georgia/2020/title-32/chapter-6/article-2/section-32-6-24/"
+     "https://law.justia.com/codes/georgia/2025/title-32/chapter-6/article-2/section-32-6-24/"
+    ],
+    [
+     "O.C.G.A. 32-6-26 (weight)",
+     "https://law.justia.com/codes/georgia/2025/title-32/chapter-6/article-2/section-32-6-26/"
+    ],
+    [
+     "O.C.G.A. 32-6-27 (APU)",
+     "https://law.justia.com/codes/georgia/2025/title-32/chapter-6/article-2/section-32-6-27/"
+    ],
+    [
+     "O.C.G.A. 32-6-22 (height)",
+     "https://law.justia.com/codes/georgia/2024/title-32/chapter-6/article-2/section-32-6-22/"
+    ],
+    [
+     "O.C.G.A. 32-6-23 (width)",
+     "https://law.justia.com/codes/georgia/2024/title-32/chapter-6/article-2/section-32-6-23/"
+    ],
+    [
+     "O.C.G.A. 32-6-5 (chains)",
+     "https://law.justia.com/codes/georgia/2025/title-32/chapter-6/article-1/section-32-6-5/"
+    ],
+    [
+     "O.C.G.A. 40-6-181 (speed)",
+     "https://law.justia.com/codes/georgia/2025/title-40/chapter-6/article-9/section-40-6-181/"
+    ],
+    [
+     "O.C.G.A. 40-6-52 (truck lanes)",
+     "https://law.justia.com/codes/georgia/2025/title-40/chapter-6/article-3/section-40-6-52/"
+    ],
+    [
+     "O.C.G.A. 40-6-51 (no through trucks inside I-285)",
+     "https://law.justia.com/codes/georgia/2025/title-40/chapter-6/article-3/section-40-6-51/"
+    ],
+    [
+     "GDOT permits: legal limits",
+     "https://www.dot.ga.gov/partnersmart/permits/pages/oversize-tab.html"
     ],
     [
      "GA DPS commercial vehicle code summary (DPS-33)",
      "https://dps.georgia.gov/document/document/dps-33-cmv-traffic-codes-safety-rules-july-2024/download"
     ],
     [
-     "GAO-15-235SP: Georgia",
-     "https://files.gao.gov/special.pubs/gao-15-235sp/ga.htm"
+     "EPA compilation of idling rules (Atlanta Code 150-97)",
+     "https://19january2021snapshot.epa.gov/sites/static/files/documents/CompilationofStateIdlingRegulations.pdf"
     ]
    ],
    "apu": {
     "amount": "550 lb",
-    "rule": "Written certification of the weight; show or certify it works.",
+    "rule": "Carry the maker's written weight certification and show the unit works if asked.",
     "cite": "O.C.G.A. 32-6-27",
-    "url": "https://afdc.energy.gov/fuels/laws/IR?state=ga"
-   }
+    "url": "https://afdc.energy.gov/fuels/laws/IR?state=GA"
+   },
+   "speed": "None found: no lower truck limit. 70 mph on Interstates where posted, 65 mph on divided highways, 55 mph elsewhere.",
+   "lanes": "On roads with 3 or more lanes each way, trucks with more than 6 wheels must use only the two right lanes except to turn left; on 2 lanes each way, keep right except to pass or turn left. GDOT may sign other truck lanes on Interstates with 4+ lanes (O.C.G.A. 40-6-52). Inside I-285 (Atlanta): no through trucks on I-75, I-85, I-20 or GA 400 (O.C.G.A. 40-6-51; map: orange dashes).",
+   "idle": "None found statewide. City of Atlanta: trucks and buses may idle at most 15 minutes when stopped on a street or public place (25 minutes below 32°F); fine at least $500.",
+   "chain": "When a state highway is closed or limited during a declared winter weather emergency and signs are posted, trucks with 4 or more drive wheels must chain the outside drive tires (or use approved traction devices) (O.C.G.A. 32-6-5).",
+   "frost": "None found: no seasonal or spring weight cuts in Georgia law."
   },
   "ID": {
    "name": "Idaho",

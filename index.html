@@ -2141,9 +2141,10 @@
     }
 
     // ---------- Hand-added restrictions (scripts/fetch_manual.py) ----------
-    // Single restrictions from news releases or signs; each one carries its own popup text.
+    // Single restrictions from laws, city notices, news releases or signs; each one carries its own popup text.
     function manualInfo(p) {
-      return { kind: 'restrict', badge: 'NO', title: p.title, name: p.name, desc: p.desc, note: p.note };
+      return { kind: 'restrict', badge: p.kind === 'local' ? 'LOCAL' : 'NO', title: p.title, name: p.name,
+               desc: p.desc, note: p.note };
     }
 
     async function loadManualRestrictions() {
@@ -2163,7 +2164,8 @@
         source: 'manual',
         minzoom: 7,
         paint: {
-          'line-color': '#d7191c',
+          // No trucks: red dashes. No through trucks / local access only: orange dashes.
+          'line-color': ['match', ['get', 'kind'], 'local', '#e67e22', '#d7191c'],
           'line-width': ['interpolate', ['linear'], ['zoom'], 7, 3, 14, 6],
           'line-dasharray': [2, 1.5]
         }
