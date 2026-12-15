@@ -1,0 +1,3 @@
+  try 1 failed: {'code': 400, 'message': 'Unable to complete operation.', 'details': ['Unable to perform query operation.']}
+  try 2 failed: {'code': 400, 'message': 'Unable to complete operation.', 'details': ['Unable to perform query operation.']}
+  try 3 failed: {'code': 400, 'message': 'Unable to complete operation.', 'details': ['Unable to perform query operation.']}

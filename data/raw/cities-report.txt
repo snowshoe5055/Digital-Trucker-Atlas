@@ -8,27 +8,27 @@ sc-local-traffic-only
 philadelphia: 2737 no-thru-truck street pieces
 memphis (public app)
   app 319a8201b3ce4c3ea967ff801efb14a5: web map ids ['3366c02a5fd245ed8adb33f883919d9a']
-  layer: Traffic Signs - Bridge Specs  https://maps.memphistn.gov/mapping/rest/services/Engineering/TrafficSigns_Services_PROD/MapServer/9
-    server said: {"code": 499, "message": "Token Required", "details": []}
+  layer: Traffic Signs - Bridge Specs  https://maps.memphistn.gov/mapping/rest/services/Engineering/Engineering_Truck_Routes/FeatureServer/4
+  layer 4: 295 features. sample: {"ASSET_DESC": "14'-2\"", "MUTCD_Code": "W12-2", "OBJECTID": 1, "GlobalID": "{D9C7A8BF-1B9C-4CAC-8A93-72E4082223C1}"}
   layer: Truck Routes  https://maps.memphistn.gov/mapping/rest/services/Engineering/Engineering_Truck_Routes/MapServer/2
-    server said: {"code": 499, "message": "Token Required", "details": []}
+  layer 2: 2669 features. sample: {"OBJECTID": 92, "OIRID": "94364", "SEGID": "", "L_F_ADD": "5936", "L_T_ADD": "5976", "R_F_ADD": "0", "R_T_ADD": "0", "ADDR_TYPE": "P", "PREDIR": "", "PRETYPE": "", "NAME": "POPLAR", "TYPE": "AVE", "SUFDIR": "", "POSTMOD": "", "LABEL": "Poplar Avenue", "VANITY": "", "SUBNAME": "", "NAMETYPE": 8, "CFCC": "A21", "ESN_L": "002", "ESN_R": "002", "ZIP_L": "38120", "ZIP_R": "38111", "CITY_L": "MEMPHIS",
   layer: Truck Routes - Prohibited  https://maps.memphistn.gov/mapping/rest/services/Engineering/Engineering_Truck_Routes/MapServer/1
-    server said: {"code": 499, "message": "Token Required", "details": []}
+  layer 1: 1770 features. sample: {"OBJECTID": 117, "OIRID": "94394", "SEGID": "", "L_F_ADD": "242", "L_T_ADD": "252", "R_F_ADD": "243", "R_T_ADD": "253", "ADDR_TYPE": "P", "PREDIR": "", "PRETYPE": "", "NAME": "BRIERVIEW", "TYPE": "ST", "SUFDIR": "", "POSTMOD": "", "LABEL": "Brierview Street", "VANITY": "", "SUBNAME": "Brierwood", "NAMETYPE": 8, "CFCC": "A41", "ESN_L": "002", "ESN_R": "002", "ZIP_L": "38120", "ZIP_R": "38120", "CI
   layer: Truck Routes - Major Streets Prohibited  https://maps.memphistn.gov/mapping/rest/services/Engineering/Engineering_Truck_Routes/MapServer/0
-    server said: {"code": 499, "message": "Token Required", "details": []}
+  layer 0: 575 features. sample: {"OBJECTID": 147, "OIRID": "94427", "SEGID": "", "L_F_ADD": "6126", "L_T_ADD": "6152", "R_F_ADD": "6125", "R_T_ADD": "6161", "ADDR_TYPE": "P", "PREDIR": "", "PRETYPE": "", "NAME": "HADDINGTON", "TYPE": "DR", "SUFDIR": "", "POSTMOD": "", "LABEL": "Haddington Drive", "VANITY": "", "SUBNAME": "", "NAMETYPE": 8, "CFCC": "A31", "ESN_L": "002", "ESN_R": "002", "ZIP_L": "38119", "ZIP_R": "38119", "CITY_L
 ri-clearances (public app)
   app data starts: {"error": {"code": 403, "messageCode": "GWM_0003", "message": "You do not have permissions to access this resource or perform this operation.", "details": []}}
   app 8e9646947287426cadd4ba3c476b2f05: web map ids []
 ri-semi-routes (public app)
+  item 1f09223cc7514dec8dd6b714d8915b02: Web Map
   item fb9a83089b134735a82f3a42ff0d33b3: Image
   item 090921ccfeab455e8da224ba9b75d213: Web Map
   item b461d12e09a748fd9fbde245da399743: Web Mapping Application
-  item 1f09223cc7514dec8dd6b714d8915b02: Web Map
   item 5d8f2391d50747449e1ab1731e31fc2c: Web Map
   app 7235be919461476ea586c15b02c59116: web map ids ['090921ccfeab455e8da224ba9b75d213', '1f09223cc7514dec8dd6b714d8915b02', '5d8f2391d50747449e1ab1731e31fc2c']
-  layer: Roads, Restricted during Rush hours  https://gisstage.dot.ri.gov/gpserver/rest/services/Bridges/RushHour_RestrictedRoads/MapServer/0
-    failed: Remote end closed connection without response
   layer: Non-Restricted Roads for Rush hours  https://gisstage.dot.ri.gov/gpserver/rest/services/Bridges/RushHour_RestrictedRoads/MapServer/1
+    failed: Remote end closed connection without response
+  layer: Roads, Restricted during Rush hours  https://gisstage.dot.ri.gov/gpserver/rest/services/Bridges/RushHour_RestrictedRoads/MapServer/0
     failed: Remote end closed connection without response
   layer: Approved Routes for 53 ft. Semi-Trailers  https://gisstage.dot.ri.gov/editting/rest/services/TruckRoutes53/MapServer/0
     failed: Remote end closed connection without response
