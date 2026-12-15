@@ -224,6 +224,12 @@ def by_street(item):
         print('  cross street not found: from %s, to %s' % ('ok' if a else 'MISSING', 'ok' if b else 'MISSING'))
         return []
     print('  from %s (%d nodes) to %s (%d nodes)' % (a[0], a[1], b[0], b[1]))
+    lat0 = a[0][1]
+    (ax, ay), (bx, by) = xy(a[0], lat0), xy(b[0], lat0)
+    if math.hypot(ax - bx, ay - by) < 150:
+        print('  crossings only %d m apart: a name probably matched the wrong street; check this entry by hand'
+              % math.hypot(ax - bx, ay - by))
+        return []
     pieces = []
     for way in street:
         pts = way_points(way)
