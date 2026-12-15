@@ -1,3 +1,67 @@
-  try 1 failed: {'code': 400, 'message': 'Unable to complete operation.', 'details': ['Unable to perform query operation.']}
-  try 2 failed: {'code': 400, 'message': 'Unable to complete operation.', 'details': ['Unable to perform query operation.']}
-  try 3 failed: {'code': 400, 'message': 'Unable to complete operation.', 'details': ['Unable to perform query operation.']}
+layer 0: 3331 records
+layer 1: 3331 records
+types:
+  layer 0 code 10: TrucksRestrict | Local Truck restriction established by Locality  x22
+  layer 0 code 11: NoThruTruck | Restricted Route - No Through Trucks  x901
+  layer 0 code 12: NoThruTT | Restricted Route - No Through Tractor Trailers  x39
+  layer 0 code 13: No8TonVeh | Restricted Route - Eight Ton Weight Limit  x29
+  layer 0 code 14: No4-tireVeh | Restricted Route - No vehicles with more than four tires  x2
+  layer 0 code 15: No35FtThruTruck | Restricted Route - No Through Trucks over 35'  x4
+  layer 0 code 16: No65FeetTT | Restricted Route - No Tractor Truck Semi-Trailer combinations over 65' total length  x64
+  layer 0 code 17: No40FtThruTruck | Restricted Route - No Through Trucks over 40'  x2
+  layer 0 code 18: No28FtThruTT | Restricted Route - No Through Tractor Truck and Trailer or Semi-Trailer Combinations over 28'  x1
+  layer 0 code 19: No30FtThruTruck | Restricted Route - No Through Trucks over 30'  x1
+  layer 0 code 1: STAA-Fed | Federal STAA Routes (National Network)  x474
+  layer 0 code 20: No45FtThruTruck | Restricted Route - No Through Trucks over 45'  x1
+  layer 0 code 21: No25FtVeh | Restricted Route - No Vehicles over 25'  x4
+  layer 0 code 22: No30FtVeh | Restricted Route - No Vehicles over 30'  x14
+  layer 0 code 23: No35FtThruVeh | Restricted Route - No Through Vehicles over 35'  x1
+  layer 0 code 24: No40FtThruVeh | Restricted Route - No Through Vehicles over 40'  x14
+  layer 0 code 25: NoCommVEH | Restricted Route - No Commercial Vehicles  x19
+  layer 0 code 26: NoTrucks | Restricted Route - No Trucks  x12
+  layer 0 code 2: STAA-State | VA STAA Routes -VA Designated Routes NOT on National Network -One mile access off route allowed  x628
+  layer 0 code 31: NRTruck | Advisory Route - Trucks not recommended  x73
+  layer 0 code 32: NRTT | Advisory Route - Tractor Trailers not recommended  x75
+  layer 0 code 33: NR30FtTruck | Advisory Route - Trucks over 30' not recommended  x3
+  layer 0 code 34: NR35FtTruck | Advisory Route - Trucks over 35' not recommended  x2
+  layer 0 code 36: No40Ft12ftHi3Ax | Restricted Route - No Trucks over 40' Length or 12 feet height or more than 3 axles  x1
+  layer 0 code 3: STAA-Access | VA STAA Routes -VA Designated Routes with No access off route except by VA permit  x934
+  layer 0 code 4: STAA-Restricted | Federal STAA Route Restricted; Tractor-trailer Combinations exceeding 8 feet in width prohibited  x1
+  layer 0 code 60: No98InchHiVeh | Restricted Route - No Vehicles over 8 feet 2 inches Height  x2
+  layer 0 code 61: No110InchHiVeh | Restricted Route - No Vehicles over 9 feet 2 inches Height  x2
+  layer 0 code 62: No120InchHiVeh | Restricted Route - No Vehicles over 10 feet Height or 12 feet Width  x1
+  layer 0 code 63: No40FTVeh | Restricted Route - No Vehicles over 40'  x3
+  layer 0 code 64: No135inchHiVeh | Restricted Route - No Vehicles over 11 feet 3 inches Height  x2
+  layer 1 code 10: TrucksRestrict | Local Truck restriction established by Locality  x22
+  layer 1 code 11: NoThruTruck | Restricted Route - No Through Trucks  x901
+  layer 1 code 12: NoThruTT | Restricted Route - No Through Tractor Trailers  x39
+  layer 1 code 13: No8TonVeh | Restricted Route - Eight Ton Weight Limit  x29
+  layer 1 code 14: No4-tireVeh | Restricted Route - No vehicles with more than four tires  x2
+  layer 1 code 15: No35FtThruTruck | Restricted Route - No Through Trucks over 35'  x4
+  layer 1 code 16: No65FeetTT | Restricted Route - No Tractor Truck Semi-Trailer combinations over 65' total length  x64
+  layer 1 code 17: No40FtThruTruck | Restricted Route - No Through Trucks over 40'  x2
+  layer 1 code 18: No28FtThruTT | Restricted Route - No Through Tractor Truck and Trailer or Semi-Trailer Combinations over 28'  x1
+  layer 1 code 19: No30FtThruTruck | Restricted Route - No Through Trucks over 30'  x1
+  layer 1 code 1: STAA-Fed | Federal STAA Routes (National Network)  x474
+  layer 1 code 20: No45FtThruTruck | Restricted Route - No Through Trucks over 45'  x1
+  layer 1 code 21: No25FtVeh | Restricted Route - No Vehicles over 25'  x4
+  layer 1 code 22: No30FtVeh | Restricted Route - No Vehicles over 30'  x14
+  layer 1 code 23: No35FtThruVeh | Restricted Route - No Through Vehicles over 35'  x1
+  layer 1 code 24: No40FtThruVeh | Restricted Route - No Through Vehicles over 40'  x14
+  layer 1 code 25: NoCommVEH | Restricted Route - No Commercial Vehicles  x19
+  layer 1 code 26: NoTrucks | Restricted Route - No Trucks  x12
+  layer 1 code 2: STAA-State | VA STAA Routes -VA Designated Routes NOT on National Network -One mile access off route allowed  x628
+  layer 1 code 31: NRTruck | Advisory Route - Trucks not recommended  x73
+  layer 1 code 32: NRTT | Advisory Route - Tractor Trailers not recommended  x75
+  layer 1 code 33: NR30FtTruck | Advisory Route - Trucks over 30' not recommended  x3
+  layer 1 code 34: NR35FtTruck | Advisory Route - Trucks over 35' not recommended  x2
+  layer 1 code 36: No40Ft12ftHi3Ax | Restricted Route - No Trucks over 40' Length or 12 feet height or more than 3 axles  x1
+  layer 1 code 3: STAA-Access | VA STAA Routes -VA Designated Routes with No access off route except by VA permit  x934
+  layer 1 code 4: STAA-Restricted | Federal STAA Route Restricted; Tractor-trailer Combinations exceeding 8 feet in width prohibited  x1
+  layer 1 code 60: No98InchHiVeh | Restricted Route - No Vehicles over 8 feet 2 inches Height  x2
+  layer 1 code 61: No110InchHiVeh | Restricted Route - No Vehicles over 9 feet 2 inches Height  x2
+  layer 1 code 62: No120InchHiVeh | Restricted Route - No Vehicles over 10 feet Height or 12 feet Width  x1
+  layer 1 code 63: No40FTVeh | Restricted Route - No Vehicles over 40'  x3
+  layer 1 code 64: No135inchHiVeh | Restricted Route - No Vehicles over 11 feet 3 inches Height  x2
+pieces by kind: {"access": 965, "nn": 1359, "ended (left out)": 56, "advisory": 166, "no": 1200}
+wrote data/va-truck: 3690 pieces in 22 squares, 2.3 MB
