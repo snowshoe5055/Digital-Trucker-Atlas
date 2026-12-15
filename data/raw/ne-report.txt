@@ -29,7 +29,8 @@ baltimore: 3944 features
   PA OpenStreetMap truck-tagged roads: {"destination": 3062, "delivery": 214, "no": 1244}
   KY OpenStreetMap truck-tagged roads: {"limit": 15076, "destination": 178, "no": 156}
   MI OpenStreetMap truck-tagged roads: {"limit": 261, "time": 21, "no": 4514, "destination": 383, "delivery": 19}
-  GA: no OpenStreetMap no-truck file; posted limits: {}
+  GA OpenStreetMap truck-tagged roads: {"limit": 1932, "time": 163, "no": 1283, "destination": 1255, "delivery": 11}
+  TN OpenStreetMap truck-tagged roads: {"limit": 960, "time": 23, "no": 1529, "destination": 170, "delivery": 36}
   NY: no OpenStreetMap no-truck file; posted limits: {"limit": 2099, "time": 46}
   osm-NH: 536 pieces (map squares)
   osm-VT: 498 pieces (map squares)
@@ -45,9 +46,10 @@ baltimore: 3944 features
   osm-PA: 4520 pieces (map squares)
   osm-KY: 15410 pieces (map squares)
   osm-MI: 5198 pieces (map squares)
-  osm-GA: only 0 new pieces, keeping 0 from last time (map squares)
+  osm-GA: 4644 pieces (map squares)
+  osm-TN: 2718 pieces (map squares)
   osm-NY: 2145 pieces (map squares)
   osm-CTPK: 393 pieces (map squares)
   wv511: 41 pieces
-wrote data/osm-truck: 164 squares, 35.4 MB
+wrote data/osm-truck: 193 squares, 38.3 MB
 wrote data/ne-restrictions.geojson: 9264 pieces
