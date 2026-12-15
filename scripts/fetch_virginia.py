@@ -58,11 +58,15 @@ def get(layer, params, tries=3):
 def pages(layer):
     offset = 0
     while True:
-        data = get(layer, {'where': '1=1', 'outFields': FIELDS, 'returnGeometry': 'true', 'outSR': '4326',
-                           'geometryPrecision': '5', 'orderByFields': 'OBJECTID', 'resultOffset': offset,
-                           'resultRecordCount': PAGE, 'f': 'geojson'})
+        # VDOT's server refuses f=geojson and outSR (error 400), so plain JSON in its own NAD83 degrees
+        # (within about a meter of WGS84, finer than the map draws)
+        data = get(layer, {'where': '1=1', 'outFields': FIELDS, 'returnGeometry': 'true',
+                           'orderByFields': 'OBJECTID', 'resultOffset': offset,
+                           'resultRecordCount': PAGE, 'f': 'json'})
         feats = data.get('features', [])
-        yield from feats
+        for f in feats:
+            yield {'properties': f.get('attributes') or {},
+                   'geometry': {'type': 'MultiLineString', 'coordinates': (f.get('geometry') or {}).get('paths') or []}}
         if len(feats) < PAGE and not data.get('exceededTransferLimit'):
             return
         offset += len(feats)
@@ -76,7 +80,12 @@ def kind_of(layer, code):
         return None
     if layer == 0:
         return {1: 'nn', 2: 'nn', 3: 'access'}.get(n)
-    return 'advisory' if 31 <= n <= 34 else 'no'
+    # Layer 1 also lists the STAA codes; only VDOT's restriction codes (as its own map draws them) are kept
+    if 31 <= n <= 34:
+        return 'advisory'
+    if n == 4 or 10 <= n <= 26 or n == 36 or 60 <= n <= 64:
+        return 'no'
+    return None
 
 
 def clean(text):
@@ -85,10 +94,9 @@ def clean(text):
 
 def rule_of(p):
     parts = []
-    label, desc = clean(p.get('TRUCKZONE_TYPE_NM')), clean(p.get('TRUCKZONE_TYPE_DSC'))
-    if label:
-        parts.append(label.rstrip('.') + '.')
-    if desc and desc.lower() != label.lower():
+    # TRUCKZONE_TYPE_NM is a short code ("NoThruTruck", "NRTT"); the description says it in words
+    desc = clean(p.get('TRUCKZONE_TYPE_DSC')) or clean(p.get('TRUCKZONE_TYPE_NM'))
+    if desc:
         parts.append(desc.rstrip('.') + '.')
     start, end = clean(p.get('START_LABEL_TXT')), clean(p.get('END_LABEL_TXT'))
     if start or end:
@@ -146,7 +154,8 @@ def main():
             seen += 1
             p = feat.get('properties') or {}
             code = clean(p.get('TRUCKZONE_TYPE_CD'))
-            key = 'layer %d code %s: %s' % (layer, code, clean(p.get('TRUCKZONE_TYPE_NM')))
+            key = 'layer %d code %s: %s | %s' % (layer, code, clean(p.get('TRUCKZONE_TYPE_NM')),
+                                               clean(p.get('TRUCKZONE_TYPE_DSC'))[:120])
             types[key] = types.get(key, 0) + 1
             kind = kind_of(layer, code)
             if not kind:
@@ -155,7 +164,7 @@ def main():
                 counts['ended (left out)'] = counts.get('ended (left out)', 0) + 1
                 continue
             name = clean(p.get('RTE_COMMON_NM')) or clean(p.get('RTE_NM'))
-            rule = rule_of(p) if layer == 1 else clean(p.get('TRUCKZONE_TYPE_NM')).rstrip('.') + '.'
+            rule = rule_of(p) if layer == 1 else (clean(p.get('TRUCKZONE_TYPE_DSC')) or clean(p.get('TRUCKZONE_TYPE_NM')))
             for coords in lines(feat.get('geometry')):
                 pts = [[round(c[0], 5), round(c[1], 5)] for c in coords]
                 pts = simplify([q for i, q in enumerate(pts) if i == 0 or q != pts[i - 1]])
