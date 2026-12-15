@@ -212,7 +212,7 @@
     <h3>Map key</h3>
     <div class="row"><span class="line" style="border-color:#ff7a00"></span>Federal STAA truck route</div>
     <div class="row"><span class="line" style="border-color:#1f6fd1"></span>State or city truck route (tap for its rules)</div>
-    <div class="row"><span class="line" style="border-color:#64a8f0"></span>NYC local truck route, or Virginia access highway</div>
+    <div class="row"><span class="line" style="border-color:#64a8f0"></span>NYC local truck route; Virginia STAA route with no access off it without a permit</div>
     <div class="row"><span class="line" style="border-color:#8e44ad"></span>NYC limited local route</div>
     <div class="row"><span class="line dash" style="border-color:#d7191c"></span>No trucks or restricted</div>
     <div class="row"><span class="line dash" style="border-color:#e67e22"></span>Local delivery only, or banned some hours</div>
@@ -1710,8 +1710,9 @@
 
     // ---------- Virginia (VDOT Designated Truck Routes and Restrictions, used with VDOT's permission) ----------
     // In 1-degree squares (data/va-truck/X_Y.json; index.json lists them), loaded as you pan:
-    // rows [kind, name, coords, rule]. Kinds: nn = National Network + Virginia qualifying highways,
-    // access = Virginia access highways (blue, light blue), no = restricted highway (red dashes),
+    // rows [kind, name, coords, rule]. Kinds: nn = STAA routes (National Network, and Virginia routes with
+    // one mile of access off them), access = Virginia STAA routes with no access off them except by permit
+    // (blue, light blue), no = restricted highway (red dashes),
     // advisory = not recommended for trucks (orange dashes). VDOT provides the data as is and is not liable.
     const VA_CELL = 1;          // must match VA_CELL in scripts/fetch_virginia.py
     const VA_ZOOM = 8;
@@ -1721,19 +1722,16 @@
     let vaReady = false;
 
     function vaInfo(p) {
-      const titles = { nn: 'VA designated truck route', access: 'VA access highway', no: 'Truck restriction',
-                       advisory: 'Not recommended for trucks' };
-      const plain = {
-        // VDOT: designated highways are required for twin trailers, triple saddlemounts and car or boat haulers
-        nn: 'National Network + Virginia qualifying highway (VDOT designated highway for STAA vehicles: twin trailers, triple saddlemounts, car and boat haulers).',
-        access: 'Virginia access highway (VDOT designated highway for STAA vehicles: twin trailers, triple saddlemounts, car and boat haulers).'
-      };
+      // p.r is VDOT's own description, e.g. "VA STAA Routes -VA Designated Routes NOT on National Network
+      // -One mile access off route allowed" or "Restricted Route - No Through Trucks. From ... to ..."
+      const titles = { nn: 'VA STAA truck route', access: 'VA STAA route: no access off it without a permit',
+                       no: 'Truck restriction', advisory: 'Not recommended for trucks' };
       return {
         kind: (p.k === 'nn' || p.k === 'access') ? 'va' : 'restrict',
-        badge: p.k === 'nn' ? 'VA' : p.k === 'access' ? 'ACCESS' : p.k === 'no' ? 'NO' : 'CAUTION',
+        badge: p.k === 'nn' ? 'STAA' : p.k === 'access' ? 'STAA' : p.k === 'no' ? 'NO' : 'CAUTION',
         title: titles[p.k] || 'Virginia',
         name: p.n || '',
-        desc: plain[p.k] || p.r || '',
+        desc: p.r || '',
         note: 'Source: VDOT Designated Truck Routes and Restrictions (provided as is; VDOT is not liable). Obey posted signs.'
       };
     }

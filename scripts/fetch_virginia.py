@@ -3,10 +3,12 @@
 Source: VDOT Traffic Engineering, "Designated Truck Routes and Restrictions" (Virginia Roads open data,
 https://virginiaroads-vdot.opendata.arcgis.com/maps/f7bdeaebb1874a03b1d2f36803816b38/about), map service
   https://vdotgisportal.vdot.virginia.gov/env/rest/services/AGOL/Designated_Truck_Routes_and_Restrictions/FeatureServer
-  layer 0  Virginia Designated Highways for STAA Vehicles (codes 1, 2 National Network + Virginia
-           qualifying highways; 3 Virginia access highways)
+  layer 0  Virginia Designated Highways for STAA Vehicles (codes 1 Federal STAA routes / National Network,
+           2 Virginia STAA routes off the National Network, one mile of access off the route allowed,
+           3 Virginia STAA routes with no access off the route except by Virginia permit)
   layer 1  Highways with Restrictions on Vehicle Type or Length (codes 31-34 "not recommended",
-           the rest restricted highways)
+           4, 10-26, 36, 60-64 restricted highways). Both layers return every record, so each layer
+           keeps only its own codes.
 Built from VDOT's road referencing system, updated nightly.
 
 PERMISSION: VDOT (Ellen Porter, Legal Operations Manager, Dec 15 2026) allowed use in this free,
@@ -15,7 +17,7 @@ no credit is required (we credit VDOT anyway), and VDOT's logo may not be used.
 See docs/permissions/README.md.
 
 Writes 1-degree map squares data/va-truck/X_Y.json (index.json lists them), rows [kind, name, coords, rule]:
-kind nn (National Network + Virginia qualifying highways), access (Virginia access highways),
+kind nn (codes 1 and 2), access (code 3: no access off the route without a permit),
 no (restricted highway), advisory (not recommended for trucks). Ended restrictions are left out.
 A thin download keeps the squares from last time.
 """
