@@ -212,7 +212,7 @@
     <h3>Map key</h3>
     <div class="row"><span class="line" style="border-color:#ff7a00"></span>Federal STAA truck route</div>
     <div class="row"><span class="line" style="border-color:#1f6fd1"></span>State or city truck route (tap for its rules)</div>
-    <div class="row"><span class="line" style="border-color:#64a8f0"></span>NYC local truck route</div>
+    <div class="row"><span class="line" style="border-color:#64a8f0"></span>NYC local truck route, or Virginia access highway</div>
     <div class="row"><span class="line" style="border-color:#8e44ad"></span>NYC limited local route</div>
     <div class="row"><span class="line dash" style="border-color:#d7191c"></span>No trucks or restricted</div>
     <div class="row"><span class="line dash" style="border-color:#e67e22"></span>Local delivery only, or banned some hours</div>
@@ -356,6 +356,7 @@
       loadVermontRoutes();
       loadNorthCarolina();
       loadKentucky();
+      loadVirginia();
       loadOsmSquares();
       loadNcRestrictions();
       loadNycCrossings();
@@ -370,6 +371,7 @@
     map.on('moveend', () => loadIlTruck());
     map.on('moveend', () => loadNorthCarolina());
     map.on('moveend', () => loadKentucky());
+    map.on('moveend', () => loadVirginia());
     map.on('moveend', () => loadOsmSquares());
 
     function routeInfo(sign, name) {
@@ -1706,6 +1708,96 @@
       drawKy(cellsInView(KY_CELL).filter(inBox));
     }
 
+    // ---------- Virginia (VDOT Designated Truck Routes and Restrictions, used with VDOT's permission) ----------
+    // In 1-degree squares (data/va-truck/X_Y.json; index.json lists them), loaded as you pan:
+    // rows [kind, name, coords, rule]. Kinds: nn = National Network + Virginia qualifying highways,
+    // access = Virginia access highways (blue, light blue), no = restricted highway (red dashes),
+    // advisory = not recommended for trucks (orange dashes). VDOT provides the data as is and is not liable.
+    const VA_CELL = 1;          // must match VA_CELL in scripts/fetch_virginia.py
+    const VA_ZOOM = 8;
+    let vaIndex = null;
+    const vaLoads = new Map();
+    const vaData = new Map();
+    let vaReady = false;
+
+    function vaInfo(p) {
+      const titles = { nn: 'VA designated truck route', access: 'VA access highway', no: 'Truck restriction',
+                       advisory: 'Not recommended for trucks' };
+      const plain = {
+        // VDOT: designated highways are required for twin trailers, triple saddlemounts and car or boat haulers
+        nn: 'National Network + Virginia qualifying highway (VDOT designated highway for STAA vehicles: twin trailers, triple saddlemounts, car and boat haulers).',
+        access: 'Virginia access highway (VDOT designated highway for STAA vehicles: twin trailers, triple saddlemounts, car and boat haulers).'
+      };
+      return {
+        kind: (p.k === 'nn' || p.k === 'access') ? 'va' : 'restrict',
+        badge: p.k === 'nn' ? 'VA' : p.k === 'access' ? 'ACCESS' : p.k === 'no' ? 'NO' : 'CAUTION',
+        title: titles[p.k] || 'Virginia',
+        name: p.n || '',
+        desc: plain[p.k] || p.r || '',
+        note: 'Source: VDOT Designated Truck Routes and Restrictions (provided as is; VDOT is not liable). Obey posted signs.'
+      };
+    }
+
+    function drawVa(cells) {
+      const features = [];
+      cells.forEach(c => (vaData.get(c.key) || []).forEach(r => features.push({
+        type: 'Feature', geometry: { type: 'LineString', coordinates: r[2] }, properties: { k: r[0], n: r[1], r: r[3] }
+      })));
+      map.getSource('va').setData({ type: 'FeatureCollection', features: features });
+    }
+
+    async function loadVirginia() {
+      if (!map.getSource('staa')) return;
+      if (!vaReady) {
+        map.addSource('va', { type: 'geojson', data: EMPTY, attribution: 'VDOT' });
+        map.addLayer({
+          id: 'va-routes',
+          type: 'line',
+          source: 'va',
+          filter: ['in', ['get', 'k'], ['literal', ['nn', 'access']]],
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: { 'line-color': ['match', ['get', 'k'], 'access', '#64a8f0', '#1f6fd1'],
+                   'line-width': ['interpolate', ['linear'], ['zoom'], 8, 1.5, 14, 4], 'line-opacity': 0.85 }
+        }, 'staa-lines');
+        map.addLayer({
+          id: 'va-restricted',
+          type: 'line',
+          source: 'va',
+          filter: ['in', ['get', 'k'], ['literal', ['no', 'advisory']]],
+          paint: { 'line-color': ['match', ['get', 'k'], 'advisory', '#e67e22', '#d7191c'],
+                   'line-width': ['interpolate', ['linear'], ['zoom'], 8, 2, 14, 5], 'line-dasharray': [2, 1.5] }
+        });
+        map.addLayer({
+          id: 'va-tap',
+          type: 'line',
+          source: 'va',
+          paint: { 'line-width': 20, 'line-opacity': 0 }
+        });
+        tapLayers.push({ id: 'va-tap', info: vaInfo });
+        vaReady = true;
+      }
+      if (map.getZoom() < VA_ZOOM) { drawVa([]); return; }
+      if (!vaIndex) {
+        try {
+          const response = await fetch('data/va-truck/index.json');
+          if (!response.ok) return;
+          vaIndex = new Set(await response.json());
+        } catch (err) {
+          return;   // no signal and no saved copy: try again on the next move
+        }
+      }
+      const inBox = c => vaIndex.has(c.key.replace(',', '_'));
+      const cells = cellsInView(VA_CELL).filter(inBox);
+      if (!cells.length || cells.length > 12) { drawVa([]); return; }
+      trim(vaData, new Set(cells.map(c => c.key)), 16, vaLoads);
+      drawVa(cells);
+      await Promise.allSettled(cells.map(c => loadOnce(vaLoads, c.key, async () => {
+        const response = await fetch('data/va-truck/' + c.key.replace(',', '_') + '.json');
+        vaData.set(c.key, response.ok ? await response.json() : []);
+      })));
+      drawVa(cellsInView(VA_CELL).filter(inBox));
+    }
+
     // ---------- OpenStreetMap no-truck streets and posted limits in map squares ----------
     // data/osm-truck/X_Y.json, 1-degree squares, rows [kind, name, coords, state, rule]; kind no = no trucks,
     // local = local delivery only, time = trucks banned some hours, limit = posted weight/axle/length/width
@@ -2262,8 +2354,8 @@
       setHazmatVisible(on);
     }
 
-    // VDOT asked us not to use its truck route data (Dec 2026). Phones that ran older versions of the
-    // app kept a copy; delete it.
+    // Older versions of the app kept a copy of VDOT's layer under the name 'virginia'; delete it.
+    // Virginia now loads from data/va-truck (used with VDOT's permission, Dec 15 2026).
     try {
       const request = indexedDB.open('truck-atlas', 1);
       request.onupgradeneeded = () => request.result.createObjectStore('saved');

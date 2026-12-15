@@ -25,7 +25,7 @@ OUT = 'data/ne-restrictions.geojson'
 # OpenStreetMap ways tagged hgv=no/destination/delivery, cut from Geofabrik files by the data job
 OSM_STATES = {'new-hampshire': 'NH', 'vermont': 'VT', 'maine': 'ME', 'delaware': 'DE', 'rhode-island': 'RI',
               'connecticut': 'CT',   # CT's own OSTA layers now ask for a login
-              'virginia': 'VA',      # VDOT declined use of its truck route layer (Dec 2026)
+              'virginia': 'VA',      # town bans; VDOT's own routes and restrictions are in data/va-truck
               'west-virginia': 'WV', 'north-carolina': 'NC',
               'south-carolina': 'SC',
               'ohio': 'OH', 'pennsylvania': 'PA',

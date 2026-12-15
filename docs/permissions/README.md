@@ -10,7 +10,7 @@ here, unless the data is already public domain or openly licensed.
 | Agency or company | Data | Status | Asked | File |
 |---|---|---|---|---|
 | NJDOT (GIS Unit) | NJ Access Network, National Network and Trucks Prohibited shapefiles | **Granted**: open source data, may be used in the Atlas (letter from Tom Rafferty, GIS Supervisor) | Dec 2026 | [NJDOT-truck-network-2026-12-14.pdf](NJDOT-truck-network-2026-12-14.pdf) |
-| VDOT | Designated Truck Routes and Restrictions layer | Declined Dec 11. FOIA reply Dec 14: the layer is public on Virginia Roads, but its license says "official business of the Commonwealth" only. Asked VDOT to confirm open-source use; not used until then | Dec 2026 | |
+| VDOT | Designated Truck Routes and Restrictions layer | **Granted** Dec 15 (Ellen Porter, Legal Operations Manager): may be used in the free, open-source Atlas. Conditions, accepted by the owner: data provided "as is", no warranties, all risk on the user and VDOT not liable to us or anyone using it through the Atlas; VDOT's logo may not be used; credit not required (we credit VDOT anyway). Earlier "no" (Dec 11) came from the general call desk | Dec 2026 | [VDOT-truck-routes-2026-12-15.pdf](VDOT-truck-routes-2026-12-15.pdf) |
 | PennDOT | Truck restrictions data | Waiting for reply | Dec 2026 | |
 | ODOT (Ohio) | Truck restrictions data | Waiting for reply | Dec 2026 | |
 | CTDOT | Truck restrictions data | Waiting for reply | Dec 2026 | |

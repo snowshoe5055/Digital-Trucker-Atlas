@@ -19,6 +19,7 @@ on:
       - scripts/fetch_northeast.py
       - scripts/fetch_nc.py
       - scripts/fetch_kentucky.py
+      - scripts/fetch_virginia.py
       - scripts/fetch_michigan.py
       - scripts/osm/**
       - .github/workflows/map-data.yml
@@ -222,6 +223,10 @@ jobs:
         id: kentucky
         continue-on-error: true
         run: python scripts/fetch_kentucky.py | tee data/raw/ky-report.txt
+      - name: Virginia designated truck routes and restrictions (VDOT, used with VDOT's permission)
+        id: virginia
+        continue-on-error: true
+        run: python scripts/fetch_virginia.py | tee data/raw/va-report.txt
       - name: Northeast truck restrictions (MA, CT, Baltimore) and OpenStreetMap no-truck streets
         id: northeast
         continue-on-error: true
