@@ -221,6 +221,7 @@
     <div class="row"><span class="line dash" style="border-color:#d7191c"></span>No trucks or restricted</div>
     <div class="row"><span class="line dash" style="border-color:#e67e22"></span>Local delivery only, or banned some hours</div>
     <div class="row"><span class="line dots" style="border-color:#5d4037"></span>Posted weight, length or width limit, or no hazmat (tap for details)</div>
+    <div class="row"><span class="line dots" style="border-color:#00897b"></span>Truck lane rule, e.g. no trucks in the left lane (FL; tap for details)</div>
     <div class="row"><span class="line dash" style="border-color:#2e7d32"></span>Extra heavy duty highway (IN)</div>
     <div class="row"><span class="line dots" style="border-color:#8d6e63"></span>Permit needed for long trucks (VT)</div>
     <div class="row"><span class="dot" style="background:white"></span>Weight-limited bridge</div>
@@ -345,6 +346,7 @@
       loadHazmat();
       loadPaPosted();
       loadDcTruck();
+      loadFlTruck();
       loadPostedBridges();
       loadManualRestrictions();
       loadNjNetwork();
@@ -2291,6 +2293,77 @@
         paint: { 'line-width': 24, 'line-opacity': 0 }
       });
       tapLayers.push({ id: 'dc-truck-tap', info: dcInfo });
+    }
+
+    // ---------- Florida: FDOT truck lane restrictions and Tampa truck routes (scripts/fetch_florida.py) ----------
+    // k lane = signed truck lane rule (teal dots), route = truck route (blue), no = no trucks (red dashes),
+    // hazmat = no hazardous cargo (brown dots)
+    const FL_SOURCES = { 'fdot-lane': 'FDOT truck lane restrictions', tampa: 'City of Tampa truck routes' };
+    function flInfo(p) {
+      const titles = { lane: 'Truck lane rule', route: 'Truck route', no: 'No trucks', hazmat: 'No hazardous cargo' };
+      const badges = { lane: 'LANE', route: 'TRUCK', no: 'NO', hazmat: 'HAZMAT' };
+      return {
+        kind: p.k === 'route' ? 'va' : 'restrict',
+        badge: badges[p.k] || 'LIMIT',
+        title: titles[p.k] || 'Truck rule',
+        name: [p.n, p.w].filter(x => x).join(', '),
+        desc: p.d || '',
+        note: 'Source: ' + (FL_SOURCES[p.s] || 'Florida') + ' (as is, no warranty). Obey posted signs.'
+      };
+    }
+
+    async function loadFlTruck() {
+      let data;
+      try {
+        const response = await fetch('data/fl-truck.geojson');
+        if (!response.ok) return;
+        data = await response.json();
+      } catch (err) {
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      map.addSource('fl-truck', { type: 'geojson', data: data, attribution: 'Florida: FDOT, City of Tampa' });
+      map.addLayer({
+        id: 'fl-routes',
+        type: 'line',
+        source: 'fl-truck',
+        minzoom: 9,
+        filter: ['==', ['get', 'k'], 'route'],
+        paint: { 'line-color': '#1f6fd1', 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 2, 14, 5] }
+      });
+      map.addLayer({
+        id: 'fl-no',
+        type: 'line',
+        source: 'fl-truck',
+        minzoom: 9,
+        filter: ['==', ['get', 'k'], 'no'],
+        paint: {
+          'line-color': '#d7191c',
+          'line-width': ['interpolate', ['linear'], ['zoom'], 9, 2, 14, 5],
+          'line-dasharray': [2, 1.5]
+        }
+      });
+      map.addLayer({
+        id: 'fl-dots',
+        type: 'line',
+        source: 'fl-truck',
+        minzoom: 6,
+        filter: ['in', ['get', 'k'], ['literal', ['lane', 'hazmat']]],
+        layout: { 'line-cap': 'round' },
+        paint: {
+          'line-color': ['match', ['get', 'k'], 'lane', '#00897b', '#5d4037'],
+          'line-width': ['interpolate', ['linear'], ['zoom'], 6, 2.5, 14, 6],
+          'line-dasharray': [0.1, 2]
+        }
+      });
+      map.addLayer({
+        id: 'fl-tap',
+        type: 'line',
+        source: 'fl-truck',
+        minzoom: 6,
+        paint: { 'line-width': 24, 'line-opacity': 0 }
+      });
+      tapLayers.push({ id: 'fl-tap', info: flInfo });
     }
 
     // ---------- Hazmat routes (FMCSA registry) ----------

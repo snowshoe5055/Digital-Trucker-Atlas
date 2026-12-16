@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "federal": {
   "title": "Federal rules on Interstates and the National Network",
   "lines": [
@@ -72,30 +72,62 @@
  "states": {
   "AL": {
    "name": "Alabama",
-   "width": "102 in",
+   "width": "102 in (mirrors and safety devices not counted)",
    "height": "13' 6\"",
-   "trailer": "57 ft (trailers over 53' 6\" only on designated highways, with kingpin 41 ft or less)",
-   "kpra": "41 ft (for trailers over 53' 6\")",
-   "doubles": "28' 6\" each trailer",
-   "overall": "Single vehicle 40 ft; no limit for tractor-semitrailers",
-   "gross": "80,000 lb on Interstates",
-   "single": "20,000 lb",
-   "tandem": "34,000 lb on Interstates",
+   "trailer": "57 ft; a trailer over 53' 6\" only on ALDOT-designated highways, with kingpin to rear axle 41 ft or less and a rear underride guard",
+   "kpra": "41 ft, only for trailers over 53' 6\"",
+   "doubles": "28' 6\" each trailer, on Interstates and ALDOT-designated highways",
+   "overall": "No overall limit for a tractor-semitrailer; single truck 40 ft; car haulers 65 ft (80 ft stinger-steered)",
+   "gross": "80,000 lb on Interstates (no tolerance). Off Interstates by axles and spacing, up to 80,000 lb for 5 axles and 84,000 lb for 6, plus 10% tolerance",
+   "single": "20,000 lb (off Interstates, 10% tolerance)",
+   "tandem": "34,000 lb on Interstates; off Interstates set by the axle-spacing table in Ala. Code 32-9-20, plus 10% tolerance",
    "notes": [
-    "10% enforcement tolerance on state roads."
+    "Off Interstates police allow 10% over the axle and gross limits before writing a ticket; there is no tolerance on Interstates.",
+    "Counties may set lower limits on county roads. If weighed on a portable scale, you may ask for a certified platform scale within 10 miles.",
+    "Mobile: no trucks in the Bankhead Tunnel (US 98, 12 ft); no hazmat in the Wallace Tunnels (I-10): use the signed detour.",
+    "On the map: OpenStreetMap no-truck streets, federal bridges and hazmat routes. ALDOT publishes no truck route or restriction map data."
    ],
    "sources": [
     [
-     "Ala. Code 32-9-20",
+     "Ala. Code 32-9-20 (size, weight, APU)",
      "https://law.justia.com/codes/alabama/title-32/chapter-9/article-2/section-32-9-20/"
+    ],
+    [
+     "Ala. Code 32-9-1 (designated highways)",
+     "https://law.justia.com/codes/alabama/2006/22786/32-9-1.html"
+    ],
+    [
+     "Ala. Admin. Code 450-3-1 (ALDOT; Interstate tolerance)",
+     "https://admincode.alaleg.gov/api/chapter/450-3-1"
+    ],
+    [
+     "Ala. Code 32-5A-171 (speed)",
+     "https://law.justia.com/codes/alabama/title-32/chapter-5a/article-8/section-32-5a-171/"
+    ],
+    [
+     "Ala. Code 32-5A-80 (left lane)",
+     "https://law.justia.com/codes/alabama/title-32/chapter-5a/article-4/section-32-5a-80/"
+    ],
+    [
+     "Ala. Code 32-5-210 (tire chains)",
+     "https://law.justia.com/codes/alabama/2006/22786/32-5-210.html"
+    ],
+    [
+     "ALDOT permits rules and regulations",
+     "https://www.dot.state.al.us/business/permits/pdf/RulesandRegulationsPresentation.pdf"
     ]
    ],
    "apu": {
     "amount": "400 lb",
-    "rule": "Written proof of the APU's weight; demonstrate or certify it works at all times.",
+    "rule": "No more than the unit's actual weight; carry written proof of its weight and certify it works.",
     "cite": "Ala. Code 32-9-20",
     "url": "https://afdc.energy.gov/fuels/laws/IR?state=al"
-   }
+   },
+   "speed": "None found for trucks in general: 70 mph Interstates, 65 mph 4-lane highways, 55 mph other roads. Placarded loads of explosives, flammable liquids or hazardous waste: 55 mph max on every road.",
+   "lanes": "No truck-only lane law. On Interstates no vehicle may stay in the left lane more than 1.5 miles without passing (Ala. Code 32-5A-80). Obey posted truck lane signs.",
+   "idle": "None found: no statewide idling limit, and none found for Birmingham, Montgomery or Mobile.",
+   "chain": "None found: chains are allowed when needed for snow or ice, but not required.",
+   "frost": "None found: no seasonal weight cuts. ALDOT and counties can post lower limits on roads and bridges."
   },
   "AZ": {
    "name": "Arizona",
@@ -280,30 +312,75 @@
   },
   "FL": {
    "name": "Florida",
-   "width": "102 in",
+   "width": "102 in (roads without a 12 ft lane may be limited to 96 in)",
    "height": "13' 6\" (car haulers 14 ft)",
-   "trailer": "48 ft; 48 to 57 ft allowed with kingpin 41 ft or less, off restricted roads",
-   "kpra": "41 ft (46 ft for motorsports trailers)",
-   "doubles": "28 ft each trailer (28' 6\" if grandfathered from 1982)",
-   "overall": "65 ft for non-qualifying two-unit combinations; straight truck 40 ft, truck and trailer 68 ft",
-   "gross": "80,000 lb on Interstates (federal)",
-   "single": "20,000 lb on Interstates (federal)",
-   "tandem": "34,000 lb on Interstates (federal)",
+   "trailer": "48 ft; over 48 ft up to 57 ft if kingpin to rear axle is 41 ft or less and it has a rear underride guard, except on roads FDOT or a local government restricts",
+   "kpra": "41 ft for trailers over 48 ft, kingpin to the center of the rear axle or tandem (46 ft for motorsports trailers)",
+   "doubles": "28 ft each trailer (28' 6\" if in legal use on Dec 1, 1982); access to terminals, fuel, food, repairs and rest within 5 miles of the National Network",
+   "overall": "No overall limit for a tractor-semitrailer; straight truck 40 ft; straight truck with trailer 68 ft",
+   "gross": "80,000 lb on all roads (scale tolerance already included; bridge formula on Interstates)",
+   "single": "22,000 lb on all roads (20,000 lb plus Florida's 10% scale tolerance)",
+   "tandem": "44,000 lb on all roads (40,000 lb plus the 10% scale tolerance)",
    "notes": [
-    "Up to two trailing units."
+    "Agricultural inspection stations: trucks must stop at every open station (24 sites, mostly on I-10, I-75, I-95 and other roads at the Georgia and Alabama lines). Skipping one is a misdemeanor (Fla. Stat. 570.15).",
+    "Florida's posted axle weights include the 10% scale tolerance: do not add more.",
+    "Car and boat haulers: 50 ft trailer not counting the load, up to 6 ft rear overhang; stinger-steered car carriers up to 80 ft overall.",
+    "Natural gas and electric trucks may run up to 82,000 lb gross.",
+    "On the map: FDOT truck lane rules (teal dots), FDOT weigh stations and rest areas, Tampa truck routes and no-truck streets, and OpenStreetMap no-truck streets."
    ],
    "sources": [
     [
-     "Fla. Stat. 316.515",
-     "https://flsenate.gov/Laws/Statutes/2025/316.515"
+     "Fla. Stat. 316.515 (size)",
+     "https://www.flsenate.gov/Laws/Statutes/2026/316.515"
+    ],
+    [
+     "Fla. Stat. 316.535 (weight)",
+     "https://www.flsenate.gov/Laws/Statutes/2026/316.535"
+    ],
+    [
+     "Fla. Stat. 316.545 (tolerance, APU)",
+     "https://www.flsenate.gov/Laws/Statutes/2025/316.545"
+    ],
+    [
+     "Fla. Stat. 316.183 and 316.187 (speed)",
+     "https://www.flsenate.gov/Laws/Statutes/2025/316.187"
+    ],
+    [
+     "Fla. Stat. 316.081 (keep right)",
+     "https://www.flsenate.gov/Laws/Statutes/2025/316.081"
+    ],
+    [
+     "Fla. Stat. 570.15 (agricultural inspection stations)",
+     "https://www.flsenate.gov/Laws/Statutes/2025/570.15"
+    ],
+    [
+     "FAC 5A-16.003, station list FDACS-P-02247",
+     "https://flrules.org/gateway/ruleno.asp?id=5A-16.003"
+    ],
+    [
+     "FHP weight enforcement",
+     "https://flhsmv.gov/florida-highway-patrol/commercial-vehicle-enforcement/safety-enforcement/weight-enforcement"
+    ],
+    [
+     "FDOT Motor Carrier Q&A (kingpin measurement)",
+     "https://www.fdot.gov/maintenance/motorcarrierqa.shtm"
+    ],
+    [
+     "FAC 62-285.420 (idling rule, repealed 2012)",
+     "https://flrules.org/gateway/RuleNo.asp?id=62-285.420"
     ]
    ],
    "apu": {
     "amount": "550 lb",
-    "rule": "Up to the certified weight; written verification and proof it works.",
+    "rule": "Up to the unit's certified weight; carry written proof of its weight and show it works.",
     "cite": "Fla. Stat. 316.545",
     "url": "https://afdc.energy.gov/fuels/laws/IR?state=fl"
-   }
+   },
+   "speed": "None found: same limits as cars (70 mph max on limited-access highways; 40 mph minimum on Interstates, 50 where the limit is 70).",
+   "lanes": "No truck-only lane law, but obey 'No trucks left lane' signs: FDOT posts them on long stretches of I-4, I-75, I-95 and the Turnpike (map: teal dots). Keep right when faster traffic is behind you (Fla. Stat. 316.081).",
+   "idle": "None found: Florida's 5-minute diesel idling rule was repealed in 2012, and no truck idling rule was found for Miami, Tampa, Orlando or Jacksonville.",
+   "chain": "None found: no chain law in Florida.",
+   "frost": "None found: no seasonal weight cuts in Florida. Posted bridge and road limits still apply."
   },
   "GA": {
    "name": "Georgia",
