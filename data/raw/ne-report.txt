@@ -1,3 +1,4 @@
+    HTTP Error 504: Gateway Timeout; trying again in a minute
 ma-roads: 5543 features
   fields: ['CITY', 'FM_ST_NAME', 'JURISDICTN', 'MGIS_TOWN', 'STREETNAME', 'STREET_NAME', 'TO_ST_NAME', 'TRUCK_RTE', 'T_EXC_TIME', 'T_EXC_TYPE']
   sample: {"STREET_NAME": "SOUTH STREET", "STREETNAME": "SOUTH STREET", "FM_ST_NAME": "HARTFORD TURNPIKE ", "TO_ST_NAME": null, "CITY": 271, "MGIS_TOWN": "SHREWSBURY", "T_EXC_TYPE": 2, "T_EXC_TIME": 2, "TRUCK_RTE": 0, "JURISDICTN": "2"}
@@ -36,6 +37,8 @@ baltimore: 3944 features
   MI OpenStreetMap truck-tagged roads: {"limit": 261, "time": 21, "no": 4514, "destination": 383, "delivery": 19}
   GA OpenStreetMap truck-tagged roads: {"limit": 1932, "time": 163, "no": 1283, "destination": 1255, "delivery": 11}
   TN OpenStreetMap truck-tagged roads: {"limit": 960, "time": 23, "no": 1529, "destination": 170, "delivery": 36}
+  FL OpenStreetMap truck-tagged roads: {"limit": 955, "time": 1260, "no": 7098, "destination": 5630, "delivery": 756}
+  AL OpenStreetMap truck-tagged roads: {"limit": 96, "time": 3, "no": 598, "destination": 192, "delivery": 73}
   NY: no OpenStreetMap no-truck file; posted limits: {"limit": 2099, "time": 46}
   osm-NH: 536 pieces (map squares)
   osm-VT: 498 pieces (map squares)
@@ -53,8 +56,10 @@ baltimore: 3944 features
   osm-MI: 5198 pieces (map squares)
   osm-GA: 4644 pieces (map squares)
   osm-TN: 2718 pieces (map squares)
+  osm-FL: 15699 pieces (map squares)
+  osm-AL: 962 pieces (map squares)
   osm-NY: 2145 pieces (map squares)
   osm-CTPK: left out (CTDOT parkway layer used instead)
   wv511: 41 pieces
-wrote data/osm-truck: 193 squares, 38.2 MB
+wrote data/osm-truck: 227 squares, 42.1 MB
 wrote data/ne-restrictions.geojson: 10173 pieces

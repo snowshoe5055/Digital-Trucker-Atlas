@@ -1,0 +1,10 @@
+Truck_Lane_Restriction_Line/FeatureServer/0: 12 features
+  fields: ['Description', 'Length', 'NBBeginMM', 'OBJECTID', 'RouteName', 'SBBeginMM', 'Shape__Length', 'StartDate']
+  sample: {"OBJECTID": 1, "Shape__Length": 260014.00061005677, "Description": "No Trucks Left Lane", "Length": 139.809262700515, "RouteName": "I-75", "StartDate": "Aug-98", "NBBeginMM": "328", "SBBeginMM": "467"}
+Transportation/TransportationViewer/MapServer/19: 2527 features
+  fields: ['FROMSTREET', 'OBJECTID', 'ROUTETYPE', 'SHAPE.STLength()', 'STREETNAME', 'TOSTREET']
+  sample: {"STREETNAME": "N Armenia Ave", "FROMSTREET": "Whispering Pines Dr", "TOSTREET": "W Humphrey St", "ROUTETYPE": "Truck Route", "OBJECTID": 1702423, "SHAPE.STLength()": 382.1409341002679}
+  Tampa route types: {"truck route": 2273, "no hazardous cargo": 215, "no trucks allowed": 39}
+fdot-lane: 15 lines
+tampa: 2527 lines
+wrote data/fl-truck.geojson: 2542 lines, 0.8 MB
