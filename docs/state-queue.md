@@ -43,6 +43,9 @@ approximate note goes away there: check that `nearStateSpot()` catches the match
 for that source if its points sit a little off the NBI ones), and never mark the new source approximate. If a
 source turns out to be only roughly placed, add it to `coordsApproximate()` instead.
 
+**README states table (added Dec 16):** when a state is done, update its row in the README's "States on the map"
+table (flag pictures are in docs/flags) with a few words on what's on the map for it, and the count in the line above.
+
 **Kingpin rule, search tip (added Dec 11):** before marking a state's kingpin (`kpra`) as "Not set", search
 for "kingpin", "king pin", "wheelbase" AND "bridge law" (many states and drivers call it the bridge law), and
 read the state DOT's motor carrier or truck size handbook, not just the statute. Maryland's 41 ft rule is only

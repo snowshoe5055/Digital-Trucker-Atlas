@@ -12,6 +12,64 @@ It runs in the browser and installs to a phone's home screen (Chrome: **⋮ menu
 
 **Status:** personal testing. VDOT's truck route and restriction data is used with VDOT's written permission (Dec 15, 2026; see [docs/permissions](docs/permissions/README.md)). VDOT provides it as is and is not liable for it; VDOT's logo is not used.
 
+## States on the map
+
+Every state has the federal layers (STAA truck routes, low bridge clearances, weight-posted and closed bridges, hazmat routes) and its size and weight limits in the **Limits** panel. 24 states and DC also have their own data so far:
+
+| Flag | State | State and city data on the map |
+|:---:|---|---|
+| <img src="docs/flags/AL.png" height="22" alt="Alabama flag"> | Alabama | OpenStreetMap no-truck streets |
+| <img src="docs/flags/AZ.png" height="22" alt="Arizona flag"> | Arizona | Coming soon: federal layers and the Limits panel for now |
+| <img src="docs/flags/AR.png" height="22" alt="Arkansas flag"> | Arkansas | Coming soon: federal layers and the Limits panel for now |
+| <img src="docs/flags/CA.png" height="22" alt="California flag"> | California | Coming soon: federal layers and the Limits panel for now |
+| <img src="docs/flags/CO.png" height="22" alt="Colorado flag"> | Colorado | Coming soon: federal layers and the Limits panel for now |
+| <img src="docs/flags/CT.png" height="22" alt="Connecticut flag"> | Connecticut | CTDOT no thru truck streets and parkway rules (with CTDOT's permission); OpenStreetMap no-truck streets |
+| <img src="docs/flags/DE.png" height="22" alt="Delaware flag"> | Delaware | OpenStreetMap no-truck streets |
+| <img src="docs/flags/DC.png" height="22" alt="District of Columbia flag"> | District of Columbia | DDOT truck restrictions |
+| <img src="docs/flags/FL.png" height="22" alt="Florida flag"> | Florida | FDOT truck lane rules, weigh stations and rest areas; Tampa truck routes and no-truck streets; OpenStreetMap no-truck streets |
+| <img src="docs/flags/GA.png" height="22" alt="Georgia flag"> | Georgia | No through trucks inside I-285 (Atlanta); OpenStreetMap no-truck streets |
+| <img src="docs/flags/ID.png" height="22" alt="Idaho flag"> | Idaho | Coming soon: federal layers and the Limits panel for now |
+| <img src="docs/flags/IL.png" height="22" alt="Illinois flag"> | Illinois | IDOT truck routes and ton structures; Chicago low clearances, weight limits and no-truck streets |
+| <img src="docs/flags/IN.png" height="22" alt="Indiana flag"> | Indiana | INDOT bridge clearances; extra heavy duty highways |
+| <img src="docs/flags/IA.png" height="22" alt="Iowa flag"> | Iowa | Coming soon: federal layers and the Limits panel for now |
+| <img src="docs/flags/KS.png" height="22" alt="Kansas flag"> | Kansas | Coming soon: federal layers and the Limits panel for now |
+| <img src="docs/flags/KY.png" height="22" alt="Kentucky flag"> | Kentucky | KYTC truck routes, no-truck roads, weight classes and rest areas; OpenStreetMap no-truck streets |
+| <img src="docs/flags/LA.png" height="22" alt="Louisiana flag"> | Louisiana | Coming soon: federal layers and the Limits panel for now |
+| <img src="docs/flags/ME.png" height="22" alt="Maine flag"> | Maine | OpenStreetMap no-truck streets |
+| <img src="docs/flags/MD.png" height="22" alt="Maryland flag"> | Maryland | Baltimore truck routes and restricted streets |
+| <img src="docs/flags/MA.png" height="22" alt="Massachusetts flag"> | Massachusetts | MassDOT truck exclusions (Boston, Cambridge, parkways, towns) |
+| <img src="docs/flags/MI.png" height="22" alt="Michigan flag"> | Michigan | MDOT rest areas; Southwest Detroit truck ban; OpenStreetMap no-truck streets |
+| <img src="docs/flags/MN.png" height="22" alt="Minnesota flag"> | Minnesota | Coming soon: federal layers and the Limits panel for now |
+| <img src="docs/flags/MS.png" height="22" alt="Mississippi flag"> | Mississippi | Coming soon: federal layers and the Limits panel for now |
+| <img src="docs/flags/MO.png" height="22" alt="Missouri flag"> | Missouri | Coming soon: federal layers and the Limits panel for now |
+| <img src="docs/flags/MT.png" height="22" alt="Montana flag"> | Montana | Coming soon: federal layers and the Limits panel for now |
+| <img src="docs/flags/NE.png" height="22" alt="Nebraska flag"> | Nebraska | Coming soon: federal layers and the Limits panel for now |
+| <img src="docs/flags/NV.png" height="22" alt="Nevada flag"> | Nevada | Coming soon: federal layers and the Limits panel for now |
+| <img src="docs/flags/NH.png" height="22" alt="New Hampshire flag"> | New Hampshire | OpenStreetMap no-truck streets |
+| <img src="docs/flags/NJ.png" height="22" alt="New Jersey flag"> | New Jersey | NJDOT truck network and restricted roads (with NJDOT's permission) |
+| <img src="docs/flags/NM.png" height="22" alt="New Mexico flag"> | New Mexico | Coming soon: federal layers and the Limits panel for now |
+| <img src="docs/flags/NY.png" height="22" alt="New York flag"> | New York | NYC truck routes; parkway truck bans; NYSDOT posted bridge heights |
+| <img src="docs/flags/NC.png" height="22" alt="North Carolina flag"> | North Carolina | NCDOT truck routes, posted roads and truck restrictions; OpenStreetMap no-truck streets |
+| <img src="docs/flags/ND.png" height="22" alt="North Dakota flag"> | North Dakota | Coming soon: federal layers and the Limits panel for now |
+| <img src="docs/flags/OH.png" height="22" alt="Ohio flag"> | Ohio | OpenStreetMap no-truck streets |
+| <img src="docs/flags/OK.png" height="22" alt="Oklahoma flag"> | Oklahoma | Coming soon: federal layers and the Limits panel for now |
+| <img src="docs/flags/OR.png" height="22" alt="Oregon flag"> | Oregon | Coming soon: federal layers and the Limits panel for now |
+| <img src="docs/flags/PA.png" height="22" alt="Pennsylvania flag"> | Pennsylvania | PennDOT weight-posted roads; Philadelphia no-thru-truck streets; OpenStreetMap no-truck streets |
+| <img src="docs/flags/RI.png" height="22" alt="Rhode Island flag"> | Rhode Island | OpenStreetMap no-truck streets |
+| <img src="docs/flags/SC.png" height="22" alt="South Carolina flag"> | South Carolina | OpenStreetMap no-truck streets |
+| <img src="docs/flags/SD.png" height="22" alt="South Dakota flag"> | South Dakota | Coming soon: federal layers and the Limits panel for now |
+| <img src="docs/flags/TN.png" height="22" alt="Tennessee flag"> | Tennessee | TDOT posted low clearances; US-129 "Tail of the Dragon" ban; OpenStreetMap no-truck streets |
+| <img src="docs/flags/TX.png" height="22" alt="Texas flag"> | Texas | Coming soon: federal layers and the Limits panel for now |
+| <img src="docs/flags/UT.png" height="22" alt="Utah flag"> | Utah | Coming soon: federal layers and the Limits panel for now |
+| <img src="docs/flags/VT.png" height="22" alt="Vermont flag"> | Vermont | VTrans truck routes, permit roads and restrictions; OpenStreetMap no-truck streets |
+| <img src="docs/flags/VA.png" height="22" alt="Virginia flag"> | Virginia | VDOT truck routes and restrictions (with VDOT's permission); OpenStreetMap no-truck streets |
+| <img src="docs/flags/WA.png" height="22" alt="Washington flag"> | Washington | Coming soon: federal layers and the Limits panel for now |
+| <img src="docs/flags/WV.png" height="22" alt="West Virginia flag"> | West Virginia | WV511 truck length bans; OpenStreetMap no-truck streets |
+| <img src="docs/flags/WI.png" height="22" alt="Wisconsin flag"> | Wisconsin | Coming soon: federal layers and the Limits panel for now |
+| <img src="docs/flags/WY.png" height="22" alt="Wyoming flag"> | Wyoming | Coming soon: federal layers and the Limits panel for now |
+
+State flags are public-domain state symbols; the flag pictures are from the [us-state-flags](https://www.npmjs.com/package/us-state-flags) package (ISC license, see [docs/flags](docs/flags/README.md)).
+
 ## Where the data comes from
 
 Permission letters from agencies and companies are kept in [docs/permissions](docs/permissions/README.md).
