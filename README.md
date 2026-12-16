@@ -87,7 +87,7 @@ A GitHub job (`.github/workflows/map-data.yml`) runs on the 1st of each month, b
 | `fetch_indiana.py` | INDOT bridge clearances and Extra Heavy Duty Highways |
 | `fetch_ny.py` | NYC truck routes and New York parkways |
 | `fetch_illinois.py` | IDOT truck routes and ton structures, Chicago limits and no-truck streets |
-| `fetch_cities.py` | Big-city truck data: Philadelphia no-thru-truck streets; Memphis checked (needs a city login) |
+| `fetch_cities.py` | Big-city truck data: Philadelphia no-thru-truck streets (Memphis: public layer with no license, permission asked Dec 2026) |
 | `fetch_northeast.py` | Massachusetts, Baltimore and WV511 bans (`data/ne-restrictions.geojson`); OpenStreetMap no-truck streets for VA, WV, NC, SC, CT, RI, NH, VT, ME, DE, OH, PA, KY, MI, GA, TN in 1° squares (`data/osm-truck/`) |
 | `fetch_nc.py` | North Carolina truck routes and posted roads (NCDOT Road Characteristics, cut with GDAL in the job) |
 | `fetch_virginia.py` | VDOT designated truck routes and restrictions (with VDOT's permission) in 1° squares (`data/va-truck/`) |
