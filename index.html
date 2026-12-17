@@ -112,7 +112,13 @@
     .badge.hazmat.restricted { background: white; color: #c2185b; border: 4px solid #c2185b; border-radius: 50%; font-size: 13px; padding: 9px 4px; }
     .route-desc { color: #333; font-size: 14px; white-space: pre-line; max-height: 160px; overflow-y: auto; }
     .coords { margin-top: 6px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .coords-text { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; color: #222; user-select: all; -webkit-user-select: all; }
+    .coords-text { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; color: #1f6fd1; text-decoration: underline; font-weight: bold; padding: 6px 0; }
+    .coords-views { display: flex; gap: 8px; width: 100%; }
+    .coords-view {
+      flex: 1; text-align: center; padding: 8px 6px; border-radius: 6px; font: bold 13px sans-serif;
+      text-decoration: none; border: 1px solid #1f6fd1; color: #1f6fd1; background: #f2f7fd;
+    }
+    .coords-view.first { background: #1f6fd1; color: white; }
     .coords-copy { font-size: 14px; padding: 6px 12px; border: 1px solid #888; border-radius: 6px; background: #f4f4f4; color: #222; cursor: pointer; }
     .coords-note { color: #888; font-size: 12px; width: 100%; }
     #hazmat-toggle {
@@ -285,7 +291,7 @@
         <p>Data sources are credited in the App and in the project's README. Showing an agency's data does not mean that agency endorses, sponsors or reviews the App. Each agency provides its data as is and is not responsible for it or for your use of it through the App. Third-party data keeps its own license.</p>
 
         <h3>9. Privacy</h3>
-        <p>The App has no accounts and does not collect your personal information. If you turn on your location, it is used on your phone to show where you are and is not sent to the App's owner. Map areas you view are saved on your phone for offline use. Map tiles and data are loaded from the outside services listed in the README, and place or address searches are sent to outside search services (Photon and the U.S. Census geocoder), which receive what you type and your device's network address.</p>
+        <p>The App has no accounts and does not collect your personal information. If you turn on your location, it is used on your phone to show where you are and is not sent to the App's owner. Map areas you view are saved on your phone for offline use. Map tiles and data are loaded from the outside services listed in the README, place or address searches are sent to outside search services (Photon and the U.S. Census geocoder), which receive what you type and your device's network address, and the Street View and Look Around buttons open Google Maps or Apple Maps at that spot, under Google's or Apple's own terms and privacy policy.</p>
 
         <h3>10. Changes</h3>
         <p>These terms, the App and its data may change at any time without notice. If the terms change, the App will ask you to accept them again.</p>
@@ -904,7 +910,7 @@
       clearanceMarkers = new Map();
     }
 
-    // Coordinates under a clearance, with a Copy button, to paste into Google or Apple Maps (e.g. for Street View).
+    // Coordinates under a clearance: buttons for Google Street View and Apple Look Around, or Copy for another map app.
     // Federal bridge inventory points and OpenStreetMap roads (ways) are only roughly placed: say so.
     function coordsApproximate(spot) {
       return spot.id.startsWith('nbi') || spot.id.startsWith('osmway');
@@ -926,6 +932,8 @@
       });
     }
 
+    const APPLE_DEVICE = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+
     function coordsLine(spot) {
       const text = spot.lat.toFixed(5) + ', ' + spot.lon.toFixed(5);
       const line = make('div', 'coords', '');
@@ -937,10 +945,29 @@
                             () => { button.textContent = 'Press and hold the numbers to copy'; });
         setTimeout(() => { button.textContent = 'Copy'; }, 2500);
       });
-      line.append(make('span', 'coords-text', text), button);
+      // Street-level photos of the spot, in Google Street View or Apple Maps Look Around (plain links, no API key).
+      // On iPhone, iPad and Mac, Apple comes first and the numbers open Look Around; elsewhere Google comes first.
+      const at = spot.lat.toFixed(6) + ',' + spot.lon.toFixed(6);
+      const views = [
+        { name: 'Google Street View', url: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=' + at },
+        { name: 'Apple Look Around', url: 'https://maps.apple.com/look-around?coordinate=' + at }
+      ];
+      if (APPLE_DEVICE) views.reverse();
+      function viewLink(className, label, view) {
+        const a = make('a', className, label);
+        a.href = view.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.title = 'Open ' + view.name + ' here';
+        a.addEventListener('click', (e) => e.stopPropagation());
+        return a;
+      }
+      const row = make('div', 'coords-views', '');
+      views.forEach((view, i) => row.append(viewLink('coords-view' + (i ? '' : ' first'), view.name, view)));
+      line.append(viewLink('coords-text', text, views[0]), button, row);
       if (coordsApproximate(spot)) {
         line.append(make('div', 'coords-note',
-          'Approximate location: the bridge may be up to a few hundred feet away. Check the spot on the map or in Street View.'));
+          'Approximate location: the bridge may be up to a few hundred feet away. Check the spot on the map, in Street View or in Look Around.'));
       }
       return line;
     }
