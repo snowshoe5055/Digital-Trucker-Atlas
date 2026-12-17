@@ -1,4 +1,3 @@
-    HTTP Error 504: Gateway Timeout; trying again in a minute
 ma-roads: 5543 features
   fields: ['CITY', 'FM_ST_NAME', 'JURISDICTN', 'MGIS_TOWN', 'STREETNAME', 'STREET_NAME', 'TO_ST_NAME', 'TRUCK_RTE', 'T_EXC_TIME', 'T_EXC_TYPE']
   sample: {"STREET_NAME": "SOUTH STREET", "STREETNAME": "SOUTH STREET", "FM_ST_NAME": "HARTFORD TURNPIKE ", "TO_ST_NAME": null, "CITY": 271, "MGIS_TOWN": "SHREWSBURY", "T_EXC_TYPE": 2, "T_EXC_TIME": 2, "TRUCK_RTE": 0, "JURISDICTN": "2"}
@@ -6,16 +5,11 @@ ma-roads: 5543 features
   exclusion times: {"4": "6AM to 6PM, 7 Days", "5": "6AM to 7PM, 7 Days", "6": "6AM to 10PM, 7 Days", "7": "7AM to 6PM, 7 Days", "8": "7AM to 11PM, 7 Days", "9": "4PM to 6PM", "10": "6PM to 6AM, 7 Days", "11": "7PM to 7AM, 7 Days", "12": "8PM to 6AM, 7 Days", "13": "8PM to 7AM, 7 Days", "14": "9PM to 6AM, 7 Days", "15": "9PM to 7AM, 7 Days", "16": "10PM to 6AM, 7 Days", "1": "None", "2": "24 Hours, 7 Days", "3": "5AM to 8PM, 7 Days", "17": "11PM to 6AM, 7 Days", "18": "11PM to 6AM, NB Only, 7 Days", "19": "11PM to 7AM, 7 Days", "20": "8AM to 930AM and 2PM to 330PM, School Days Only"}
   pieces by exclusion type: {"2": 4222, "10": 19, "13": 593, "7": 54, "4": 301, "6": 13, "12": 264, "3": 7, "11": 8, "8": 14, "5": 48}
   ma: 5279 pieces
-  FeatureServer layers: [(1, 'Certificate/Admin Decision Issued'), (2, 'Certificate Pending'), (3, 'Certificate/Admin Decision Under Review'), (4, 'Partial/Revisions Under Review'), (5, 'Extension/Reinstatement Under Review'), (6, 'All Major Traffic Generators'), (8, 'School Zone Speed Limits'), (9, 'State Highway Speed Limits'), (10, 'Local Road Speed Limits'), (11, 'Parkway Restrictions'), (12, 'No Thru Trucks')]
-ct-no-thru: 734 features
-  fields: ['ApprovedDate', 'Comments', 'CreationDate', 'Creator', 'EditDate', 'Editor', 'FromLocation', 'FromMilePoint', 'GlobalID', 'Highway', 'OBJECTID', 'OSTANumber', 'RoadName', 'RouteID', 'SectionLength', 'Shape__Length', 'SnapshotYear', 'ToLocation', 'ToMilePoint', 'Town', 'created_date', 'created_user', 'last_edited_date', 'last_edited_user']
-  sample: {"OBJECTID": 289159, "Town": "NAUGATUCK", "Highway": null, "RouteID": "0870176", "RoadName": "NEUMANN ST", "FromMilePoint": 0, "FromLocation": "RUBBER AV", "ToMilePoint": 0.1, "ToLocation": "FIELD ST", "SectionLength": 0.1, "OSTANumber": "087-0003-02", "ApprovedDate": 971755200000, "Comments": null, "SnapshotYear": null, "created_user": null, "created_date": null, "last_edited_user": null, "last_edited_date": null, "GlobalID": "0009db3c-5e84-46a2-ae4d-846995fdfb2e", "CreationDate": 1787312723527, "Creator": "Elizabeth.Congo_CTDOT", "EditDate": 1787312723527, "Editor": "Elizabeth.Congo_CTDOT", 
-  FeatureServer layers: [(1, 'Certificate/Admin Decision Issued'), (2, 'Certificate Pending'), (3, 'Certificate/Admin Decision Under Review'), (4, 'Partial/Revisions Under Review'), (5, 'Extension/Reinstatement Under Review'), (6, 'All Major Traffic Generators'), (8, 'School Zone Speed Limits'), (9, 'State Highway Speed Limits'), (10, 'Local Road Speed Limits'), (11, 'Parkway Restrictions'), (12, 'No Thru Trucks')]
-ct-parkways: 175 features
-  fields: ['Comments', 'FromMilePoint', 'GlobalID', 'GrossVehicleWeightRestriction', 'OBJECTID', 'ParkwayName', 'ParkwayRegulation', 'RouteID', 'Shape__Length', 'SnapshotYear', 'ToMilePoint', 'VehicleHeightRestriction', 'VehicleLengthRestriction', 'VehicleWidthRestriction', 'created_date', 'created_user', 'last_edited_date', 'last_edited_user']
-  sample: {"OBJECTID": 526, "RouteID": "15-S-196", "FromMilePoint": 0, "ToMilePoint": 0.07, "ParkwayRegulation": "CONNECTICUT GENERAL STATUTES SECTION 13A-26; REGULATIONS OF CONNECTICUT STATE AGENCIES SECTION 14-298-249", "ParkwayName": "MERRITT PARKWAY", "Comments": "HIGHWAY DESIGNATED AS A 'PARKWAY.' COMMERCIAL MOTOR VEHICLES ARE PROHIBITED FROM ENTRY UPON AND USE OF THE HIGHWAY RIGHT OF WAY OF THOSE LIMITED ACCESS STATE HIGHWAYS DESIGNATED AS PARKWAYS.", "VehicleHeightRestriction": "8", "VehicleLengthRestriction": "24", "VehicleWidthRestriction": "7.5", "GrossVehicleWeightRestriction": "7500", "Snaps
-  ct: 734 pieces
-  ctpk: 175 pieces
+  FeatureServer layers: []
+  MapServer layers: []
+Connecticut failed: no CT layer named ['thru']
+  ct: only 0 new pieces, keeping 0 from last time
+  ctpk: only 0 new pieces, keeping 0 from last time
 baltimore: 3944 features
   fields: ['BLOCKTEXT', 'CLASS_MAP', 'FULLNAME', 'ROADNAME']
   sample: {"FULLNAME": "FRANCIS SCOTT KEY BR", "ROADNAME": "BALTIMORE BELTWAY", "BLOCKTEXT": " ", "CLASS_MAP": "Thru Ex"}
@@ -36,9 +30,6 @@ baltimore: 3944 features
   KY OpenStreetMap truck-tagged roads: {"limit": 15076, "destination": 178, "no": 156}
   MI OpenStreetMap truck-tagged roads: {"limit": 261, "time": 21, "no": 4514, "destination": 383, "delivery": 19}
   GA OpenStreetMap truck-tagged roads: {"limit": 1932, "time": 163, "no": 1283, "destination": 1255, "delivery": 11}
-  TN OpenStreetMap truck-tagged roads: {"limit": 960, "time": 23, "no": 1529, "destination": 170, "delivery": 36}
-  FL OpenStreetMap truck-tagged roads: {"limit": 955, "time": 1260, "no": 7098, "destination": 5630, "delivery": 756}
-  AL OpenStreetMap truck-tagged roads: {"limit": 96, "time": 3, "no": 598, "destination": 192, "delivery": 73}
   NY: no OpenStreetMap no-truck file; posted limits: {"limit": 2099, "time": 46}
   osm-NH: 536 pieces (map squares)
   osm-VT: 498 pieces (map squares)
@@ -55,11 +46,8 @@ baltimore: 3944 features
   osm-KY: 15410 pieces (map squares)
   osm-MI: 5198 pieces (map squares)
   osm-GA: 4644 pieces (map squares)
-  osm-TN: 2718 pieces (map squares)
-  osm-FL: 15699 pieces (map squares)
-  osm-AL: 962 pieces (map squares)
   osm-NY: 2145 pieces (map squares)
-  osm-CTPK: left out (CTDOT parkway layer used instead)
+  osm-CTPK: 393 pieces (map squares)
   wv511: 41 pieces
-wrote data/osm-truck: 227 squares, 42.1 MB
-wrote data/ne-restrictions.geojson: 10173 pieces
+wrote data/osm-truck: 184 squares, 37.0 MB
+wrote data/ne-restrictions.geojson: 9264 pieces

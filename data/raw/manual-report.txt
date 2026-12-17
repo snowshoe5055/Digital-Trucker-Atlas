@@ -1,13 +1,31 @@
 US 129 "Tail of the Dragon", Blount County, TN
-  https://overpass-api.de/api/interpreter: HTTP Error 502: Bad Gateway
+  https://overpass-api.de/api/interpreter: <urlopen error [Errno 101] Network is unreachable>
+  https://overpass.kumi.systems/api/interpreter: Expecting value: line 1 column 1 (char 0)
+  https://maps.mail.ru/osm/tools/overpass/api/interpreter: HTTP Error 504: Gateway Timeout
+  https://overpass.private.coffee/api/interpreter: Expecting value: line 1 column 1 (char 0)
+  https://overpass-api.de/api/interpreter: <urlopen error [Errno 101] Network is unreachable>
+  https://overpass.kumi.systems/api/interpreter: Expecting value: line 1 column 1 (char 0)
+  https://overpass-api.de/api/interpreter: <urlopen error [Errno 101] Network is unreachable>
+  https://overpass.kumi.systems/api/interpreter: Expecting value: line 1 column 1 (char 0)
+  https://maps.mail.ru/osm/tools/overpass/api/interpreter: HTTP Error 504: Gateway Time-out
+  https://overpass.private.coffee/api/interpreter: Expecting value: line 1 column 1 (char 0)
+  https://overpass-api.de/api/interpreter: <urlopen error [Errno 101] Network is unreachable>
   https://overpass.kumi.systems/api/interpreter: Expecting value: line 1 column 1 (char 0)
   end point: 35.5182642 (found 7 matches)
   3 road pieces
 I-75, I-85, I-20 and GA 400 inside the Perimeter (I-285), Atlanta
-  ring 2815 points, 822 road ways
-  573 road pieces
+  https://overpass-api.de/api/interpreter: <urlopen error [Errno 101] Network is unreachable>
+  https://overpass.kumi.systems/api/interpreter: Expecting value: line 1 column 1 (char 0)
+  https://maps.mail.ru/osm/tools/overpass/api/interpreter: HTTP Error 504: Gateway Time-out
+  ring 2816 points, 822 road ways
+  572 road pieces
 Livernois (Vernor to I-75 Service Dr.), Southwest Detroit
-  703 named street ways in the box
+  https://overpass-api.de/api/interpreter: <urlopen error [Errno 101] Network is unreachable>
+  https://overpass.kumi.systems/api/interpreter: Expecting value: line 1 column 1 (char 0)
+  https://maps.mail.ru/osm/tools/overpass/api/interpreter: HTTP Error 504: Gateway Timeout
+  https://overpass.private.coffee/api/interpreter: Expecting value: line 1 column 1 (char 0)
+  https://overpass-api.de/api/interpreter: <urlopen error [Errno 101] Network is unreachable>
+  699 named street ways in the box
   from [-83.109978, 42.315614] (1 nodes) to [-83.1041675, 42.307593350000005] (2 nodes)
   6 road pieces
 Dragoon (Vernor to I-75 Service Dr.), Southwest Detroit
@@ -39,13 +57,11 @@ Lonyo (John Kronk to St. John), Southwest Detroit
   3 road pieces
 Vernor (Woodmere to Dix), Southwest Detroit
   from [-83.1360995, 42.3078285] (2 nodes) to [-83.13548103333333, 42.3080999] (3 nodes)
-  crossings only 59 m apart: a name probably matched the wrong street; check this entry by hand
-  NOTHING FOUND: kept 0 pieces from the last file
+  2 road pieces
 Vernor (I-75 Service Dr. to Livernois), Southwest Detroit
   from [-83.0839551, 42.324959] (2 nodes) to [-83.109978, 42.315614] (1 nodes)
   20 road pieces
 Springwells (Vernor to I-75 Service Dr.), Southwest Detroit
   from [-83.12686, 42.311583999999996] (2 nodes) to [-83.12638563333333, 42.3117696] (3 nodes)
-  crossings only 44 m apart: a name probably matched the wrong street; check this entry by hand
-  NOTHING FOUND: kept 0 pieces from the last file
-654 pieces in all
+  1 road pieces
+656 pieces in all
