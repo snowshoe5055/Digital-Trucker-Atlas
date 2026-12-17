@@ -7,6 +7,10 @@ Each signed letter or saved email goes in this folder as a PDF, named
 Data from a source below is only added to the app once its permission is
 here, unless the data is already public domain or openly licensed.
 
+This folder is public, so email addresses and phone numbers are blacked out
+in the letters and left out of this table. The unredacted originals are kept
+privately by the owner.
+
 | Agency or company | Data | Status | Asked | File |
 |---|---|---|---|---|
 | NJDOT (GIS Unit) | NJ Access Network, National Network and Trucks Prohibited shapefiles | **Granted**: open source data, may be used in the Atlas (letter from Tom Rafferty, GIS Supervisor) | Dec 2026 | [NJDOT-truck-network-2026-12-14.pdf](NJDOT-truck-network-2026-12-14.pdf) |
@@ -17,8 +21,8 @@ here, unless the data is already public domain or openly licensed.
 | RIDOT | Truck restrictions data | Waiting for reply | Dec 2026 | |
 | CAT Scale | Scale locations | Waiting for reply; not used (terms forbid redistribution) | Dec 2026 | |
 | Blue Beacon | Truck wash locations | Waiting for reply; not used | Dec 2026 | |
-| GDOT | Posted and Restricted Bridges (load postings, vertical clearances); rest areas and welcome centers | Waiting for reply: emailed Dec 15 to openrecords@dot.ga.gov (GDOT Office of Legal Services). GDOT's terms: "may not be altered, transformed or sold without written consent" | Dec 2026 | |
-| Columbus, GA (Consolidated Government) | Streets - Truck Routes layer | Waiting for reply: emailed Dec 15 to engineeringdept@columbusga.org (Department of Engineering). No license published | Dec 2026 | |
-| City of Memphis (Engineering) | Engineering_Truck_Routes layers (truck routes, prohibited streets) | Waiting for reply: emailed Dec 15 to sarah.harris@memphistn.gov (Memphis Data Hub contact). No license published | Dec 2026 | |
-| City of Jacksonville (Planning & Development) | Truck Route System (Ordinance 2017-807) as GIS | Waiting for reply: emailed Dec 16 to lurise@coj.net (Transportation Planning contact on the truck route page) | Dec 2026 | |
-| ALDOT | Posted bridges with weight limits; highways designated for 57 ft trailers and doubles | Waiting for reply: emailed Dec 16 to public.records@dot.state.al.us; ALDOT Legal Bureau (Debra Taylor) asked for its Open Records Request form, sent Dec 16 (3 pages, fee limit $60; ALDOT charges a $20 retrieval fee before answering, payment method not stated) | Dec 2026 | |
+| GDOT | Posted and Restricted Bridges (load postings, vertical clearances); rest areas and welcome centers | Waiting for reply: emailed Dec 15 (GDOT Office of Legal Services). GDOT's terms: "may not be altered, transformed or sold without written consent" | Dec 2026 | |
+| Columbus, GA (Consolidated Government) | Streets - Truck Routes layer | Waiting for reply: emailed Dec 15 (Department of Engineering). No license published | Dec 2026 | |
+| City of Memphis (Engineering) | Engineering_Truck_Routes layers (truck routes, prohibited streets) | Waiting for reply: emailed Dec 15 (Memphis Data Hub contact). No license published | Dec 2026 | |
+| City of Jacksonville (Planning & Development) | Truck Route System (Ordinance 2017-807) as GIS | Waiting for reply: emailed Dec 16 (Transportation Planning contact on the truck route page) | Dec 2026 | |
+| ALDOT | Posted bridges with weight limits; highways designated for 57 ft trailers and doubles | Waiting for reply: emailed Dec 16; ALDOT Legal Bureau (Debra Taylor) asked for its Open Records Request form, sent Dec 16 (3 pages, fee limit $60; ALDOT charges a $20 retrieval fee before answering, payment method not stated) | Dec 2026 | |

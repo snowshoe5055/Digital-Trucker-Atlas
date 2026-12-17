@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: map-data
+  group: ${{ github.workflow }}   # its own queue, so another job never cancels a waiting run
 
 jobs:
   outlines:
@@ -36,5 +36,9 @@ jobs:
           git add data/states.geojson
           git diff --cached --quiet && exit 0
           git commit -m "State outlines (Census Bureau, simplified)"
-          git pull --rebase origin main
-          git push
+          for try in 1 2 3 4 5; do
+            if git pull --rebase origin main && git push; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((try * 15))
+          done
+          echo "Could not save after 5 tries"; exit 1
