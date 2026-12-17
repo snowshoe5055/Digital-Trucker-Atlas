@@ -1,23 +1,23 @@
 US 129 "Tail of the Dragon", Blount County, TN
-  https://overpass-api.de/api/interpreter: HTTP Error 502: Bad Gateway
+  https://overpass-api.de/api/interpreter: <urlopen error [Errno 101] Network is unreachable>
+  https://overpass.kumi.systems/api/interpreter: Expecting value: line 1 column 1 (char 0)
+  https://overpass-api.de/api/interpreter: <urlopen error [Errno 101] Network is unreachable>
+  https://overpass.kumi.systems/api/interpreter: Expecting value: line 1 column 1 (char 0)
+  end point: 35.5182642 (found 7 matches)
+  3 road pieces
+I-75, I-85, I-20 and GA 400 inside the Perimeter (I-285), Atlanta
+  https://overpass-api.de/api/interpreter: <urlopen error [Errno 101] Network is unreachable>
   https://overpass.kumi.systems/api/interpreter: Expecting value: line 1 column 1 (char 0)
   https://maps.mail.ru/osm/tools/overpass/api/interpreter: HTTP Error 504: Gateway Time-out
   https://overpass.private.coffee/api/interpreter: Expecting value: line 1 column 1 (char 0)
-  https://overpass-api.de/api/interpreter: HTTP Error 502: Bad Gateway
+  https://overpass-api.de/api/interpreter: <urlopen error [Errno 101] Network is unreachable>
   https://overpass.kumi.systems/api/interpreter: Expecting value: line 1 column 1 (char 0)
   https://maps.mail.ru/osm/tools/overpass/api/interpreter: HTTP Error 504: Gateway Time-out
   https://overpass.private.coffee/api/interpreter: Expecting value: line 1 column 1 (char 0)
   failed: all Overpass servers failed: Expecting value: line 1 column 1 (char 0)
-  NOTHING FOUND: kept 3 pieces from the last file
-I-75, I-85, I-20 and GA 400 inside the Perimeter (I-285), Atlanta
-  https://overpass-api.de/api/interpreter: HTTP Error 502: Bad Gateway
-  https://overpass.kumi.systems/api/interpreter: Expecting value: line 1 column 1 (char 0)
-  https://maps.mail.ru/osm/tools/overpass/api/interpreter: HTTP Error 504: Gateway Timeout
-  https://overpass.private.coffee/api/interpreter: Expecting value: line 1 column 1 (char 0)
-  ring 2815 points, 822 road ways
-  573 road pieces
+  NOTHING FOUND: kept 573 pieces from the last file
 Livernois (Vernor to I-75 Service Dr.), Southwest Detroit
-  https://overpass-api.de/api/interpreter: HTTP Error 502: Bad Gateway
+  https://overpass-api.de/api/interpreter: <urlopen error [Errno 101] Network is unreachable>
   https://overpass.kumi.systems/api/interpreter: Expecting value: line 1 column 1 (char 0)
   703 named street ways in the box
   from [-83.109978, 42.315614] (1 nodes) to [-83.1041675, 42.307593350000005] (2 nodes)
