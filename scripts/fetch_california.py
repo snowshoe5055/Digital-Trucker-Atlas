@@ -19,7 +19,8 @@ Legal, A kingpin advisory. The values found are printed in the report, so a chan
 
 Writes 1-degree map squares data/ca-truck/X_Y.json (index.json lists them), rows
 [kind, name, coords, rule, source]: kind staa (blue), legal (California Legal only: dark gray), advisory
-(kingpin advisory: orange dashes), no (special restriction: red dashes), weight (no trucks over 3 tons:
+(kingpin advisory: orange dashes), no (special restriction: red dashes), hazmat (hazardous
+materials restriction: brown dots), weight (no trucks over 3 tons:
 brown dots); source caltrans or sf. Also data/sf-clearances.geojson (points: id, feet, type, where) and,
 with `stops`, data/official-stops/CA-rest.geojson and CA-weigh.geojson.
 Each source keeps its last good data when a download fails or comes back thin.
@@ -140,6 +141,25 @@ def text(p, key):
     return '' if v is None else str(v).strip()
 
 
+COUNTIES = {'ALA': 'Alameda', 'ALP': 'Alpine', 'AMA': 'Amador', 'BUT': 'Butte', 'CAL': 'Calaveras',
+            'CC': 'Contra Costa', 'COL': 'Colusa', 'DN': 'Del Norte', 'ED': 'El Dorado', 'FRE': 'Fresno',
+            'GLE': 'Glenn', 'HUM': 'Humboldt', 'IMP': 'Imperial', 'INY': 'Inyo', 'KER': 'Kern', 'KIN': 'Kings',
+            'LA': 'Los Angeles', 'LAK': 'Lake', 'LAS': 'Lassen', 'MAD': 'Madera', 'MEN': 'Mendocino',
+            'MER': 'Merced', 'MNO': 'Mono', 'MOD': 'Modoc', 'MON': 'Monterey', 'MPA': 'Mariposa', 'MRN': 'Marin',
+            'NAP': 'Napa', 'NEV': 'Nevada', 'ORA': 'Orange', 'PLA': 'Placer', 'PLU': 'Plumas', 'RIV': 'Riverside',
+            'SAC': 'Sacramento', 'SB': 'Santa Barbara', 'SBD': 'San Bernardino', 'SBT': 'San Benito',
+            'SCL': 'Santa Clara', 'SCR': 'Santa Cruz', 'SD': 'San Diego', 'SF': 'San Francisco', 'SHA': 'Shasta',
+            'SIE': 'Sierra', 'SIS': 'Siskiyou', 'SJ': 'San Joaquin', 'SLO': 'San Luis Obispo', 'SM': 'San Mateo',
+            'SOL': 'Solano', 'SON': 'Sonoma', 'STA': 'Stanislaus', 'SUT': 'Sutter', 'TEH': 'Tehama',
+            'TRI': 'Trinity', 'TUL': 'Tulare', 'TUO': 'Tuolumne', 'VEN': 'Ventura', 'YOL': 'Yolo', 'YUB': 'Yuba'}
+HAZMAT_TYPE = '5'      # RESTR_TYPE 5: hazardous materials restriction (drawn as brown dots, not a truck ban)
+
+
+def kpra_words(kpra):
+    k = (kpra or '30').strip()
+    return 'under %s ft' % k[1:] if k.startswith('<') else '%s ft or less' % k
+
+
 def route_name(rt):
     rt = rt.lstrip('0') or rt
     if not rt:
@@ -171,8 +191,12 @@ def truck_rows():
         frm, to = text(p, 'BEGIN_LOCA'), text(p, 'END_LOCATI')
         where = ('From %s to %s' % (frm, to)) if frm and to else ''
         county = text(p, 'CNY')
-        name = route_name(text(p, 'RT')) + (' (%s County)' % county.title() if county else '')
-        if sp == 'R' or (rtype and desig not in ('NN', 'TA', 'CL', 'A')) or (not desig and comment):
+        county = COUNTIES.get(county.upper(), county.title())
+        name = route_name(text(p, 'RT')) + (' (%s County)' % county if county else '')
+        if rtype == HAZMAT_TYPE:
+            kind = 'hazmat'
+            rule = 'Hazardous materials restriction (Caltrans): ' + (comment or 'see the Caltrans restriction list') + '.'
+        elif sp == 'R' or (rtype and desig not in ('NN', 'TA', 'CL', 'A')) or (not desig and comment):
             kind = 'no'
             rule = 'Special truck restriction (Caltrans): ' + (comment or 'see the Caltrans restriction list') + '.'
         elif desig in ('NN', 'TA'):
@@ -185,24 +209,24 @@ def truck_rows():
             rule = 'California Legal route: no STAA trucks. 65 ft overall max for a tractor-semitrailer, ' \
                    'kingpin to rear axle 40 ft (38 ft single axle).'
             if kpra and kpra != '40':
-                rule += ' Caltrans advises kingpin to rear axle %s ft or less here.' % kpra
+                rule += ' Caltrans advises kingpin to rear axle %s here.' % kpra_words(kpra)
         elif desig == 'A':
             kind = 'advisory'
-            rule = 'Kingpin advisory route: no STAA trucks. Caltrans advises against tractor-semitrailers with ' \
-                   'kingpin to rear axle over %s ft.' % (kpra or '30')
+            rule = 'Kingpin advisory route: no STAA trucks. Caltrans advises tractor-semitrailers to use it only ' \
+                   'with kingpin to rear axle %s.' % kpra_words(kpra)
         else:
             continue
-        if comment and kind != 'no':
+        if comment and kind not in ('no', 'hazmat'):
             rule += ' Note: ' + comment + '.'
         if where:
             rule += ' ' + where + '.'
         for pts in lines(f.get('geometry')):
-            rows.append([kind, name, pts, rule.replace('..', '.'), 'caltrans'])
+            rows.append([kind, name, pts, re.sub(r'\s+', ' ', rule).replace('..', '.'), 'caltrans'])
     print('  designations:', json.dumps(desigs))
     print('  kingpin advisories:', json.dumps(kpras))
     print('  restrictions (SP_RESTR/RESTR_TYPE):', json.dumps(restr))
     print('  lines by kind:', json.dumps({k: sum(1 for r in rows if r[0] == k) for k in
-                                         ('staa', 'legal', 'advisory', 'no')}))
+                                         ('staa', 'legal', 'advisory', 'no', 'hazmat')}))
     return rows
 
 
@@ -385,8 +409,9 @@ def stops():
                     continue
             where = text(p, 'STATIONLOC') or text(p, 'STATIONADD')
             weigh.append({'type': 'Feature', 'geometry': {'type': 'Point', 'coordinates': c},
-                          'properties': {'n': (text(p, 'STATIONNAM') or 'Border').title() + ' Agricultural Inspection '
-                                              'Station (CDFA)', 'd': (where + '. ' if where else '') +
+                          'properties': {'n': re.sub(r'\s*(agricultural\s+)?inspection\s+station\s*$', '',
+                                                     text(p, 'STATIONNAM') or 'Border', flags=re.I).title() +
+                                              ' Agricultural Inspection Station (CDFA)', 'd': (where + '. ' if where else '') +
                                               'All vehicles stop for plant and pest inspection.',
                                          'src': 'Caltrans / CDFA'}})
     except Exception as err:

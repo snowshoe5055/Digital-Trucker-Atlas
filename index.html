@@ -1975,7 +1975,8 @@
     // In 1-degree squares (data/ca-truck/X_Y.json; index.json lists them), loaded as you pan:
     // rows [kind, name, coords, rule, source]. Kinds: staa = STAA route (National Network or Terminal Access,
     // blue), legal = California Legal only (no STAA trucks, dark gray), advisory = kingpin advisory route
-    // (orange dashes), no = special restriction (red dashes), weight = no trucks over 3 tons (SF, brown dots).
+    // (orange dashes), no = special restriction (red dashes), hazmat = hazardous materials restriction and
+    // weight = no trucks over 3 tons (SF) (brown dots).
     const CA_CELL = 1;          // must match CA_CELL in scripts/fetch_california.py
     const CA_ZOOM = 7;
     let caIndex = null;
@@ -1987,8 +1988,9 @@
 
     function caInfo(p) {
       const titles = { staa: 'STAA truck route (CA)', legal: 'California Legal route: no STAA trucks',
-                       advisory: 'Kingpin advisory route', no: 'Truck restriction', weight: 'No trucks over 3 tons' };
-      const badges = { staa: 'STAA', legal: 'CA LEGAL', advisory: 'KPRA', no: 'NO', weight: '3 TON' };
+                       advisory: 'Kingpin advisory route', no: 'Truck restriction', hazmat: 'Hazardous materials restriction',
+                       weight: 'No trucks over 3 tons' };
+      const badges = { staa: 'STAA', legal: 'CA LEGAL', advisory: 'KPRA', no: 'NO', hazmat: 'HAZMAT', weight: 'TONS' };
       return {
         kind: p.k === 'staa' ? 'va' : 'restrict',
         badge: badges[p.k] || 'LIMIT',
@@ -2025,10 +2027,10 @@
           id: 'ca-weight',
           type: 'line',
           source: 'ca',
-          minzoom: 11,
-          filter: ['==', ['get', 'k'], 'weight'],
+          minzoom: 9,
+          filter: ['in', ['get', 'k'], ['literal', ['weight', 'hazmat']]],
           layout: { 'line-cap': 'round' },
-          paint: { 'line-color': '#5d4037', 'line-width': ['interpolate', ['linear'], ['zoom'], 11, 2, 14, 5],
+          paint: { 'line-color': '#5d4037', 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 2, 14, 5],
                    'line-dasharray': [0.1, 2] }
         });
         map.addLayer({
