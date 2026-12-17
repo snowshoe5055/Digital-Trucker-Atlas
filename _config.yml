@@ -1,0 +1,8 @@
+# GitHub Pages: publish only what the app uses. Raw downloads, scripts and the
+# permission letters stay in the repo but are not put on the live site.
+exclude:
+  - data/raw
+  - scripts
+  - docs
+  - README.md
+  - LICENSE

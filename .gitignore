@@ -1,2 +1,7 @@
 __pycache__/
 *.pyc
+
+# Raw downloads the monthly job makes fresh on every run and only uses during that run.
+# Kept out of the repo so each update doesn't add tens of MB to its history.
+data/raw/illinois/layer-*.geojson
+data/raw/cities/*.geojson
