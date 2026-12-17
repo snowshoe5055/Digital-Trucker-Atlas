@@ -9,6 +9,10 @@
   <link rel="icon" href="icon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Truck Atlas">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="application-name" content="Truck Atlas">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <style>
@@ -232,6 +236,14 @@
       background: white; color: #12304f; font: bold 16px sans-serif; cursor: pointer;
     }
     #key .terms-link { background: none; border: none; padding: 0; color: #1f6fd1; text-decoration: underline; font: 12px sans-serif; cursor: pointer; }
+    /* Install as an app (Key panel) */
+    #install-box { margin-top: 8px; padding-top: 8px; border-top: 1px solid #ddd; font-size: 12px; color: #333; }
+    #install-box[hidden] { display: none; }
+    #install-button {
+      display: block; width: 100%; min-height: 40px; margin-bottom: 4px; border-radius: 8px;
+      border: 2px solid #12304f; background: #12304f; color: white; font: bold 14px sans-serif; cursor: pointer;
+    }
+    #install-button[hidden] { display: none; }
   </style>
 </head>
 <body>
@@ -387,6 +399,10 @@
     <div class="row"><span class="sign" style="color:#2e5d1f;font-weight:bold">Limits</span>Tap the button, then a state, for its size and weight limits</div>
     <div class="when" id="data-date">Saved map data: date unknown</div>
     <div class="when">Not for navigation. Always obey posted signs. <button type="button" class="terms-link" onclick="showTerms()">Terms of Use</button></div>
+    <div id="install-box" hidden>
+      <button type="button" id="install-button" hidden>Install Truck Atlas on this device</button>
+      <div id="install-help"></div>
+    </div>
   </div>
   <script>
     const ROUTES_URL = 'https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/NTAD_National_Network/FeatureServer/0/query';
@@ -3109,10 +3125,51 @@
       showStatePanel(stateAt(e.lngLat.lng, e.lngLat.lat));
     });
 
+
     // Save the app and what you look at, for use with no signal
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('sw.js').catch(err => console.log('Offline saving not available:', err));
     }
+  </script>
+  <script>
+    // ---------- Install as an app (Windows, Mac, Linux, ChromeOS, Android, iPhone, iPad) ----------
+    // Chrome, Edge and Samsung Internet offer an install prompt; Safari and Firefox need a few taps instead.
+    (function () {
+      const box = document.getElementById('install-box');
+      const button = document.getElementById('install-button');
+      const help = document.getElementById('install-help');
+      const installed = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      if (installed) return;   // already running as an installed app
+      const ua = navigator.userAgent;
+      const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const safari = /Safari/.test(ua) && !/Chrome|Chromium|CriOS|FxiOS|EdgiOS|Edg\//.test(ua);
+      const firefox = /Firefox|FxiOS/.test(ua);
+      const mac = /Macintosh/.test(ua) && !ios;
+
+      if (ios && safari) help.textContent = 'To install: tap the Share button, then "Add to Home Screen".';
+      else if (ios) help.textContent = 'To install on iPhone or iPad: open this page in Safari, tap Share, then "Add to Home Screen".';
+      else if (mac && safari) help.textContent = 'To install: in Safari, choose File > Add to Dock.';
+      else if (firefox) help.textContent = 'To install as an app, open this page in Chrome or Edge. In Firefox you can bookmark it.';
+      else help.textContent = 'To install: use your browser menu and choose "Install app" or "Add to Home screen".';
+      box.hidden = false;
+
+      let prompt = null;
+      window.addEventListener('beforeinstallprompt', event => {
+        event.preventDefault();          // show our own button instead of the browser's banner
+        prompt = event;
+        button.hidden = false;
+        help.textContent = 'Works offline for areas you have viewed.';
+      });
+      button.addEventListener('click', async () => {
+        if (!prompt) return;
+        prompt.prompt();
+        await prompt.userChoice;
+        prompt = null;
+        button.hidden = true;
+      });
+      window.addEventListener('appinstalled', () => { box.hidden = true; });
+    })();
+
   </script>
 </body>
 </html>
