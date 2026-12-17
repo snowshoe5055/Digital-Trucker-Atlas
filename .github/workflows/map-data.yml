@@ -39,8 +39,8 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Download FMCSA hazmat maps
@@ -71,7 +71,7 @@ jobs:
         id: month
         run: echo "m=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
       - name: Saved OpenStreetMap results (this month)
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: osm-results
           key: osm-results-${{ steps.month.outputs.m }}-none
@@ -80,7 +80,7 @@ jobs:
       # this month. These old copies expire on their own; remove these two steps in January 2027.
       - name: Old saved state files (Dec 2026 only)
         if: steps.month.outputs.m == '2026-12'
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: osm-cache-ne
           # osm-states-2026-12 is the copy that exists (9 states, NH to NC); osm-states-10 was never saved
@@ -88,7 +88,7 @@ jobs:
           restore-keys: osm-east-wv-2026-12
       - name: Old saved New York file (Dec 2026 only)
         if: steps.month.outputs.m == '2026-12'
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: osm-cache
           key: osm-new-york-2026-12
@@ -173,7 +173,7 @@ jobs:
       - name: Save the OpenStreetMap results
         if: steps.osm.outputs.new == '1'
         continue-on-error: true
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v5
         with:
           path: osm-results
           key: osm-results-${{ steps.month.outputs.m }}-${{ github.run_id }}
@@ -204,7 +204,7 @@ jobs:
         run: python scripts/fetch_illinois.py | tee data/raw/il-report.txt
       # North Carolina: NCDOT's Road Characteristics file (published quarterly), saved between runs for a month
       - name: Saved NCDOT road file
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: nc-cache
           key: ncdot-routechar-${{ steps.month.outputs.m }}

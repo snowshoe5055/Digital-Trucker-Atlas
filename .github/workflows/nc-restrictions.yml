@@ -16,12 +16,12 @@ jobs:
   export:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Saved NCDOT road file (from the monthly job)
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: nc-cache
           key: ncdot-routechar-none

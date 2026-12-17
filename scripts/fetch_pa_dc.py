@@ -19,12 +19,26 @@ JURIS = {'1': 'State road', '2': 'Turnpike', '3': 'State agency road', '5': 'Non
          '6': 'Toll bridge', '8': 'Local road'}
 
 
-def get(url, params=None):
+def get(url, params=None, tries=3):
+    """JSON from a server, trying again after a server error (5xx) or a dropped connection."""
+    import time
+    import urllib.error
     if params:
         url += '?' + urllib.parse.urlencode(params)
     request = urllib.request.Request(url, headers={'User-Agent': 'Digital-Trucker-Atlas data job'})
-    with urllib.request.urlopen(request, timeout=180) as response:
-        return json.load(response)
+    for attempt in range(1, tries + 1):
+        try:
+            with urllib.request.urlopen(request, timeout=180) as response:
+                return json.load(response)
+        except urllib.error.HTTPError as err:
+            if err.code < 500 or attempt == tries:
+                raise
+            print('  server error %s, trying again (%d of %d)' % (err.code, attempt + 1, tries))
+        except (urllib.error.URLError, ConnectionError, TimeoutError) as err:
+            if attempt == tries:
+                raise
+            print('  connection problem (%s), trying again (%d of %d)' % (err, attempt + 1, tries))
+        time.sleep(30 * attempt)
 
 
 def write(path, features):
@@ -48,17 +62,33 @@ def number(value):
         return None
 
 
+def pa_pages():
+    """Each page of PASDA's posted roads, as GeoJSON. Asks for the list of ids first; if PASDA
+    won't give it (it has sent an empty list since Dec 2026), pages through with resultOffset."""
+    common = {'outFields': '*', 'outSR': '4326', 'geometryPrecision': '5',
+              'maxAllowableOffset': '0.00005', 'f': 'geojson'}
+    answer = get(PA_LAYER + '/query', {'where': '1=1', 'returnIdsOnly': 'true', 'f': 'json'})
+    ids = answer.get('objectIds') or []
+    if ids:
+        ids.sort()
+        for i in range(0, len(ids), 500):
+            yield get(PA_LAYER + '/query', dict(common, objectIds=','.join(str(x) for x in ids[i:i + 500])))
+        return
+    print('Pennsylvania: no id list from PASDA (answer: %s), paging instead' % json.dumps(answer)[:300])
+    info = get(PA_LAYER, {'f': 'json'})
+    size = min(int(info.get('maxRecordCount') or 1000), 2000)
+    print('Pennsylvania layer: %s, %s records per page' % (info.get('name'), size))
+    for page in range(500):
+        data = get(PA_LAYER + '/query', dict(common, where='1=1', orderByFields=info.get('objectIdField') or 'OBJECTID',
+                                             resultOffset=page * size, resultRecordCount=size))
+        yield data
+        if len(data.get('features', [])) < size and not (data.get('properties') or {}).get('exceededTransferLimit'):
+            return
+
+
 def pennsylvania():
-    ids = get(PA_LAYER + '/query', {'where': '1=1', 'returnIdsOnly': 'true', 'f': 'json'}).get('objectIds') or []
-    if not ids:
-        raise RuntimeError('PASDA sent no road ids')
-    ids.sort()
     features = []
-    for i in range(0, len(ids), 500):
-        data = get(PA_LAYER + '/query', {
-            'objectIds': ','.join(str(x) for x in ids[i:i + 500]),
-            'outFields': '*', 'outSR': '4326', 'geometryPrecision': '5',
-            'maxAllowableOffset': '0.00005', 'f': 'geojson'})
+    for data in pa_pages():
         if 'error' in data:
             raise RuntimeError(json.dumps(data['error']))
         for f in data.get('features', []):
@@ -76,6 +106,8 @@ def pennsylvania():
                 'effective': str(pick(p, PA_FIELDS['effective']) or '').strip(),
             }
             features.append({'type': 'Feature', 'geometry': f['geometry'], 'properties': props})
+    if len(features) < 100:   # a thin or empty answer: keep the map's current file
+        raise RuntimeError('PASDA sent only %d posted roads; keeping the old file' % len(features))
     write('data/pa-posted.geojson', features)
     print('Pennsylvania: %d posted road pieces' % len(features))
     print('PA sample fields:', sorted((data.get('features') or [{}])[0].get('properties', {}).keys()))
