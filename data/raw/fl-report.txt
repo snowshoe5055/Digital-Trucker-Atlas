@@ -3,7 +3,7 @@ Truck_Lane_Restriction_Line/FeatureServer/0: 12 features
   sample: {"OBJECTID": 1, "Shape__Length": 260014.00061005677, "Description": "No Trucks Left Lane", "Length": 139.809262700515, "RouteName": "I-75", "StartDate": "Aug-98", "NBBeginMM": "328", "SBBeginMM": "467"}
 Transportation/TransportationViewer/MapServer/19: 2527 features
   fields: ['FROMSTREET', 'OBJECTID', 'ROUTETYPE', 'SHAPE.STLength()', 'STREETNAME', 'TOSTREET']
-  sample: {"STREETNAME": "N Armenia Ave", "FROMSTREET": "Whispering Pines Dr", "TOSTREET": "W Humphrey St", "ROUTETYPE": "Truck Route", "OBJECTID": 1702423, "SHAPE.STLength()": 382.1409341002679}
+  sample: {"STREETNAME": "E Hillsborough Ave", "FROMSTREET": "N 45th St", "TOSTREET": "N 46th St", "ROUTETYPE": "Truck Route", "OBJECTID": 1, "SHAPE.STLength()": 262.9259711673529}
   Tampa route types: {"truck route": 2273, "no hazardous cargo": 215, "no trucks allowed": 39}
 fdot-lane: 15 lines
 tampa: 2527 lines

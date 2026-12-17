@@ -1,0 +1,13 @@
+Rest_Areas (caltrans-gis.dot.ca.gov): 87 features
+  fields: ['CITY', 'COUNTY', 'CO_CODE', 'CT_NO', 'DISTRICT', 'HANDICAP', 'LANDMARK_LOCATION', 'LATITUDE', 'LONGITUDE', 'MAP_LABEL_NAME', 'Manager', 'OBJECTID', 'PET_AREA', 'PHONE', 'PICNICTAB', 'POSTMILE', 'POSTMILE_P', 'POSTMILE_S', 'RESTROOM', 'REST_AREA_NAME', 'ROUTE', 'RV_STATION', 'Superindendent', 'TRAFFIC_DIRECTION', 'VENDING', 'WATER', 'ZIPCODE']
+  sample: {"OBJECTID": 1, "CT_NO": "90100018", "MAP_LABEL_NAME": "Collier Tunnel Safety Roadside Rest Area - Nb & Sb", "CITY": "Gasquet", "ZIPCODE": "95543", "POSTMILE_P": " ", "POSTMILE": 33.3, "POSTMILE_S": " ", "LATITUDE": 41.968489, "LONGITUDE": -123.74778, "DISTRICT": "1", "CO_CODE": "DN", "COUNTY": "Del Norte", "ROUTE": "199", "REST_AREA_NAME": "Collier Tunnel", "LANDMARK_LOCATION": "3 mi. S. of Orego
+  rest areas with FHWA truck space counts: 73
+wrote data/official-stops/CA-rest.geojson: 87 points
+Vehicle_Enforcement_Facilities (caltrans-gis.dot.ca.gov): 53 features
+  fields: ['COUNTY', 'DIRECTION', 'DISTRICT', 'FACILITY_NAME', 'LOCATION', 'Latitude', 'Longitude', 'OBJECTID', 'POST_MILE', 'ROUTE']
+  sample: {"OBJECTID": 1, "FACILITY_NAME": "LITTLE RIVER", "ROUTE": 101, "DIRECTION": "Southbound", "LOCATION": "8.8 miles North of Junction of Hwy 299", "COUNTY": "Humboldt", "POST_MILE": "R97.14", "DISTRICT": 1, "Latitude": 41.015355, "Longitude": -124.107715}
+Agricultural_Inspection_Stations (caltrans-gis.dot.ca.gov): 16 features
+  fields: ['LATITUDE', 'LONGITUDE', 'OBJECTID', 'OBJECTID_1', 'STATION', 'STATIONADD', 'STATIONCOU', 'STATIONCSZ', 'STATIONEMA', 'STATIONFAX', 'STATIONLOC', 'STATIONMGR', 'STATIONNAM', 'STATIONPHO', 'UPDATEDATE']
+  sample: {"OBJECTID_1": 1, "OBJECTID": 1, "STATION": "AL", "STATIONNAM": "Altural Inspection Station", "STATIONADD": "HCO-1 Box 11200", "STATIONCSZ": "Alturas, CA 96101", "STATIONLOC": "26297 US Hwy 395, 4 miles north of Alturas", "STATIONPHO": "5302333618", "STATIONFAX": "5302333618", "STATIONEMA": "alborder@cdfa.ca.gov", "STATIONCOU": "Modoc", "STATIONMGR": "Beverly A. Litchfield", "LATITUDE": 41.52486, 
+  CHP scales: 53, agricultural inspection stations: 16
+wrote data/official-stops/CA-weigh.geojson: 69 points
