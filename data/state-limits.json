@@ -176,23 +176,74 @@
   },
   "CA": {
    "name": "California",
-   "width": "102 in",
-   "height": "14 ft",
-   "trailer": "53 ft on STAA routes (48 ft with no kingpin limit); no set trailer length on California Legal routes (65 ft overall)",
-   "kpra": "40 ft for two-axle trailers, 38 ft for single-axle; many routes are posted at 30 ft",
-   "doubles": "28' 6\" each trailer",
-   "overall": "No limit on STAA routes; 65 ft on California Legal routes",
-   "gross": "80,000 lb",
-   "single": "20,000 lb",
-   "tandem": "34,000 lb",
+   "width": "102 in (mirrors and lights may stick out up to 10 in a side). Cities and counties may limit their own roads to 96 in.",
+   "height": "14 ft. Over 13' 6\" it's on you to make sure the route clears.",
+   "trailer": "STAA routes: 53 ft trailer with a kingpin limit; a 48 ft trailer has no kingpin limit. California Legal routes: no set trailer length, but 65 ft overall and the kingpin limit apply.",
+   "kpra": "40 ft for a trailer with two or more axles, 38 ft with one axle (53 ft STAA trailers and California Legal). Kingpin advisory routes (orange on the map) are closed to STAA trucks and advise 30 ft on most routes. Cities and counties can't set less than 38 ft.",
+   "doubles": "28' 6\" each trailer. STAA routes: no overall limit. California Legal routes: 75 ft overall with both trailers 28' 6\" or less, or 65 ft overall. No triples.",
+   "overall": "No limit for a tractor-semitrailer on STAA routes; 65 ft on California Legal routes. Cities and counties may ban rigs over 60 ft on their own roads.",
+   "gross": "80,000 lb (all tolerances already included).",
+   "single": "20,000 lb (10,500 lb per wheel end).",
+   "tandem": "34,000 lb; two tandems 36 ft or more apart may carry 34,000 lb each.",
    "notes": [
-    "STAA trucks may leave the Interstate only on signed Terminal Access routes (1 mile for services at S-signs).",
-    "Most cities and counties allow only California Legal trucks."
+    "STAA trucks may leave STAA routes only on signed Terminal Access routes, or up to 1 road mile at Service Access signs for food, fuel and rest.",
+    "Most city and county roads allow only California Legal trucks.",
+    "Agricultural inspection: CDFA border protection stations on the main highways into California. All vehicles stop until released (on the map with the weigh stations).",
+    "CARB Truck and Bus rule: diesel trucks over 14,000 lb running in California need a 2010 or newer engine, out-of-state trucks included. CARB's Clean Truck Check for out-of-state trucks is in a legal dispute with EPA (2026).",
+    "On the map: Caltrans truck network (blue STAA routes, gray California Legal routes, orange kingpin advisory routes, red special restrictions), San Francisco 3-ton streets and low clearances, Caltrans rest areas, CHP scales, and OpenStreetMap no-truck streets."
    ],
    "sources": [
     [
-     "Caltrans truck lengths and routes quick guide",
+     "Caltrans Quick Guide: truck lengths and routes",
      "https://dot.ca.gov/programs/traffic-operations/legal-truck-access/quick-guide"
+    ],
+    [
+     "Caltrans vehicle lengths (CVC 35400, 35401, 35401.5)",
+     "https://dot.ca.gov/programs/traffic-operations/legal-truck-access/vehicle-lengths"
+    ],
+    [
+     "Caltrans vehicle widths (CVC 35100)",
+     "https://dot.ca.gov/programs/traffic-operations/legal-truck-access/vehicle-widths"
+    ],
+    [
+     "Caltrans height (CVC 35250)",
+     "https://dot.ca.gov/programs/traffic-operations/legal-truck-access/height"
+    ],
+    [
+     "Caltrans weight limitation (CVC 35550, 35551)",
+     "https://dot.ca.gov/programs/traffic-operations/legal-truck-access/weight-limitation"
+    ],
+    [
+     "Caltrans truck lane use (CVC 21655)",
+     "https://dot.ca.gov/programs/traffic-operations/legal-truck-access/truck-lane-use"
+    ],
+    [
+     "CVC 22406 (truck speed)",
+     "https://california.public.law/codes/vehicle_code_section_22406"
+    ],
+    [
+     "Caltrans truck chain requirements",
+     "https://dot.ca.gov/travel/winter-driving-tips/chain-requirements"
+    ],
+    [
+     "13 CCR 2485 (CARB idling)",
+     "https://ww2.arb.ca.gov/sites/default/files/classic/msprog/truck-idling/13ccr2485_09022016.pdf"
+    ],
+    [
+     "Caltrans APU exemption",
+     "https://dot.ca.gov/programs/traffic-operations/legal-truck-access/exemption-apu"
+    ],
+    [
+     "AFDC California idle reduction laws",
+     "https://afdc.energy.gov/fuels/laws/IR?state=CA"
+    ],
+    [
+     "CDFA border protection stations",
+     "https://www.cdfa.ca.gov/plant/PE/ExteriorExclusion/borders.html"
+    ],
+    [
+     "CARB Truck and Bus compliance overview",
+     "https://ww2.arb.ca.gov/sites/default/files/2022-09/ComplianceOverview.pdf"
     ]
    ],
    "apu": {
@@ -200,7 +251,12 @@
     "rule": "California has not adopted the APU weight allowance (a 2010 bill to allow it died).",
     "cite": "Caltrans",
     "url": "https://dot.ca.gov/programs/traffic-operations/legal-truck-access/exemption-apu"
-   }
+   },
+   "speed": "55 mph for any truck with 3 or more axles and any truck towing, even where cars may go 65 or 70 (CVC 22406). 25 or 30 mph in chain controls.",
+   "lanes": "Use the right lane, or a signed truck lane. With 4 or more lanes in your direction you may also use the next lane over. Leave them only to pass, turn, enter or exit (CVC 21655).",
+   "idle": "5 minutes at any location for diesel trucks over 10,000 lb, including out-of-state trucks. Sleeper berth: no idling the engine or a diesel APU over 5 minutes within 100 ft of homes, schools or hotels. 2008 and newer engines shut off by themselves unless 'Clean Idle' certified (13 CCR 2485).",
+   "chain": "Chain controls R1, R2 and R3. Trucks over 6,000 lb chain at R1, on a drive axle (plus a braked trailer axle when towing); at R3 everyone chains. No chains, you're turned back. Common: I-80 Donner, I-5 Grapevine and north of Redding, US 50, SR 58, I-15 Cajon.",
+   "frost": "None found: no spring frost-law weight cuts. Posted bridge and road limits still apply."
   },
   "CO": {
    "name": "Colorado",

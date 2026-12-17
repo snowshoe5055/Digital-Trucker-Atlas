@@ -391,6 +391,8 @@
     <div class="row"><span class="line dots" style="border-color:#5d4037"></span>Posted weight, length or width limit, or no hazmat (tap for details)</div>
     <div class="row"><span class="line dots" style="border-color:#00897b"></span>Truck lane rule, e.g. no trucks in the left lane (FL; tap for details)</div>
     <div class="row"><span class="line dash" style="border-color:#2e7d32"></span>Extra heavy duty highway (IN)</div>
+    <div class="row"><span class="line" style="border-color:#455a64"></span>California Legal route: no STAA trucks, 65 ft max (CA)</div>
+    <div class="row"><span class="line dash" style="border-color:#e67e22"></span>Kingpin advisory route, e.g. KPRA over 30 ft not advised (CA)</div>
     <div class="row"><span class="line dots" style="border-color:#8d6e63"></span>Permit needed for long trucks (VT)</div>
     <div class="row"><span class="dot" style="background:white"></span>Weight-limited bridge</div>
     <div class="row"><span class="dot" style="background:#d7191c"></span>Closed bridge</div>
@@ -534,6 +536,7 @@
       loadVermontRoutes();
       loadNorthCarolina();
       loadKentucky();
+      loadCalifornia();
       loadVirginia();
       loadOsmSquares();
       loadNcRestrictions();
@@ -549,6 +552,7 @@
     map.on('moveend', () => loadIlTruck());
     map.on('moveend', () => loadNorthCarolina());
     map.on('moveend', () => loadKentucky());
+    map.on('moveend', () => loadCalifornia());
     map.on('moveend', () => loadVirginia());
     map.on('moveend', () => loadOsmSquares());
 
@@ -1102,6 +1106,14 @@
                  (p.county ? ', ' + p.county + ' County' : ''),
           detail: 'Posted height on TDOT\'s low clearance sign' + (p.cross ? ' (the sign faces the side road).' : '.'),
           source: 'TDOT sign inventory (Division of Asset Management)'
+        }) },
+      // San Francisco (SFMTA): bridges, underpasses, tunnels and railroad crossings, the height on the city's list
+      { file: 'data/sf-clearances.geojson', spot: p => ({
+          id: 'sf' + p.id,
+          inches: Math.floor(Number(p.feet) * 12 + 1e-6),
+          where: tidy(p.where) || 'San Francisco',
+          detail: [p.type ? 'Type: ' + p.type : '', p.sign ? 'Listed height: ' + p.sign : ''].filter(x => x).join('\n'),
+          source: 'SFMTA clearance heights, bridges and underpasses (DataSF)'
         }) },
       { file: 'data/chicago-clearances.geojson', spot: p => ({
           id: 'chi' + p.id,
@@ -1957,6 +1969,106 @@
         kyData.set(c.key, response.ok ? await response.json() : []);
       })));
       drawKy(cellsInView(KY_CELL).filter(inBox));
+    }
+
+    // ---------- California (Caltrans truck network; San Francisco weight limits from SFMTA) ----------
+    // In 1-degree squares (data/ca-truck/X_Y.json; index.json lists them), loaded as you pan:
+    // rows [kind, name, coords, rule, source]. Kinds: staa = STAA route (National Network or Terminal Access,
+    // blue), legal = California Legal only (no STAA trucks, dark gray), advisory = kingpin advisory route
+    // (orange dashes), no = special restriction (red dashes), weight = no trucks over 3 tons (SF, brown dots).
+    const CA_CELL = 1;          // must match CA_CELL in scripts/fetch_california.py
+    const CA_ZOOM = 7;
+    let caIndex = null;
+    const caLoads = new Map();
+    const caData = new Map();
+    let caReady = false;
+    const CA_SOURCES = { caltrans: 'Caltrans Truck Network (as is, informational)',
+                         sf: 'SFMTA streets with vehicle restrictions (DataSF)' };
+
+    function caInfo(p) {
+      const titles = { staa: 'STAA truck route (CA)', legal: 'California Legal route: no STAA trucks',
+                       advisory: 'Kingpin advisory route', no: 'Truck restriction', weight: 'No trucks over 3 tons' };
+      const badges = { staa: 'STAA', legal: 'CA LEGAL', advisory: 'KPRA', no: 'NO', weight: '3 TON' };
+      return {
+        kind: p.k === 'staa' ? 'va' : 'restrict',
+        badge: badges[p.k] || 'LIMIT',
+        title: titles[p.k] || 'California',
+        name: p.n || '',
+        desc: p.r || '',
+        note: 'Source: ' + (CA_SOURCES[p.s] || 'California') + '. Obey posted signs.'
+      };
+    }
+
+    function drawCa(cells) {
+      const features = [];
+      cells.forEach(c => (caData.get(c.key) || []).forEach(r => features.push({
+        type: 'Feature', geometry: { type: 'LineString', coordinates: r[2] },
+        properties: { k: r[0], n: r[1], r: r[3], s: r[4] }
+      })));
+      map.getSource('ca').setData({ type: 'FeatureCollection', features: features });
+    }
+
+    async function loadCalifornia() {
+      if (!map.getSource('staa')) return;
+      if (!caReady) {
+        map.addSource('ca', { type: 'geojson', data: EMPTY, attribution: 'Caltrans, SFMTA' });
+        map.addLayer({
+          id: 'ca-routes',
+          type: 'line',
+          source: 'ca',
+          filter: ['in', ['get', 'k'], ['literal', ['staa', 'legal']]],
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: { 'line-color': ['match', ['get', 'k'], 'legal', '#455a64', '#1f6fd1'],
+                   'line-width': ['interpolate', ['linear'], ['zoom'], 7, 1.5, 14, 4], 'line-opacity': 0.85 }
+        }, 'staa-lines');
+        map.addLayer({
+          id: 'ca-weight',
+          type: 'line',
+          source: 'ca',
+          minzoom: 11,
+          filter: ['==', ['get', 'k'], 'weight'],
+          layout: { 'line-cap': 'round' },
+          paint: { 'line-color': '#5d4037', 'line-width': ['interpolate', ['linear'], ['zoom'], 11, 2, 14, 5],
+                   'line-dasharray': [0.1, 2] }
+        });
+        map.addLayer({
+          id: 'ca-restricted',
+          type: 'line',
+          source: 'ca',
+          filter: ['in', ['get', 'k'], ['literal', ['no', 'advisory']]],
+          paint: { 'line-color': ['match', ['get', 'k'], 'advisory', '#e67e22', '#d7191c'],
+                   'line-width': ['interpolate', ['linear'], ['zoom'], 7, 2, 14, 5],
+                   'line-dasharray': [2, 1.5] }
+        });
+        map.addLayer({
+          id: 'ca-tap',
+          type: 'line',
+          source: 'ca',
+          paint: { 'line-width': 20, 'line-opacity': 0 }
+        });
+        tapLayers.push({ id: 'ca-tap', info: caInfo });
+        caReady = true;
+      }
+      if (map.getZoom() < CA_ZOOM) { drawCa([]); return; }
+      if (!caIndex) {
+        try {
+          const response = await fetch('data/ca-truck/index.json');
+          if (!response.ok) return;
+          caIndex = new Set(await response.json());
+        } catch (err) {
+          return;   // no signal and no saved copy: try again on the next move
+        }
+      }
+      const inBox = c => caIndex.has(c.key.replace(',', '_'));
+      const cells = cellsInView(CA_CELL).filter(inBox);
+      if (!cells.length || cells.length > 16) { drawCa([]); return; }
+      trim(caData, new Set(cells.map(c => c.key)), 20, caLoads);
+      drawCa(cells);
+      await Promise.allSettled(cells.map(c => loadOnce(caLoads, c.key, async () => {
+        const response = await fetch('data/ca-truck/' + c.key.replace(',', '_') + '.json');
+        caData.set(c.key, response.ok ? await response.json() : []);
+      })));
+      drawCa(cellsInView(CA_CELL).filter(inBox));
     }
 
     // ---------- Virginia (VDOT Designated Truck Routes and Restrictions, used with VDOT's permission) ----------
