@@ -1519,8 +1519,8 @@
       if (p.src === 'nysdot') {
         return {
           kind: 'restrict',
-          badge: p.k === 'time' ? 'HOURS' : 'NO',
-          title: p.k === 'time' ? 'Parkway: trucks banned some hours' : 'No trucks: parkway',
+          badge: p.k === 'time' ? 'LIMIT' : 'NO',
+          title: p.k === 'time' ? 'Parkway: truck limits (read the rule)' : 'No trucks: parkway',
           name: p.name || 'New York parkway',
           desc: 'NYSDOT: ' + p.rule + '\nNew York parkways are for passenger cars; many have low stone bridges.',
           note: 'Source: NYSDOT Commercial Vehicle Data Feed (as is, no warranty). Obey posted signs.'

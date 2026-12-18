@@ -279,8 +279,11 @@ def nysdot_parkways():
     """NYSDOT's own parkway layer with its restriction wording; OpenStreetMap shapes kept only for the rest."""
     data = get_json(NYSDOT_FEED + '2/query?' + urllib.parse.urlencode({
         'where': '1=1', 'outFields': 'PARKWAYNAME,DIRECTION,CV_RESTRICTIONS', 'returnGeometry': 'true',
-        'outSR': '4326', 'geometryPrecision': '6', 'f': 'geojson'}))
-    feats = data.get('features', [])
+        'outSR': '4326', 'geometryPrecision': '6', 'f': 'json'}))
+    # A MapServer answers in Esri JSON (its GeoJSON answer came back without shapes): paths -> lines
+    feats = [{'properties': f.get('attributes') or {},
+              'geometry': {'type': 'MultiLineString', 'coordinates': (f.get('geometry') or {}).get('paths') or []}
+              if (f.get('geometry') or {}).get('paths') else None} for f in data.get('features', [])]
     print('NYSDOT parkways layer: %d features' % len(feats))
     rules, out = {}, []
     for f in feats:
@@ -290,7 +293,8 @@ def nysdot_parkways():
         rules[rule] = rules.get(rule, 0) + 1
         if not name or not rule or rule.lower().startswith('no restriction') or not f.get('geometry'):
             continue
-        timed = bool(re.search(r'\d\s*(am|pm)\b', rule, re.I))
+        # Orange: banned some hours, or some trucks allowed on part of it (Grand Central, RFK to BQE)
+        timed = bool(re.search(r'\d\s*(am|pm)\b', rule, re.I)) or rule.startswith('(') or 'up to' in rule.lower()
         g = round_coords(f['geometry'], 6)
         parts = [g['coordinates']] if g['type'] == 'LineString' else g['coordinates']
         for coords in parts:
@@ -365,7 +369,110 @@ def ny_posted_bridges():
              sum(1 for x in out if x['properties']['status'] == 'K')))
 
 
+# New York's own rest areas, Thruway plazas and text stops (data.ny.gov, OPEN-NY Terms of Use: "use it as
+# you wish", no attribution or pre-approval required; terms saved in data/raw/open-ny-terms-of-use.pdf)
+NY_REST = 'https://data.ny.gov/resource/qebf-4fd8.json'     # Rest Areas Across NY (NYSDOT): truck spaces, open/closed
+NY_PLAZAS = 'https://data.ny.gov/resource/mj5h-8ei4.json'   # Thruway Travel Plazas and Parking/Rest Areas (2019)
+NY_TEXT = 'https://data.ny.gov/resource/c3dv-qqzw.json'     # Texting Zone Locations (NYSDOT and Thruway)
+FEDERAL = 'data/truck-parking.geojson'
+
+
+def meters(a, b):
+    import math
+    dx = (a[0] - b[0]) * 111320 * math.cos(math.radians((a[1] + b[1]) / 2))
+    dy = (a[1] - b[1]) * 110540
+    return math.hypot(dx, dy)
+
+
+def lonlat(r):
+    try:
+        lon, lat = float(r.get('longitude')), float(r.get('latitude'))
+    except (TypeError, ValueError):
+        return None
+    return [round(lon, 5), round(lat, 5)] if -80 < lon < -71 and 40 < lat < 46 else None
+
+
+def ny_stops():
+    fed = [f for f in json.load(open(FEDERAL))['features'] if f['properties'].get('s') == 'NY'] \
+        if os.path.exists(FEDERAL) else []
+    out, closed = [], 0
+
+    def near(c):
+        return next((x for x in out if meters(c, x['geometry']['coordinates']) < 400), None)
+
+    def add(c, props):
+        if 'p' not in props:
+            f = next((x for x in fed if meters(c, x['geometry']['coordinates']) < 400), None)
+            if f and f['properties'].get('p'):
+                props['p'] = f['properties']['p']
+        out.append({'type': 'Feature', 'geometry': {'type': 'Point', 'coordinates': c}, 'properties': props})
+
+    for r in get_json(NY_REST + '?$limit=500'):
+        c = lonlat(r)
+        if not c:
+            continue
+        if (r.get('status') or '').strip().lower().startswith('closed'):
+            closed += 1
+            continue
+        d = ' '.join(x for x in ((r.get('route') or '').strip(), (r.get('travel_direction') or '').strip()) if x)
+        props = {'k': 'rest', 'n': (r.get('name') or 'Rest area').strip() + ' Rest Area', 'd': d, 't': 1, 'src': 'NYSDOT'}
+        try:
+            if int(float(r.get('truck_spaces') or 0)) > 0:
+                props['p'] = int(float(r['truck_spaces']))
+        except ValueError:
+            pass
+        add(c, props)
+    rest = len(out)
+    for r in get_json(NY_PLAZAS + '?$limit=500'):
+        c = lonlat(r)
+        if not c or near(c):
+            continue
+        title = (r.get('title') or 'Thruway travel plaza').strip()
+        kind = 'plaza' if 'plaza' in title.lower() or (r.get('tp_id') or '') else 'rest'
+        if 'parking' in title.lower():
+            kind = 'parking'
+        d = 'NYS Thruway' + (', mile ' + r['milepost'].strip() if (r.get('milepost') or '').strip() else '')
+        if (r.get('direction') or '').strip():
+            d += ' ' + r['direction'].strip()
+        add(c, {'k': kind, 'n': title, 'd': d, **({'t': 1} if kind != 'parking' else {}), 'src': 'NYS Thruway'})
+    plazas = len(out) - rest
+    texts = 0
+    for r in get_json(NY_TEXT + '?$limit=500'):
+        c = lonlat(r)
+        if not c:
+            continue
+        hit = near(c)
+        if hit:
+            if 'Texting Zone' not in hit['properties']['n']:
+                hit['properties']['n'] += ' (Texting Zone)'
+            continue
+        name = (r.get('facility_name') or '').strip()
+        ftype = (r.get('facility_type') or '').strip()
+        if not name or name.lower().startswith('located'):
+            name = ftype or 'Text Stop'
+        d = ' '.join(x for x in ((r.get('highway_name') or '').strip(),
+                                 ('mile ' + r['rm_milepost'].strip()) if (r.get('rm_milepost') or '').strip() else '') if x)
+        if (r.get('facility_name') or '').lower().startswith('located'):
+            d += (', ' if d else '') + r['facility_name'].strip()
+        add(c, {'k': 'text', 'n': name + ' (Texting Zone)', 'd': d,
+                'src': 'NYS Thruway' if 'thruway' in (r.get('maintained_by') or '').lower() else 'NYSDOT'})
+        texts += 1
+    print('NY official stops: %d NYSDOT rest areas (%d closed left out), %d Thruway plazas and parking areas, '
+          '%d more texting zones; %d with truck space counts' % (rest, closed, plazas, texts,
+                                                                sum(1 for x in out if 'p' in x['properties'])))
+    if len(out) < 60:
+        print('  only %d points; keeping the old file' % len(out))
+        return
+    os.makedirs('data/official-stops', exist_ok=True)
+    with open('data/official-stops/NY-rest.geojson', 'w') as f:
+        json.dump({'type': 'FeatureCollection', 'features': out}, f, separators=(',', ':'))
+    print('wrote data/official-stops/NY-rest.geojson: %d points' % len(out))
+
+
 def main():
+    if sys.argv[1:] == ['stops']:   # run before build_stops.py
+        ny_stops()
+        return
     failed = 0
     for job in (nyc_truck_routes, parkways, nysdot_parkways, ny_clearances, ny_posted_bridges):
         try:

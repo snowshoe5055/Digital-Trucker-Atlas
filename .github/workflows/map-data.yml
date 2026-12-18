@@ -191,6 +191,10 @@ jobs:
         id: florida_stops
         continue-on-error: true
         run: python scripts/fetch_florida.py stops | tee data/raw/fl-stops-report.txt
+      - name: New York rest areas, Thruway plazas and texting zones (data.ny.gov)
+        id: ny_stops
+        continue-on-error: true
+        run: python scripts/fetch_ny.py stops | tee data/raw/ny-stops-report.txt
       - name: California rest areas, CHP scales and agricultural inspection stations (Caltrans, CDFA)
         id: california_stops
         continue-on-error: true
