@@ -285,16 +285,25 @@ def nysdot_parkways():
               'geometry': {'type': 'MultiLineString', 'coordinates': (f.get('geometry') or {}).get('paths') or []}
               if (f.get('geometry') or {}).get('paths') else None} for f in data.get('features', [])]
     print('NYSDOT parkways layer: %d features' % len(feats))
-    rules, out = {}, []
+    raw = data.get('features') or [{}]
+    print('  first feature geometry keys:', sorted((raw[0].get('geometry') or {}).keys()), str(raw[0])[:300])
+    rules, out, by_name = {}, [], {}
     for f in feats:
         p = f.get('properties') or {}
         name = (p.get('PARKWAYNAME') or '').strip()
         rule = re.sub(r'\s+', ' ', (p.get('CV_RESTRICTIONS') or '').strip())
         rules[rule] = rules.get(rule, 0) + 1
-        if not name or not rule or rule.lower().startswith('no restriction') or not f.get('geometry'):
+        if not name or not rule or rule.lower().startswith('no restriction'):
             continue
         # Orange: banned some hours, or some trucks allowed on part of it (Grand Central, RFK to BQE)
         timed = bool(re.search(r'\d\s*(am|pm)\b', rule, re.I)) or rule.startswith('(') or 'up to' in rule.lower()
+        # Wording by parkway name, for laying on the OpenStreetMap shapes when the layer sends no shapes.
+        # A parkway with a partial rule on one stretch keeps its full ban for the rest: the ban wins here.
+        key = norm_parkway(name)
+        if key not in by_name or by_name[key][1]:
+            by_name[key] = (rule, timed)
+        if not f.get('geometry'):
+            continue
         g = round_coords(f['geometry'], 6)
         parts = [g['coordinates']] if g['type'] == 'LineString' else g['coordinates']
         for coords in parts:
@@ -304,9 +313,26 @@ def nysdot_parkways():
                                            **({'k': 'time'} if timed else {})}})
     print('  restriction wording:', json.dumps(rules)[:1500])
     names = {norm_parkway(f['properties']['name']) for f in out}
-    if len(names) < 20:
-        raise RuntimeError('only %d NYSDOT parkways; keeping the OpenStreetMap shapes' % len(names))
     old = json.load(open('data/ny-parkways.geojson')).get('features', []) if os.path.exists('data/ny-parkways.geojson') else []
+    if len(names) < 20:
+        # No shapes in the answer: put NYSDOT's wording on the OpenStreetMap shapes with the same name
+        if len(by_name) < 20:
+            raise RuntimeError('only %d NYSDOT parkways; keeping the OpenStreetMap shapes' % len(by_name))
+        matched = set()
+        for f in old:
+            key = norm_parkway(f['properties'].get('name'))
+            if key in by_name:
+                rule, timed = by_name[key]
+                f['properties'].update({'rule': rule, 'src': 'nysdot'})
+                f['properties'].pop('k', None)
+                if timed:
+                    f['properties']['k'] = 'time'
+                matched.add(key)
+        write('data/ny-parkways.geojson', old)
+        print('NY parkways: NYSDOT layer sent no shapes; its wording put on %d OpenStreetMap parkways (%s); '
+              'NYSDOT parkways with no OpenStreetMap shape: %s' % (len(matched), ', '.join(sorted(matched)),
+                                                                  ', '.join(sorted(set(by_name) - matched)) or 'none'))
+        return
     osm = [f for f in old if f['properties'].get('src') != 'nysdot' and norm_parkway(f['properties'].get('name')) not in names]
     write('data/ny-parkways.geojson', out + osm)
     print('NY parkways: %d NYSDOT pieces (%d parkways) + %d OpenStreetMap pieces for parkways NYSDOT doesn\'t list (%s)'
