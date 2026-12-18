@@ -1,0 +1,2 @@
+NY official stops: 33 NYSDOT rest areas (6 closed left out), 37 Thruway plazas and parking areas, 16 more texting zones; 62 with truck space counts
+wrote data/official-stops/NY-rest.geojson: 86 points
