@@ -38,4 +38,9 @@ NY parkways (from the OpenStreetMap file): 4831 road pieces
   Taconic State Parkway: 626
   Wantagh State Parkway: 89
   not found: []
+NYSDOT parkways layer: 102 features
+  restriction wording: {"Passenger Cars Only. No Trucks, Buses, Commercial Vehicles, Trailers.": 16, "No Commercial Vehicles": 38, "Vehicles registered as Passenger vehicles only without commercial goods. No vehicles with heights over 94 inches.": 20, "No Restriction": 4, "No Commercial Vehicles in Monroe County": 2, "Restricted to vehicles classed as pleasure vehicles without commercial goods. Recreation Vehicles OK on First Park Region Parkways.": 8, "No Trucks over 5 Tons from 7am to 7pm": 2, "(RFK to B-Q Expressway Only) Commercial vehicles and single-unit trucks up to 12'-6\" high with no more than 3 axles and 10 tires are allowed": 2, "Low bridge - 10'9'' clearance": 2, "Passenger Car Only, Permits granted for Pickups under 8600# used non-commercially": 6, "None, but signed to allow Passenger Cars only": 2}
+nysdot_parkways failed: only 0 NYSDOT parkways; keeping the OpenStreetMap shapes
 NY posted clearances: 1122 bridges (299 railroad-owned; NYC 310, Long Island 223)
+NYSDOT posted load bridges: 1219 read, by status {"O": 53, "K": 351, "P": 645, "R": 169}
+wrote data/ny-posted-bridges.geojson: 1193 bridges (645 with posted tons, 351 closed)

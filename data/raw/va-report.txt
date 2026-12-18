@@ -63,5 +63,5 @@ types:
   layer 1 code 62: No120InchHiVeh | Restricted Route - No Vehicles over 10 feet Height or 12 feet Width  x1
   layer 1 code 63: No40FTVeh | Restricted Route - No Vehicles over 40'  x3
   layer 1 code 64: No135inchHiVeh | Restricted Route - No Vehicles over 11 feet 3 inches Height  x2
-pieces by kind: {"nn": 1359, "access": 965, "ended (left out)": 56, "no": 1202, "advisory": 166}
+pieces by kind: {"access": 965, "nn": 1359, "ended (left out)": 56, "no": 1202, "advisory": 166}
 wrote data/va-truck: 3692 pieces in 22 squares, 2.3 MB

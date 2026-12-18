@@ -928,15 +928,15 @@
          "type": "algorithmic",
          "algorithm": "esriCIELabAlgorithm",
          "fromColor": [
-          220,
           252,
-          210,
+          208,
+          194,
           255
          ],
          "toColor": [
-          220,
           252,
-          210,
+          208,
+          194,
           255
          ]
         },
@@ -944,30 +944,14 @@
          "type": "algorithmic",
          "algorithm": "esriCIELabAlgorithm",
          "fromColor": [
-          225,
-          182,
+          184,
           252,
-          255
-         ],
-         "toColor": [
-          225,
-          182,
-          252,
-          255
-         ]
-        },
-        {
-         "type": "algorithmic",
-         "algorithm": "esriCIELabAlgorithm",
-         "fromColor": [
-          252,
-          180,
           179,
           255
          ],
          "toColor": [
+          184,
           252,
-          180,
           179,
           255
          ]
@@ -976,111 +960,15 @@
          "type": "algorithmic",
          "algorithm": "esriCIELabAlgorithm",
          "fromColor": [
-          189,
-          223,
-          252,
-          255
-         ],
-         "toColor": [
-          189,
-          223,
-          252,
-          255
-         ]
-        },
-        {
-         "type": "algorithmic",
-         "algorithm": "esriCIELabAlgorithm",
-         "fromColor": [
-          252,
-          231,
-          202,
-          255
-         ],
-         "toColor": [
-          252,
-          231,
-          202,
-          255
-         ]
-        },
-        {
-         "type": "algorithmic",
-         "algorithm": "esriCIELabAlgorithm",
-         "fromColor": [
-          252,
-          207,
-          237,
-          255
-         ],
-         "toColor": [
-          252,
-          207,
-          237,
-          255
-         ]
-        },
-        {
-         "type": "algorithmic",
-         "algorithm": "esriCIELabAlgorithm",
-         "fromColor": [
-          252,
-          249,
-          182,
-          255
-         ],
-         "toColor": [
-          252,
-          249,
-          182,
-          255
-         ]
-        },
-        {
-         "type": "algorithmic",
-         "algorithm": "esriCIELabAlgorithm",
-         "fromColor": [
-          199,
-          252,
-          247,
-          255
-         ],
-         "toColor": [
-          199,
-          252,
-          247,
-          255
-         ]
-        },
-        {
-         "type": "algorithmic",
-         "algorithm": "esriCIELabAlgorithm",
-         "fromColor": [
-          187,
-          193,
-          252,
-          255
-         ],
-         "toColor": [
-          187,
-          193,
-          252,
-          255
-         ]
-        },
-        {
-         "type": "algorithmic",
-         "algorithm": "esriCIELabAlgorithm",
-         "fromColor": [
           179,
+          185,
           252,
-          182,
           255
          ],
          "toColor": [
           179,
+          185,
           252,
-          182,
           255
          ]
         },
@@ -1088,31 +976,15 @@
          "type": "algorithmic",
          "algorithm": "esriCIELabAlgorithm",
          "fromColor": [
-          182,
+          192,
+          244,
           252,
-          221,
           255
          ],
          "toColor": [
-          182,
+          192,
+          244,
           252,
-          221,
-          255
-         ]
-        },
-        {
-         "type": "algorithmic",
-         "algorithm": "esriCIELabAlgorithm",
-         "fromColor": [
-          252,
-          214,
-          212,
-          255
-         ],
-         "toColor": [
-          252,
-          214,
-          212,
           255
          ]
         },
@@ -1129,6 +1001,134 @@
           252,
           182,
           230,
+          255
+         ]
+        },
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
+          252,
+          248,
+          184,
+          255
+         ],
+         "toColor": [
+          252,
+          248,
+          184,
+          255
+         ]
+        },
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
+          228,
+          215,
+          252,
+          255
+         ],
+         "toColor": [
+          228,
+          215,
+          252,
+          255
+         ]
+        },
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
+          224,
+          252,
+          215,
+          255
+         ],
+         "toColor": [
+          224,
+          252,
+          215,
+          255
+         ]
+        },
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
+          179,
+          252,
+          217,
+          255
+         ],
+         "toColor": [
+          179,
+          252,
+          217,
+          255
+         ]
+        },
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
+          252,
+          237,
+          199,
+          255
+         ],
+         "toColor": [
+          252,
+          237,
+          199,
+          255
+         ]
+        },
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
+          252,
+          207,
+          226,
+          255
+         ],
+         "toColor": [
+          252,
+          207,
+          226,
+          255
+         ]
+        },
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
+          233,
+          187,
+          252,
+          255
+         ],
+         "toColor": [
+          233,
+          187,
+          252,
+          255
+         ]
+        },
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
+          252,
+          179,
+          179,
+          255
+         ],
+         "toColor": [
+          252,
+          179,
+          179,
           255
          ]
         }
@@ -1431,15 +1431,15 @@
          "type": "algorithmic",
          "algorithm": "esriCIELabAlgorithm",
          "fromColor": [
-          109,
-          217,
-          76,
+          240,
+          170,
+          149,
           255
          ],
          "toColor": [
-          109,
-          217,
-          76,
+          240,
+          170,
+          149,
           255
          ]
         },
@@ -1447,15 +1447,15 @@
          "type": "algorithmic",
          "algorithm": "esriCIELabAlgorithm",
          "fromColor": [
-          243,
-          124,
-          247,
+          196,
+          87,
+          250,
           255
          ],
          "toColor": [
-          243,
-          124,
-          247,
+          196,
+          87,
+          250,
           255
          ]
         },
@@ -1463,111 +1463,31 @@
          "type": "algorithmic",
          "algorithm": "esriCIELabAlgorithm",
          "fromColor": [
-          230,
-          130,
+          85,
+          224,
+          108,
+          255
+         ],
+         "toColor": [
+          85,
+          224,
+          108,
+          255
+         ]
+        },
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
+          55,
           80,
+          130,
           255
          ],
          "toColor": [
-          230,
-          130,
+          55,
           80,
-          255
-         ]
-        },
-        {
-         "type": "algorithmic",
-         "algorithm": "esriCIELabAlgorithm",
-         "fromColor": [
-          53,
-          119,
-          135,
-          255
-         ],
-         "toColor": [
-          53,
-          119,
-          135,
-          255
-         ]
-        },
-        {
-         "type": "algorithmic",
-         "algorithm": "esriCIELabAlgorithm",
-         "fromColor": [
-          128,
-          51,
-          79,
-          255
-         ],
-         "toColor": [
-          128,
-          51,
-          79,
-          255
-         ]
-        },
-        {
-         "type": "algorithmic",
-         "algorithm": "esriCIELabAlgorithm",
-         "fromColor": [
-          84,
-          117,
-          235,
-          255
-         ],
-         "toColor": [
-          84,
-          117,
-          235,
-          255
-         ]
-        },
-        {
-         "type": "algorithmic",
-         "algorithm": "esriCIELabAlgorithm",
-         "fromColor": [
-          110,
-          235,
-          197,
-          255
-         ],
-         "toColor": [
-          110,
-          235,
-          197,
-          255
-         ]
-        },
-        {
-         "type": "algorithmic",
-         "algorithm": "esriCIELabAlgorithm",
-         "fromColor": [
-          237,
-          229,
-          152,
-          255
-         ],
-         "toColor": [
-          237,
-          229,
-          152,
-          255
-         ]
-        },
-        {
-         "type": "algorithmic",
-         "algorithm": "esriCIELabAlgorithm",
-         "fromColor": [
-          92,
           130,
-          66,
-          255
-         ],
-         "toColor": [
-          92,
-          130,
-          66,
           255
          ]
         },
@@ -1575,15 +1495,15 @@
          "type": "algorithmic",
          "algorithm": "esriCIELabAlgorithm",
          "fromColor": [
-          156,
-          205,
-          247,
+          102,
+          209,
+          217,
           255
          ],
          "toColor": [
-          156,
-          205,
-          247,
+          102,
+          209,
+          217,
           255
          ]
         },
@@ -1591,14 +1511,14 @@
          "type": "algorithmic",
          "algorithm": "esriCIELabAlgorithm",
          "fromColor": [
-          126,
-          92,
+          232,
+          86,
           161,
           255
          ],
          "toColor": [
-          126,
-          92,
+          232,
+          86,
           161,
           255
          ]
@@ -1607,15 +1527,15 @@
          "type": "algorithmic",
          "algorithm": "esriCIELabAlgorithm",
          "fromColor": [
-          235,
-          157,
-          215,
+          110,
+          135,
+          77,
           255
          ],
          "toColor": [
-          235,
-          157,
-          215,
+          110,
+          135,
+          77,
           255
          ]
         },
@@ -1623,15 +1543,95 @@
          "type": "algorithmic",
          "algorithm": "esriCIELabAlgorithm",
          "fromColor": [
-          184,
-          142,
-          121,
+          230,
+          220,
+          85,
           255
          ],
          "toColor": [
-          184,
+          230,
+          220,
+          85,
+          255
+         ]
+        },
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
+          135,
+          51,
+          58,
+          255
+         ],
+         "toColor": [
+          135,
+          51,
+          58,
+          255
+         ]
+        },
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
+          113,
+          132,
+          245,
+          255
+         ],
+         "toColor": [
+          113,
+          132,
+          245,
+          255
+         ]
+        },
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
+          215,
+          159,
+          237,
+          255
+         ],
+         "toColor": [
+          215,
+          159,
+          237,
+          255
+         ]
+        },
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
           142,
-          121,
+          65,
+          150,
+          255
+         ],
+         "toColor": [
+          142,
+          65,
+          150,
+          255
+         ]
+        },
+        {
+         "type": "algorithmic",
+         "algorithm": "esriCIELabAlgorithm",
+         "fromColor": [
+          60,
+          126,
+          140,
+          255
+         ],
+         "toColor": [
+          60,
+          126,
+          140,
           255
          ]
         }

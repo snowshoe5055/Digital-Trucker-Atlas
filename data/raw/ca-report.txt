@@ -4,7 +4,7 @@ Truck_Network (caltrans-gis.dot.ca.gov): 825 features
   designations: {"TA": 315, "CL": 168, "A": 200, "(blank)": 15, "NN": 127}
   kingpin advisories: {"(blank)": 458, "40": 167, "36": 4, "32": 14, "<30": 146, "30": 24, "38": 8, "34": 4}
   restrictions (SP_RESTR/RESTR_TYPE): {"R/5": 9, "R/1": 2, "R/2": 7, "R/6": 1, "R/3": 5, "R/-": 1}
-  lines by kind: {"staa": 898, "legal": 309, "advisory": 378, "no": 45}
+  lines by kind: {"staa": 898, "legal": 309, "advisory": 378, "no": 28, "hazmat": 17}
 caltrans: 1630 lines
 SF streets with weight restrictions: 780
   weight values: {"Over 3 tons": 774, "Over 9 tons": 6}
