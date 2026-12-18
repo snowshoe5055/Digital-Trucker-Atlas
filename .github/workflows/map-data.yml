@@ -24,6 +24,7 @@ on:
       - scripts/fetch_tennessee.py
       - scripts/fetch_florida.py
       - scripts/fetch_california.py
+      - scripts/fetch_weigh.py
       - scripts/osm/**
       - .github/workflows/map-data.yml
 
@@ -199,6 +200,10 @@ jobs:
         id: california_stops
         continue-on-error: true
         run: python scripts/fetch_california.py stops | tee data/raw/ca-stops-report.txt
+      - name: States' own weigh station layers (IL, IN, KY, MA, SC)
+        id: weigh
+        continue-on-error: true
+        run: python scripts/fetch_weigh.py | tee data/raw/weigh-report.txt
       - name: Weigh stations, rest areas and service plazas (OpenStreetMap)
         id: stops
         continue-on-error: true
