@@ -19,8 +19,8 @@ privately by the owner.
 | ODOT (Ohio) | State highways where 102-inch / STAA trucks are prohibited | **No data exists** (Dec 15, Ian Kidner, ODOT Chief Data Officer): ODOT keeps no database of 102-inch restrictions; pointed to the OHGO work zone feed (live events, API key needed) | Dec 2026 | |
 | CTDOT (OSTA) | No Thru Trucks and Parkway Restrictions layers | **Granted** Dec 15 (Benjamin Berman, Transportation Engineer, OSTA): the layers moved to a public ArcGIS Online service and may be used in the app with credit to CTDOT OSTA | Dec 2026 | [CTDOT-OSTA-truck-layers-2026-12-15.pdf](CTDOT-OSTA-truck-layers-2026-12-15.pdf) |
 | RIDOT | Truck restrictions data | Waiting for reply | Dec 2026 | |
-| CAT Scale | Scale locations | Waiting for reply; not used (terms forbid redistribution) | Dec 2026 | |
-| Blue Beacon | Truck wash locations | Waiting for reply; not used | Dec 2026 | |
+| CAT Scale | Scale locations | Not used (terms forbid redistribution). No reply to the first contact; email drafted Dec 18 to john.penland@iowa80group.com (Central-Atlantic Regional Manager, CAT Tales Apr 2026; CAT Scale lists only phone 1-877-228-7225), not sent yet | Dec 2026 | |
+| Blue Beacon | Truck wash locations | Not used. Web form sent Dec 12 (automatic reply only); email drafted Dec 18 to customer@bluebeacon.com (address in Blue Beacon's privacy policy), not sent yet | Dec 2026 | |
 | GDOT | Posted and Restricted Bridges (load postings, vertical clearances); rest areas and welcome centers | Waiting for reply: emailed Dec 15 (GDOT Office of Legal Services). GDOT's terms: "may not be altered, transformed or sold without written consent" | Dec 2026 | |
 | Columbus, GA (Consolidated Government) | Streets - Truck Routes layer | Waiting for reply: emailed Dec 15 (Department of Engineering). No license published | Dec 2026 | |
 | City of Memphis (Engineering) | Engineering_Truck_Routes layers (truck routes, prohibited streets) | Waiting for reply: emailed Dec 15 (Memphis Data Hub contact). No license published | Dec 2026 | |
