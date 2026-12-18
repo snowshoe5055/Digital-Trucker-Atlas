@@ -10,11 +10,21 @@
   statewide, including railroad bridges over local streets in NYC and on Long Island that the federal
   bridge inventory often leaves out). Heights are the POSTED (legal) clearance in decimal feet (11.75 = 11'9").
 
-Writes data/nyc-truck-routes.geojson, data/ny-parkways.geojson and data/ny-clearances.geojson.
+- Parkway rules: NYSDOT's Commercial Vehicle Data Feed, layer 2 "Parkways" (49 parkways, both directions,
+  with NYSDOT's own commercial vehicle restriction text in CV_RESTRICTIONS). Where it has a parkway, its
+  shape and wording replace the OpenStreetMap shapes; OpenStreetMap stays for parkways it doesn't list.
+- Posted load bridges: the same feed, layer 0 (load-posted, R-posted and closed bridges, posted tons,
+  updated daily by NYSDOT). They replace the federal NBI dots at the same bridge in the app.
+The feed's terms: "Data Feed of Commercial Vehicle Restrictions", (c) NYS Department of Transportation;
+the State gives it as is, with no warranty or liability. Credit NYSDOT.
+
+Writes data/nyc-truck-routes.geojson, data/ny-parkways.geojson, data/ny-clearances.geojson and
+data/ny-posted-bridges.geojson.
 Runs on GitHub Actions.
 """
 import json
 import os
+import re
 import sys
 import time
 import urllib.parse
@@ -255,16 +265,116 @@ def ny_clearances():
     print('NY posted clearances: %d bridges (%d railroad-owned; NYC %d, Long Island %d)' % (len(features), rail, nyc, li))
 
 
+NYSDOT_FEED = 'https://gisportalny.dot.ny.gov/hostingny/rest/services/CommVehicleDataFeed/MapServer/'
+
+
+def norm_parkway(name):
+    n = (name or '').lower().replace('pkwy', 'parkway').replace('pky', 'parkway')
+    n = re.sub(r'\bmtn\b', 'mountain', re.sub(r'\bpt\b', 'point', re.sub(r'\bst\b', 'state', n)))
+    n = re.sub(r'\b(state|parkway|pkwy|drive|dr|the|of|and|&)\b', ' ', n)
+    return re.sub(r'[^a-z0-9]+', ' ', n).strip()
+
+
+def nysdot_parkways():
+    """NYSDOT's own parkway layer with its restriction wording; OpenStreetMap shapes kept only for the rest."""
+    data = get_json(NYSDOT_FEED + '2/query?' + urllib.parse.urlencode({
+        'where': '1=1', 'outFields': 'PARKWAYNAME,DIRECTION,CV_RESTRICTIONS', 'returnGeometry': 'true',
+        'outSR': '4326', 'geometryPrecision': '6', 'f': 'geojson'}))
+    feats = data.get('features', [])
+    print('NYSDOT parkways layer: %d features' % len(feats))
+    rules, out = {}, []
+    for f in feats:
+        p = f.get('properties') or {}
+        name = (p.get('PARKWAYNAME') or '').strip()
+        rule = re.sub(r'\s+', ' ', (p.get('CV_RESTRICTIONS') or '').strip())
+        rules[rule] = rules.get(rule, 0) + 1
+        if not name or not rule or rule.lower().startswith('no restriction') or not f.get('geometry'):
+            continue
+        timed = bool(re.search(r'\d\s*(am|pm)\b', rule, re.I))
+        g = round_coords(f['geometry'], 6)
+        parts = [g['coordinates']] if g['type'] == 'LineString' else g['coordinates']
+        for coords in parts:
+            if len(coords) >= 2:
+                out.append({'type': 'Feature', 'geometry': {'type': 'LineString', 'coordinates': coords},
+                            'properties': {'name': name.title().replace("'S", "'s"), 'rule': rule, 'src': 'nysdot',
+                                           **({'k': 'time'} if timed else {})}})
+    print('  restriction wording:', json.dumps(rules)[:1500])
+    names = {norm_parkway(f['properties']['name']) for f in out}
+    if len(names) < 20:
+        raise RuntimeError('only %d NYSDOT parkways; keeping the OpenStreetMap shapes' % len(names))
+    old = json.load(open('data/ny-parkways.geojson')).get('features', []) if os.path.exists('data/ny-parkways.geojson') else []
+    osm = [f for f in old if f['properties'].get('src') != 'nysdot' and norm_parkway(f['properties'].get('name')) not in names]
+    write('data/ny-parkways.geojson', out + osm)
+    print('NY parkways: %d NYSDOT pieces (%d parkways) + %d OpenStreetMap pieces for parkways NYSDOT doesn\'t list (%s)'
+          % (len(out), len(names), len(osm), ', '.join(sorted({f['properties']['name'] for f in osm}))))
+
+
+def ny_posted_bridges():
+    """NYSDOT posted load bridges (load-posted, R-posted, closed) with posted tons."""
+    fields = ('BIN,CARRIED_1,CROSSED_1,LOCATION,COUNTY_NAME,PRIMARY_OWNER,POSTED_LEGEND,POSTED_LOAD_TONS,'
+              'R_POSTED,OTHER_POSTING,LATITUDE,LONGITUDE')
+    rows, offset = [], 0
+    while True:
+        data = get_json(NYSDOT_FEED + '0/query?' + urllib.parse.urlencode({
+            'where': '1=1', 'outFields': fields, 'returnGeometry': 'true', 'outSR': '4326',
+            'orderByFields': 'OBJECTID', 'resultOffset': offset, 'resultRecordCount': 2000, 'f': 'json'}))
+        got = data.get('features', [])
+        rows += got
+        if len(got) < 2000:
+            break
+        offset += 2000
+    out, kinds = [], {}
+    for f in rows:
+        a, g = f.get('attributes') or {}, f.get('geometry') or {}
+        lon, lat = g.get('x') or a.get('LONGITUDE'), g.get('y') or a.get('LATITUDE')
+        if not lon or not lat:
+            continue
+        other = (a.get('OTHER_POSTING') or '').strip()
+        tons = a.get('POSTED_LOAD_TONS')
+        if other.lower().startswith('bridge closed') and 'accommodated' not in other.lower():
+            status = 'K'
+        elif (a.get('R_POSTED') or '').upper() == 'YES':
+            status = 'R'
+        elif tons:
+            status = 'P'
+        else:
+            status = 'O'
+        kinds[status] = kinds.get(status, 0) + 1
+        if status == 'O' and not other:
+            continue
+        owner = (a.get('PRIMARY_OWNER') or '').split(' - ', 1)[-1]
+        props = {'id': a.get('BIN'), 'status': 'P' if status == 'O' else status,
+                 'carries': (a.get('CARRIED_1') or '').strip(), 'over': (a.get('CROSSED_1') or '').strip(),
+                 'location': ', '.join(x for x in ((a.get('LOCATION') or '').strip(),
+                                                   ((a.get('COUNTY_NAME') or '').strip().title() + ' County')
+                                                   if a.get('COUNTY_NAME') else '') if x),
+                 'owner': owner, 'src': 'nysdot'}
+        if tons and status != 'K':
+            props['tons'] = tons
+        if other:
+            props['other'] = re.sub(r'\s+', ' ', other)
+        out.append({'type': 'Feature', 'geometry': {'type': 'Point', 'coordinates': [round(lon, 6), round(lat, 6)]},
+                    'properties': props})
+    print('NYSDOT posted load bridges: %d read, by status %s' % (len(rows), json.dumps(kinds)))
+    if len(out) < 500:
+        print('  only %d usable; keeping last time\'s file' % len(out))
+        return
+    write('data/ny-posted-bridges.geojson', out)
+    print('wrote data/ny-posted-bridges.geojson: %d bridges (%d with posted tons, %d closed)'
+          % (len(out), sum(1 for x in out if 'tons' in x['properties']),
+             sum(1 for x in out if x['properties']['status'] == 'K')))
+
+
 def main():
     failed = 0
-    for job in (nyc_truck_routes, parkways, ny_clearances):
+    for job in (nyc_truck_routes, parkways, nysdot_parkways, ny_clearances, ny_posted_bridges):
         try:
             job()
         except Exception as err:
             print('%s failed: %s' % (job.__name__, err))
             failed += 1
         time.sleep(2)
-    if failed == 3:
+    if failed == 5:
         sys.exit(1)
 
 

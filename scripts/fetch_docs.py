@@ -19,6 +19,8 @@ DOCS = {
     'data/raw/nj-large-truck-map.pdf': 'https://www.nj.gov/transportation/freight/trucking/pdf/largetruckmap.pdf',
     # VTrans Truck Routes map, Nov 2022: National Network, Vermont Truck Routes, permit-only state highways
     'data/raw/vt-truck-routes-2022.pdf': 'https://maps.vtrans.vermont.gov/Maps/Publications/Maps/Truck_Routes_2022.pdf',
+    # OPEN-NY Terms of Use (data.ny.gov), to check before using New York's text stops and rest area lists
+    'data/raw/open-ny-terms-of-use.pdf': 'https://data.ny.gov/download/77gx-ii52/application/pdf',
 }
 
 

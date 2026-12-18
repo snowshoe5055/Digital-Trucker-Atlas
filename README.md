@@ -48,7 +48,7 @@ Every state has the federal layers (STAA truck routes, low bridge clearances, we
 | <img src="docs/flags/NH.png" height="22" alt="New Hampshire flag"> | New Hampshire | OpenStreetMap no-truck streets |
 | <img src="docs/flags/NJ.png" height="22" alt="New Jersey flag"> | New Jersey | NJDOT truck network and restricted roads (with NJDOT's permission) |
 | <img src="docs/flags/NM.png" height="22" alt="New Mexico flag"> | New Mexico | Coming soon: federal layers and the Limits panel for now |
-| <img src="docs/flags/NY.png" height="22" alt="New York flag"> | New York | NYC truck routes; parkway truck bans; NYSDOT posted bridge heights |
+| <img src="docs/flags/NY.png" height="22" alt="New York flag"> | New York | NYC truck routes; parkway truck bans with NYSDOT's wording; NYSDOT posted bridge heights and posted load bridges |
 | <img src="docs/flags/NC.png" height="22" alt="North Carolina flag"> | North Carolina | NCDOT truck routes, posted roads and truck restrictions; OpenStreetMap no-truck streets |
 | <img src="docs/flags/ND.png" height="22" alt="North Dakota flag"> | North Dakota | Coming soon: federal layers and the Limits panel for now |
 | <img src="docs/flags/OH.png" height="22" alt="Ohio flag"> | Ohio | OpenStreetMap no-truck streets |
@@ -124,7 +124,8 @@ Permission letters from agencies and companies are kept in [docs/permissions](do
 | Indiana measured clearances (in the yellow / red signs) | IN | [INDOT bridge clearances](https://gis.indot.in.gov/ro/rest/services/DOT/INDOT_RH_BRIDGE_CLEARANCE/MapServer/0) (lane-by-lane, posted height) | INDOT: as-is, reference only | `data/in-clearances.geojson` (under 15 ft 6 in only) | Monthly job |
 | Indiana Extra Heavy Duty Highways (green dashes) | IN | [INDOT Extra Heavy Duty Highways](https://gisdata.in.gov/server/rest/services/Hosted/Extra_Heavy_Duty_Highways/FeatureServer/0) | INDOT: as-is, reference only | `data/in-heavy-duty.geojson` | Monthly job |
 | NYC truck routes (blue: Through, light blue: Local, purple: Limited Local) | NYC | [NYC DOT truck routes, NYC Open Data](https://data.cityofnewyork.us/d/jjja-shxy) | NYC Open Data terms (free use) | `data/nyc-truck-routes.geojson` | Monthly job |
-| New York parkway truck ban (red dashes) | NY | [NYSDOT parkway list](https://dot.ny.gov/node/1601), [NYC DOT parkway rules](https://www.nyc.gov/html/dot/html/motorist/parkway-restrictions.shtml); road shapes from the monthly [Geofabrik](https://download.geofabrik.de/north-america/us/new-york.html) OpenStreetMap download (36 parkways) | ODbL for the shapes | `data/ny-parkways.geojson` | Monthly job |
+| New York parkway truck bans (red dashes; orange = some hours), with NYSDOT's own wording for each parkway | NY | [NYSDOT Commercial Vehicle Data Feed](https://gisportalny.dot.ny.gov/hostingny/rest/services/CommVehicleDataFeed/MapServer/2) layer 2 "Parkways" (shapes and restriction text); OpenStreetMap shapes from the monthly Geofabrik New York file for parkways NYSDOT doesn't list ([NYSDOT parkway list](https://dot.ny.gov/node/1601), [NYC DOT parkway rules](https://www.nyc.gov/html/dot/html/motorist/parkway-restrictions.shtml)) | NYSDOT: "Data Feed of Commercial Vehicle Restrictions", as is, no warranty; credit NYSDOT. OpenStreetMap: ODbL | `data/ny-parkways.geojson` | Monthly job |
+| New York posted load bridges: load-posted (tons), R-posted and closed bridges (white / red dots); they replace the federal NBI dot at the same bridge | NY | [NYSDOT Commercial Vehicle Data Feed](https://gisportalny.dot.ny.gov/hostingny/rest/services/CommVehicleDataFeed/MapServer/0) layer 0 "Posted Load Bridges" (updated daily by NYSDOT) | As is, no warranty; credit NYSDOT | `data/ny-posted-bridges.geojson` | Monthly job |
 | New York legal clearances | NY | Federal bridge heights minus 1 ft under 14 ft, per NY VTL 1621(c) ([NYSDOT TSMI 20-01](https://dot.ny.gov/document/tsmi-20-01)) | Public domain | Computed in the app | Live |
 | Illinois Class I / II truck routes (blue) | IL | [IDOT Designated Truck Routes](https://gis1.dot.illinois.gov/arcgis/rest/services/GAI/DesignatedTruckRoute/MapServer) | IDOT public map service; no terms listed | `data/il-truck/` | Monthly job |
 | Illinois bridge weight limits by truck type (white dots) | IL | IDOT ton structures (same service) | IDOT public map service | `data/il-ton-structures.geojson` | Monthly job |
@@ -150,7 +151,7 @@ A GitHub job (`.github/workflows/map-data.yml`) runs on the 1st of each month, b
 | `fetch_bridges.py` | Posted and closed bridges, split into 2-degree map squares |
 | `fetch_manual.py` | Road shapes for hand-added restrictions (a road cut at a place, a street between two cross streets, or roads inside a ring road) |
 | `fetch_indiana.py` | INDOT bridge clearances and Extra Heavy Duty Highways |
-| `fetch_ny.py` | NYC truck routes and New York parkways |
+| `fetch_ny.py` | NYC truck routes, New York parkways (NYSDOT wording, OpenStreetMap shapes for the rest), NYSDOT posted heights and posted load bridges |
 | `fetch_illinois.py` | IDOT truck routes and ton structures, Chicago limits and no-truck streets |
 | `fetch_cities.py` | Big-city truck data: Philadelphia no-thru-truck streets (Memphis: public layer with no license, permission asked Dec 2026) |
 | `fetch_northeast.py` | Massachusetts, Baltimore and WV511 bans (`data/ne-restrictions.geojson`); OpenStreetMap no-truck streets for VA, WV, NC, SC, CT, RI, NH, VT, ME, DE, OH, PA, KY, MI, GA, TN, FL, AL, CA in 1° squares (`data/osm-truck/`) |
