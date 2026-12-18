@@ -46,6 +46,11 @@ IN_GLOB = '/tmp/stops-*.geojsonseq'
 OFFICIAL_DIR = 'data/official-stops'
 FEDERAL_PARKING = 'data/truck-parking.geojson'
 STATION_NAME = re.compile(r'weigh|port of entry|inspection|truck scale|scale house|\bscales?\b', re.I)
+# Private scales at truck stops (CAT Scale and the like) are not state weigh stations, and CAT Scale's
+# terms forbid redistributing its locations: leave them out even when OpenStreetMap names them "... Scale"
+COMMERCIAL_SCALE = re.compile(r"\bcat\b|certified automated|truck ?stop|travel (center|plaza)|love'?s|pilot|"
+                              r"flying j|petro|\bta\b|speedco|public scale|scrap|recycl|landfill|quarry|grain|elevator",
+                              re.I)
 TEXT_STOP = re.compile(r'text(ing)? (stop|zone)', re.I)
 MERGE_M = 400
 
@@ -108,6 +113,8 @@ def read_state(path):
         elif tags.get('service') == 'weigh_station' or hw == 'weigh_station':
             weigh.append(dict(item, sure=True))
         elif tags.get('amenity') == 'weighbridge':
+            if COMMERCIAL_SCALE.search(' '.join((name, brand, tags.get('operator', '')))):
+                continue
             weigh.append(dict(item, sure=bool(STATION_NAME.search(name))))
         elif hw in ('rest_area', 'services') or TEXT_STOP.search(name):
             spaces = tags.get('capacity:hgv') or ''
