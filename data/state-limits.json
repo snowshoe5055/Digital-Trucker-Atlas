@@ -127,7 +127,10 @@
    "lanes": "No truck-only lane law. On Interstates no vehicle may stay in the left lane more than 1.5 miles without passing (Ala. Code 32-5A-80). Obey posted truck lane signs.",
    "idle": "None found: no statewide idling limit, and none found for Birmingham, Montgomery or Mobile.",
    "chain": "None found: chains are allowed when needed for snow or ice, but not required.",
-   "frost": "None found: no seasonal weight cuts. ALDOT and counties can post lower limits on roads and bridges."
+   "frost": "None found: no seasonal weight cuts. ALDOT and counties can post lower limits on roads and bridges.",
+   "credit": [
+    "OpenStreetMap contributors"
+   ]
   },
   "AZ": {
    "name": "Arizona",
@@ -256,7 +259,14 @@
    "lanes": "Use the right lane, or a signed truck lane. With 4 or more lanes in your direction you may also use the next lane over. Leave them only to pass, turn, enter or exit (CVC 21655).",
    "idle": "5 minutes at any location for diesel trucks over 10,000 lb, including out-of-state trucks. Sleeper berth: no idling the engine or a diesel APU over 5 minutes within 100 ft of homes, schools or hotels. 2008 and newer engines shut off by themselves unless 'Clean Idle' certified (13 CCR 2485).",
    "chain": "Chain controls R1, R2 and R3. Trucks over 6,000 lb chain at R1, on a drive axle (plus a braked trailer axle when towing); at R3 everyone chains. No chains, you're turned back. Common: I-80 Donner, I-5 Grapevine and north of Redding, US 50, SR 58, I-15 Cajon.",
-   "frost": "None found: no spring frost-law weight cuts. Posted bridge and road limits still apply."
+   "frost": "None found: no spring frost-law weight cuts. Posted bridge and road limits still apply.",
+   "credit": [
+    "Caltrans",
+    "SFMTA (San Francisco)",
+    "CHP",
+    "CDFA",
+    "OpenStreetMap contributors"
+   ]
   },
   "CO": {
    "name": "Colorado",
@@ -315,7 +325,11 @@
     "rule": "No more than the unit's actual weight.",
     "cite": "C.G.S. 14-267c",
     "url": "https://afdc.energy.gov/fuels/laws/IR?state=ct"
-   }
+   },
+   "credit": [
+    "CTDOT Office of the State Traffic Administration (used with permission)",
+    "OpenStreetMap contributors"
+   ]
   },
   "DE": {
    "name": "Delaware",
@@ -342,7 +356,10 @@
     "rule": "No more than the unit's actual weight; prove the weight and that it works.",
     "cite": "21 Del. C. 4503(f)",
     "url": "https://afdc.energy.gov/fuels/laws/IR?state=de"
-   }
+   },
+   "credit": [
+    "OpenStreetMap contributors"
+   ]
   },
   "DC": {
    "name": "District of Columbia",
@@ -364,6 +381,9 @@
      "GAO-15-235SP (Feb 2015): District of Columbia",
      "https://files.gao.gov/special.pubs/gao-15-235sp/dc.htm"
     ]
+   ],
+   "credit": [
+    "DDOT"
    ]
   },
   "FL": {
@@ -436,7 +456,12 @@
    "lanes": "No truck-only lane law, but obey 'No trucks left lane' signs: FDOT posts them on long stretches of I-4, I-75, I-95 and the Turnpike (map: teal dots). Keep right when faster traffic is behind you (Fla. Stat. 316.081).",
    "idle": "None found: Florida's 5-minute diesel idling rule was repealed in 2012, and no truck idling rule was found for Miami, Tampa, Orlando or Jacksonville.",
    "chain": "None found: no chain law in Florida.",
-   "frost": "None found: no seasonal weight cuts in Florida. Posted bridge and road limits still apply."
+   "frost": "None found: no seasonal weight cuts in Florida. Posted bridge and road limits still apply.",
+   "credit": [
+    "FDOT",
+    "City of Tampa",
+    "OpenStreetMap contributors"
+   ]
   },
   "GA": {
    "name": "Georgia",
@@ -515,7 +540,10 @@
    "lanes": "On roads with 3 or more lanes each way, trucks with more than 6 wheels must use only the two right lanes except to turn left; on 2 lanes each way, keep right except to pass or turn left. GDOT may sign other truck lanes on Interstates with 4+ lanes (O.C.G.A. 40-6-52). Inside I-285 (Atlanta): no through trucks on I-75, I-85, I-20 or GA 400 (O.C.G.A. 40-6-51; map: orange dashes).",
    "idle": "None found statewide. City of Atlanta: trucks and buses may idle at most 15 minutes when stopped on a street or public place (25 minutes below 32°F); fine at least $500.",
    "chain": "When a state highway is closed or limited during a declared winter weather emergency and signs are posted, trucks with 4 or more drive wheels must chain the outside drive tires (or use approved traction devices) (O.C.G.A. 32-6-5).",
-   "frost": "None found: no seasonal or spring weight cuts in Georgia law."
+   "frost": "None found: no seasonal or spring weight cuts in Georgia law.",
+   "credit": [
+    "OpenStreetMap contributors"
+   ]
   },
   "ID": {
    "name": "Idaho",
@@ -562,7 +590,11 @@
     "rule": "No more than the unit's actual weight; carry written weight certification and show it works.",
     "cite": "625 ILCS 5/15-112",
     "url": "https://afdc.energy.gov/fuels/laws/IR?state=il"
-   }
+   },
+   "credit": [
+    "IDOT",
+    "Chicago DOT"
+   ]
   },
   "IN": {
    "name": "Indiana",
@@ -593,7 +625,10 @@
     "rule": "Over gross, axle, tandem and bridge formula limits, for the APU's weight.",
     "cite": "Ind. Code 9-20-4-1",
     "url": "https://afdc.energy.gov/fuels/laws/IR?state=in"
-   }
+   },
+   "credit": [
+    "INDOT"
+   ]
   },
   "IA": {
    "name": "Iowa",
@@ -716,7 +751,11 @@
     "rule": "Added to the weight limits for a vehicle with an auxiliary power unit.",
     "cite": "KRS 189.222(12)",
     "url": "https://afdc.energy.gov/fuels/laws/IR?state=ky"
-   }
+   },
+   "credit": [
+    "KYTC",
+    "OpenStreetMap contributors"
+   ]
   },
   "LA": {
    "name": "Louisiana",
@@ -769,7 +808,10 @@
     "rule": "Vehicles over 8,500 lb GVWR with an EPA-certified APU.",
     "cite": "29-A M.R.S. 2360",
     "url": "https://afdc.energy.gov/fuels/laws/IR?state=me"
-   }
+   },
+   "credit": [
+    "OpenStreetMap contributors"
+   ]
   },
   "MD": {
    "name": "Maryland",
@@ -801,7 +843,10 @@
     "rule": "No more than the unit's actual weight; written weight certification and proof it works.",
     "cite": "Md. Transportation 24-109",
     "url": "https://afdc.energy.gov/fuels/laws/IR?state=md"
-   }
+   },
+   "credit": [
+    "Baltimore City DOT"
+   ]
   },
   "MA": {
    "name": "Massachusetts",
@@ -828,7 +873,10 @@
     "rule": "No more than the unit's actual weight; prove the weight and that it works.",
     "cite": "M.G.L. ch. 90 sec. 19A",
     "url": "https://afdc.energy.gov/fuels/laws/IR?state=ma"
-   }
+   },
+   "credit": [
+    "MassDOT"
+   ]
   },
   "MI": {
    "name": "Michigan",
@@ -893,7 +941,11 @@
    "lanes": "On freeways with 3 or more lanes each way, trucks over 10,000 lb and tractor-trailers must use the 2 right lanes, except before a left exit or for a hazard (MCL 257.634).",
    "idle": "None statewide. Detroit's ordinance limits diesel idling to 5 minutes in any hour (time stuck in traffic does not count).",
    "chain": "None found: chains are allowed when needed for snow or ice (MCL 257.710) but not required.",
-   "frost": "Each spring (March to May, dates set by MDOT from frost depths) axle weights are cut 25% on concrete roads and 35% on others, 35 mph limit; all-season routes (green and gold on MDOT's Truck Operators Map) are exempt. Counties post their own roads. Check MDOT's bulletins."
+   "frost": "Each spring (March to May, dates set by MDOT from frost depths) axle weights are cut 25% on concrete roads and 35% on others, 35 mph limit; all-season routes (green and gold on MDOT's Truck Operators Map) are exempt. Counties post their own roads. Check MDOT's bulletins.",
+   "credit": [
+    "MDOT",
+    "OpenStreetMap contributors"
+   ]
   },
   "MN": {
    "name": "Minnesota",
@@ -1072,7 +1124,10 @@
     "rule": "Written weight certification; demonstrate or certify it works at all times.",
     "cite": "N.H. RSA 266:18-c",
     "url": "https://afdc.energy.gov/fuels/laws/IR?state=nh"
-   }
+   },
+   "credit": [
+    "OpenStreetMap contributors"
+   ]
   },
   "NJ": {
    "name": "New Jersey",
@@ -1093,6 +1148,9 @@
      "N.J.S.A. 39:3-84",
      "https://law.justia.com/codes/new-jersey/2015/title-39/section-39-3-84/"
     ]
+   ],
+   "credit": [
+    "NJDOT (used with permission)"
    ]
   },
   "NM": {
@@ -1203,7 +1261,11 @@
    "lanes": "Thruway: trucks, buses and anything towing stay out of the far-left lane and keep to the right two lanes where signed (21 NYCRR 103.6). Elsewhere obey 'Trucks Use Right Lane' signs; no statewide left-lane ban.",
    "idle": "5 minutes for trucks over 8,500 lb (exceptions include reefers and PTO work, and diesels when it stays below 25°F; 6 NYCRR 217-3). New York City: 3 minutes, 1 minute next to a school or park (Admin Code 24-163); cab heat or A/C is no exception.",
    "chain": "None found: no standing chain law. In storms NYSDOT and the Thruway may ban empty trucks, trailers and tandems on some roads (e.g. I-90 west of Buffalo, I-86, Routes 400 and 219); obey the announced bans.",
-   "frost": "No fixed frost-law season. Towns, counties and NYSDOT may post roads closed to vehicles over a set weight (4 tons or more) during spring thaw; the limit applies while the signs are up (VTL 1660, 1621)."
+   "frost": "No fixed frost-law season. Towns, counties and NYSDOT may post roads closed to vehicles over a set weight (4 tons or more) during spring thaw; the limit applies while the signs are up (VTL 1660, 1621).",
+   "credit": [
+    "NYSDOT",
+    "NYC DOT"
+   ]
   },
   "NC": {
    "name": "North Carolina",
@@ -1229,6 +1291,10 @@
      "N.C.G.S. 20-118 (weight)",
      "https://ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-118.html"
     ]
+   ],
+   "credit": [
+    "NCDOT",
+    "OpenStreetMap contributors"
    ]
   },
   "ND": {
@@ -1292,7 +1358,10 @@
     ]
    ],
    "chain": "None found: Ohio law has no chain requirement for trucks.",
-   "frost": "During thaws ODOT may cut weights on state highways by up to 25%, and counties on their roads by up to 50%, with signs up at least a day ahead. No set dates."
+   "frost": "During thaws ODOT may cut weights on state highways by up to 25%, and counties on their roads by up to 50%, with signs up at least a day ahead. No set dates.",
+   "credit": [
+    "OpenStreetMap contributors"
+   ]
   },
   "OK": {
    "name": "Oklahoma",
@@ -1402,7 +1471,12 @@
     "url": "https://afdc.energy.gov/fuels/laws/IR?state=pa"
    },
    "chain": "Not required by state law (chains are allowed in snow and ice). In storms PennDOT's winter tiers can ban empty or light trucks and doubles from Interstates, or allow them only with chains or traction devices: check 511PA.",
-   "frost": "No set dates or statewide cut. PennDOT and towns post single roads (mostly early spring) at a set tonnage, with signs at each end; local deliveries may be allowed. Seasonal postings are on the map as brown dots marked Seasonal."
+   "frost": "No set dates or statewide cut. PennDOT and towns post single roads (mostly early spring) at a set tonnage, with signs at each end; local deliveries may be allowed. Seasonal postings are on the map as brown dots marked Seasonal.",
+   "credit": [
+    "PennDOT",
+    "City of Philadelphia",
+    "OpenStreetMap contributors"
+   ]
   },
   "RI": {
    "name": "Rhode Island",
@@ -1424,6 +1498,9 @@
      "R.I. Gen. Laws 31-25-6",
      "https://webserver.rilegislature.gov/Statutes/TITLE31/31-25/31-25-6.htm"
     ]
+   ],
+   "credit": [
+    "OpenStreetMap contributors"
    ]
   },
   "SC": {
@@ -1456,7 +1533,10 @@
     "rule": "Documentation that the idle reduction technology works.",
     "cite": "S.C. Code 56-5-4160(M)",
     "url": "https://afdc.energy.gov/fuels/laws/IR?state=sc"
-   }
+   },
+   "credit": [
+    "OpenStreetMap contributors"
+   ]
   },
   "SD": {
    "name": "South Dakota",
@@ -1541,7 +1621,11 @@
    "lanes": "On Interstates and divided controlled-access highways with 3 or more lanes each way, tractor-trailers must stay in the two right lanes where signs are posted, except to pass (Tenn. Code 55-8-195). Fine up to $50.",
    "idle": "None found: no statewide idling limit, and no city truck idling rule found for Nashville, Memphis, Knoxville or Chattanooga.",
    "chain": "None found: no chain law. Chains are allowed when needed for snow or ice; studded tires are banned on vehicles over 9,000 lb (Tenn. Code 55-9-106).",
-   "frost": "None found: no seasonal or spring weight cuts in Tennessee law."
+   "frost": "None found: no seasonal or spring weight cuts in Tennessee law.",
+   "credit": [
+    "TDOT",
+    "OpenStreetMap contributors"
+   ]
   },
   "TX": {
    "name": "Texas",
@@ -1609,6 +1693,10 @@
      "23 V.S.A. 1432 (length)",
      "https://legislature.vermont.gov/statutes/section/23/013/01432"
     ]
+   ],
+   "credit": [
+    "VTrans",
+    "OpenStreetMap contributors"
    ]
   },
   "VA": {
@@ -1636,7 +1724,11 @@
     "rule": "Certified APU weight; show it works if asked.",
     "cite": "Va. Code 46.2-1129.1 to 46.2-1129.2",
     "url": "https://afdc.energy.gov/fuels/laws/IR?state=va"
-   }
+   },
+   "credit": [
+    "VDOT (used with permission)",
+    "OpenStreetMap contributors"
+   ]
   },
   "WA": {
    "name": "Washington",
@@ -1690,7 +1782,11 @@
     "rule": "Qualified idle reduction technology.",
     "cite": "W. Va. Code 17C-13A-4",
     "url": "https://afdc.energy.gov/fuels/laws/IR?state=wv"
-   }
+   },
+   "credit": [
+    "WVDOH (WV511)",
+    "OpenStreetMap contributors"
+   ]
   },
   "WI": {
    "name": "Wisconsin",
