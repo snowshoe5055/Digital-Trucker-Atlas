@@ -528,6 +528,7 @@
       loadNjNetwork();
       loadStateClearances();
       loadInHeavyDuty();
+      loadInTruck();
       loadNycTruckRoutes();
       loadChicagoTruck();
       loadIlTonStructures();
@@ -2550,6 +2551,53 @@
         paint: { 'line-width': 20, 'line-opacity': 0, 'line-offset': ['interpolate', ['linear'], ['zoom'], 8, 3, 14, 8] }
       });
       tapLayers.push({ id: 'in-heavy-tap', info: inHeavyInfo });
+    }
+
+    // ---------- Indianapolis weight-limited streets (scripts/fetch_indiana.py) ----------
+    // City of Indianapolis & Marion County street centerlines with a gross weight limit set by ordinance.
+    // Brown dots, like the other posted limits.
+    function inTruckInfo(p) {
+      const lb = Number(p.lb) || 0;
+      return {
+        kind: 'restrict', badge: lb ? Math.round(lb / 1000) + 'K LB' : 'LIMIT', title: 'Weight limit',
+        name: [p.n, p.c].filter(x => x).join(', '),
+        desc: (lb ? 'Vehicles over ' + lb.toLocaleString('en-US') + ' lb gross are not allowed. ' : '') +
+              'Local deliveries may be allowed where signs say so.' + (p.o ? '\nSet by ' + p.o + '.' : ''),
+        note: 'Source: City of Indianapolis & Marion County street data (for general information only). Obey posted signs.'
+      };
+    }
+
+    async function loadInTruck() {
+      let data;
+      try {
+        const response = await fetch('data/in-truck.geojson');
+        if (!response.ok) return;
+        data = await response.json();
+      } catch (err) {
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      map.addSource('in-truck', { type: 'geojson', data: data, attribution: 'Indianapolis streets: City of Indianapolis & Marion County' });
+      map.addLayer({
+        id: 'in-truck',
+        type: 'line',
+        source: 'in-truck',
+        minzoom: 11,
+        layout: { 'line-cap': 'round' },
+        paint: {
+          'line-color': '#5d4037',
+          'line-width': ['interpolate', ['linear'], ['zoom'], 11, 2.5, 15, 6],
+          'line-dasharray': [0.1, 2]
+        }
+      });
+      map.addLayer({
+        id: 'in-truck-tap',
+        type: 'line',
+        source: 'in-truck',
+        minzoom: 11,
+        paint: { 'line-width': 22, 'line-opacity': 0 }
+      });
+      tapLayers.push({ id: 'in-truck-tap', info: inTruckInfo });
     }
 
     // ---------- Hand-added restrictions (scripts/fetch_manual.py) ----------
