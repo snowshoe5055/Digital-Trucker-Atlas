@@ -1,28 +1,36 @@
 State  weigh stations  rest areas  plazas  text stops  truck stops  escape ramps
-AL                 53          29      25           0           51             2
-CA                107         127      68           0           90            21
-CT                  6          12      12           0            7             1
-DE                  3           1       2           0            0             0
-FL                 67          75      39           0           66             0
-GA                 88          39      62           0           87             2
-KY                 53          19      29           0           46             4
-ME                  4          43      10           0            4             0
-MI                 41          94      23           0           30             1
-NH                  5          21       2           0           14             1
-NY                 32          84      43           5           34             3
-NC                 48          52      29           0           48            16
-RI                  1           4       0           0            1             0
-TN                 71          30      54           0           71             5
+AL                  4          29      25           0           51             2
+CA                 17         127      68           0           90            21
+CT                  0          12      12           0            7             1
+DE                  1           1       2           0            0             0
+FL                  4          75      39           0           66             0
+GA                  7          39      62           0           87             2
+IN                 12          27      32           0           76             1
+KY                  6          19      29           0           46             4
+ME                  0          43      10           0            4             0
+MI                  3          94      23           0           30             1
+NH                  3          21       2           0           14             1
+NY                  4          84      43           5           34             3
+NC                  8          52      29           0           48            16
+RI                  0           4       0           0            1             0
+TN                  8          30      54           0           71             5
 VT                  2          23       2           0            1             4
-VA                 48          38      23           0           46            10
-WV                 10          16       3           0            6            11
-Kept from the last run (no file this run): AR, AZ, CO, IA, ID, IL, IN, KS, LA, MA, MD, MN, MO, MS, MT, ND, NE, NJ, NM, NV, OH, OK, OR, PA, SC, SD, TX, UT, WA, WI, WY
+VA                  8          38      23           0           46            10
+WV                  2          16       3           0            6            11
+Kept from the last run (no file this run): AR, AZ, CO, IA, ID, IL, KS, LA, MA, MD, MN, MO, MS, MT, ND, NE, NJ, NM, NV, OH, OK, OR, PA, SC, SD, TX, UT, WA, WI, WY
 CA weigh: 69 from the state's own data (OpenStreetMap left out)
 FL weigh: 38 from the state's own data (OpenStreetMap left out)
-Federal truck parking: 1915 sites; 1678 OpenStreetMap rest areas left out as duplicates
+IL weigh: 28 from the state's own data (OpenStreetMap left out)
+IN weigh: 8 from the state's own data (OpenStreetMap left out)
+KY weigh: 14 from the state's own data (OpenStreetMap left out)
+MA weigh: 19 from the state's own data (OpenStreetMap left out)
+SC weigh: 8 from the state's own data (OpenStreetMap left out)
+VA weigh: 7 from the state's own data (OpenStreetMap left out)
+Federal truck parking: 1915 sites; 1661 OpenStreetMap rest areas left out as duplicates
 CA rest: 87 from the state's own data (OpenStreetMap left out)
 FL rest: 83 from the state's own data (OpenStreetMap left out)
+IN rest: 30 from the state's own data (OpenStreetMap left out)
 KY rest: 27 from the state's own data (OpenStreetMap left out)
 MI rest: 74 from the state's own data (OpenStreetMap left out)
 NY rest: 86 from the state's own data (OpenStreetMap left out)
-Total: 572 weigh stations, 2241 rest areas, plazas and parking, 602 truck stops, 81 escape ramps
+Total: 233 weigh stations, 2230 rest areas, plazas and parking, 678 truck stops, 82 escape ramps

@@ -1,0 +1,15 @@
+IL (IDOT): 28 features
+  fields: ['ADDRESS', 'CITY', 'COUNTY', 'DISTRICT', 'FACILITY_N', 'GlobalID', 'IDOT_Yard', 'OBJECTID', 'PHONE_NUMB', 'SCALE_NUMB', 'STATE_POLI']
+  wrote data/official-stops/IL-weigh.geojson: 28 weigh stations
+IN (INDOT): 8 features
+  fields: ['ADDRESS', 'AED', 'ARC', 'COLD_STOR', 'COMPLEX', 'CREATED_DATE', 'CREATED_USER', 'DUMP_WASH', 'ELEC_CIRCUIT', 'ENVIRO_COLOR', 'ENVIRO_INSPEC', 'E_SCORE', 'FIRE_SUPP', 'FOOT_PROTECT', 'GUARDS', 'ID_NUM', 'ID_TEXT', 'LAST_EDITED_DATE', 'LAST_EDITED_USER', 'LAST_INSP', 'LIGHT_EXIT', 'LIQUID_TRANS', 'LIQ_STOR', 'LOC_TYPE', 'LUB_STOR', 'MGT_UNIT', 'NAME', 'NOTES', 'OBJECTID', 'OBJID']
+  wrote data/official-stops/IN-weigh.geojson: 8 weigh stations
+KY (KYTC): 14 features
+  fields: ['ADD_Name', 'ADD_abbrev', 'AccessRouteType', 'CNTY_NAME', 'COUNTY', 'Comments', 'DISTRICT', 'D_District', 'END_ACTIVE_DATE', 'ExitNumber', 'FacilityName', 'FacilityOwnerType', 'GUID_Str', 'GlobalID', 'HandicapSpaces', 'LocationType', 'MP', 'MarkedSpaces', 'OBJECTID', 'RD_NAME', 'ROUTE_LBL', 'RT_NUMBER', 'RT_PREFIX', 'RT_SUFFIX', 'RT_Unique', 'Route', 'TotalSpaces', 'UnstripedSpaces', 'UpdateIndicator', 'created_date']
+  wrote data/official-stops/KY-weigh.geojson: 14 weigh stations
+MA (MassDOT): 19 features
+  fields: ['City_Town', 'Descriprion', 'Direction', 'District', 'Lat_Y_Northing', 'Long_X_Easting', 'Number', 'OBJECTID', 'Route']
+  wrote data/official-stops/MA-weigh.geojson: 19 weigh stations
+SC (SCDOT): 9 features
+  fields: ['latitude', 'location', 'longitude', 'milemarker', 'notes', 'objectid', 'routedirection', 'routenumber', 'routetype']
+  wrote data/official-stops/SC-weigh.geojson: 8 weigh stations

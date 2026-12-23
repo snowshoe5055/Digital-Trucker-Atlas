@@ -25,6 +25,7 @@
 {"type":"Feature","properties":{"s":"CT","src":"osm","k":"ramp"},"geometry":{"type":"Point","coordinates":[-72.81429,41.80488]}},
 {"type":"Feature","properties":{"s":"GA","src":"osm","k":"ramp"},"geometry":{"type":"Point","coordinates":[-84.68051,32.88137]}},
 {"type":"Feature","properties":{"s":"GA","src":"osm","k":"ramp"},"geometry":{"type":"Point","coordinates":[-83.9215,34.76437]}},
+{"type":"Feature","properties":{"s":"IN","src":"osm","k":"ramp"},"geometry":{"type":"Point","coordinates":[-84.8834,38.91911]}},
 {"type":"Feature","properties":{"s":"KY","src":"osm","k":"ramp"},"geometry":{"type":"Point","coordinates":[-82.64223,37.15793]}},
 {"type":"Feature","properties":{"s":"KY","src":"osm","k":"ramp"},"geometry":{"type":"Point","coordinates":[-83.38397,37.16012]}},
 {"type":"Feature","properties":{"s":"KY","src":"osm","k":"ramp"},"geometry":{"type":"Point","coordinates":[-83.70633,37.57535]}},

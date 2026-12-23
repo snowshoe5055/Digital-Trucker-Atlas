@@ -2,6 +2,6 @@ truck network values: ["", "Federal Designated Truck Route", "No Trucks Allowed"
 weight class values: ["", "36 000 lbs maximum", "44 000 lbs maximum", "62 000 lbs maximum", "80 000 lbs maximum"]
 kept network values: {"Federal Designated Truck Route": ["route", "Federal designated truck route (National Truck Network)."], "No Trucks Allowed": ["no", "No trucks allowed (KYTC truck network)."], "State Designated Truck Route": ["route", "State designated truck route."]}
 kept weight values: {"36 000 lbs maximum": "KYTC weight class C: 36,000 lb gross limit.", "44 000 lbs maximum": "KYTC weight class A: 44,000 lb gross limit.", "62 000 lbs maximum": "KYTC weight class AA: 62,000 lb gross limit."}
-road pieces read: 375869; by kind: {"weight": 318927, "route": 56704, "no": 352}
-after joining: 6490 lines
-wrote data/ky-truck: 6490 lines in 22 squares, 11.1 MB
+road pieces read: 375882; by kind: {"weight": 318911, "route": 56733, "no": 352}
+after joining: 6495 lines
+wrote data/ky-truck: 6495 lines in 22 squares, 11.1 MB
