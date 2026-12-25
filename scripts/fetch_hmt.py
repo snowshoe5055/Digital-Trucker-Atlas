@@ -11,6 +11,7 @@ placard flag: 1 = placards at any amount (172.504 Table 1 class: 1.1-1.3, 2.3, 4
 zone A or B), 2 = may need placards at any amount (5.2 temperature-controlled or 7 Yellow III, depends on the
 package), 0 = placards at 1,001 lb or more (Table 2), or none for combustible liquids in non-bulk packages.
 """
+import gzip
 import json
 import os
 import re
@@ -32,12 +33,13 @@ TABLE1 = {'1.1', '1.2', '1.3', '2.3', '4.3'}
 
 
 def get(url):
-    # The eCFR answers 406 unless the request accepts the type it serves (XML or JSON).
+    # The eCFR answers 406 unless the request accepts gzip and the type it serves (XML or JSON).
     accept = 'application/json' if url.endswith('.json') else 'application/xml, text/xml, */*'
     for attempt in range(3):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=dict(UA, Accept=accept)), timeout=120) as r:
-                return r.read()
+            with urllib.request.urlopen(urllib.request.Request(url, headers=dict(UA, Accept=accept, **{'Accept-Encoding': 'gzip'})), timeout=120) as r:
+                body = r.read()
+                return gzip.decompress(body) if r.headers.get('Content-Encoding') == 'gzip' else body
         except urllib.error.HTTPError as err:
             print('  %s: %s' % (url, err))
             if 400 <= err.code < 500 and err.code != 429:
