@@ -126,7 +126,8 @@ def main():
         division = cls.split()[0]
         if division in TABLE1 or (division == '6.1' and e['sp'] & {'1', '2', '3', '4'}):
             flag = 1
-        elif division in ('5.2', '7'):
+        elif division == '5.2' or (division == '7' and 'excepted package' not in name.lower()):
+            # 5.2 Type B temperature-controlled and Radioactive Yellow III labels need placards at any amount
             flag = 2
         else:
             flag = 0
