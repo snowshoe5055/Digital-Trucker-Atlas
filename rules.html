@@ -18,7 +18,7 @@
   header h1 { margin:0 0 10px; font-size:19px; display:flex; align-items:center; gap:10px; }
   header .back { background:rgba(255,255,255,.18); color:#fff; border:0; border-radius:8px; padding:4px 10px; font-size:14px; text-decoration:none; }
   .tabs { display:flex; gap:4px; }
-  .tabs button { flex:1; background:transparent; color:#dfe9da; border:0; border-bottom:3px solid transparent; padding:10px 6px; font-size:15px; font-weight:600; }
+  .tabs button { flex:1; background:transparent; color:#dfe9da; border:0; border-bottom:3px solid transparent; padding:10px 4px; font-size:14px; font-weight:600; line-height:1.2; }
   .tabs button[aria-selected="true"] { color:#fff; border-bottom-color:var(--amber); }
   main { max-width:640px; margin:0 auto; padding:14px 16px 40px; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:12px; }
@@ -65,6 +65,7 @@
   .checklist input { width:22px; height:22px; flex:0 0 22px; margin:1px 0 0; accent-color:var(--green); }
   .checklist input:checked + span { color:var(--muted); }
   .checklist b { color:var(--ink); }
+  .topbtn { display:block; width:100%; margin:0 0 10px; background:var(--green); color:#fff; border:0; border-radius:10px; padding:11px 12px; font-size:15px; font-weight:700; text-align:left; }
   .jump { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; }
   .jump a { font-size:13px; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:5px 10px; color:var(--ink); text-decoration:none; }
   .card { scroll-margin-top:110px; }
@@ -87,6 +88,7 @@
     <button role="tab" aria-selected="true" data-tab="hos">Hours of service</button>
     <button role="tab" aria-selected="false" data-tab="hazmat">Hazmat</button>
     <button role="tab" aria-selected="false" data-tab="more">More FMCSA</button>
+    <button role="tab" aria-selected="false" data-tab="checks">Checklists</button>
   </div>
 </header>
 
@@ -129,8 +131,9 @@
   </section>
 
   <section id="hazmat" class="hidden">
+    <button class="topbtn" type="button" data-goto="checks">✓ Hazmat paperwork checklist</button>
     <nav class="jump" aria-label="Hazmat topics">
-      <a href="#hz-lookup">UN/NA lookup</a><a href="#hz-placards">Placards</a><a href="#hz-together">Ride together?</a><a href="#hz-papers">Paperwork check</a><a href="#hz-incident">Spill or crash</a><a href="#hz-parking">Parking and fuel</a><a href="#hz-loading">Loading</a><a href="#hz-permits">Endorsement and permits</a><a href="#hz-routes">Routes</a><a href="#hz-erg">ERG</a>
+      <a href="#hz-lookup">UN/NA lookup</a><a href="#hz-placards">Placards</a><a href="#hz-together">Ride together?</a><a href="#hz-papers">Shipping papers</a><a href="#hz-incident">Spill or crash</a><a href="#hz-parking">Parking and fuel</a><a href="#hz-loading">Loading</a><a href="#hz-permits">Endorsement and permits</a><a href="#hz-routes">Routes</a><a href="#hz-erg">ERG</a>
     </nav>
     <div class="card" id="hz-lookup">
       <h2>Look up a UN or NA number</h2>
@@ -231,22 +234,8 @@
       <div class="meta">From the Segregation Table and Class 1 compatibility table, 49 CFR 177.848 (public domain), saved on this device.<span id="seg-date"></span> <a class="cite" href="https://www.ecfr.gov/current/title-49/section-177.848">177.848</a></div>
     </div>
     <div class="card" id="hz-papers">
-      <h2>Shipping papers: check before you roll</h2>
-      <p class="small" style="margin-top:0">The shipper fills out the paper, but you may not haul hazmat without it, and you carry it. Tick each item as you check it.</p>
-      <ul class="checklist">
-        <li><label><input type="checkbox" data-k="pp0"><span><b>Hazmat stands out.</b> If the paper lists hazmat and regular freight, the hazmat lines come first, are in a contrasting color (highlighting is OK on a copy), or have an X (or RQ) in a column marked HM. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.201">172.201</a></span></label></li>
-        <li><label><input type="checkbox" data-k="pp1"><span><b>Each line in order.</b> ID number, proper shipping name, hazard class, packing group (Roman numerals), with nothing else mixed in between. Packing group is left off for explosives, radioactive and some others. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.202">172.202</a></span></label></li>
-        <li><label><input type="checkbox" data-k="pp2"><span><b>Amount and packages.</b> Total quantity with a unit (like "200 kg" or "500 gal") and the number and type of packages (like "12 drums"). <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.202">172.202</a></span></label></li>
-        <li><label><input type="checkbox" data-k="pp3"><span><b>Extra words when they apply.</b> "RQ" for a reportable quantity, the technical name in parentheses for "n.o.s." items, "Poison-Inhalation Hazard" (or "Toxic-") with its Zone, "HOT", "Marine Pollutant", "Ltd Qty", "RESIDUE: Last Contained ..." for emptied tanks, "TEMPERATURE CONTROLLED". <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.203">172.203</a></span></label></li>
-        <li><label><input type="checkbox" data-k="pp4"><span><b>Readable, in English.</b> Typed or handwritten so it can be read, in English, on every copy. No codes or abbreviations unless the rules allow them. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.201">172.201</a></span></label></li>
-        <li><label><input type="checkbox" data-k="pp5"><span><b>Every page numbered.</b> More than one page: each page numbered in order, and the first page shows the total, like "Page 1 of 4". The rules don't require marking hazmat on every page, but keep all pages together. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.201">172.201</a></span></label></li>
-        <li><label><input type="checkbox" data-k="pp6"><span><b>Emergency phone number.</b> A number answered at all times while the load is moving, by someone who knows the material, with the shipper's name or contract number next to it if a service answers. Limited quantities and a few other items don't need one. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.604">172.604</a></span></label></li>
-        <li><label><input type="checkbox" data-k="pp7"><span><b>Emergency response info.</b> With the paper and as easy to reach: health hazards, fire or explosion risk, first steps after a crash, how to handle a fire, a spill with no fire, and first aid. Often a safety data sheet or an ERG page attached to the paper. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.602">172.602</a></span></label></li>
-        <li><label><input type="checkbox" data-k="pp8"><span><b>Shipper signed it.</b> The shipper's certification ("...properly classified, described, packaged, marked and labeled...") is signed by hand, typed or printed. Not needed for a cargo tank supplied by the carrier or a private carrier's own load, except hazardous waste. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.204">172.204</a></span></label></li>
-        <li><label><input type="checkbox" data-k="pp9"><span><b>Tabbed or on top.</b> Carried with other papers, the hazmat paper is tabbed so it stands out or is on top of the stack. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-177.817">177.817</a></span></label></li>
-        <li><label><input type="checkbox" data-k="pp10"><span><b>Within reach.</b> Driving: within reach with your seat belt on, and easy to see when someone opens the door, or in the pouch on the driver's door. Out of the cab: on the driver's seat or in that door pouch. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-177.817">177.817</a></span></label></li>
-      </ul>
-      <button class="showbtn" type="button" id="pp-clear">Clear the ticks</button>
+      <h2>Shipping papers</h2>
+      <button class="showbtn" type="button" data-goto="checks">Open the hazmat paperwork checklist</button>
       <div class="rule"><div class="num">No paper</div><p>A carrier may not take a hazmat load without its shipping paper, unless the material is excepted. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-177.817">177.817</a></p></div>
       <div class="rule"><div class="num">Keep</div><p>The shipper keeps a copy 2 years (3 for hazardous waste) and the carrier 1 year (3 for hazardous waste), dated when the carrier took the load. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.201">172.201</a> <a class="cite" href="https://www.ecfr.gov/current/title-49/section-177.817">177.817</a></p></div>
     </div>
@@ -384,6 +373,27 @@
       <div class="meta">Links only for CVSA out-of-service criteria and inspection levels: CVSA is a private group and its text is copyrighted. IFTA, IRP and state permits will go on a separate Paperwork card later.</div>
     </div>
   </section>
+  <section id="checks" class="hidden">
+    <div class="card" id="ck-papers">
+      <h2>Hazmat shipping papers: check before you roll</h2>
+      <p class="small" style="margin-top:0">The shipper fills out the paper, but you may not haul hazmat without it, and you carry it. Tick each item as you check it.</p>
+      <ul class="checklist">
+        <li><label><input type="checkbox" data-k="pp0"><span><b>Hazmat stands out.</b> If the paper lists hazmat and regular freight, the hazmat lines come first, are in a contrasting color (highlighting is OK on a copy), or have an X (or RQ) in a column marked HM. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.201">172.201</a></span></label></li>
+        <li><label><input type="checkbox" data-k="pp1"><span><b>Each line in order.</b> ID number, proper shipping name, hazard class, packing group (Roman numerals), with nothing else mixed in between. Packing group is left off for explosives, radioactive and some others. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.202">172.202</a></span></label></li>
+        <li><label><input type="checkbox" data-k="pp2"><span><b>Amount and packages.</b> Total quantity with a unit (like "200 kg" or "500 gal") and the number and type of packages (like "12 drums"). <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.202">172.202</a></span></label></li>
+        <li><label><input type="checkbox" data-k="pp3"><span><b>Extra words when they apply.</b> "RQ" for a reportable quantity, the technical name in parentheses for "n.o.s." items, "Poison-Inhalation Hazard" (or "Toxic-") with its Zone, "HOT", "Marine Pollutant", "Ltd Qty", "RESIDUE: Last Contained ..." for emptied tanks, "TEMPERATURE CONTROLLED". <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.203">172.203</a></span></label></li>
+        <li><label><input type="checkbox" data-k="pp4"><span><b>Readable, in English.</b> Typed or handwritten so it can be read, in English, on every copy. No codes or abbreviations unless the rules allow them. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.201">172.201</a></span></label></li>
+        <li><label><input type="checkbox" data-k="pp5"><span><b>Every page numbered.</b> More than one page: each page numbered in order, and the first page shows the total, like "Page 1 of 4". The rules don't require marking hazmat on every page, but keep all pages together. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.201">172.201</a></span></label></li>
+        <li><label><input type="checkbox" data-k="pp6"><span><b>Emergency phone number.</b> A number answered at all times while the load is moving, by someone who knows the material, with the shipper's name or contract number next to it if a service answers. Limited quantities and a few other items don't need one. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.604">172.604</a></span></label></li>
+        <li><label><input type="checkbox" data-k="pp7"><span><b>Emergency response info.</b> With the paper and as easy to reach: health hazards, fire or explosion risk, first steps after a crash, how to handle a fire, a spill with no fire, and first aid. Often a safety data sheet or an ERG page attached to the paper. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.602">172.602</a></span></label></li>
+        <li><label><input type="checkbox" data-k="pp8"><span><b>Shipper signed it.</b> The shipper's certification ("...properly classified, described, packaged, marked and labeled...") is signed by hand, typed or printed. Not needed for a cargo tank supplied by the carrier or a private carrier's own load, except hazardous waste. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.204">172.204</a></span></label></li>
+        <li><label><input type="checkbox" data-k="pp9"><span><b>Tabbed or on top.</b> Carried with other papers, the hazmat paper is tabbed so it stands out or is on top of the stack. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-177.817">177.817</a></span></label></li>
+        <li><label><input type="checkbox" data-k="pp10"><span><b>Within reach.</b> Driving: within reach with your seat belt on, and easy to see when someone opens the door, or in the pouch on the driver's door. Out of the cab: on the driver's seat or in that door pouch. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-177.817">177.817</a></span></label></li>
+      </ul>
+      <button class="showbtn" type="button" id="pp-clear">Clear the ticks</button>
+    </div>
+    <div class="note">More checklists can go here later (pre-trip, hazmat load). Tell us what you'd use.</div>
+  </section>
 </main>
 <script>
   document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
@@ -476,6 +486,10 @@
     boxes.forEach(b => { b.checked = !!saved[b.dataset.k]; b.addEventListener('change', () => { saved[b.dataset.k] = b.checked; save(); }); });
     document.getElementById('pp-clear').addEventListener('click', () => { boxes.forEach(b => { b.checked = false; }); saved = {}; save(); });
   })();
+  document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => {
+    document.querySelector('.tabs button[data-tab="' + b.dataset.goto + '"]').click();
+    window.scrollTo(0, 0);
+  }));
   let HMT = null, ERG = null;
   fetch('data/erg.json').then(r => r.ok ? r.json() : null).then(d => {
     if (!d) return;
