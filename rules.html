@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<!-- Rules page: hours of service, hazmat and other FMCSA rules in plain words, each linked to the official rule.
+     Summaries only. The UN/NA lookup reads data/hmt.json (49 CFR 172.101, refreshed monthly by .github/workflows/hmt.yml). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Truck rules</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<style>
+  :root { --bg:#eef1f4; --card:#fff; --ink:#1d2733; --muted:#5b6673; --line:#d7dde4; --green:#2e5d1f; --red:#c62828; --amber:#f2a900; --blue:#1a5fb4; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#14181d; --card:#1e242b; --ink:#e7ebef; --muted:#9aa5b1; --line:#333c46; --blue:#78aeff; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .banner { background:#fff7d6; color:#5a4500; padding:8px 16px; font-size:13px; text-align:center; }
+  header { background:var(--green); color:#fff; padding:14px 16px 0; position:sticky; top:0; z-index:2; }
+  header h1 { margin:0 0 10px; font-size:19px; display:flex; align-items:center; gap:10px; }
+  header .back { background:rgba(255,255,255,.18); color:#fff; border:0; border-radius:8px; padding:4px 10px; font-size:14px; text-decoration:none; }
+  .tabs { display:flex; gap:4px; }
+  .tabs button { flex:1; background:transparent; color:#dfe9da; border:0; border-bottom:3px solid transparent; padding:10px 6px; font-size:15px; font-weight:600; }
+  .tabs button[aria-selected="true"] { color:#fff; border-bottom-color:var(--amber); }
+  main { max-width:640px; margin:0 auto; padding:14px 16px 40px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:12px; }
+  .card h2 { margin:0 0 8px; font-size:16px; }
+  .rule { display:flex; gap:12px; padding:9px 0; border-top:1px solid var(--line); }
+  .rule:first-of-type { border-top:0; }
+  .num { min-width:58px; font-weight:800; font-size:18px; color:var(--green); }
+  .rule p { margin:0; }
+  .cite { font-size:12px; color:var(--blue); text-decoration:none; white-space:nowrap; }
+  .meta { font-size:12px; color:var(--muted); margin-top:8px; }
+  .note { font-size:13px; color:var(--muted); background:var(--bg); border-radius:8px; padding:8px 10px; margin-top:8px; }
+  .classes { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:8px; }
+  .cls { border-radius:8px; padding:8px; font-size:13px; font-weight:600; color:#fff; min-height:54px; }
+  .cls b { display:block; font-size:18px; }
+  .c1{background:#e66a00}.c2{background:#2e7d32}.c3{background:#c62828}.c4{background:repeating-linear-gradient(90deg,#c62828 0 8px,#fff 8px 16px)}.c5{background:#f9c80e;color:#111}.c6{background:#f4f4f4;color:#111;border:1px solid var(--line)}.c7{background:linear-gradient(#f9c80e 55%,#f4f4f4 55%);color:#111}.c8{background:linear-gradient(#f4f4f4 50%,#222 50%)}.c9{background:repeating-linear-gradient(90deg,#222 0 6px,#f4f4f4 6px 12px)}
+  .c4 span,.c8 span,.c9 span{background:#fff;color:#111;border-radius:6px;padding:2px 6px;display:inline-block}
+  .btn { display:inline-block; background:var(--blue); color:#fff; text-decoration:none; padding:8px 12px; border-radius:8px; font-weight:600; font-size:14px; margin-top:6px; }
+  .route { border-left:5px solid var(--red); padding:6px 10px; margin:8px 0; background:var(--bg); border-radius:0 8px 8px 0; font-size:14px; }
+  .route small { color:var(--muted); display:block; }
+  .search { width:100%; font-size:16px; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); }
+  .hit { border-top:1px solid var(--line); padding:10px 0; }
+  .hit:first-child { border-top:0; }
+  .hit .id { font-weight:800; color:var(--green); margin-right:6px; }
+  .tags { margin-top:4px; display:flex; flex-wrap:wrap; gap:6px; }
+  .tag { font-size:12px; background:var(--bg); border:1px solid var(--line); border-radius:999px; padding:2px 8px; }
+  .tag.warn { background:#fde2e2; border-color:#f3b0b0; color:#8a1515; }
+  .note-i { font-size:13px; color:var(--muted); font-style:italic; }
+  .erg { font-size:13px; color:var(--blue); text-decoration:none; }
+  .showbtn { margin-top:8px; background:transparent; color:var(--blue); border:1px solid var(--blue); border-radius:8px; padding:6px 10px; font-size:14px; font-weight:600; }
+  .diagram { margin-top:10px; }
+  .diagram svg { width:100%; height:auto; display:block; background:var(--bg); border-radius:10px; }
+  .diagram h3 { font-size:14px; margin:12px 0 4px; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1><a class="back" href="./">‹ Map</a> Rules</h1>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="hos">Hours of service</button>
+    <button role="tab" aria-selected="false" data-tab="hazmat">Hazmat</button>
+    <button role="tab" aria-selected="false" data-tab="more">More FMCSA</button>
+  </div>
+</header>
+
+<main>
+  <section id="hos">
+    <div class="card">
+      <h2>Property-carrying drivers</h2>
+      <div class="rule"><div class="num">11 h</div><p>Driving, after 10 hours in a row off duty. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-395.3">49 CFR 395.3</a></p></div>
+      <div class="rule"><div class="num">14 h</div><p>No driving after the 14th hour on duty, counted from when you start. Breaks don't stop the clock. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-395.3">395.3</a></p></div>
+      <div class="rule"><div class="num">30 min</div><p>Break needed after 8 hours of driving (on-duty not driving, off duty or sleeper counts). <a class="cite" href="https://www.ecfr.gov/current/title-49/section-395.3">395.3</a></p></div>
+      <div class="rule"><div class="num">60/70</div><p>No driving after 60 hours on duty in 7 days, or 70 hours in 8 days. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-395.3">395.3</a></p></div>
+      <div class="rule"><div class="num">34 h</div><p>Restart: 34 hours in a row off duty resets the 7/8-day clock. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-395.3">395.3</a></p></div>
+      <div class="rule"><div class="num">7/3</div><p>Sleeper split: at least 7 hours in a row in the berth plus another break of at least 2 hours (off duty or berth), 10 total. Neither break counts against the 14 hours. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-395.1">395.1(g)</a></p></div>
+      <div class="rule"><div class="num">+2 h</div><p>Adverse driving conditions can add up to 2 hours to the driving and 14-hour limits. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-395.1">395.1(b)</a></p></div>
+      <div class="meta">Checked: Dec 2026 · Summary only, the linked rule is the law</div>
+    </div>
+    <div class="card">
+      <h2>Hours-of-service exceptions</h2>
+      <div class="rule"><div class="num">150 mi</div><p>Short-haul: no logbook or ELD if you stay within 150 air-miles of your work reporting location, return there and are released within 14 hours, and get 10 hours off between shifts. Your carrier keeps time records. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-395.1">395.1(e)</a></p></div>
+      <div class="rule"><div class="num">16 h</div><p>A property-carrying driver may stretch the 14-hour window to 16 hours if released at the normal work reporting location for the last 5 duty tours and released within 16 hours today. Not again within 6 days unless a 34-hour restart came between. It adds no driving time. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-395.1">395.1(o)</a></p></div>
+      <div class="rule"><div class="num">Ag</div><p>During planting and harvest seasons set by each state, hauling farm commodities, farm supplies or livestock within 150 air-miles of the source or destination: hours-of-service rules do not apply. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-395.1">395.1(k)</a></p></div>
+      <div class="meta">Checked: Dec 2026 · Summary only, the linked rule is the law</div>
+    </div>
+    <div class="card">
+      <h2>Personal conveyance (PC)</h2>
+      <p style="margin:0 0 6px">Moving the truck for your own use while off duty. Log it as off duty only when your carrier has relieved you of all work. Loaded is OK unless your carrier says no. FMCSA sets no mile limit, but your carrier can.</p>
+      <div class="rule"><div class="num" style="color:var(--green)">OK</div><p>From a hotel or truck stop to food or entertainment · Home to or from the terminal or drop lot, if you still get your full rest · To the first reasonably available safe place to rest after loading or unloading · When police or an inspector tells you to move · Carrying your own things · Home after work at an off-site location</p></div>
+      <div class="rule"><div class="num" style="color:var(--red)">Not PC</div><p>Getting closer to your next pickup or delivery (passing up rest areas to gain miles) · Bobtailing or moving an empty trailer for the company · Taking the truck to the shop · To the terminal after loading or unloading · To a rest stop after being put out of service, unless the officer says to</p></div>
+      <div class="meta">FMCSA guidance, Federal Register June 7, 2018 (doc. 2018-12256). It is guidance, not a numbered rule. <a class="cite" href="https://www.fmcsa.dot.gov/regulations/hours-service/personal-conveyance">FMCSA PC page</a></div>
+    </div>
+    <div class="card">
+      <h2>Yard moves (YM)</h2>
+      <p style="margin:0 0 6px">Moving a truck around a yard on private property, like a terminal, a shipper's or receiver's lot or an intermodal yard. Log it as on duty, not driving: it counts toward your 14-hour and 60/70-hour clocks, but not your 11 hours of driving.</p>
+      <div class="rule"><div class="num" style="color:var(--green)">OK</div><p>Moving trucks and trailers inside a terminal, a customer's lot or an intermodal or port yard · Briefly crossing a public road only where traffic is controlled for the yard (such as a gate or signal)</p></div>
+      <div class="rule"><div class="num" style="color:var(--red)">Not YM</div><p>Driving on a public road with no traffic control · Moving in a public rest area · Any trip that leaves the yard: that is driving time</p></div>
+      <div class="rule"><div class="num">ELD</div><p>You pick Yard Move yourself on the ELD, and it ends when you change your status. Your carrier can set when Yard Move is allowed. <a class="cite" href="https://www.fmcsa.dot.gov/hours-service/elds/can-carrier-set-parameters-yard-moves-technical-specifications">FMCSA ELD Q73</a></p></div>
+      <div class="meta">FMCSA guidance (2020), with examples of what counts as a yard from FMCSA's proposed guidance, Federal Register Jan 4, 2021 (doc. 2020-29062). FMCSA's final word on these examples could not be confirmed; follow your carrier's yard move policy. <a class="cite" href="https://www.govinfo.gov/content/pkg/FR-2021-01-04/pdf/2020-29062.pdf">Federal Register</a></div>
+    </div>
+    <div class="note">Plain-words summaries, checked December 2026. The linked rule is the law, and your company's rules may be stricter. Obey posted signs and officers.</div>
+  </section>
+
+  <section id="hazmat" class="hidden">
+    <div class="card">
+      <h2>Look up a UN or NA number</h2>
+      <input class="search" id="hmt-q" type="search" inputmode="search" placeholder="Number or name, like 1203 or gasoline" autocomplete="off">
+      <div id="hmt-out" style="margin-top:8px"></div>
+      <div class="meta">From the US Hazardous Materials Table, 49 CFR 172.101 (public domain), saved on this device.<span id="hmt-date"></span> Your shipping papers are what count. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.101">172.101</a></div>
+    </div>
+    <div class="card">
+      <h2>Hazard classes</h2>
+      <div class="classes">
+        <div class="cls c1"><b>1</b>Explosives</div>
+        <div class="cls c2"><b>2</b>Gases</div>
+        <div class="cls c3"><b>3</b>Flammable liquids</div>
+        <div class="cls c4"><span><b>4</b>Flammable solids</span></div>
+        <div class="cls c5"><b>5</b>Oxidizers, peroxides</div>
+        <div class="cls c6"><b>6</b>Poison, infectious</div>
+        <div class="cls c7"><b>7</b>Radioactive</div>
+        <div class="cls c8"><span><b>8</b>Corrosives</span></div>
+        <div class="cls c9"><span><b>9</b>Miscellaneous</span></div>
+      </div>
+      <div class="meta">Colors are a quick guide. The official placards are in 49 CFR 172.519 to 172.560.</div>
+    </div>
+    <div class="card">
+      <h2>When to placard</h2>
+      <div class="rule"><div class="num">Any</div><p>Table 1 materials need placards in any amount (for example 1.1–1.3 explosives, 2.3 poison gas, 4.3 dangerous when wet, Yellow III radioactive). <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.504">172.504</a></p></div>
+      <div class="rule"><div class="num">1,001 lb</div><p>Table 2 materials need placards at 1,001 lb or more combined gross weight. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.504">172.504</a></p></div>
+      <div class="rule"><div class="num">Load</div><p>Can these ride together? Segregation table. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-177.848">177.848</a></p></div>
+    </div>
+    <div class="card">
+      <h2>Hazmat routes (examples)</h2>
+      <div class="route"><b>Ambassador Bridge, Detroit</b><small>Restricted: classes 1, 6.2 and 7 · FMCSA route registry</small></div>
+      <div class="route"><b>Lincoln Tunnel</b><small>No propane · Port Authority</small></div>
+      <div class="meta">On the map, the Hazmat button shows hazmat restrictions. FMCSA's hazmat route registry is planned next.</div>
+    </div>
+    <div class="card">
+      <h2>Emergency Response Guidebook</h2>
+      <p style="margin:0">Opens PHMSA's official, current guide.</p>
+      <a class="btn" href="https://www.phmsa.dot.gov/hazmat/erg/emergency-response-guidebook-erg">Open the ERG</a>
+    </div>
+  </section>
+
+  <section id="more" class="hidden">
+    <div class="card">
+      <h2>What to keep in the cab</h2>
+      <div class="rule"><div class="num">Med</div><p>Medical certificate, unless you hold a CDL or CLP: since June 23, 2025 those drivers no longer need to carry it (FMCSA's electronic record counts). Carry any medical variance papers. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-391.41">391.41</a></p></div>
+      <div class="rule"><div class="num">ELD</div><p>ELD user manual, data-transfer instruction sheet, malfunction instruction sheet, and blank paper logs for 8 days. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-395.22">395.22(h)</a></p></div>
+      <div class="rule"><div class="num">HM</div><p>Hazmat shipping papers within reach while you drive, or in the door pouch or in plain view when you are out of the seat. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-177.817">177.817</a></p></div>
+      <div class="rule"><div class="num">Insp</div><p>Proof of the annual inspection (sticker or report). <a class="cite" href="https://www.ecfr.gov/current/title-49/section-396.17">396.17</a></p></div>
+      <div class="rule"><div class="num">DVIR</div><p>Review the last inspection report before driving, and sign it if it lists defects. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-396.13">396.13</a></p></div>
+      <div class="meta">Checked: Dec 2026 · Summary only, the linked rule is the law</div>
+    </div>
+    <div class="card">
+      <h2>Phones</h2>
+      <div class="rule"><div class="num">Text</div><p>No texting while driving, including at a light or in traffic. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-392.80">392.80</a></p></div>
+      <div class="rule"><div class="num">Hand</div><p>No holding a phone to talk or dial; hands-free with a single touch is allowed. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-392.82">392.82</a></p></div>
+      <div class="rule"><div class="num">CDL</div><p>Repeat phone violations can disqualify your CDL. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-383.51">383.51</a></p></div>
+      <div class="meta">Checked: Dec 2026 · Summary only, the linked rule is the law</div>
+    </div>
+    <div class="card">
+      <h2>Railroad crossings</h2>
+      <div class="rule"><div class="num">Stop</div><p>Buses with passengers, any amount of chlorine, placarded hazmat, and hazmat cargo tanks (loaded or empty) must stop 15 to 50 ft before the tracks, look and listen, and not shift gears while crossing. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-392.10">392.10</a></p></div>
+      <div class="rule"><div class="num">Slow</div><p>Other trucks slow down, check that the tracks are clear and be ready to stop. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-392.11">392.11</a></p></div>
+      <div class="meta">Checked: Dec 2026 · Summary only, the linked rule is the law</div>
+    </div>
+    <div class="card">
+      <h2>Breakdowns</h2>
+      <div class="rule"><div class="num">Now</div><p>Turn on the hazard flashers right away and keep them on until the triangles are out. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-392.22">392.22</a></p></div>
+      <div class="rule"><div class="num">10 min</div><p>Put out triangles within 10 minutes: two-lane road, 10 ft and 100 ft behind and 100 ft ahead; divided highway, 10 ft, 100 ft and 200 ft behind. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-392.22">392.22</a></p></div>
+      <div class="rule"><div class="num">Kit</div><p>Three reflective triangles (or 6 fusees, but no flares on explosives, flammable cargo tanks or trucks running on compressed gas). Fire extinguisher: 5 B:C, or 10 B:C if placarded. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-393.95">393.95</a></p></div>
+      <button class="showbtn" type="button" data-toggle="tri-diagram">Show how to place the triangles</button>
+      <div id="tri-diagram" class="diagram hidden">
+        <h3>Two-lane or undivided road</h3>
+        <svg viewBox="0 0 360 160" style="color:var(--ink)" role="img" aria-label="Two-lane road: triangles 10 ft and 100 ft behind, 100 ft ahead"><rect x="0" y="30" width="360" height="80" fill="#9e9e9e" opacity=".35"/><line x1="0" y1="70" x2="360" y2="70" stroke="#f2a900" stroke-width="2" stroke-dasharray="10 8"/><text x="8" y="54" font-size="10" fill="currentColor">other lane</text><polygon points="72,50 60,45 60,55" fill="currentColor"/><polygon points="256,90 268,85 268,95" fill="currentColor"/><text x="272" y="94" font-size="10" fill="currentColor">traffic</text><rect x="148" y="80" width="70" height="20" rx="2" fill="#90a4ae" stroke="#455a64"/><rect x="130" y="80" width="18" height="20" rx="3" fill="#2e5d1f"/><polygon points="30,81 22,96 38,96" fill="#e53935" stroke="#7f0000" stroke-width="1.5"/><polygon points="232,81 224,96 240,96" fill="#e53935" stroke="#7f0000" stroke-width="1.5"/><polygon points="332,81 324,96 340,96" fill="#e53935" stroke="#7f0000" stroke-width="1.5"/><text x="232" y="126" font-size="11" text-anchor="middle" fill="currentColor">10 ft</text><line x1="218" y1="140" x2="332" y2="140" stroke="currentColor"/><line x1="218" y1="135" x2="218" y2="145" stroke="currentColor"/><line x1="332" y1="135" x2="332" y2="145" stroke="currentColor"/><text x="275" y="155" font-size="11" text-anchor="middle" fill="currentColor">100 ft behind</text><line x1="30" y1="140" x2="130" y2="140" stroke="currentColor"/><line x1="30" y1="135" x2="30" y2="145" stroke="currentColor"/><line x1="130" y1="135" x2="130" y2="145" stroke="currentColor"/><text x="80" y="155" font-size="11" text-anchor="middle" fill="currentColor">100 ft ahead</text><text x="180" y="22" font-size="11" text-anchor="middle" fill="currentColor">Truck faces left</text></svg>
+        <h3>Divided highway or one-way road</h3>
+        <svg viewBox="0 0 360 140" style="color:var(--ink)" role="img" aria-label="Divided or one-way road: triangles 10 ft, 100 ft and 200 ft behind"><defs><marker id="a" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="currentColor"/></marker></defs><rect x="0" y="40" width="360" height="60" fill="#9e9e9e" opacity=".35"/><line x1="0" y1="70" x2="360" y2="70" stroke="#fff" stroke-width="2" stroke-dasharray="10 8"/><text x="180" y="30" font-size="11" text-anchor="middle" fill="currentColor">Truck faces left · all traffic comes from behind</text><rect x="38" y="75" width="70" height="20" rx="2" fill="#90a4ae" stroke="#455a64"/><rect x="20" y="75" width="18" height="20" rx="3" fill="#2e5d1f"/><polygon points="118,76 110,91 126,91" fill="#e53935" stroke="#7f0000" stroke-width="1.5"/><polygon points="210,76 202,91 218,91" fill="#e53935" stroke="#7f0000" stroke-width="1.5"/><polygon points="340,76 332,91 348,91" fill="#e53935" stroke="#7f0000" stroke-width="1.5"/><text x="113" y="120" font-size="11" text-anchor="middle" fill="currentColor">10 ft</text><text x="210" y="120" font-size="11" text-anchor="middle" fill="currentColor">100 ft</text><text x="336" y="120" font-size="11" text-anchor="middle" fill="currentColor">200 ft</text><text x="180" y="136" font-size="10" text-anchor="middle" fill="currentColor">all measured back from the truck</text></svg>
+        <div class="note">Stopped within 500 ft of a curve, hill crest or anything that blocks the view: put the triangle on that side 100 to 500 ft from the truck. Not to scale. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-392.22">392.22</a></div>
+      </div>
+      <div class="meta">Checked: Dec 2026 · Summary only, the linked rule is the law</div>
+    </div>
+    <div class="card">
+      <h2>Cargo securement</h2>
+      <div class="rule"><div class="num">1</div><p>One tiedown for an article 5 ft or shorter weighing 1,100 lb or less. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-393.110">393.110</a></p></div>
+      <div class="rule"><div class="num">2</div><p>Two tiedowns for an article 5 ft or shorter over 1,100 lb, or any article over 5 ft up to 10 ft. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-393.110">393.110</a></p></div>
+      <div class="rule"><div class="num">+1</div><p>One more tiedown for each extra 10 ft, or part of 10 ft, of length. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-393.110">393.110</a></p></div>
+      <div class="rule"><div class="num">½</div><p>The working load limits of all tiedowns together must be at least half the cargo weight. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-393.106">393.106</a></p></div>
+      <div class="meta">Planned: a tiedown calculator. Commodity-specific rules (logs, coils, vehicles, machinery) are in 393.116–393.136.</div>
+    </div>
+    <div class="card">
+      <h2>Inspections</h2>
+      <div class="rule"><div class="num">Pre</div><p>Before driving, make sure the truck is safe and review the last report. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-396.13">396.13</a></p></div>
+      <div class="rule"><div class="num">Post</div><p>After the day, report any defect you found. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-396.11">396.11</a></p></div>
+      <div class="rule"><div class="num">Year</div><p>Every truck and trailer needs a periodic (annual) inspection. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-396.17">396.17</a></p></div>
+      <div class="meta">Checked: Dec 2026 · Summary only, the linked rule is the law</div>
+    </div>
+    <div class="card">
+      <h2>Driver qualification</h2>
+      <div class="rule"><div class="num">Eng</div><p>Drivers must read and speak English well enough to talk with officers and read road signs; enforced as out-of-service since 2025. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-391.11">391.11(b)(2)</a></p></div>
+      <div class="rule"><div class="num">Med</div><p>Medical certificates last up to 24 months; less if the examiner says so. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-391.45">391.45</a></p></div>
+      <div class="rule"><div class="num">Ins</div><p>Insulin-treated diabetes: allowed with the treating doctor's form; certificate up to 12 months. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-391.46">391.46</a></p></div>
+      <div class="rule"><div class="num">Eye</div><p>Vision: the standard, or the alternative vision standard for one-eyed drivers. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-391.44">391.44</a></p></div>
+      <div class="meta">Checked: Dec 2026 · Summary only, the linked rule is the law</div>
+    </div>
+    <div class="card">
+      <h2>Drug and alcohol testing</h2>
+      <div class="rule"><div class="num">D&amp;A</div><p>Testing rules: pre-employment, random, post-accident, reasonable suspicion, return to duty. <a class="cite" href="https://www.ecfr.gov/current/title-49/part-382">Part 382</a></p></div>
+      <div class="rule"><div class="num">CH</div><p>Clearinghouse: employers check it before hiring and every year; you must register to give consent for a full check. <a class="cite" href="https://clearinghouse.fmcsa.dot.gov/">FMCSA Clearinghouse</a></p></div>
+      <div class="meta">Checked: Dec 2026 · Summary only, the linked rule is the law</div>
+    </div>
+    <div class="card">
+      <h2>Emergencies and the border</h2>
+      <div class="rule"><div class="num">Emer</div><p>FMCSA emergency declarations can waive hours-of-service for relief loads. They change often, so this opens FMCSA's current list. <a class="cite" href="https://www.fmcsa.dot.gov/emergency">FMCSA emergency declarations</a></p></div>
+      <div class="rule"><div class="num">CAN</div><p>Canada has its own hours-of-service rules. <a class="cite" href="https://tc.canada.ca/en/road-transportation/motor-vehicle-safety/commercial-vehicle-hours-service">Transport Canada</a></p></div>
+      <div class="rule"><div class="num">CDL</div><p>What disqualifies a CDL. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-383.51">383.51</a></p></div>
+      <div class="rule"><div class="num">Size</div><p>Truck size and weight by state are in the Limits panel on the map.</p></div>
+      <div class="meta">Links only for CVSA out-of-service criteria and inspection levels: CVSA is a private group and its text is copyrighted. IFTA, IRP and state permits will go on a separate Paperwork card later.</div>
+    </div>
+  </section>
+</main>
+<script>
+  document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
+    document.querySelectorAll('main section').forEach(s => s.classList.toggle('hidden', s.id !== b.dataset.tab));
+  }));
+
+  let HMT = null;
+  fetch('data/hmt.json').then(r => r.ok ? r.json() : null).then(d => {
+    if (!d) return;
+    HMT = d.rows;
+    const m = document.getElementById('hmt-date');
+    if (m) m.textContent = ' Table as of ' + d.updated + '.';
+    show(document.getElementById('hmt-q').value);
+  }).catch(() => {});
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const out = document.getElementById('hmt-out');
+  function show(q) {
+    q = q.trim().toLowerCase().replace(/^(un|na|id)\s*/, '');
+    if (!q) { out.innerHTML = ''; return; }
+    if (!HMT) { out.innerHTML = '<div class="meta">The table is not loaded yet. It needs signal the first time; after that it is saved on this device.</div>'; return; }
+    const num = /^\d+$/.test(q);
+    const hits = HMT.filter(r => num ? r[0].slice(2).startsWith(q) : r[1].toLowerCase().includes(q)).slice(0, 20);
+    if (!hits.length) { out.innerHTML = '<div class="meta">No match. Check the number or try part of the name.</div>'; return; }
+    const flag = { 1: '<span class="tag warn">Placard at any amount</span>', 2: '<span class="tag warn">May need placards at any amount</span>' };
+    out.innerHTML = hits.map(r => '<div class="hit"><span class="id">' + esc(r[0]) + '</span>' + esc(r[1]) +
+      (r[6] ? ' <span class="note-i">(' + esc(r[6]) + ')</span>' : '') +
+      '<div class="tags"><span class="tag">Class ' + esc(r[2]) + '</span>' + (r[3] ? '<span class="tag">PG ' + esc(r[3]) + '</span>' : '') +
+      '<span class="tag">Labels: ' + esc(r[4] || 'none') + '</span>' + (flag[r[5]] || '') + '</div>' +
+      '<a class="erg" href="https://www.phmsa.dot.gov/hazmat/erg/emergency-response-guidebook-erg">Emergency guide in the ERG ›</a></div>').join('') +
+      (hits.length === 20 ? '<div class="meta">First 20 matches. Type more to narrow it down.</div>' : '');
+  }
+  document.getElementById('hmt-q').addEventListener('input', e => show(e.target.value));
+  document.querySelectorAll('[data-toggle]').forEach(btn => btn.addEventListener('click', () => {
+    const box = document.getElementById(btn.dataset.toggle);
+    const open = box.classList.toggle('hidden') === false;
+    btn.textContent = open ? 'Hide the triangle layout' : 'Show how to place the triangles';
+  }));
+</script>
+</body>
+</html>

@@ -168,6 +168,13 @@
       box-shadow: 0 1px 4px rgba(0,0,0,0.3);
     }
     #satellite-toggle[aria-pressed="true"] { background: #1b4d3e; color: white; }
+    /* Rules page link (hours of service, hazmat, FMCSA), bottom left above Satellite */
+    #rules-link {
+      position: absolute; bottom: 92px; left: 10px; z-index: 1;
+      background: white; color: #2e5d1f; border: 2px solid #2e5d1f; border-radius: 8px;
+      font: bold 14px sans-serif; padding: 8px 10px; min-height: 40px; box-sizing: border-box;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3); text-decoration: none; display: inline-flex; align-items: center;
+    }
     /* Zoomed-out STAA routes on or off */
     #overview-toggle {
       position: absolute; top: 320px; right: 10px; z-index: 1;
@@ -379,6 +386,7 @@
   <button id="key-toggle" type="button" aria-expanded="false" aria-controls="key">Key</button>
   <button id="limits-toggle" type="button" aria-pressed="false">Limits</button>
   <button id="satellite-toggle" type="button" aria-pressed="false" title="Aerial photos under the map">Satellite</button>
+  <a id="rules-link" href="rules.html" title="Hours of service, hazmat and FMCSA rules">Rules</a>
   <button id="overview-toggle" type="button" aria-pressed="false" title="Show STAA routes when zoomed out">Far view</button>
   <div id="state-panel" hidden></div>
   <div id="key" hidden>

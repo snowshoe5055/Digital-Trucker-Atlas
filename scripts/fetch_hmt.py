@@ -16,12 +16,16 @@ import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', 'hmt.json')
 TITLES = 'https://www.ecfr.gov/api/versioner/v1/titles.json'
-FULL = 'https://www.ecfr.gov/api/versioner/v1/full/{date}/title-49.xml?part=172&section=172.101'
+# The section alone first; if the eCFR will not serve it that way, the whole subpart (B) or part 172.
+FULL = ['https://www.ecfr.gov/api/versioner/v1/full/{date}/title-49.xml?part=172&section=172.101',
+        'https://www.ecfr.gov/api/versioner/v1/full/{date}/title-49.xml?part=172&subpart=B',
+        'https://www.ecfr.gov/api/versioner/v1/full/{date}/title-49.xml?part=172']
 UA = {'User-Agent': 'Digital-Trucker-Atlas/1.0 (https://github.com/snowshoe5055/Digital-Trucker-Atlas)'}
 ID_RE = re.compile(r'^(UN|NA|ID)\s?(\d{4})$')
 TABLE1 = {'1.1', '1.2', '1.3', '2.3', '4.3'}
@@ -34,6 +38,12 @@ def get(url):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=dict(UA, Accept=accept)), timeout=120) as r:
                 return r.read()
+        except urllib.error.HTTPError as err:
+            print('  %s: %s' % (url, err))
+            if 400 <= err.code < 500 and err.code != 429:
+                break   # a request error will not change on retry
+            time.sleep(20 * (attempt + 1))
+            continue
         except Exception as err:   # noqa: BLE001 - retry then give up
             print('  %s: %s, trying again' % (url, err))
             time.sleep(20 * (attempt + 1))
@@ -59,7 +69,16 @@ def main():
     titles = json.loads(get(TITLES))
     date = next(t['up_to_date_as_of'] for t in titles['titles'] if t['number'] == 49)
     print('eCFR title 49 is up to date as of', date)
-    root = ET.fromstring(get(FULL.format(date=date)))
+    body = None
+    for url in FULL:
+        try:
+            body = get(url.format(date=date))
+            break
+        except RuntimeError as err:
+            print(err)
+    if body is None:
+        sys.exit('the eCFR would not serve the table; keeping the old file')
+    root = ET.fromstring(body)
 
     rows, last = {}, None
     tables = root.iter('GPOTABLE')

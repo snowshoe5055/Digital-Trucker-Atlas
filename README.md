@@ -77,6 +77,8 @@ Permission letters from agencies and companies are kept in [docs/permissions](do
 
 | Layer on the map | Area | Source | License / terms | File in this repo | How it updates |
 |---|---|---|---|---|---|
+| Rules page: UN/NA number lookup | US | [Hazardous Materials Table, 49 CFR 172.101 (eCFR)](https://www.ecfr.gov/current/title-49/section-172.101) | Federal, public domain | `data/hmt.json` | Monthly job (`hmt.yml`) |
+| Rules page: hours of service, hazmat and FMCSA summaries | US | [eCFR Title 49](https://www.ecfr.gov/current/title-49) parts 172, 177, 383, 391, 392, 393, 395; FMCSA guidance (personal conveyance, Federal Register doc. 2018-12256); [PHMSA ERG](https://www.phmsa.dot.gov/hazmat/erg/emergency-response-guidebook-erg) (link only) | Federal, public domain | `rules.html` | By hand: plain-words summaries checked December 2026, each linked to its rule |
 | STAA routes (orange lines) | All states | [FHWA National Network](https://catalog.data.gov/dataset/national-network) | Public domain (CC0). Not for navigation or enforcement. | Loaded live | Live from FHWA |
 | Low bridge clearances (yellow / red signs) | All states | [FHWA National Bridge Inventory](https://geo.dot.gov/server/rest/services/Hosted/National_Bridge_Inventory/FeatureServer/0) | U.S. government work, unrestricted public use | Loaded live | Live from FHWA |
 | Railroad, tunnel and other clearances | All states | [OpenStreetMap](https://www.openstreetmap.org/copyright) via public Overpass servers | ODbL: credit "© OpenStreetMap contributors" | Loaded live | Live |
@@ -170,6 +172,8 @@ A GitHub job (`.github/workflows/map-data.yml`) runs on the 1st of each month, b
 | `fetch_weigh.py` | States' own weigh station layers (IL, IN, KY, MA, SC) for the official-stops layer |
 | `nc_restrictions.py` | NCDOT Truck Restriction Table: `export` in the `nc-restrictions` job, `build` by hand |
 | `fetch_docs.py` | Source PDFs and the federal routes used to line them up |
+
+`fetch_hmt.py` runs in its own monthly job (`.github/workflows/hmt.yml`): it saves the Hazardous Materials Table from the eCFR to `data/hmt.json` for the Rules page lookup, and keeps the old file if the download looks wrong.
 
 `convert_njdot_shapefiles.py` is run by hand when NJDOT sends updated shapefiles (`extract_nj_pdf.py`, the old PDF tracer, is kept because the Vermont tracer reuses its math).
 
