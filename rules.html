@@ -25,7 +25,8 @@
   .card h2 { margin:0 0 8px; font-size:16px; }
   .rule { display:flex; gap:12px; padding:9px 0; border-top:1px solid var(--line); }
   .rule:first-of-type { border-top:0; }
-  .num { flex:0 0 68px; font-weight:800; font-size:17px; color:var(--green); overflow-wrap:anywhere; }
+  /* Left-hand labels: one small bold style for all, sized so the longest word (INHALATION) fits without splitting */
+  .num { flex:0 0 80px; font-weight:800; font-size:13px; line-height:1.25; letter-spacing:.02em; text-transform:uppercase; color:var(--green); padding-top:2px; overflow-wrap:normal; word-break:keep-all; hyphens:none; }
   .rule p { margin:0; }
   .cite { font-size:12px; color:var(--blue); text-decoration:none; white-space:nowrap; }
   .meta { font-size:12px; color:var(--muted); margin-top:8px; }
@@ -83,19 +84,19 @@
   <section id="hos">
     <div class="card">
       <h2>Property-carrying drivers</h2>
-      <div class="rule"><div class="num">11 h</div><p>Driving, after 10 hours in a row off duty. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-395.3">49 CFR 395.3</a></p></div>
-      <div class="rule"><div class="num">14 h</div><p>No driving after the 14th hour on duty, counted from when you start. Breaks don't stop the clock. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-395.3">395.3</a></p></div>
+      <div class="rule"><div class="num">11 hrs</div><p>Driving, after 10 hours in a row off duty. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-395.3">49 CFR 395.3</a></p></div>
+      <div class="rule"><div class="num">14 hrs</div><p>No driving after the 14th hour on duty, counted from when you start. Breaks don't stop the clock. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-395.3">395.3</a></p></div>
       <div class="rule"><div class="num">30 min</div><p>Break needed after 8 hours of driving (on-duty not driving, off duty or sleeper counts). <a class="cite" href="https://www.ecfr.gov/current/title-49/section-395.3">395.3</a></p></div>
       <div class="rule"><div class="num">60/70</div><p>No driving after 60 hours on duty in 7 days, or 70 hours in 8 days. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-395.3">395.3</a></p></div>
-      <div class="rule"><div class="num">34 h</div><p>Restart: 34 hours in a row off duty resets the 7/8-day clock. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-395.3">395.3</a></p></div>
+      <div class="rule"><div class="num">34 hrs</div><p>Restart: 34 hours in a row off duty resets the 7/8-day clock. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-395.3">395.3</a></p></div>
       <div class="rule"><div class="num">7/3</div><p>Sleeper split: at least 7 hours in a row in the berth plus another break of at least 2 hours (off duty or berth), 10 total. Neither break counts against the 14 hours. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-395.1">395.1(g)</a></p></div>
-      <div class="rule"><div class="num">+2 h</div><p>Adverse driving conditions can add up to 2 hours to the driving and 14-hour limits. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-395.1">395.1(b)</a></p></div>
+      <div class="rule"><div class="num">+2 hrs</div><p>Adverse driving conditions can add up to 2 hours to the driving and 14-hour limits. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-395.1">395.1(b)</a></p></div>
       <div class="meta">Checked: Dec 2026 · Summary only, the linked rule is the law</div>
     </div>
     <div class="card">
       <h2>Hours-of-service exceptions</h2>
       <div class="rule"><div class="num">150 mi</div><p>Short-haul: no logbook or ELD if you stay within 150 air-miles of your work reporting location, return there and are released within 14 hours, and get 10 hours off between shifts. Your carrier keeps time records. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-395.1">395.1(e)</a></p></div>
-      <div class="rule"><div class="num">16 h</div><p>A property-carrying driver may stretch the 14-hour window to 16 hours if released at the normal work reporting location for the last 5 duty tours and released within 16 hours today. Not again within 6 days unless a 34-hour restart came between. It adds no driving time. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-395.1">395.1(o)</a></p></div>
+      <div class="rule"><div class="num">16 hrs</div><p>A property-carrying driver may stretch the 14-hour window to 16 hours if released at the normal work reporting location for the last 5 duty tours and released within 16 hours today. Not again within 6 days unless a 34-hour restart came between. It adds no driving time. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-395.1">395.1(o)</a></p></div>
       <div class="rule"><div class="num">Ag</div><p>During planting and harvest seasons set by each state, hauling farm commodities, farm supplies or livestock within 150 air-miles of the source or destination: hours-of-service rules do not apply. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-395.1">395.1(k)</a></p></div>
       <div class="meta">Checked: Dec 2026 · Summary only, the linked rule is the law</div>
     </div>
@@ -162,7 +163,7 @@
       <div class="rule"><div class="num">Any</div><p>Table 1 needs placards at any amount: 1.1, 1.2, 1.3 explosives, 2.3 poison gas, 4.3 dangerous when wet, 5.2 Type B temperature-controlled organic peroxide, 6.1 poison inhalation hazard, and radioactive Yellow III. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.504">172.504</a></p></div>
       <div class="rule"><div class="num">1,001 lb</div><p>Table 2 (everything else that takes a placard) needs placards at 1,001 lb (454 kg) or more total gross weight of Table 2 materials on the truck. The under-1,001 lb exception never applies to bulk packages (like a cargo tank) or to loads that need subsidiary placards. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.504">172.504</a></p></div>
       <div class="rule"><div class="num">4 sides</div><p>Placards go on each side and each end. The front one can be on the tractor. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.504">172.504</a> <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.516">172.516</a></p></div>
-      <div class="rule"><div class="num">DANGER&shy;OUS</div><p>With two or more Table 2 classes in non-bulk packages you may use one DANGEROUS placard instead. Not once 2,205 lb (1,000 kg) or more of one class is loaded at one place: that class needs its own placards. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.504">172.504</a></p></div>
+      <div class="rule"><div class="num">DANGEROUS</div><p>With two or more Table 2 classes in non-bulk packages you may use one DANGEROUS placard instead. Not once 2,205 lb (1,000 kg) or more of one class is loaded at one place: that class needs its own placards. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.504">172.504</a></p></div>
       <div class="rule"><div class="num">Skip</div><p>You can leave off: NON-FLAMMABLE GAS when FLAMMABLE GAS or OXYGEN is up; all but the lowest division for mixed explosives; CLASS 9 on domestic trips (bulk still shows the ID number); 1.4S that needs no label. OXYGEN may replace NON-FLAMMABLE GAS for compressed or refrigerated liquid oxygen. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.504">172.504</a></p></div>
       <div class="rule"><div class="num">Extra</div><p>Also needed on each side and end: POISON INHALATION HAZARD (or POISON GAS) for inhalation hazards, DANGEROUS WHEN WET when that is a second hazard, and CORROSIVE plus POISON for 1,001 lb or more of uranium hexafluoride. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.505">172.505</a></p></div>
       <div class="rule"><div class="num">Show</div><p>Keep them clean, readable left to right, clear of ladders, doors and tarps, and at least 3 inches from ads or other signs. Each must be visible from the direction it faces. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.516">172.516</a></p></div>
@@ -172,7 +173,7 @@
       <h2>ID numbers and other marks</h2>
       <div class="rule"><div class="num">ID #</div><p>The 4-digit ID number must be shown on: cargo tanks, portable tanks and other bulk packages; a truck with 8,820 lb (4,000 kg) or more of one material in non-bulk packages, same name and ID number, loaded at one place, with nothing else on board; and a truck with 2,205 lb (1,000 kg) or more of inhalation hazard Zone A or B in non-bulk packages. It goes on an orange panel (6.3 by 15.7 inches, 3.9-inch digits) or in a white band across the placard for the main hazard. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.301">172.301</a> <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.313">172.313</a> <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.332">172.332</a></p></div>
       <div class="rule"><div class="num">HOT</div><p>Bulk loads of hot material are marked HOT on two opposite sides (or in the corner of the ID number panel). Molten aluminum and molten sulfur say MOLTEN ALUMINUM or MOLTEN SULFUR instead. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.325">172.325</a></p></div>
-      <div class="rule"><div class="num">INHAL&shy;ATION</div><p>Bulk inhalation hazards are marked INHALATION HAZARD on two opposite sides, unless the placard already says it. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.313">172.313</a></p></div>
+      <div class="rule"><div class="num">INHALATION</div><p>Bulk inhalation hazards are marked INHALATION HAZARD on two opposite sides, unless the placard already says it. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.313">172.313</a></p></div>
       <div class="rule"><div class="num">MARINE</div><p>A vehicle carrying marked marine pollutants shows the mark on each side and end, but not if it already has placards, except on a ship. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.322">172.322</a></p></div>
       <h3 class="sub">What package and trailer marks look like</h3>
       <div class="marks">
