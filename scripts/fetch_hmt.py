@@ -83,10 +83,11 @@ def main():
     root = ET.fromstring(body)
 
     rows, last = {}, None
-    tables = root.iter('GPOTABLE')
+    # The eCFR sends the table as HTML-style TABLE/TR/TD; GPO's bulk files use GPOTABLE/ROW/ENT.
+    tables = [t for t in root.iter() if t.tag in ('GPOTABLE', 'TABLE')]
     for table in tables:
-        for row in table.iter('ROW'):
-            cells = row.findall('ENT')
+        for row in (r for r in table.iter() if r.tag in ('ROW', 'TR')):
+            cells = [c for c in row if c.tag in ('ENT', 'TD')]
             if len(cells) < 7:
                 continue
             ents = [text(e) for e in cells]
