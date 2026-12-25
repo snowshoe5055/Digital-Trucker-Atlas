@@ -1,6 +1,6 @@
 # State flag pictures
 
-Small PNG pictures of the 48 states' and DC's flags, used in the README's "States on the map" table.
+Small PNG pictures of the 48 states' and DC's flags, plus Alaska's, used in the README's "States on the map" table.
 
 State flags are official state symbols and in the public domain. The drawings come from the
 [us-state-flags](https://www.npmjs.com/package/us-state-flags) package, version 1.0.7 (July 2025, current
@@ -18,3 +18,6 @@ us-state-flags is under the ISC license:
     ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE,
     DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN
     CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+Alaska's flag (AK.png) was made from the public-domain Flag of Alaska on Wikipedia (Wikimedia Commons),
+resized to 46 px tall with the same thin gray border.

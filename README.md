@@ -19,7 +19,7 @@ Every state has the federal layers (STAA truck routes, low bridge clearances, we
 | Flag | State | State and city data on the map |
 |:---:|---|---|
 | <img src="docs/flags/AL.png" height="22" alt="Alabama flag"> | Alabama | OpenStreetMap no-truck streets |
-| (flag to come) | Alaska | OpenStreetMap no-truck streets, weigh stations and rest areas (DOT&PF publishes no truck route or restriction map); full Limits panel with spring breakup weights, long-combination routes and the Whittier Tunnel rules |
+| <img src="docs/flags/AK.png" height="22" alt="Alaska flag"> | Alaska | OpenStreetMap no-truck streets, weigh stations and rest areas (DOT&PF publishes no truck route or restriction map); full Limits panel with spring breakup weights, long-combination routes and the Whittier Tunnel rules |
 | <img src="docs/flags/AZ.png" height="22" alt="Arizona flag"> | Arizona | Coming soon: federal layers and the Limits panel for now |
 | <img src="docs/flags/AR.png" height="22" alt="Arkansas flag"> | Arkansas | Coming soon: federal layers and the Limits panel for now |
 | <img src="docs/flags/CA.png" height="22" alt="California flag"> | California | Caltrans truck network (STAA, California Legal, kingpin advisory routes, special restrictions), San Francisco 3-ton streets and low clearances, Caltrans rest areas, CHP scales and agricultural inspection stations, OpenStreetMap no-truck streets |
