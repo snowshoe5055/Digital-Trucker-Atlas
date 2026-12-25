@@ -2987,7 +2987,7 @@
     // Coordinates typed into the box (decimal, or degrees-minutes-seconds) need no lookup at all.
     const PHOTON = 'https://photon.komoot.io/api/';
     const CENSUS = 'https://geocoding.geo.census.gov/geocoder/locations/onelineaddress';
-    const US_BOX = '-170,15,-60,72';
+    const US_BOX = '-180,15,-60,72';
     const searchInput = document.getElementById('search-input');
     const searchList = document.getElementById('search-results');
     const searchClear = document.getElementById('search-clear');
@@ -3290,7 +3290,7 @@
       close.addEventListener('click', () => { panel.hidden = true; map.setFilter('state-picked', ['==', ['get', 'STUSPS'], '']); });
       panel.append(close);
       if (!st) {
-        panel.append(el('h3', 'No state here'), el('p', 'Tap inside one of the lower 48 states or DC.'));
+        panel.append(el('h3', 'No state here'), el('p', 'Tap inside a state or DC. Hawaii is not on the map yet.'));
         panel.hidden = false;
         return;
       }

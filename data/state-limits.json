@@ -132,6 +132,95 @@
     "OpenStreetMap contributors"
    ]
   },
+  "AK": {
+   "name": "Alaska",
+   "width": "102 in on all routes",
+   "height": "15 ft; 17 ft between the Fox weigh station and Prudhoe Bay (Elliott and Dalton Highways)",
+   "trailer": "53 ft semitrailer on all routes",
+   "kpra": "Not set: no kingpin or wheelbase limit in 17 AAC 25.012 or DOT&PF's legal dimensions sheet",
+   "doubles": "75 ft overall for a tractor with two trailers. Longer doubles (up to 95 ft of cargo length, trailers up to 48 ft, lead trailer up to 53 ft) only on the named LCV routes, such as Homer-Anchorage-Fairbanks, the Richardson, Alaska and Haines Highways and the Dalton (17 AAC 25.014); stop in bad weather, OVERSIZE sign, headlights on",
+   "overall": "No overall limit for a tractor and one semitrailer; 75 ft for a truck with a trailer; single vehicles 45 ft",
+   "gross": "Bridge formula (17 AAC 25.013); no 80,000 lb cap in state rules",
+   "single": "20,000 lb, and no more than 600 lb per inch of tire width",
+   "tandem": "38,000 lb (3-axle group 42,000 lb, up to 45,000 lb on a 48 ft or longer semitrailer with wider spacing)",
+   "speed": "None found: no lower truck limit. 55 mph unless posted; 65 mph is the highest posted limit, on some stretches.",
+   "lanes": "A slow commercial vehicle keeps to the right; on a two-lane highway, with 5 or more vehicles lined up behind and no safe place to pass, it must pull into the nearest turnout (13 AAC 03.050).",
+   "idle": "None found statewide. Anchorage limits idling to 20 minutes (Anchorage Municipal Code, 2003 ordinance AO 2003-135).",
+   "chain": "None found: chains are allowed when needed for snow or ice, but never required. Studded tires only in season: from Sept 16 north of 60° latitude (Oct 1 inside Anchorage) until the spring removal date in state law, which the Department of Public Safety sometimes extends.",
+   "frost": "Spring breakup: DOT&PF cuts legal axle loads to 100% (no overloads), 85%, 75% or 50% road by road, usually March to early June, for all vehicles over 10,000 lb GVW. Anchorage and the Mat-Su Borough post their own streets. Notices are on DOT&PF's Commercial Vehicles weight restrictions page.",
+   "apu": {
+    "amount": "550 lb",
+    "rule": "Added to the power unit axle, gross or bridge formula limits for a vehicle with an auxiliary power unit or idle reduction system; written proof of its weight and that it works must be carried.",
+    "cite": "17 AAC 25.013(g)",
+    "url": "https://afdc.energy.gov/fuels/laws/IR?state=AK"
+   },
+   "notes": [
+    "Trucks may go up to 5 miles off a route to reach fuel, service, cargo, food or rest, by the most direct truck route (17 AAC 25.012(f)).",
+    "Whittier Tunnel (Anton Anderson Memorial Tunnel): trucks up to 10 ft wide, 14 ft high and 75 ft long normally (up to 11 ft wide and 15 ft high under special operations); no placarded hazmat (it goes by Alaska Railroad); one-way on a timed schedule with tolls (17 AAC 38).",
+    "Anchorage: commercial vehicles of 10,000 lb or more stay off local and neighborhood collector streets except for deliveries or service, by the most direct route (Anchorage Municipal Code 9.46.410). Compression brakes are banned in the municipality (9.36.370). Doubles longer than 75 ft are allowed only on the Glenn and Seward Highways (AK-1) from Potter Weigh Station to the Knik River Bridge and approved truck routes.",
+    "North Pole has its own truck route ordinance (North Pole Municipal Code 10.03).",
+    "Weigh stations: Glenn Highway inbound and outbound, Potter Marsh (Seward Hwy), Sterling, Tok, Fox, Ester and Richardson; all trucks over 10,000 lb GVWR must stop when open.",
+    "DOT&PF has no public truck route or truck restriction map; no-truck streets and rest areas come from OpenStreetMap."
+   ],
+   "sources": [
+    [
+     "17 AAC 25.012 (size)",
+     "https://www.law.cornell.edu/regulations/alaska/17-AAC-25.012"
+    ],
+    [
+     "17 AAC 25.013 (weight, APU)",
+     "https://www.law.cornell.edu/regulations/alaska/17-AAC-25.013"
+    ],
+    [
+     "17 AAC 25.014 (long combination routes)",
+     "https://www.law.cornell.edu/regulations/alaska/17-AAC-25.014"
+    ],
+    [
+     "DOT&PF permits general information sheet",
+     "https://dot.alaska.gov/mscve/permits/forms/General_Information_Sheet.pdf"
+    ],
+    [
+     "13 AAC 02.275 (speed)",
+     "https://www.law.cornell.edu/regulations/alaska/13-AAC-02.275"
+    ],
+    [
+     "13 AAC 03.050 (slow vehicles, turnouts)",
+     "https://regulations.justia.com/states/alaska/title-13/part-1/chapter-03/article-2/section-13-aac-03-050"
+    ],
+    [
+     "13 AAC 04.230 (chains)",
+     "https://www.law.cornell.edu/regulations/alaska/13-AAC-04.230"
+    ],
+    [
+     "DOT&PF studded tire dates",
+     "https://dot.alaska.gov/gen_travelinfo.shtml"
+    ],
+    [
+     "DOT&PF seasonal weight restriction notices",
+     "https://dot.alaska.gov/mscvc/"
+    ],
+    [
+     "Whittier Tunnel vehicle size and hazmat",
+     "https://dot.alaska.gov/creg/whittiertunnel/vehiclesize.shtml"
+    ],
+    [
+     "Anchorage seasonal weight notice with AMC 9.46.410",
+     "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=224145"
+    ],
+    [
+     "Anchorage AMC 9.46 (lengths)",
+     "https://ecode360.com/49351437"
+    ],
+    [
+     "DOT&PF weigh station list",
+     "https://dot.alaska.gov/mscvc/pages/phones.shtml"
+    ]
+   ],
+   "credit": [
+    "Alaska DOT&PF",
+    "OpenStreetMap contributors"
+   ]
+  },
   "AZ": {
    "name": "Arizona",
    "width": "102 in",
