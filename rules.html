@@ -50,6 +50,19 @@
   .diagram svg { width:100%; height:auto; display:block; background:var(--bg); border-radius:10px; }
   .diagram h3 { font-size:14px; margin:12px 0 4px; }
   .hidden { display:none; }
+  .jump { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; }
+  .jump a { font-size:13px; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:5px 10px; color:var(--ink); text-decoration:none; }
+  .card { scroll-margin-top:110px; }
+  .pick { display:flex; gap:10px; flex-wrap:wrap; }
+  .pick label { flex:1; min-width:140px; font-size:13px; color:var(--muted); display:flex; flex-direction:column; gap:4px; }
+  .pick select { font-size:16px; padding:9px 8px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--ink); }
+  .seg-out { margin-top:10px; border-radius:10px; padding:10px 12px; font-size:15px; }
+  .seg-out:empty { display:none; }
+  .seg-out.ok { background:#e3f3e1; color:#1d4d14; } .seg-out.sep { background:#fff3cd; color:#5a4500; } .seg-out.no { background:#fde2e2; color:#8a1515; } .seg-out.info { background:var(--bg); }
+  .seg-out b { display:block; font-size:17px; }
+  .callbox { background:var(--bg); border-radius:10px; padding:10px 12px; margin-bottom:6px; }
+  .callbox b { display:block; }
+  .callbox .btn { margin:6px 0 4px; font-size:16px; }
 </style>
 </head>
 <body>
@@ -101,13 +114,16 @@
   </section>
 
   <section id="hazmat" class="hidden">
-    <div class="card">
+    <nav class="jump" aria-label="Hazmat topics">
+      <a href="#hz-lookup">UN/NA lookup</a><a href="#hz-placards">Placards</a><a href="#hz-together">Ride together?</a><a href="#hz-papers">Shipping papers</a><a href="#hz-incident">Spill or crash</a><a href="#hz-parking">Parking and fuel</a><a href="#hz-loading">Loading</a><a href="#hz-permits">Endorsement and permits</a><a href="#hz-routes">Routes</a><a href="#hz-erg">ERG</a>
+    </nav>
+    <div class="card" id="hz-lookup">
       <h2>Look up a UN or NA number</h2>
       <input class="search" id="hmt-q" type="search" inputmode="search" placeholder="Number or name, like 1203 or gasoline" autocomplete="off">
       <div id="hmt-out" style="margin-top:8px"></div>
       <div class="meta">From the US Hazardous Materials Table, 49 CFR 172.101 (public domain), saved on this device.<span id="hmt-date"></span> Your shipping papers are what count. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.101">172.101</a></div>
     </div>
-    <div class="card">
+    <div class="card" id="hz-placards">
       <h2>Placards</h2>
       <div class="placards">
         <figure class="plac"><div class="dia"><svg viewBox="0 0 100 100" role="img" aria-hidden="true"><path d="M50 2 L98 50 L50 98 L2 50 Z" fill="#f58220" stroke="#666" stroke-width=".6"/><path d="M50 6.5 L93.5 50 L50 93.5 L6.5 50 Z" fill="none" stroke="#111" stroke-width="1.4"/><circle fill="#111" cx="50" cy="28" r="5.5"/><line stroke="#111" stroke-width="1.6" x1="57.0" y1="28.0" x2="65.0" y2="28.0"/><line stroke="#111" stroke-width="1.6" x1="56.1" y1="31.5" x2="63.0" y2="35.5"/><line stroke="#111" stroke-width="1.6" x1="53.5" y1="34.1" x2="57.5" y2="41.0"/><line stroke="#111" stroke-width="1.6" x1="50.0" y1="35.0" x2="50.0" y2="43.0"/><line stroke="#111" stroke-width="1.6" x1="46.5" y1="34.1" x2="42.5" y2="41.0"/><line stroke="#111" stroke-width="1.6" x1="43.9" y1="31.5" x2="37.0" y2="35.5"/><line stroke="#111" stroke-width="1.6" x1="43.0" y1="28.0" x2="35.0" y2="28.0"/><line stroke="#111" stroke-width="1.6" x1="43.9" y1="24.5" x2="37.0" y2="20.5"/><line stroke="#111" stroke-width="1.6" x1="46.5" y1="21.9" x2="42.5" y2="15.0"/><line stroke="#111" stroke-width="1.6" x1="50.0" y1="21.0" x2="50.0" y2="13.0"/><line stroke="#111" stroke-width="1.6" x1="53.5" y1="21.9" x2="57.5" y2="15.0"/><line stroke="#111" stroke-width="1.6" x1="56.1" y1="24.5" x2="63.0" y2="20.5"/><circle fill="#111" cx="66.9" cy="32.5" r="1.3"/><circle fill="#111" cx="54.5" cy="44.9" r="1.3"/><circle fill="#111" cx="37.6" cy="40.4" r="1.3"/><circle fill="#111" cx="33.1" cy="23.5" r="1.3"/><circle fill="#111" cx="45.5" cy="11.1" r="1.3"/><circle fill="#111" cx="62.4" cy="15.6" r="1.3"/><text x="50" y="57.0" fill="#111" font-size="7.6" font-weight="800" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" textLength="58" lengthAdjust="spacingAndGlyphs">EXPLOSIVES</text><text x="50" y="70.0" fill="#111" font-size="9.0" font-weight="800" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">1.1*</text><text x="50" y="87.0" fill="#111" font-size="11.0" font-weight="800" text-anchor="middle" font-family="Arial, Helvetica, sans-serif">1</text></svg></div><figcaption>Explosives 1.1, 1.2, 1.3 (any amount)</figcaption></figure>
@@ -135,11 +151,90 @@
     </div>
     <div class="card">
       <h2>When to placard</h2>
-      <div class="rule"><div class="num">Any</div><p>Table 1 materials need placards in any amount (for example 1.1–1.3 explosives, 2.3 poison gas, 4.3 dangerous when wet, Yellow III radioactive). <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.504">172.504</a></p></div>
-      <div class="rule"><div class="num">1,001 lb</div><p>Table 2 materials need placards at 1,001 lb or more combined gross weight. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.504">172.504</a></p></div>
-      <div class="rule"><div class="num">Load</div><p>Can these ride together? Segregation table. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-177.848">177.848</a></p></div>
+      <div class="rule"><div class="num">Any</div><p>Table 1 needs placards at any amount: 1.1, 1.2, 1.3 explosives, 2.3 poison gas, 4.3 dangerous when wet, 5.2 Type B temperature-controlled organic peroxide, 6.1 poison inhalation hazard, and radioactive Yellow III. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.504">172.504</a></p></div>
+      <div class="rule"><div class="num">1,001 lb</div><p>Table 2 (everything else that takes a placard) needs placards at 1,001 lb (454 kg) or more total gross weight of Table 2 materials on the truck. The under-1,001 lb exception never applies to bulk packages (like a cargo tank) or to loads that need subsidiary placards. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.504">172.504</a></p></div>
+      <div class="rule"><div class="num">4 sides</div><p>Placards go on each side and each end. The front one can be on the tractor. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.504">172.504</a> <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.516">172.516</a></p></div>
+      <div class="rule"><div class="num">DANGER&shy;OUS</div><p>With two or more Table 2 classes in non-bulk packages you may use one DANGEROUS placard instead. Not once 2,205 lb (1,000 kg) or more of one class is loaded at one place: that class needs its own placards. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.504">172.504</a></p></div>
+      <div class="rule"><div class="num">Skip</div><p>You can leave off: NON-FLAMMABLE GAS when FLAMMABLE GAS or OXYGEN is up; all but the lowest division for mixed explosives; CLASS 9 on domestic trips (bulk still shows the ID number); 1.4S that needs no label. OXYGEN may replace NON-FLAMMABLE GAS for compressed or refrigerated liquid oxygen. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.504">172.504</a></p></div>
+      <div class="rule"><div class="num">Extra</div><p>Also needed on each side and end: POISON INHALATION HAZARD (or POISON GAS) for inhalation hazards, DANGEROUS WHEN WET when that is a second hazard, and CORROSIVE plus POISON for 1,001 lb or more of uranium hexafluoride. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.505">172.505</a></p></div>
+      <div class="rule"><div class="num">Show</div><p>Keep them clean, readable left to right, clear of ladders, doors and tarps, and at least 3 inches from ads or other signs. Each must be visible from the direction it faces. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.516">172.516</a></p></div>
+      <div class="note">The "Can these ride together?" checker is a few cards down.</div>
     </div>
     <div class="card">
+      <h2>ID numbers and other marks</h2>
+      <div class="rule"><div class="num">ID #</div><p>When the 4-digit ID number must be shown (bulk loads, for example), it goes on an orange panel (6.3 by 15.7 inches, 3.9-inch digits) or in a white band across the placard for the main hazard. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.332">172.332</a></p></div>
+      <div class="rule"><div class="num">HOT</div><p>Bulk loads of hot material are marked HOT on two opposite sides (or in the corner of the ID number panel). Molten aluminum and molten sulfur say MOLTEN ALUMINUM or MOLTEN SULFUR instead. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.325">172.325</a></p></div>
+      <div class="rule"><div class="num">INHAL&shy;ATION</div><p>Bulk inhalation hazards are marked INHALATION HAZARD on two opposite sides, unless the placard already says it. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.313">172.313</a></p></div>
+      <div class="rule"><div class="num">MARINE</div><p>A vehicle carrying marked marine pollutants shows the mark on each side and end, but not if it already has placards, except on a ship. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.322">172.322</a></p></div>
+    </div>
+    <div class="card" id="hz-together">
+      <h2>Can these ride together?</h2>
+      <div class="pick">
+        <label>First load<select id="seg-a"></select></label>
+        <label>Second load<select id="seg-b"></select></label>
+      </div>
+      <div id="seg-out" class="seg-out" aria-live="polite"></div>
+      <div id="cg-box" class="hidden">
+        <div class="meta" style="margin-top:10px">Both are explosives: pick the compatibility letters (the letter after the division, like the S in 1.4S).</div>
+        <div class="pick">
+          <label>Group<select id="cg-a"></select></label>
+          <label>Group<select id="cg-b"></select></label>
+        </div>
+        <div id="cg-out" class="seg-out"></div>
+      </div>
+      <div class="note">Also never together: cyanides with acids if they could make hydrogen cyanide; 4.2 with corrosive liquids; 6.1 PG I Zone A with class 3, corrosive liquids, 4.1, 4.2, 4.3, 5.1 or 5.2. Ammonium nitrate (UN1942) and its fertilizer may ride with 1.1 or 1.5. Classes not listed (6.2, 9, other poisons, corrosive solids) have no limits in this table.</div>
+      <div class="meta">From the Segregation Table and Class 1 compatibility table, 49 CFR 177.848 (public domain), saved on this device.<span id="seg-date"></span> <a class="cite" href="https://www.ecfr.gov/current/title-49/section-177.848">177.848</a></div>
+    </div>
+    <div class="card" id="hz-papers">
+      <h2>Shipping papers</h2>
+      <div class="rule"><div class="num">Driving</div><p>Within reach with your seat belt on, and either easy to see when someone opens the door or in a pouch on the inside of the driver's door. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-177.817">177.817</a></p></div>
+      <div class="rule"><div class="num">Out of cab</div><p>On the driver's seat or in the driver's door pouch. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-177.817">177.817</a></p></div>
+      <div class="rule"><div class="num">On top</div><p>With other papers, the hazmat paper is tabbed or on top. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-177.817">177.817</a></p></div>
+      <div class="rule"><div class="num">Order</div><p>Each item: ID number, proper shipping name, hazard class, packing group, in that order, plus the total amount and the number and type of packages. Hazmat is listed first, in a contrasting color, or marked with an X (or RQ) in the HM column. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.202">172.202</a> <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.201">172.201</a></p></div>
+      <div class="rule"><div class="num">Phone</div><p>An emergency phone number answered at all times while the load is moving, by someone who knows the material (no answering machines or call-back services), with the shipper's name or contract number next to it. Limited quantities don't need one. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.604">172.604</a></p></div>
+      <div class="rule"><div class="num">No paper</div><p>A carrier may not take a hazmat load without its shipping paper, unless the material is excepted. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-177.817">177.817</a></p></div>
+      <div class="rule"><div class="num">Keep</div><p>The carrier keeps a copy 1 year (3 years for hazardous waste). <a class="cite" href="https://www.ecfr.gov/current/title-49/section-177.817">177.817</a></p></div>
+    </div>
+    <div class="card" id="hz-incident">
+      <h2>Spill, leak or crash</h2>
+      <div class="callbox"><b>National Response Center</b><a class="btn" href="tel:18004248802">Call 800-424-8802</a><span class="meta" style="display:block">Toll call if needed: 202-267-2675. Call 911 first if anyone is in danger, then your carrier.</span></div>
+      <div class="rule"><div class="num">12 hours</div><p>Call the NRC as soon as you can, no later than 12 hours after, if because of the hazmat: someone dies; someone is admitted to a hospital; the public is evacuated for an hour or more; a major road or facility is closed an hour or more. Also for any fire, spill or suspected contamination with radioactive material or infectious substances, a marine pollutant release over 119 gallons or 882 lb, or anything you think should be reported. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-171.15">171.15</a></p></div>
+      <div class="rule"><div class="num">Tell</div><p>Your name, company and address, a call-back number; date, time and exact location; injuries; class, shipping name and amount; what happened and whether there is still danger. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-171.15">171.15</a></p></div>
+      <div class="rule"><div class="num">30 days</div><p>A written report (DOT Form F 5800.1) is due within 30 days from whoever had the load, usually the carrier: for everything above, any unintentional release, damage to a cargo tank of 1,000 gallons or more, undeclared hazmat found, or a battery fire or explosion. Small releases of limited quantity or PG III materials in small packages are excepted. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-171.16">171.16</a></p></div>
+      <a class="btn" href="https://www.phmsa.dot.gov/hazmat/erg/emergency-response-guidebook-erg">Open the ERG</a>
+    </div>
+    <div class="card" id="hz-parking">
+      <h2>Attending, parking, fire and fuel</h2>
+      <div class="rule"><div class="num">1.1–1.3</div><p>Explosives 1.1, 1.2 and 1.3 must be attended at all times by the driver or a qualified person from the carrier, except on carrier, shipper or receiver property or in a government-approved safe haven. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-397.5">397.5</a></p></div>
+      <div class="rule"><div class="num">Other</div><p>Other placarded loads must be attended when on a public road or its shoulder. You may leave for things your job needs. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-397.5">397.5</a></p></div>
+      <div class="rule"><div class="num">Attended</div><p>On the truck, awake and not in the sleeper, or within 100 ft with a clear view of it. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-397.5">397.5</a></p></div>
+      <div class="rule"><div class="num">5 ft</div><p>No placarded truck may park on or within 5 ft of the traveled part of a road, except briefly when there is no other practical place. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-397.7">397.7</a></p></div>
+      <div class="rule"><div class="num">300 ft</div><p>Explosives 1.1–1.3 may not park within 300 ft of a bridge, tunnel, home, or place where people work or gather (brief stops excepted), or on private property without the owner's OK. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-397.7">397.7</a></p></div>
+      <div class="rule"><div class="num">Fire</div><p>Don't drive near an open fire unless you are sure you can pass without stopping. Don't park within 300 ft of one. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-397.11">397.11</a></p></div>
+      <div class="rule"><div class="num">25 ft</div><p>No smoking within 25 ft of a truck carrying class 1, class 5, 2.1, class 3, 4.1 or 4.2, or an empty tank last used for class 3 or 2.1. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-397.13">397.13</a></p></div>
+      <div class="rule"><div class="num">Fuel</div><p>Engine off while fueling, and someone at the fill point controlling the fuel. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-397.15">397.15</a></p></div>
+      <div class="rule"><div class="num">Tires</div><p>Check every tire at the start of each trip and each time you park. Fix a flat, leaking or low tire before driving on (you may drive to the nearest safe place). Take off an overheated tire, move it away from the truck, and don't go on until the cause is fixed. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-397.17">397.17</a></p></div>
+      <div class="rule"><div class="num">Routes</div><p>If no designated hazmat route applies, avoid crowded areas, tunnels, and narrow streets and alleys unless there is no practical way around, or you need to reach a terminal, your stop, food, fuel, repairs or rest. Being quicker is not a reason. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-397.67">397.67</a></p></div>
+      <div class="rule"><div class="num">Plan</div><p>1.1–1.3 explosives need a written route plan, and the driver carries it with a copy of Part 397 and the carrier's emergency instructions (and signs for them). <a class="cite" href="https://www.ecfr.gov/current/title-49/section-397.67">397.67</a> <a class="cite" href="https://www.ecfr.gov/current/title-49/section-397.19">397.19</a></p></div>
+      <div class="rule"><div class="num">Local</div><p>Follow state and city rules on where hazmat may drive and park. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-397.3">397.3</a></p></div>
+    </div>
+    <div class="card" id="hz-loading">
+      <h2>Loading and unloading</h2>
+      <div class="rule"><div class="num">Brakes</div><p>Parking brake set and the truck kept from moving, for any hazmat. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-177.834">177.834</a></p></div>
+      <div class="rule"><div class="num">Secure</div><p>Packages secured so they can't shift, valves protected, and "this way up" arrows followed. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-177.834">177.834</a></p></div>
+      <div class="rule"><div class="num">Smoke</div><p>No smoking on or near the truck, and no flames, while loading or unloading class 1, 3, 4, 5 or 2.1. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-177.834">177.834</a></p></div>
+      <div class="rule"><div class="num">Class 1</div><p>No tools that could damage explosives packages. Cargo heaters disabled. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-177.834">177.834</a></p></div>
+      <div class="rule"><div class="num">Tanks</div><p>A cargo tank being loaded or unloaded is attended by a qualified person within 25 ft, alert, with a clear view of the tank and hose. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-177.834">177.834</a></p></div>
+      <div class="rule"><div class="num">Closed</div><p>Don't drive a loaded cargo tank with a manhole open or a discharge valve open or leaking. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-177.834">177.834</a></p></div>
+    </div>
+    <div class="card" id="hz-permits">
+      <h2>Endorsement, permits and training</h2>
+      <div class="rule"><div class="num">H</div><p>The hazmat endorsement needs a knowledge test and a TSA security threat assessment before it is issued, renewed or transferred. It must be renewed at least every 5 years. Your state should warn you 60 days ahead; apply at least 30 days before it expires. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-383.93">383.93</a> <a class="cite" href="https://www.ecfr.gov/current/title-49/section-383.141">383.141</a></p></div>
+      <div class="rule"><div class="num">Permit</div><p>The carrier needs an FMCSA Hazardous Materials Safety Permit to haul: highway route controlled radioactive loads; over 55 lb (25 kg) of 1.1–1.3 explosives, or 1.5 in placard amounts; inhalation hazards Zone A over 1 liter per package, Zone B in bulk, or Zone C/D in 3,500 gallons or more; or natural gas (85% or more methane) in bulk of 3,500 gallons or more. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-385.403">385.403</a></p></div>
+      <div class="rule"><div class="num">Training</div><p>Hazmat training within 90 days of hire or a job change, and again at least every 3 years. The employer keeps the records. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.704">172.704</a></p></div>
+      <div class="rule"><div class="num">Security</div><p>A security plan (and training on it) is needed for: any 1.1–1.3 or inhalation hazard; placarded 1.4–1.6 or 4.3; temperature-controlled Type B organic peroxide; highway route controlled radioactive; and large bulk loads (over 792 gallons or 6,614 lb in one package) of 2.1, 3 or 4.2 PG I or II, 5.1 PG I or II, 6.1, or 8 PG I. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.800">172.800</a></p></div>
+    </div>
+    <div class="card" id="hz-routes">
       <h2>Hazmat routes on the map</h2>
       <p style="margin:0 0 8px">Tap <b>Hazmat</b> on the map to show FMCSA's National Hazardous Materials Route Registry: what each state has filed with FMCSA, in 33 states and DC. Tap a route to read its rules.</p>
       <div class="rule"><div class="num">NO</div><p><b>Restricted routes:</b> roads, bridges and tunnels where some or all hazmat may not go. The code shows which: <b>0</b> means all hazmat; a number like 1, 6.2 or 7 is that hazard class.</p></div>
@@ -150,7 +245,7 @@
       <div class="route"><b>Lincoln Tunnel</b><small>No propane · Port Authority truck rules (NYC river crossings layer)</small></div>
       <div class="meta">States with no FMCSA filing (CT, KS, ME, MS, MO, MT, NV, NH, NJ, NC, ND, SC, SD, VT, WI) may still restrict hazmat: obey posted signs. The PA Turnpike tunnels show the Turnpike's own limits when you tap them. <a class="cite" href="https://www.fmcsa.dot.gov/regulations/hazardous-materials/national-hazardous-materials-route-registry-state">FMCSA registry</a></div>
     </div>
-    <div class="card">
+    <div class="card" id="hz-erg">
       <h2>Emergency Response Guidebook</h2>
       <p style="margin:0">Opens PHMSA's official, current guide.</p>
       <a class="btn" href="https://www.phmsa.dot.gov/hazmat/erg/emergency-response-guidebook-erg">Open the ERG</a>
@@ -240,7 +335,88 @@
     document.querySelectorAll('main section').forEach(s => s.classList.toggle('hidden', s.id !== b.dataset.tab));
   }));
 
-  let HMT = null;
+  // ---------- Can these ride together? (49 CFR 177.848, data/segregation.json from the eCFR) ----------
+  // Choices: [label, row division in the table, row name must include (for 2.3 zones), column header]
+  const SEG_CHOICES = [
+    ['1.1 or 1.2 explosives', '1.1 and 1.2', '', '1.1 1.2'], ['1.3 explosives', '1.3', '', '1.3'],
+    ['1.4 explosives', '1.4', '', '1.4'], ['1.5 blasting agents', '1.5', '', '1.5'], ['1.6 explosives', '1.6', '', '1.6'],
+    ['2.1 flammable gas', '2.1', '', '2.1'], ['2.2 non-flammable gas', '2.2', '', '2.2'],
+    ['2.3 poison gas, Zone A', '2.3', 'zone a', '2.3 gas zone a'], ['2.3 poison gas, Zone B', '2.3', 'zone b', '2.3 gas zone b'],
+    ['3 flammable liquid', '3', '', '3'], ['4.1 flammable solid', '4.1', '', '4.1'], ['4.2 spontaneously combustible', '4.2', '', '4.2'],
+    ['4.3 dangerous when wet', '4.3', '', '4.3'], ['5.1 oxidizer', '5.1', '', '5.1'], ['5.2 organic peroxide', '5.2', '', '5.2'],
+    ['6.1 poison liquid, PG I Zone A', '6.1', '', '6.1 liquids pg i zone a'], ['7 radioactive', '7', '', '7'],
+    ['8 corrosive liquid', '8', '', '8 liquids only'],
+    ['Other: 6.2, 9, other poisons, corrosive solids, combustible', null, '', null]
+  ];
+  const CG = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'K', 'L', 'N', 'S'];
+  const CG_NOTES = {
+    '1': 'Group L only with the very same explosive.',
+    '2': 'Mixed C, D and E count as group E.',
+    '3': 'C, D or E mixed with N count as group D.',
+    '4': 'Detonators: see 177.835(g).',
+    '5': '1.4S fireworks may not ride with 1.1 or 1.2 explosives.',
+    '6': 'Group G articles (not fireworks or special-handling items) may ride with C, D or E articles, but not with loose explosive substances.'
+  };
+  let SEG = null, CGT = null;
+  const segA = document.getElementById('seg-a'), segB = document.getElementById('seg-b');
+  const cgA = document.getElementById('cg-a'), cgB = document.getElementById('cg-b');
+  SEG_CHOICES.forEach((c, i) => { segA.add(new Option(c[0], i)); segB.add(new Option(c[0], i)); });
+  segB.value = 9;
+  CG.forEach(g => { cgA.add(new Option(g, g)); cgB.add(new Option(g, g)); });
+  cgA.value = 'D'; cgB.value = 'S';
+  const norm = t => String(t || '').toLowerCase().replace(/\s+/g, ' ').trim();
+  function segCell(a, b) {      // the table's mark for row a, column b
+    const ca = SEG_CHOICES[a], cb = SEG_CHOICES[b];
+    if (!ca[1] || !cb[3]) return '';
+    const head = SEG.head.map(norm);
+    const col = head.indexOf(cb[3]);
+    const row = SEG.rows.find(r => norm(r[1]) === ca[1] && (!ca[2] || norm(r[0]).includes(ca[2])));
+    return row && col >= 0 ? norm(row[col]) : '';
+  }
+  function showSeg() {
+    const out = document.getElementById('seg-out');
+    if (!SEG) { out.className = 'seg-out info'; out.textContent = 'The table is not loaded yet. It needs signal the first time; after that it is saved on this device.'; return; }
+    const a = +segA.value, b = +segB.value;
+    const marks = [segCell(a, b), segCell(b, a)];
+    const worst = marks.includes('x') ? 'x' : marks.includes('o') ? 'o' : marks.includes('*') ? '*' : '';
+    const both1 = a <= 4 && b <= 4;
+    document.getElementById('cg-box').classList.toggle('hidden', !both1);
+    if (worst === 'x') { out.className = 'seg-out no'; out.innerHTML = '<b>Not allowed together</b>These may not be loaded, carried or stored together in the same truck.'; }
+    else if (worst === 'o') { out.className = 'seg-out sep'; out.innerHTML = '<b>Only if kept apart</b>Allowed only if separated so that a leak from one could not mix with the other.' +
+      ((a === 17 || b === 17) ? ' Corrosive liquids may not be loaded above or next to class 4 or 5, except truckloads the shipper knows will not react.' : ''); }
+    else if (worst === '*' || both1) { out.className = 'seg-out info'; out.innerHTML = '<b>Explosives: check the compatibility letters</b>Use the groups below.'; showCg(); }
+    else { out.className = 'seg-out ok'; out.innerHTML = '<b>No limit in the table</b>The Segregation Table does not restrict this pair. Check the note below for special cases.'; }
+  }
+  function showCg() {
+    const out = document.getElementById('cg-out');
+    if (!CGT) { out.innerHTML = ''; return; }
+    const head = CGT.head.map(x => x.trim().toUpperCase());
+    const row = CGT.rows.find(r => r[0].trim().toUpperCase() === cgA.value);
+    const cell = row ? (row[head.indexOf(cgB.value)] || '').trim() : '';
+    const notes = (cell.match(/\d/g) || []).map(n => CG_NOTES[n]).filter(Boolean);
+    if (/x/i.test(cell)) { out.className = 'seg-out no'; out.innerHTML = '<b>Not allowed together</b>' + notes.join(' '); }
+    else if (notes.length) { out.className = 'seg-out sep'; out.innerHTML = '<b>Allowed with conditions</b>' + notes.join(' '); }
+    else { out.className = 'seg-out ok'; out.innerHTML = '<b>Allowed</b>No limit between these groups.'; }
+  }
+  [segA, segB].forEach(el => el.addEventListener('change', showSeg));
+  [cgA, cgB].forEach(el => el.addEventListener('change', showCg));
+  fetch('data/segregation.json').then(r => r.ok ? r.json() : null).then(d => {
+    if (!d) return;
+    const seg = d.tables.find(t => t.length && norm(t[0][0]).startsWith('class or division'));
+    const cg = d.tables.find(t => t.length && norm(t[0][0]).startsWith('compatibility group'));
+    if (seg) SEG = { head: seg[0], rows: seg.slice(1) };
+    if (cg) CGT = { head: cg[0], rows: cg.slice(1) };
+    const m = document.getElementById('seg-date');
+    if (m) m.textContent = ' Table as of ' + d.updated + '.';
+    showSeg();
+  }).catch(() => showSeg());
+
+  let HMT = null, ERG = null;
+  fetch('data/erg.json').then(r => r.ok ? r.json() : null).then(d => {
+    if (!d) return;
+    ERG = { guides: d.guides, tih: new Set(d.tih), edition: d.edition };
+    show(document.getElementById('hmt-q').value);
+  }).catch(() => {});
   fetch('data/hmt.json').then(r => r.ok ? r.json() : null).then(d => {
     if (!d) return;
     HMT = d.rows;
@@ -250,6 +426,12 @@
   }).catch(() => {});
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const out = document.getElementById('hmt-out');
+  function ergTags(id) {
+    const n = id.slice(2), g = ERG && ERG.guides[n];
+    if (!g) return '';
+    return '<span class="tag">ERG Guide ' + g.map(esc).join(' or ') + '</span>' +
+      (ERG.tih.has(n) ? '<span class="tag warn">Inhalation hazard: ERG green pages</span>' : '');
+  }
   function show(q) {
     q = q.trim().toLowerCase().replace(/^(un|na|id)\s*/, '');
     if (!q) { out.innerHTML = ''; return; }
@@ -261,7 +443,7 @@
     out.innerHTML = hits.map(r => '<div class="hit"><span class="id">' + esc(r[0]) + '</span>' + esc(r[1]) +
       (r[6] ? ' <span class="note-i">(' + esc(r[6]) + ')</span>' : '') +
       '<div class="tags"><span class="tag">Class ' + esc(r[2]) + '</span>' + (r[3] ? '<span class="tag">PG ' + esc(r[3]) + '</span>' : '') +
-      '<span class="tag">Labels: ' + esc(r[4] || 'none') + '</span>' + (flag[r[5]] || '') + '</div>' +
+      '<span class="tag">Labels: ' + esc(r[4] || 'none') + '</span>' + (flag[r[5]] || '') + ergTags(r[0]) + '</div>' +
       '<a class="erg" href="https://www.phmsa.dot.gov/hazmat/erg/emergency-response-guidebook-erg">Emergency guide in the ERG ›</a></div>').join('') +
       (hits.length === 20 ? '<div class="meta">First 20 matches. Type more to narrow it down.</div>' : '');
   }
