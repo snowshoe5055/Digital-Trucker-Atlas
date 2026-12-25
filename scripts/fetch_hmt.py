@@ -61,10 +61,16 @@ def name_parts(el):
     roman, italic = [el.text or ''], []
     for child in el:
         part = re.sub(r'\s+', ' ', ''.join(child.itertext()))
-        (italic if child.tag == 'E' and child.get('T') in ('03', '04') else roman).append(part)
+        if child.tag == 'E' and child.get('T') in ('03', '04') and part.strip().lower() != 'or':
+            italic.append(part)
+        else:   # an italic "or" joins two shipping names, like "Petroleum gases, liquefied or Liquefied petroleum gas"
+            roman.append(part if part.strip().lower() != 'or' else ' or ')
         roman.append(child.tail or '')
     clean = lambda parts: re.sub(r'\s+', ' ', ''.join(parts)).strip(' ,')
-    return clean(roman), clean(italic)
+    note = clean(italic)
+    if note.startswith('(') and note.endswith(')'):
+        note = note[1:-1].strip()
+    return clean(roman), note
 
 
 def main():
@@ -127,7 +133,7 @@ def main():
         out.append([ident, name, cls, ', '.join(e['pg']), '; '.join(e['labels']), flag, e['note']])
     out.sort(key=lambda r: (r[0], r[1]))
     print('entries:', len(out), '| any-amount placard:', sum(1 for r in out if r[5] == 1))
-    for sample in ('UN1203', 'UN1017', 'NA1993', 'UN3480'):
+    for sample in ('UN1203', 'UN1017', 'NA1993', 'UN3480', 'UN1075', 'UN1263'):
         print(' ', [r for r in out if r[0] == sample][:2])
     if len(out) < 2000:
         # Show what the eCFR sent, so the parser can be fixed
