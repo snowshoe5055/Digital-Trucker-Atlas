@@ -13,7 +13,6 @@ on:
       - .github/workflows/hmt.yml
       - scripts/fetch_hmt.py
       - scripts/fetch_segregation.py
-      - scripts/fetch_erg.py
 
 permissions:
   contents: write
@@ -32,15 +31,11 @@ jobs:
           python-version: '3.12'
       - name: Download the Hazardous Materials Table
         run: python -u scripts/fetch_hmt.py
-      # The next two keep their old files if they fail, so a bad run never blanks the Rules page
+      # The next step keeps its old file if they fail, so a bad run never blanks the Rules page.
+      # ERG guide numbers (scripts/fetch_erg.py) are run by hand: PHMSA's site refuses GitHub's servers.
       - name: Download the Segregation Table (177.848)
         continue-on-error: true
         run: python -u scripts/fetch_segregation.py
-      - name: ERG guide numbers (PHMSA Emergency Response Guidebook)
-        continue-on-error: true
-        run: |
-          sudo apt-get install -y -qq poppler-utils >/dev/null
-          python -u scripts/fetch_erg.py
       - name: Save to the repo
         run: |
           git config user.name "github-actions[bot]"
