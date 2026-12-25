@@ -54,7 +54,10 @@
   .diagram svg { width:100%; height:auto; display:block; background:var(--bg); border-radius:10px; }
   .diagram h3 { font-size:14px; margin:12px 0 4px; }
   .hidden { display:none; }
-  h3.sub { font-size:14px; margin:12px 0 0; }
+  h3.sub { font-size:14px; margin:14px 0 0; }
+  .vs { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:10px; }
+  .vs .mark img { max-height:84px; }
+  p.small { font-size:14px; margin:8px 0 0; }
   .jump { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; }
   .jump a { font-size:13px; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:5px 10px; color:var(--ink); text-decoration:none; }
   .card { scroll-margin-top:110px; }
@@ -156,6 +159,14 @@
         <figure class="plac"><img src="img/placards/9.webp" alt="Class 9 (not required on domestic trips) placard" width="120" height="120" loading="lazy"><figcaption>Class 9 (not required on domestic trips)</figcaption></figure>
         <figure class="plac"><img src="img/placards/DG.webp" alt="Dangerous (mixed Table 2 loads) placard" width="120" height="120" loading="lazy"><figcaption>Dangerous (mixed Table 2 loads)</figcaption></figure>
       </div>
+      <h3 class="sub">Not a DOT label: OSHA workplace symbols</h3>
+      <div class="vs">
+        <figure class="mark"><img src="img/placards/3.webp" alt="DOT FLAMMABLE placard" loading="lazy"><figcaption><b>DOT</b>: solid color, class number at the bottom</figcaption></figure>
+        <figure class="mark"><img src="img/marks/osha-flame.webp" alt="OSHA flame pictogram" loading="lazy"><figcaption><b>OSHA</b>: red border, black symbol, no number</figcaption></figure>
+        <figure class="mark"><img src="img/marks/osha-environment.webp" alt="OSHA environment pictogram" loading="lazy"><figcaption><b>OSHA</b>: environment hazard</figcaption></figure>
+      </div>
+      <p class="small">You may see red-bordered OSHA symbols on drums, totes and tanks, sometimes next to the DOT labels. They warn workers handling the chemical; they are not DOT labels or placards and don't count for placarding. Your shipping papers and the DOT labels decide what placards you need. Questions: PHMSA <a class="erg" href="tel:18004674922">1-800-467-4922</a>, OSHA <a class="erg" href="tel:18003216742">1-800-321-6742</a>.</p>
+      <div class="meta">From the PHMSA and OSHA poster "Labeling of Hazardous Chemicals for Bulk Shipments" (public domain). <a class="cite" href="https://www.phmsa.dot.gov/training/hazmat/publications">PHMSA publications</a></div>
       <div class="meta">Placard pictures from PHMSA's DOT Chart 17 (public domain). Real placards are at least 9.84 inches (250 mm) on each side. <a class="cite" href="https://www.phmsa.dot.gov/training/hazmat/publications">Chart 17</a> <a class="cite" href="https://www.ecfr.gov/current/title-49/part-172/subpart-F">Subpart F</a></div>
     </div>
     <div class="card">
