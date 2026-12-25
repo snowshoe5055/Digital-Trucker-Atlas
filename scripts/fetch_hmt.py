@@ -129,6 +129,11 @@ def main():
     for sample in ('UN1203', 'UN1017', 'NA1993', 'UN3480'):
         print(' ', [r for r in out if r[0] == sample][:2])
     if len(out) < 2000:
+        # Show what the eCFR sent, so the parser can be fixed
+        from collections import Counter
+        print('size:', len(body), 'tags:', Counter(el.tag for el in root.iter()).most_common(25))
+        i = body.find(b'1203')
+        print(body[max(0, i - 2500):i + 800].decode('utf-8', 'replace') if i >= 0 else body[:3000].decode('utf-8', 'replace'))
         sys.exit('only %d entries: the table layout may have changed; keeping the old file' % len(out))
     with open(OUT, 'w') as f:
         json.dump({'updated': date, 'source': 'eCFR 49 CFR 172.101 Hazardous Materials Table',
