@@ -12,6 +12,8 @@ on:
     paths:
       - .github/workflows/hmt.yml
       - scripts/fetch_hmt.py
+      - scripts/fetch_segregation.py
+      - scripts/fetch_erg.py
 
 permissions:
   contents: write
@@ -30,13 +32,22 @@ jobs:
           python-version: '3.12'
       - name: Download the Hazardous Materials Table
         run: python -u scripts/fetch_hmt.py
+      # The next two keep their old files if they fail, so a bad run never blanks the Rules page
+      - name: Download the Segregation Table (177.848)
+        continue-on-error: true
+        run: python -u scripts/fetch_segregation.py
+      - name: ERG guide numbers (PHMSA Emergency Response Guidebook)
+        continue-on-error: true
+        run: |
+          sudo apt-get install -y -qq poppler-utils >/dev/null
+          python -u scripts/fetch_erg.py
       - name: Save to the repo
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/hmt.json
+          for f in data/hmt.json data/segregation.json data/erg.json; do [ -f "$f" ] && git add "$f"; done
           git diff --cached --quiet && exit 0
-          git commit -m "Hazardous Materials Table (49 CFR 172.101, eCFR)"
+          git commit -m "Hazmat data: Hazardous Materials Table, Segregation Table (eCFR), ERG guide numbers"
           for try in 1 2 3 4 5; do
             if git pull --rebase origin main && git push; then exit 0; fi
             git rebase --abort 2>/dev/null || true
