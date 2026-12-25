@@ -121,7 +121,7 @@
       <h2>Look up a UN or NA number</h2>
       <input class="search" id="hmt-q" type="search" inputmode="search" placeholder="Number or name, like 1203 or gasoline" autocomplete="off">
       <div id="hmt-out" style="margin-top:8px"></div>
-      <div class="meta">From the US Hazardous Materials Table, 49 CFR 172.101 (public domain), saved on this device.<span id="hmt-date"></span> Your shipping papers are what count. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.101">172.101</a></div>
+      <div class="meta">From the US Hazardous Materials Table, 49 CFR 172.101 (public domain), saved on this device.<span id="hmt-date"></span> ERG guide numbers from PHMSA's 2024 Emergency Response Guidebook. Your shipping papers are what count. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-172.101">172.101</a></div>
     </div>
     <div class="card" id="hz-placards">
       <h2>Placards</h2>
@@ -426,11 +426,15 @@
   }).catch(() => {});
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const out = document.getElementById('hmt-out');
-  function ergTags(id) {
-    const n = id.slice(2), g = ERG && ERG.guides[n];
+  function ergTags(id, cls) {
+    const n = id.slice(2);
+    if (n.startsWith('0') && /^1\./.test(cls || '')) {   // the ERG lists explosives by division, not by number
+      return '<span class="tag">ERG Guide ' + (/^1\.[46]/.test(cls) ? '114' : '112') + '</span>';
+    }
+    const g = ERG && ERG.guides[n];
     if (!g) return '';
     return '<span class="tag">ERG Guide ' + g.map(esc).join(' or ') + '</span>' +
-      (ERG.tih.has(n) ? '<span class="tag warn">Inhalation hazard: ERG green pages</span>' : '');
+      (ERG.tih.has(n) ? '<span class="tag warn">Toxic gas hazard: see ERG green pages for evacuation distances</span>' : '');
   }
   function show(q) {
     q = q.trim().toLowerCase().replace(/^(un|na|id)\s*/, '');
@@ -443,7 +447,7 @@
     out.innerHTML = hits.map(r => '<div class="hit"><span class="id">' + esc(r[0]) + '</span>' + esc(r[1]) +
       (r[6] ? ' <span class="note-i">(' + esc(r[6]) + ')</span>' : '') +
       '<div class="tags"><span class="tag">Class ' + esc(r[2]) + '</span>' + (r[3] ? '<span class="tag">PG ' + esc(r[3]) + '</span>' : '') +
-      '<span class="tag">Labels: ' + esc(r[4] || 'none') + '</span>' + (flag[r[5]] || '') + ergTags(r[0]) + '</div>' +
+      '<span class="tag">Labels: ' + esc(r[4] || 'none') + '</span>' + (flag[r[5]] || '') + ergTags(r[0], r[2]) + '</div>' +
       '<a class="erg" href="https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/2024-04/ERG2024-Eng-Web-a.pdf" target="_blank" rel="noopener">Emergency guide in the ERG ›</a></div>').join('') +
       (hits.length === 20 ? '<div class="meta">First 20 matches. Type more to narrow it down.</div>' : '');
   }
