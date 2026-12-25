@@ -1,0 +1,45 @@
+name: Hazardous Materials Table
+
+# The US Hazardous Materials Table (49 CFR 172.101) from the eCFR, for the UN/NA number lookup on the
+# Rules page. Federal regulation, public domain. Monthly (the table changes a few times a year), by hand,
+# or when this file or its script changes.
+on:
+  schedule:
+    - cron: '17 9 3 * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/hmt.yml
+      - scripts/fetch_hmt.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}   # its own queue, so another job never cancels a waiting run
+
+jobs:
+  hmt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Download the Hazardous Materials Table
+        run: python -u scripts/fetch_hmt.py
+      - name: Save to the repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/hmt.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Hazardous Materials Table (49 CFR 172.101, eCFR)"
+          for try in 1 2 3 4 5; do
+            if git pull --rebase origin main && git push; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((try * 15))
+          done
+          echo "Could not save after 5 tries"; exit 1
