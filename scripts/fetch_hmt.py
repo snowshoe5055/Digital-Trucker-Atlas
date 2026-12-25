@@ -28,9 +28,11 @@ TABLE1 = {'1.1', '1.2', '1.3', '2.3', '4.3'}
 
 
 def get(url):
+    # The eCFR answers 406 unless the request accepts the type it serves (XML or JSON).
+    accept = 'application/json' if url.endswith('.json') else 'application/xml, text/xml, */*'
     for attempt in range(3):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=dict(UA, Accept=accept)), timeout=120) as r:
                 return r.read()
         except Exception as err:   # noqa: BLE001 - retry then give up
             print('  %s: %s, trying again' % (url, err))
