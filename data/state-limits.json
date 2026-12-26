@@ -1656,7 +1656,9 @@
      "https://guaynabocity.gov.pr/wp-content/uploads/2026/02/Ordenanza-13-2025-2026.pdf"
     ]
    ],
-   "credit": "Limits from the Puerto Rico Vehicle and Traffic Law and DTOP/ACT Reglamento 8154; checked December 2026."
+   "credit": [
+    "OpenStreetMap contributors"
+   ]
   },
   "RI": {
    "name": "Rhode Island",

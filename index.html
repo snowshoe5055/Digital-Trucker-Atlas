@@ -3346,8 +3346,9 @@
       panel.append(src);
       // Credit to the agencies (and OpenStreetMap contributors) whose data is on the map for this state
       const credit = el('div', '', { class: 'credit' });
-      credit.append(el('div', st.credit && st.credit.length
-        ? 'Map data in ' + st.name + ' thanks to: ' + st.credit.join(', ') + '.'
+      const credits = [].concat(st.credit || []);   // a list of names (a single string also works)
+      credit.append(el('div', credits.length
+        ? 'Map data in ' + st.name + ' thanks to: ' + credits.join(', ') + '.'
         : st.name + ' data coming soon.'));
       credit.append(el('div', 'Federal layers: FHWA (STAA routes, bridges) and FMCSA (hazmat routes).'));
       panel.append(credit);
