@@ -1,4 +1,4 @@
-# Digital Trucker Atlas
+# <img src="docs/logo.png" height="96" align="middle" alt="Digital Trucker Atlas logo"> Digital Trucker Atlas
 
 A phone/computer atlas for truck drivers: a zoomable map of truck routes, restrictions, low clearances, weight-posted bridges and hazmat routes. It's an atlas, not turn-by-turn GPS.
 
@@ -237,6 +237,8 @@ Please include the license or terms for any data source. This project is free an
 The app's code is free and open source under the **GNU General Public License v3.0 or later** (see [LICENSE](LICENSE)). You can use, change and share it, and any version you share must stay free and open source under the same license. It comes with **no warranty**: use at your own risk, and always obey posted signs.
 
 Copyright (C) 2026 snowshoe5055
+
+The Digital Trucker Atlas logo (`docs/logo.png`) is not covered by the GPL. Please don't use it without permission.
 
 The map data is not covered by the GPL. Each source keeps its own license or terms, listed in the table above (for example OpenStreetMap data is ODbL, DC data is CC BY 4.0, and federal data is public domain). Keep their credits when you reuse it.
 
