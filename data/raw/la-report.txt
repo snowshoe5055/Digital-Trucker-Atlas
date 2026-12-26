@@ -10,6 +10,6 @@
 bridge: 1907
 route: 3604
   Baton Rouge sign rows: 1256
-sign: 814
+sign: 730
 posted bridges by category: {"10-15 Tons": 439, "15-25 Tons": 460, "20-35 Tons": 220, "25-40 Tons": 269, "3 Tons": 53, "30-44 Tons": 91, "35-44 Tons": 81, "5 Tons": 169, "Closed": 125}
-wrote data/la-truck.geojson (6325 features)
+wrote data/la-truck.geojson (6241 features)

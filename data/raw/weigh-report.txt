@@ -7,7 +7,6 @@ IN (INDOT): 8 features
 KY (KYTC): 14 features
   fields: ['ADD_Name', 'ADD_abbrev', 'AccessRouteType', 'CNTY_NAME', 'COUNTY', 'Comments', 'DISTRICT', 'D_District', 'END_ACTIVE_DATE', 'ExitNumber', 'FacilityName', 'FacilityOwnerType', 'GUID_Str', 'GlobalID', 'HandicapSpaces', 'LocationType', 'MP', 'MarkedSpaces', 'OBJECTID', 'RD_NAME', 'ROUTE_LBL', 'RT_NUMBER', 'RT_PREFIX', 'RT_SUFFIX', 'RT_Unique', 'Route', 'TotalSpaces', 'UnstripedSpaces', 'UpdateIndicator', 'created_date']
   wrote data/official-stops/KY-weigh.geojson: 14 weigh stations
-  try 1 failed: The read operation timed out
 MA (MassDOT): 19 features
   fields: ['City_Town', 'Descriprion', 'Direction', 'District', 'Lat_Y_Northing', 'Long_X_Easting', 'Number', 'OBJECTID', 'Route']
   wrote data/official-stops/MA-weigh.geojson: 19 weigh stations
