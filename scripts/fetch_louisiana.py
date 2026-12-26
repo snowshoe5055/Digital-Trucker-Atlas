@@ -20,6 +20,7 @@ points k=sign (t sign, x text, r road), lines k=route (n street name).
 """
 import json
 import math
+import re
 import time
 import urllib.parse
 import urllib.request
@@ -29,6 +30,7 @@ NOLA = 'https://maps.nola.gov/server/rest/services/Streets/Transportation/MapSer
 BR_SIGNS = 'https://data.brla.gov/resource/twhu-tihc.json'
 OUT = 'data/la-truck.geojson'
 MIN = {'bridge': 1000, 'route': 100, 'sign': 50}   # fewer means a broken download: keep the old file
+TRUCKY = re.compile(r'\bTONS?\b|\bTRUCKS?\b|\bGVWR?\b', re.I)
 UA = {'User-Agent': 'Digital-Trucker-Atlas data job (+https://github.com/snowshoe5055/Digital-Trucker-Atlas)'}
 
 
@@ -131,6 +133,9 @@ def br_signs():
         code = tidy(r.get('mutcdcode')).upper()
         name = tidy(r.get('mutcdname'))
         text = tidy(r.get('signtext'))
+        # the text filter also catches words like BUTTON or WASHINGTON: keep only real truck signs
+        if not (code.startswith(('R5-2', 'R12', 'W12')) or TRUCKY.search(name + ' ' + text)):
+            continue
         spot = next((s for s in spots if meters(s['c'], c) < 15), None)
         if spot is None:
             spot = {'c': c, 't': [], 'x': [], 'r': tidy(r.get('route')).title()}
