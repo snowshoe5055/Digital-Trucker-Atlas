@@ -78,6 +78,7 @@ Permission letters from agencies and companies are kept in [docs/permissions](do
 | Layer on the map | Area | Source | License / terms | File in this repo | How it updates |
 |---|---|---|---|---|---|
 | Rules page: UN/NA number lookup | US | [Hazardous Materials Table, 49 CFR 172.101 (eCFR)](https://www.ecfr.gov/current/title-49/section-172.101) | Federal, public domain | `data/hmt.json` | Monthly job (`hmt.yml`) |
+| Rules page: full rule PDFs (FMCSA parts 382-399, hazmat parts 107, 171-177) | US | [GovInfo annual CFR, title 49](https://www.govinfo.gov/app/collection/cfr) | Federal, public domain | `data/rule-pdfs.json` (links only) | Monthly job (`hmt.yml`) moves the links to each new October 1 edition |
 | Rules page: placard and marking pictures | US | [PHMSA DOT Chart 17](https://www.phmsa.dot.gov/training/hazmat/publications) (copy in `data/raw/phmsa-dot-chart-17.pdf`); OSHA symbols from the PHMSA/OSHA bulk labeling poster (`data/raw/phmsa-osha-hazcom-poster.pdf`) | Federal, public domain | `img/placards/`, `img/marks/` | By hand when PHMSA updates the chart |
 | Rules page: "Can these ride together?" checker | US | [Segregation Table and Class 1 compatibility table, 49 CFR 177.848 (eCFR)](https://www.ecfr.gov/current/title-49/section-177.848) | Federal, public domain | `data/segregation.json` | Monthly job (`hmt.yml`) |
 | Rules page: ERG guide numbers in the UN/NA lookup | US | [PHMSA Emergency Response Guidebook](https://www.phmsa.dot.gov/training/hazmat/erg/emergency-response-guidebook-erg) | Federal, public domain | `data/erg.json` | By hand with `scripts/fetch_erg.py` when a new ERG comes out (PHMSA's site refuses GitHub's servers) |
@@ -176,7 +177,7 @@ A GitHub job (`.github/workflows/map-data.yml`) runs on the 1st of each month, b
 | `nc_restrictions.py` | NCDOT Truck Restriction Table: `export` in the `nc-restrictions` job, `build` by hand |
 | `fetch_docs.py` | Source PDFs and the federal routes used to line them up |
 
-`fetch_hmt.py` and `fetch_segregation.py` run in their own monthly job (`.github/workflows/hmt.yml`): they save the Hazardous Materials Table (`data/hmt.json`) and the Segregation Table (`data/segregation.json`) from the eCFR for the Rules page, and keep the old files if a download looks wrong. `fetch_erg.py` is run by hand on a downloaded ERG PDF.
+`fetch_hmt.py`, `fetch_segregation.py` and `fetch_rule_pdfs.py` run in their own monthly job (`.github/workflows/hmt.yml`): they save the Hazardous Materials Table (`data/hmt.json`) and the Segregation Table (`data/segregation.json`) from the eCFR for the Rules page, and keep the old files if a download looks wrong. `fetch_erg.py` is run by hand on a downloaded ERG PDF.
 
 `convert_njdot_shapefiles.py` is run by hand when NJDOT sends updated shapefiles (`extract_nj_pdf.py`, the old PDF tracer, is kept because the Vermont tracer reuses its math).
 

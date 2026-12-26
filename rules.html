@@ -58,6 +58,12 @@
   .vs { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:10px; }
   .vs .mark img { max-height:84px; }
   p.small { font-size:14px; margin:8px 0 0; }
+  .pdfs { list-style:none; margin:6px 0 8px; padding:0; }
+  .pdfs li { display:flex; align-items:center; gap:10px; padding:9px 0; border-top:1px solid var(--line); }
+  .pdfs li:first-child { border-top:0; }
+  .pdfs .pt { flex:1; font-size:14px; } .pdfs .pt b { display:block; font-size:15px; }
+  .pdfs a.pdf { background:var(--green); color:#fff; text-decoration:none; border-radius:8px; padding:7px 10px; font-weight:700; font-size:14px; white-space:nowrap; }
+  .pdfs a.cur { font-size:13px; white-space:nowrap; }
   .checklist { list-style:none; margin:10px 0 0; padding:0; }
   .checklist li { border-top:1px solid var(--line); }
   .checklist li:first-child { border-top:0; }
@@ -133,7 +139,7 @@
   <section id="hazmat" class="hidden">
     <button class="topbtn" type="button" data-goto="checks">✓ Hazmat paperwork checklist</button>
     <nav class="jump" aria-label="Hazmat topics">
-      <a href="#hz-lookup">UN/NA lookup</a><a href="#hz-placards">Placards</a><a href="#hz-together">Ride together?</a><a href="#hz-papers">Shipping papers</a><a href="#hz-incident">Spill or crash</a><a href="#hz-parking">Parking and fuel</a><a href="#hz-loading">Loading</a><a href="#hz-permits">Endorsement and permits</a><a href="#hz-routes">Routes</a><a href="#hz-erg">ERG</a>
+      <a href="#hz-lookup">UN/NA lookup</a><a href="#hz-placards">Placards</a><a href="#hz-together">Ride together?</a><a href="#hz-papers">Shipping papers</a><a href="#hz-incident">Spill or crash</a><a href="#hz-parking">Parking and fuel</a><a href="#hz-loading">Loading</a><a href="#hz-permits">Endorsement and permits</a><a href="#hz-routes">Routes</a><a href="#hz-erg">ERG</a><a href="#hz-pdfs">Rule PDFs</a>
     </nav>
     <div class="card" id="hz-lookup">
       <h2>Look up a UN or NA number</h2>
@@ -290,6 +296,11 @@
       <div class="route"><b>Lincoln Tunnel</b><small>No propane · Port Authority truck rules (NYC river crossings layer)</small></div>
       <div class="meta">States with no FMCSA filing (CT, KS, ME, MS, MO, MT, NV, NH, NJ, NC, ND, SC, SD, VT, WI) may still restrict hazmat: obey posted signs. The PA Turnpike tunnels show the Turnpike's own limits when you tap them. <a class="cite" href="https://www.fmcsa.dot.gov/regulations/hazardous-materials/national-hazardous-materials-route-registry-state">FMCSA registry</a></div>
     </div>
+    <div class="card" id="hz-pdfs">
+      <h2>Full hazmat rules (PDF)</h2>
+      <ul class="pdfs" data-parts="172,177,397,171,173,107"><li class="meta">Loading the list...</li></ul>
+      <div class="meta">PDF: the official yearly edition from GovInfo (U.S. Government Publishing Office)<span class="pdf-asof"></span>. Rules changed after that date show in "Current" (eCFR, updated daily).</div>
+    </div>
     <div class="card" id="hz-erg">
       <h2>Emergency Response Guidebook</h2>
       <p style="margin:0">Opens the full 2024 guide (PDF, about 390 pages) straight from PHMSA. Questions about the rules: PHMSA's Hazardous Materials Info Center, <a class="erg" href="tel:18004674922">1-800-467-4922</a>. The ERG app and the Spanish and French editions are on <a class="erg" href="https://www.phmsa.dot.gov/training/hazmat/erg/emergency-response-guidebook-erg" target="_blank" rel="noopener">PHMSA's ERG page</a>.</p>
@@ -298,6 +309,11 @@
   </section>
 
   <section id="more" class="hidden">
+    <div class="card" id="fm-pdfs">
+      <h2>Full FMCSA rules (PDF)</h2>
+      <ul class="pdfs" data-parts="390,391,392,393,395,396,382,383,385,387,399"><li class="meta">Loading the list...</li></ul>
+      <div class="meta">PDF: the official yearly edition from GovInfo (U.S. Government Publishing Office)<span class="pdf-asof"></span>. Rules changed after that date show in "Current" (eCFR, updated daily).</div>
+    </div>
     <div class="card">
       <h2>What to keep in the cab</h2>
       <div class="rule"><div class="num">Med</div><p>Medical certificate, unless you hold a CDL or CLP: since June 23, 2025 those drivers no longer need to carry it (FMCSA's electronic record counts). Carry any medical variance papers. <a class="cite" href="https://www.ecfr.gov/current/title-49/section-391.41">391.41</a></p></div>
@@ -490,6 +506,19 @@
     document.querySelector('.tabs button[data-tab="' + b.dataset.goto + '"]').click();
     window.scrollTo(0, 0);
   }));
+  // Full rule PDFs (data/rule-pdfs.json, checked monthly by .github/workflows/hmt.yml)
+  fetch('data/rule-pdfs.json').then(r => r.ok ? r.json() : null).then(d => {
+    document.querySelectorAll('.pdfs').forEach(ul => {
+      const parts = ul.dataset.parts.split(',');
+      ul.innerHTML = parts.map(p => {
+        const e = d && d.parts[p];
+        const cur = '<a class="cur erg" href="https://www.ecfr.gov/current/title-49/part-' + p + '" target="_blank" rel="noopener">Current</a>';
+        return '<li><span class="pt"><b>Part ' + p + '</b>' + (e ? esc(e.name) : '') + '</span>' +
+          (e ? '<a class="pdf" href="' + e.url + '" target="_blank" rel="noopener">PDF</a>' : '') + cur + '</li>';
+      }).join('');
+    });
+    if (d) document.querySelectorAll('.pdf-asof').forEach(el => { el.textContent = ', as of October 1, ' + d.edition; });
+  }).catch(() => {});
   let HMT = null, ERG = null;
   fetch('data/erg.json').then(r => r.ok ? r.json() : null).then(d => {
     if (!d) return;
