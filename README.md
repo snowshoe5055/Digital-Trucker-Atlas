@@ -64,7 +64,7 @@ Every state has the federal layers (STAA truck routes, low bridge clearances, we
 | <img src="docs/flags/MA.png" height="22" alt="Massachusetts flag"> | Massachusetts | MassDOT truck exclusions (Boston, Cambridge, parkways, towns) |
 | <img src="docs/flags/MI.png" height="22" alt="Michigan flag"> | Michigan | MDOT rest areas; Southwest Detroit truck ban; OpenStreetMap no-truck streets |
 | <img src="docs/flags/MN.png" height="22" alt="Minnesota flag"> | Minnesota | Coming soon: federal layers and the Limits panel for now |
-| <img src="docs/flags/MS.png" height="22" alt="Mississippi flag"> | Mississippi | Coming soon: federal layers and the Limits panel for now |
+| <img src="docs/flags/MS.png" height="22" alt="Mississippi flag"> | Mississippi | OpenStreetMap no-truck streets, weigh stations and rest areas (MDOT publishes no truck route, rest area or weigh station GIS); full Limits panel with the 80,000 lb vs 57,650 lb highway rule (MDOT's legal truck weight map is a PDF, linked), harvest permits, lanes; Southaven Tulane Road truck fine |
 | <img src="docs/flags/MO.png" height="22" alt="Missouri flag"> | Missouri | Coming soon: federal layers and the Limits panel for now |
 | <img src="docs/flags/MT.png" height="22" alt="Montana flag"> | Montana | Coming soon: federal layers and the Limits panel for now |
 | <img src="docs/flags/NE.png" height="22" alt="Nebraska flag"> | Nebraska | Coming soon: federal layers and the Limits panel for now |

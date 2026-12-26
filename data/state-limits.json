@@ -1107,23 +1107,59 @@
   },
   "MS": {
    "name": "Mississippi",
-   "width": "102 in",
-   "height": "13' 6\"",
-   "trailer": "53 ft",
-   "kpra": "Not set (41 ft is a condition of the 57 ft box van permit)",
-   "doubles": "28 ft each (federal minimum on the National Network)",
-   "overall": "99 ft",
-   "gross": "80,000 lb",
-   "single": "20,000 lb on Interstates (federal)",
-   "tandem": "34,000 lb on Interstates (federal)",
+   "width": "102 in (8 ft 6 in)",
+   "height": "13 ft 6 in",
+   "trailer": "53 ft semitrailer",
+   "kpra": "Not set in state law (checked \"kingpin\", \"king pin\", \"wheelbase\" and \"bridge law\"); 41 ft kingpin to rear axles is only a condition of MDOT's 57 ft box van permit",
+   "doubles": "30 ft each trailer in a doubles or tractor-semitrailer-trailer combination",
+   "overall": "Single trucks 40 ft. No set overall length for combinations; over 99 ft needs a permit and escort (MDOT permit manual)",
+   "gross": "80,000 lb on Interstates and on the highways MDOT lists as able to carry full weight (\"red line\"); other state highways (\"black line\") top out at 57,650 lb. Harvest permit: up to 84,000 lb off the Interstate. Natural gas trucks: up to 2,000 lb more",
+   "single": "20,000 lb; tires 550 lb per inch of width",
+   "tandem": "34,000 lb; two tandems 34,000 lb each if 36 ft or more apart",
    "notes": [
-    "57 ft box vans allowed with a permit."
+    "Weight map: MDOT's Legal Truck Weights map shows which state highways carry 80,000 lb and which are held to 57,650 lb. It is a PDF only (July 2020), so those roads are not drawn on this map yet: check it before leaving the Interstate.",
+    "Posted bridges: weight-posted and closed bridges from the National Bridge Inventory are on the map. MDOT's permit rules forbid permit loads on any posted bridge.",
+    "57 ft box vans allowed with a permit (41 ft kingpin to rear axles).",
+    "Night rear overhang: no more than 4 ft. Projecting loads 4 ft or more past the back travel in daylight only.",
+    "Jackson, Gulfport, Biloxi, Southaven: no truck route maps found. Southaven fines semi-trucks $1,000 on Tulane Road between the Tennessee line and Stateline Road. Hattiesburg has a truck route ordinance (amendments proposed, not in effect yet)."
    ],
    "sources": [
     [
+     "Miss. Code 63-5-13 to 63-5-34 (size and weight)",
+     "https://law.justia.com/codes/mississippi/title-63/chapter-5/"
+    ],
+    [
+     "MDOT Mississippi Maximum Weight Laws",
+     "https://mdot.ms.gov/documents/Enforcement/Regulations/Truck%20Weights/Mississippi%20Maximum%20Weight%20Laws.pdf"
+    ],
+    [
+     "MDOT Legal Truck Weights map (July 2020)",
+     "https://mdot.ms.gov/documents/Planning/Maps/Truck%20Weights/2020_LEGAL_TRUCK_WT.pdf"
+    ],
+    [
      "MDOT Permit & Motor Carrier manual (Jan 2026)",
      "https://mdot.ms.gov/documents/Enforcement/Permits//2026%20Permit%20Manual.pdf"
+    ],
+    [
+     "Miss. Code 63-3-501 (speed), 63-3-603 and 63-3-613 (lanes)",
+     "https://law.justia.com/codes/mississippi/title-63/chapter-3/"
+    ],
+    [
+     "Natural gas weight allowance, 63-5-33(7) (DOE AFDC)",
+     "https://afdc.energy.gov/laws/12560"
+    ],
+    [
+     "Hattiesburg truck route ordinance (proposed)",
+     "https://www.hattiesburgms.com/truckroute"
     ]
+   ],
+   "speed": "Same as cars: up to 70 mph on Interstates and four-lane controlled-access highways, 65 mph on other state highways where posted",
+   "lanes": "Slower traffic keeps right; the left lane is the passing lane on roads with four or more lanes (63-3-603, 63-3-613)",
+   "idle": "None found: no statewide truck idling limit (only a school bus rule)",
+   "chain": "None (no chain law)",
+   "frost": "None",
+   "credit": [
+    "OpenStreetMap contributors"
    ]
   },
   "MO": {
