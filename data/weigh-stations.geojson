@@ -175,6 +175,8 @@
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-84.55824,38.29336]},"properties":{"n":"Scott I-75 NB Weigh Station","src":"KYTC","d":"I-75 mile 130.364","p":10,"s":"KY"}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-84.60154,38.8195]},"properties":{"n":"Kenton I-75 SB Weigh Station","src":"KYTC","d":"I-75 NC mile 168.08","p":45,"s":"KY"}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-84.6477,38.86529]},"properties":{"n":"Boone I-71 SB Weigh Station","src":"KYTC","d":"I-71 NC mile 75.223","p":45,"s":"KY"}},
+{"type":"Feature","properties":{"s":"LA","src":"osm"},"geometry":{"type":"Point","coordinates":[-90.44437,30.08516]}},
+{"type":"Feature","properties":{"s":"LA","src":"osm"},"geometry":{"type":"Point","coordinates":[-93.68305,30.31328]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-70.28827,41.6869]},"properties":{"n":"Barnstable weigh station","src":"MassDOT","d":"Route 6 EB","s":"MA"}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-70.40463,41.70677]},"properties":{"n":"Barnstable weigh station","src":"MassDOT","d":"Route 6 WB","s":"MA"}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-71.30187,41.78788]},"properties":{"n":"Seekonk weigh station","src":"MassDOT","d":"I-195 WB","s":"MA"}},
