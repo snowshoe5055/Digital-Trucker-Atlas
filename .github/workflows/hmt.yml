@@ -13,6 +13,7 @@ on:
       - .github/workflows/hmt.yml
       - scripts/fetch_hmt.py
       - scripts/fetch_segregation.py
+      - scripts/fetch_rule_pdfs.py
 
 permissions:
   contents: write
@@ -36,6 +37,9 @@ jobs:
       - name: Download the Segregation Table (177.848)
         continue-on-error: true
         run: python -u scripts/fetch_segregation.py
+      - name: Links to the official rule PDFs (GovInfo annual edition)
+        continue-on-error: true
+        run: python -u scripts/fetch_rule_pdfs.py
       - name: Save to the repo
         run: |
           git config user.name "github-actions[bot]"
