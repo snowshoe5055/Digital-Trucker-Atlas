@@ -1,0 +1,75 @@
+{
+ "edition": 2025,
+ "as_of": "2025-10-01",
+ "source": "GovInfo annual CFR",
+ "parts": {
+  "107": {
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title49-vol2/pdf/CFR-2025-title49-vol2-part107.pdf",
+   "name": "Hazmat registration and procedures"
+  },
+  "171": {
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title49-vol2/pdf/CFR-2025-title49-vol2-part171.pdf",
+   "name": "Hazmat general rules and incident reports"
+  },
+  "172": {
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title49-vol2/pdf/CFR-2025-title49-vol2-part172.pdf",
+   "name": "Hazmat table, papers, marks, labels, placards, training, security"
+  },
+  "173": {
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title49-vol2/pdf/CFR-2025-title49-vol2-part173.pdf",
+   "name": "Shippers and packaging"
+  },
+  "177": {
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title49-vol2/pdf/CFR-2025-title49-vol2-part177.pdf",
+   "name": "Hazmat by highway"
+  },
+  "382": {
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title49-vol5/pdf/CFR-2025-title49-vol5-part382.pdf",
+   "name": "Drug and alcohol testing"
+  },
+  "383": {
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title49-vol5/pdf/CFR-2025-title49-vol5-part383.pdf",
+   "name": "CDL standards"
+  },
+  "385": {
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title49-vol5/pdf/CFR-2025-title49-vol5-part385.pdf",
+   "name": "Safety fitness and hazmat permits"
+  },
+  "387": {
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title49-vol5/pdf/CFR-2025-title49-vol5-part387.pdf",
+   "name": "Insurance"
+  },
+  "390": {
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title49-vol5/pdf/CFR-2025-title49-vol5-part390.pdf",
+   "name": "General FMCSA rules"
+  },
+  "391": {
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title49-vol5/pdf/CFR-2025-title49-vol5-part391.pdf",
+   "name": "Driver qualification and medical"
+  },
+  "392": {
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title49-vol5/pdf/CFR-2025-title49-vol5-part392.pdf",
+   "name": "Driving rules"
+  },
+  "393": {
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title49-vol5/pdf/CFR-2025-title49-vol5-part393.pdf",
+   "name": "Parts and accessories, cargo securement"
+  },
+  "395": {
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title49-vol5/pdf/CFR-2025-title49-vol5-part395.pdf",
+   "name": "Hours of service and ELDs"
+  },
+  "396": {
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title49-vol5/pdf/CFR-2025-title49-vol5-part396.pdf",
+   "name": "Inspection, repair and maintenance"
+  },
+  "397": {
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title49-vol5/pdf/CFR-2025-title49-vol5-part397.pdf",
+   "name": "Hazmat driving and parking"
+  },
+  "399": {
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title49-vol5/pdf/CFR-2025-title49-vol5-part399.pdf",
+   "name": "Steps, handholds, deck plates"
+  }
+ }
+}
