@@ -1,4 +1,11 @@
 {"type":"FeatureCollection","features":[
+{"type":"Feature","properties":{"s":"AK","src":"osm"},"geometry":{"type":"Point","coordinates":[-151.64173,59.66062]}},
+{"type":"Feature","properties":{"s":"AK","src":"osm"},"geometry":{"type":"Point","coordinates":[-150.77454,60.53745]}},
+{"type":"Feature","properties":{"s":"AK","src":"osm","n":"Weigh Station"},"geometry":{"type":"Point","coordinates":[-149.60507,61.28541]}},
+{"type":"Feature","properties":{"s":"AK","src":"osm"},"geometry":{"type":"Point","coordinates":[-142.80739,63.32266]}},
+{"type":"Feature","properties":{"s":"AK","src":"osm","o":"State of Alaska Department of Transportation"},"geometry":{"type":"Point","coordinates":[-147.61844,64.81404]}},
+{"type":"Feature","properties":{"s":"AK","src":"osm","o":"State of Alaska Department of Transportation"},"geometry":{"type":"Point","coordinates":[-147.60824,64.81416]}},
+{"type":"Feature","properties":{"s":"AK","src":"osm","n":"AKDOT Weigh Station"},"geometry":{"type":"Point","coordinates":[-147.61676,64.96022]}},
 {"type":"Feature","properties":{"s":"AL","src":"osm"},"geometry":{"type":"Point","coordinates":[-85.61862,31.42769]}},
 {"type":"Feature","properties":{"s":"AL","src":"osm"},"geometry":{"type":"Point","coordinates":[-86.41423,32.19649]}},
 {"type":"Feature","properties":{"s":"AL","src":"osm","o":"Alabama Department of Transportation"},"geometry":{"type":"Point","coordinates":[-85.43923,33.64544]}},

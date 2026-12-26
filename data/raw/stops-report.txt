@@ -1,6 +1,6 @@
 State  weigh stations  rest areas  plazas  text stops  truck stops  escape ramps
 AL                  4          29      25           0           51             2
-  unknown state file /tmp/stops-alaska.geojsonseq, skipped
+AK                  7          14       2           0            0             0
 CA                 17         127      68           0           90            21
 CT                  0          12      12           0            7             1
 DE                  1           1       2           0            0             0
@@ -13,6 +13,7 @@ MI                  3          94      23           0           30             1
 NH                  3          21       2           0           14             1
 NY                  4          84      43           5           34             3
 NC                  8          52      29           0           48            16
+  unknown state file /tmp/stops-puerto-rico.geojsonseq, skipped
 RI                  0           4       0           0            1             0
 TN                  8          30      54           0           71             5
 VT                  2          23       2           0            1             4
@@ -34,4 +35,4 @@ IN rest: 30 from the state's own data (OpenStreetMap left out)
 KY rest: 27 from the state's own data (OpenStreetMap left out)
 MI rest: 74 from the state's own data (OpenStreetMap left out)
 NY rest: 86 from the state's own data (OpenStreetMap left out)
-Total: 233 weigh stations, 2230 rest areas, plazas and parking, 678 truck stops, 82 escape ramps
+Total: 240 weigh stations, 2246 rest areas, plazas and parking, 678 truck stops, 82 escape ramps
