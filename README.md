@@ -2,7 +2,7 @@
 
 A phone/computer atlas for truck drivers: a zoomable map of truck routes, restrictions, low clearances, weight-posted bridges and hazmat routes. It's an atlas, not turn-by-turn GPS.
 
-It runs in the browser and installs to a phone's home screen (Chrome: **⋮ menu → Add to Home screen**). Areas you've viewed are saved, so they still work with no signal.
+It runs in the browser and installs like an app on a phone or computer (see [Add it to your phone or computer](#add-it-to-your-phone-or-computer)). Areas you've viewed are saved, so they still work with no signal.
 
 **Free and open source, forever.** No ads, no fees, nothing for sale. The code is GPL v3, so anyone can use it, host their own copy or improve it, and every copy stays open source (see [License](#license)).
 
@@ -11,6 +11,29 @@ It runs in the browser and installs to a phone's home screen (Chrome: **⋮ menu
 > **Not for navigation or enforcement.** This map is built from public data that can be out of date or slightly off. Always obey posted signs.
 
 **Status:** personal testing. VDOT's truck route and restriction data is used with VDOT's written permission (Dec 15, 2026; see [docs/permissions](docs/permissions/README.md)). VDOT provides it as is and is not liable for it; VDOT's logo is not used.
+
+## Add it to your phone or computer
+
+Open https://snowshoe5055.github.io/Digital-Trucker-Atlas/ first, then:
+
+**Phone**
+
+| Browser | Steps |
+|---|---|
+| Chrome (Android) | **⋮ menu → Add to Home screen** (on some phones **Install app**), then **Install** or **Add** |
+| Firefox (Android) | **⋮ menu → Add to Home screen**, then **Add** |
+| Microsoft Edge (Android) | **⋯ menu → Add to phone** (or **Add to Home screen**), then **Install** or **Add** |
+| Safari (iPhone, iPad) | **Share button → Add to Home Screen → Add**. On iPhone this works from Safari only |
+
+**Computer**
+
+| Browser | Steps |
+|---|---|
+| Chrome (Windows, Mac, Linux) | The install icon at the right end of the address bar, or **⋮ menu → Cast, save and share → Install page as app** |
+| Microsoft Edge (Windows, Mac) | **⋯ menu → Apps → Install this site as an app**, then **Install**. It shows up in the Start menu and can be pinned to the taskbar |
+| Firefox (Windows) | The web apps icon in the address bar → **Add to taskbar** (Firefox 143 or newer). It opens in its own window and gets a Start menu shortcut. Not in the Microsoft Store version of Firefox, and not on Mac or Linux: there, bookmark it instead |
+
+The installed atlas opens in its own window with no browser bars, and saves the areas you've viewed for use with no signal, the same as in the browser.
 
 ## <img src="docs/flags/US.png" height="22" alt="United States flag"> USA states on the map
 
