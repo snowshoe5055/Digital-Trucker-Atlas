@@ -519,7 +519,13 @@
     }
 
     // One whole file (a state or city). retry is the function to run again if it fails.
+    const loadingFiles = new Set();
+    function showLoading() {
+      showStatus('loading', loadingFiles.size ? 'Loading limits for this area\u2026' : '');
+    }
     async function loadFile(url, name, retry) {
+      loadingFiles.add(url);
+      showLoading();
       try {
         const data = await getSaved(url);
         failedFiles.delete(url);
@@ -529,6 +535,9 @@
         failedFiles.set(url, { name: name, retry: retry });
         showLoadProblems();
         throw err;
+      } finally {
+        loadingFiles.delete(url);
+        showLoading();
       }
     }
 
@@ -554,6 +563,84 @@
       const retries = new Set([...failedFiles.values()].map(f => f.retry));
       failedFiles.clear();   // whatever fails again is put back, so nothing is asked for twice at once
       retries.forEach(retry => retry());
+    }
+
+    // ---------- State and city files load only when the map is near them ----------
+    // box = [west, south, east, north]: the whole state or city plus a margin, not just today's data, so
+    // new roads in an update are still inside it. zoom = one step before the file's first layer shows.
+    // Adding a state? Add its file here. It then loads when near, and is saved for offline too.
+    let nearFiles = null;
+    function nearFileList() {
+      return [
+        { file: 'data/pa-posted.geojson', zoom: 7, box: [-80.7, 39.6, -74.6, 42.4], load: loadPaPosted },
+        { file: 'data/dc-truck.geojson', zoom: 8, box: [-77.2, 38.7, -76.8, 39.1], load: loadDcTruck },
+        { file: 'data/fl-truck.geojson', zoom: 5, box: [-87.8, 24.3, -79.8, 31.2], load: loadFlTruck },
+        { file: 'data/ny-posted-bridges.geojson', zoom: 8, box: [-79.9, 40.4, -71.7, 45.2], load: loadStateBridges },
+        { file: 'data/nj-truck-network.geojson', zoom: 6, box: [-75.7, 38.8, -73.8, 41.5], load: loadNjNetwork },
+        { file: 'data/in-heavy-duty.geojson', zoom: 7, box: [-88.2, 37.7, -84.7, 41.9], load: loadInHeavyDuty },
+        { file: 'data/in-truck.geojson', zoom: 10, box: [-88.2, 37.7, -84.7, 41.9], load: loadInTruck },
+        { file: 'data/nyc-truck-routes.geojson', zoom: 9, box: [-74.4, 40.4, -73.6, 41.0], load: loadNycTruckRoutes },
+        { file: 'data/chicago-truck.geojson', zoom: 8, box: [-88.1, 41.5, -87.4, 42.2], load: loadChicagoTruck },
+        { file: 'data/il-ton-structures.geojson', zoom: 8, box: [-91.7, 36.9, -87.3, 42.6], load: loadIlTonStructures },
+        { file: 'data/ny-parkways.geojson', zoom: 6, box: [-79.9, 40.4, -71.7, 45.2], load: loadNyParkways },
+        { file: 'data/philadelphia-no-thru.geojson', zoom: 9, box: [-75.4, 39.8, -74.9, 40.2], load: loadPhillyNoThru },
+        // Baltimore to Massachusetts, with the states in between
+        { file: 'data/ne-restrictions.geojson', zoom: 7, box: [-82.0, 37.5, -69.7, 43.0], load: loadNeRestrictions },
+        { file: 'data/vt-truck-routes.geojson', zoom: 5, box: [-73.6, 42.6, -71.3, 45.2], load: loadVermontRoutes },
+        { file: 'data/ms-truck-weights.geojson', zoom: 6, box: [-91.8, 30.0, -87.9, 35.2], load: loadMississippiWeights },
+        { file: 'data/la-truck.geojson', zoom: 7, box: [-94.2, 28.8, -88.7, 33.2], load: loadLouisiana },
+        { file: 'data/nc-restrictions.geojson', zoom: 6, box: [-84.5, 33.7, -75.3, 36.8], load: loadNcRestrictions },
+        { file: 'data/nyc-crossings.json', zoom: 7, box: [-74.4, 40.4, -73.6, 41.0], load: loadNycCrossings }
+      ].concat(STATE_CLEARANCE_FILES.map(source => (
+        { file: source.file, zoom: CLEARANCE_ZOOM - 1, box: source.box, load: () => loadStateClearances(source) })));
+    }
+
+    function onScreen([west, south, east, north]) {
+      const b = map.getBounds();
+      return west <= b.getEast() && east >= b.getWest() && south <= b.getNorth() && north >= b.getSouth();
+    }
+
+    // Loads each file the first time its area comes near the screen (half a screen of margin each way).
+    // If one fails, loadFile warns and retryFailedFiles tries it again.
+    function loadNearbyFiles() {
+      if (!mapStarted) return;
+      nearFiles = nearFiles || nearFileList();
+      const b = map.getBounds(), zoom = map.getZoom();
+      const padX = (b.getEast() - b.getWest()) / 2, padY = (b.getNorth() - b.getSouth()) / 2;
+      nearFiles.forEach(f => {
+        if (f.asked || zoom < f.zoom) return;
+        const [west, south, east, north] = f.box;
+        if (west > b.getEast() + padX || east < b.getWest() - padX ||
+            south > b.getNorth() + padY || north < b.getSouth() - padY) return;
+        f.asked = true;
+        f.load();
+      });
+    }
+
+    // Offline: quietly saves every state and city file on the device (sw.js keeps them), so driving into a
+    // state with no signal still shows its limits. One at a time, only when the map data has been updated
+    // or a copy is missing, and not when the phone is set to save data.
+    async function saveFilesForOffline() {
+      const net = navigator.connection;
+      if (!('caches' in window) || !navigator.serviceWorker || !navigator.serviceWorker.controller) return;
+      if (!navigator.onLine || (net && net.saveData)) return;
+      try {
+        const updated = (await getSaved('data/updated.json')).updated || '';
+        let last = '';
+        try { last = localStorage.getItem('offlineFilesFrom') || ''; } catch (err) {}
+        const files = (nearFiles || nearFileList()).map(f => f.file)
+          .concat('data/hazmat.geojson', 'data/manual-restrictions.geojson',
+            ['ky', 'ca', 'va', 'osm'].map(name => 'data/' + name + '-truck/index.json'));   // lists of map squares
+        for (const file of files) {
+          if (last === updated && await caches.match(file, { ignoreSearch: true })) continue;
+          const response = await fetch(file);
+          if (!response.ok) throw new Error(file + ' code ' + response.status);
+          await response.arrayBuffer();   // wait for the whole file before starting the next one
+        }
+        try { localStorage.setItem('offlineFilesFrom', updated); } catch (err) {}
+      } catch (err) {
+        console.log('Not everything is saved for offline yet:', err);   // tried again next time the app opens
+      }
     }
 
     // The background map itself (OpenFreeMap). If its style never arrives, nothing else can be drawn.
@@ -623,39 +710,23 @@
 
       loadRoutes();
       loadClearances();
-      loadHazmat();
-      loadPaPosted();
-      loadDcTruck();
-      loadFlTruck();
       loadPostedBridges();
-      loadStateBridges();
-      loadManualRestrictions();
-      loadNjNetwork();
-      loadStateClearances();
-      loadInHeavyDuty();
-      loadInTruck();
-      loadNycTruckRoutes();
-      loadChicagoTruck();
-      loadIlTonStructures();
+      loadManualRestrictions();   // small, and covers several states, so it always loads
+      startHazmat();
+      loadNearbyFiles();
       loadIlTruck();
-      loadNyParkways();
-      loadPhillyNoThru();
-      loadNeRestrictions();
-      loadVermontRoutes();
-      loadMississippiWeights();
-      loadLouisiana();
       loadNorthCarolina();
       loadKentucky();
       loadCalifornia();
       loadVirginia();
       loadOsmSquares();
-      loadNcRestrictions();
-      loadNycCrossings();
+      setTimeout(saveFilesForOffline, 8000);   // after what's on screen has had its turn
       showStateBorders();
       startOverview();
       startSatellite();
     });
 
+    map.on('moveend', loadNearbyFiles);
     map.on('moveend', loadRoutes);
     map.on('moveend', loadClearances);
     map.on('moveend', () => { if (bridgesReady) loadPostedBridges(); });
@@ -1191,7 +1262,7 @@
     }
 
     const STATE_CLEARANCE_FILES = [
-      { file: 'data/in-clearances.geojson', name: 'Indiana low clearances', spot: p => {
+      { file: 'data/in-clearances.geojson', box: [-88.1, 37.7, -84.7, 41.8], name: 'Indiana low clearances', spot: p => {
           const lines = [];
           if (p.lanes && p.lanes.length) lines.push('Lanes, left to right: ' + p.lanes.join(', '));
           if (p.left || p.right) lines.push('Edges: left ' + (p.left || '?') + ', right ' + (p.right || '?'));
@@ -1207,9 +1278,9 @@
         } },
       // NYSDOT posted (legal) heights, incl. railroad bridges over local streets (NYC, Long Island).
       // Already the number on the sign, so New York's 1-ft rule is NOT applied again.
-      { file: 'data/ny-clearances.geojson', name: 'New York low clearances', spot: p => nySpot(p) },
+      { file: 'data/ny-clearances.geojson', box: [-79.8, 40.4, -71.8, 45.1], name: 'New York low clearances', spot: p => nySpot(p) },
       // TDOT sign inventory: posted low clearance signs at the structure (W12-2, overhead W12-2A)
-      { file: 'data/tn-clearances.geojson', name: 'Tennessee low clearances', spot: p => ({
+      { file: 'data/tn-clearances.geojson', box: [-90.4, 34.9, -81.6, 36.7], name: 'Tennessee low clearances', spot: p => ({
           id: 'tn' + p.id,
           inches: Math.round(Number(p.feet) * 12),   // the number on the sign
           where: (p.cross ? 'On the side road at ' : 'On ') + (p.route || 'a state route') +
@@ -1218,14 +1289,14 @@
           source: 'TDOT sign inventory (Division of Asset Management)'
         }) },
       // San Francisco (SFMTA): bridges, underpasses, tunnels and railroad crossings, the height on the city's list
-      { file: 'data/sf-clearances.geojson', name: 'San Francisco low clearances', spot: p => ({
+      { file: 'data/sf-clearances.geojson', box: [-122.6, 37.6, -122.3, 37.9], name: 'San Francisco low clearances', spot: p => ({
           id: 'sf' + p.id,
           inches: Math.floor(Number(p.feet) * 12 + 1e-6),
           where: tidy(p.where) || 'San Francisco',
           detail: [p.type ? 'Type: ' + p.type : '', p.sign ? 'Listed height: ' + p.sign : ''].filter(x => x).join('\n'),
           source: 'SFMTA clearance heights, bridges and underpasses (DataSF)'
         }) },
-      { file: 'data/chicago-clearances.geojson', name: 'Chicago low clearances', spot: p => ({
+      { file: 'data/chicago-clearances.geojson', box: [-88.0, 41.6, -87.5, 42.1], name: 'Chicago low clearances', spot: p => ({
           id: 'chi' + p.id,
           inches: Math.floor(Number(p.feet) * 12),
           where: tidy(p.where),
@@ -1234,23 +1305,21 @@
         }) }
     ];
 
-    async function loadStateClearances() {
-      for (const source of STATE_CLEARANCE_FILES) {
-        if (source.loaded) continue;   // a retry only asks for the files that failed
-        try {
-          const data = await loadFile(source.file, source.name, loadStateClearances);
-          source.loaded = true;
-          (data.features || []).forEach(f => {
-            const [lon, lat] = f.geometry.coordinates;
-            const key = Math.floor(lon / CLEARANCE_CELL) + ',' + Math.floor(lat / CLEARANCE_CELL);
-            const spot = Object.assign({ lon: lon, lat: lat }, source.spot(f.properties));
-            if (!stateClearances.has(key)) stateClearances.set(key, []);
-            stateClearances.get(key).push(spot);
-          });
-        } catch (err) {
-          console.log('No clearances from ' + source.file + ':', err);
-        }
+    async function loadStateClearances(source) {
+      let data;
+      try {
+        data = await loadFile(source.file, source.name, () => loadStateClearances(source));
+      } catch (err) {
+        console.log('No clearances from ' + source.file + ':', err);
+        return;
       }
+      (data.features || []).forEach(f => {
+        const [lon, lat] = f.geometry.coordinates;
+        const key = Math.floor(lon / CLEARANCE_CELL) + ',' + Math.floor(lat / CLEARANCE_CELL);
+        const spot = Object.assign({ lon: lon, lat: lat }, source.spot(f.properties));
+        if (!stateClearances.has(key)) stateClearances.set(key, []);
+        stateClearances.get(key).push(spot);
+      });
       loadClearances();
     }
 
@@ -2239,6 +2308,7 @@
         kyReady = true;
       }
       if (map.getZoom() < KY_ZOOM) { drawKy([]); return; }
+      if (!onScreen([-89.8, 36.3, -81.8, 39.3])) { drawKy([]); return; }   // so its warnings only show up near it
       if (!kyIndex) {
         try {
           kyIndex = new Set(await loadSquare('ky-truck', 'index', 'Kentucky truck routes'));
@@ -2338,6 +2408,7 @@
         caReady = true;
       }
       if (map.getZoom() < CA_ZOOM) { drawCa([]); return; }
+      if (!onScreen([-124.8, 32.3, -113.9, 42.2])) { drawCa([]); return; }   // so its warnings only show up near it
       if (!caIndex) {
         try {
           caIndex = new Set(await loadSquare('ca-truck', 'index', 'California truck routes'));
@@ -2423,6 +2494,7 @@
         vaReady = true;
       }
       if (map.getZoom() < VA_ZOOM) { drawVa([]); return; }
+      if (!onScreen([-83.9, 36.4, -75.0, 39.6])) { drawVa([]); return; }   // so its warnings only show up near it
       if (!vaIndex) {
         try {
           vaIndex = new Set(await loadSquare('va-truck', 'index', 'Virginia truck routes'));
@@ -3039,6 +3111,18 @@
         if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
       });
       try { localStorage.setItem('hazmatOn', on ? '1' : '0'); } catch (err) {}
+      if (on && !hazmatAsked) { hazmatAsked = true; loadHazmat(); }
+    }
+
+    // The hazmat file covers the whole country, so it waits until the button is first turned on
+    let hazmatAsked = false;
+    function startHazmat() {
+      const button = document.getElementById('hazmat-toggle');
+      button.hidden = false;
+      button.addEventListener('click', () => setHazmatVisible(button.getAttribute('aria-pressed') !== 'true'));
+      let on = false;
+      try { on = localStorage.getItem('hazmatOn') === '1'; } catch (err) {}
+      setHazmatVisible(on);
     }
 
     async function loadHazmat() {
@@ -3087,12 +3171,7 @@
       });
 
       tapLayers.push({ id: 'hazmat-tap', info: hazmatInfo }, { id: 'hazmat-points', info: hazmatInfo });
-      const button = document.getElementById('hazmat-toggle');
-      button.hidden = false;
-      button.addEventListener('click', () => setHazmatVisible(button.getAttribute('aria-pressed') !== 'true'));
-      let on = false;
-      try { on = localStorage.getItem('hazmatOn') === '1'; } catch (err) {}
-      setHazmatVisible(on);
+      setHazmatVisible(document.getElementById('hazmat-toggle').getAttribute('aria-pressed') === 'true');
     }
 
     // Older versions of the app kept a copy of VDOT's layer under the name 'virginia'; delete it.

@@ -2,7 +2,7 @@
 
 A phone/computer atlas for truck drivers: a zoomable map of truck routes, restrictions, low clearances, weight-posted bridges and hazmat routes. It's an atlas, not turn-by-turn GPS.
 
-It runs in the browser and installs like an app on a phone or computer (see [Add it to your phone or computer](#add-it-to-your-phone-or-computer)). Areas you've viewed are saved, so they still work with no signal.
+It runs in the browser and installs like an app on a phone or computer (see [Add it to your phone or computer](#add-it-to-your-phone-or-computer)). Areas you've viewed are saved, so they still work with no signal. State and city files are saved in the background too, even for states you haven't opened; the base map, federal routes and map squares (such as OpenStreetMap no-truck streets) are only saved where you've looked.
 
 **Free and open source, forever.** No ads, no fees, nothing for sale. The code is GPL v3, so anyone can use it, host their own copy or improve it, and every copy stays open source (see [License](#license)).
 
