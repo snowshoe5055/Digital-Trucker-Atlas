@@ -10,10 +10,14 @@ import urllib.request
 # Real coordinates to line PDF maps up against: the federal National Network in New Jersey
 NN_URL = 'https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/NTAD_National_Network/FeatureServer/0/query'
 NN_AREAS = {'data/raw/nj-national-network.geojson': '-75.6,38.9,-73.88,41.36',
-            'data/raw/vt-national-network.geojson': '-73.5,42.7,-71.4,45.1'}
-# Vermont state highways from the monthly OpenStreetMap file (cut by the data job), to match the VTrans map to
-VT_ROADS_IN = '/tmp/vt-roads.geojsonseq'
-VT_ROADS_OUT = 'data/raw/vt-state-roads.geojson'
+            'data/raw/vt-national-network.geojson': '-73.5,42.7,-71.4,45.1',
+            'data/raw/ms-national-network.geojson': '-91.7,30.1,-88.05,35.05'}
+# Numbered highways from the monthly OpenStreetMap files (cut by the data job), to match PDF maps to:
+# the VTrans truck route map (Vermont) and MDOT's legal truck weight map (Mississippi)
+ROADS = {  # short name: (route prefixes kept, output)
+    'vt': (r'\b(VT|US|I)\b', 'data/raw/vt-state-roads.geojson'),
+    'ms': (r'\b(MS|US|I)\b', 'data/raw/ms-state-roads.geojson'),
+}
 
 DOCS = {
     'data/raw/nj-large-truck-map.pdf': 'https://www.nj.gov/transportation/freight/trucking/pdf/largetruckmap.pdf',
@@ -21,17 +25,21 @@ DOCS = {
     'data/raw/vt-truck-routes-2022.pdf': 'https://maps.vtrans.vermont.gov/Maps/Publications/Maps/Truck_Routes_2022.pdf',
     # OPEN-NY Terms of Use (data.ny.gov), to check before using New York's text stops and rest area lists
     'data/raw/open-ny-terms-of-use.pdf': 'https://data.ny.gov/download/77gx-ii52/application/pdf',
+    # MDOT Legal Truck Weights map, July 2020: state highways at 80,000 lb (red) and 57,650 lb (black)
+    'data/raw/ms-legal-truck-weights-2020.pdf': 'https://mdot.ms.gov/documents/Planning/Maps/Truck%20Weights/2020_LEGAL_TRUCK_WT.pdf',
 }
 
 
-def vt_roads():
+def state_roads(short, keep, out_path):
     import os
     import re
-    if not os.path.exists(VT_ROADS_IN):
-        print('no Vermont road file')
+    src = next((p for p in ('osm-results/%s-roads.geojsonseq' % short, '/tmp/%s-roads.geojsonseq' % short)
+                if os.path.exists(p)), None)
+    if not src:
+        print('no %s road file' % short)
         return
     out = []
-    with open(VT_ROADS_IN) as f:
+    with open(src) as f:
         for line in f:
             line = line.strip().lstrip('\x1e')
             if not line:
@@ -39,22 +47,23 @@ def vt_roads():
             feat = json.loads(line)
             p = feat.get('properties') or {}
             ref = p.get('ref') or ''
-            if not re.search(r'\b(VT|US|I)\b', ref):
+            if not re.search(keep, ref):
                 continue
             out.append(json.dumps({'type': 'Feature', 'properties': {'ref': ref, 'name': p.get('name', ''),
                                    'highway': p.get('highway')}, 'geometry': {'type': 'LineString',
                                    'coordinates': [[round(c[0], 5), round(c[1], 5)] for c in feat['geometry']['coordinates']]}},
                                   separators=(',', ':')))
-    with open(VT_ROADS_OUT, 'w') as f:
+    with open(out_path, 'w') as f:
         f.write('{"type":"FeatureCollection","features":[\n' + ',\n'.join(out) + '\n]}\n')
-    print('%s: %d state highway pieces' % (VT_ROADS_OUT, len(out)))
+    print('%s: %d numbered highway pieces' % (out_path, len(out)))
 
 
 def main():
-    try:
-        vt_roads()
-    except Exception as err:
-        print('Vermont roads failed:', err)
+    for short, (keep, out_path) in ROADS.items():
+        try:
+            state_roads(short, keep, out_path)
+        except Exception as err:
+            print('%s roads failed: %s' % (short, err))
     for path, url in DOCS.items():
         request = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (Digital-Trucker-Atlas data job)'})
         with urllib.request.urlopen(request, timeout=180) as response:
