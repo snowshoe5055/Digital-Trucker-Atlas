@@ -890,23 +890,86 @@
   },
   "LA": {
    "name": "Louisiana",
-   "width": "102 in",
-   "height": "13' 6\"",
-   "trailer": "59' 6\"",
-   "kpra": "Not set in state law",
-   "doubles": "30 ft each trailer; three-vehicle combinations only on Interstates and designated highways",
-   "overall": "Single vehicle 45 ft; set by the trailer limit for tractor-semitrailers",
-   "gross": "80,000 lb on Interstates (federal)",
-   "single": "20,000 lb on Interstates (federal)",
-   "tandem": "34,000 lb on Interstates (federal)",
+   "width": "102 in (8 ft 6 in), not counting safety devices; loads may stick out 12 in past the body",
+   "height": "13 ft 6 in; 14 ft for trucks running only on the Interstate",
+   "trailer": "59 ft 6 in semitrailer (with load) on Interstates and DOTD designated truck routes; off them the whole combination is held to 65 ft",
+   "kpra": "Not set in state law (checked \"kingpin\", \"king pin\", \"wheelbase\" and \"bridge law\"); the 59 ft 6 in trailer limit is the only trailer rule",
+   "doubles": "30 ft each trailer; two-trailer combinations only on the Interstate, designated truck routes and within 10 miles of them for food, fuel, repairs, rest and terminals",
+   "overall": "Single vehicle 45 ft (40 ft in DOTD's rule book); 65 ft for any combination off the designated truck routes; auto, boat and dromedary units 75 ft; forest products 65 ft plus 1 ft, daylight only",
+   "gross": "80,000 lb. With a tridem or larger axle group: 83,400 lb on Interstates and 88,000 lb on other highways. Natural gas trucks: up to 2,000 lb more",
+   "single": "20,000 lb on Interstates, 22,000 lb on other highways; tires 650 lb per inch of width",
+   "tandem": "34,000 lb on Interstates, 37,000 lb on other highways (natural-state forest products 40,000 lb off the Interstate); tridem 42,000 / 45,000 lb; quad 50,000 / 53,000 lb",
+   "speed": "Same as cars: 70 mph on Interstates and controlled-access highways, 65 mph on other divided multi-lane highways, 55 mph elsewhere unless DOTD posts otherwise (La. R.S. 32:61)",
+   "lanes": "Keep right: the left lane is for passing or turning. Anyone slower than the limit must use the right lane; $150 first ticket, $250 second, $350 third (La. R.S. 32:71)",
+   "idle": "None found: no statewide truck idling limit",
+   "chain": "None (no chain law)",
+   "frost": "None",
+   "apu": {
+    "amount": "None",
+    "rule": "No idle-reduction (APU) weight allowance in Louisiana law; only natural gas trucks get extra weight (up to 2,000 lb)",
+    "cite": "La. R.S. 32:386(L)",
+    "url": "https://afdc.energy.gov/laws/11730"
+   },
    "notes": [
-    "Doubles and vehicles legal only on the Interstate may go 10 miles off for food, fuel, repairs and rest."
+    "Posted bridges: every bridge DOTD posts is on the map (white dots, tap one), with the tons on the sign. Two numbers like 15-25 mean 15 tons for single unit trucks and 25 tons for combination trucks (tractor-trailers). White (regulatory) signs are ticketed, $100 minimum; yellow (advisory) signs are your call. Red dots are closed bridges.",
+    "Tunnels: Harvey Tunnel (US 90 Business) and Houma Tunnel (LA 3040) ban hazardous, flammable and combustible loads and oversize or overweight permit loads.",
+    "New Orleans: trucks over 5 tons (body and load) must stay on the city's truck routes (blue lines on the map) and leave them only by the shortest way to a pickup or delivery (City Code Sec. 154-1561, Ordinance 33,107).",
+    "Baton Rouge (East Baton Rouge Parish): no-truck and weight-limit signs from the parish sign inventory are on the map at close zoom (red and brown dots). Many carry an \"OVER 7.5 TONS GVWR\" plaque.",
+    "Permit loads (not legal loads): no travel within 2 miles of the New Orleans Mississippi River bridges 6:30-9:00 AM and 3:30-6:00 PM weekdays, and the same hours on the US 190 Mississippi River bridge in Baton Rouge for loads over 8 ft 6 in wide, 14 ft 4 in high, 70 ft long or 120,000 lb.",
+    "DOTD truck permit office: 225-343-2345 or 800-654-1433, 7:00 AM-3:30 PM weekdays. The DOTD Trouble Board lists closed and restricted roads for permit loads.",
+    "Weigh stations: every truck must stop at DOTD stationary scales when open. DOTD designated truck routes (where 59 ft 6 in trailers and doubles may run) are only on DOTD's PDF map so far; asked DOTD for it as data."
    ],
    "sources": [
     [
-     "La. R.S. 32:382 (length)",
+     "La. R.S. 32:380-386 (width, height, length, weight)",
      "https://www.legis.la.gov/Legis/Law.aspx?d=88319"
+    ],
+    [
+     "La. R.S. 32:386 (weight)",
+     "https://www.legis.la.gov/Legis/Law.aspx?d=88325"
+    ],
+    [
+     "LAC 73:I.503 (DOTD legal limits)",
+     "https://regulations.justia.com/states/louisiana/title-73/part-i/chapter-5/section-i-503"
+    ],
+    [
+     "DOTD Regulations for Trucks, Vehicles and Loads (2026)",
+     "https://dotd.la.gov/media/chxdsfee/rules-and-reg-book-2026-7.pdf"
+    ],
+    [
+     "DOTD posted bridge sign categories (EDSM I.1.1.8)",
+     "https://dotd.la.gov/media/vpznathx/edsm_i_1_1_8-with-transmittal-letter.pdf"
+    ],
+    [
+     "DOTD Posted Bridges map",
+     "https://gis.dotd.la.gov/portal/apps/experiencebuilder/experience/?id=52d3aef7a8ce4a4ca82065b092db309c"
+    ],
+    [
+     "DOTD Designated Truck Routes map (PDF)",
+     "https://dotd.la.gov/media/kvelwarz/designated-truck-routes.pdf"
+    ],
+    [
+     "La. R.S. 32:61 (speed) and 32:71 (lanes)",
+     "https://www.legis.la.gov/legis/Law.aspx?d=88525"
+    ],
+    [
+     "Natural gas weight allowance (DOE AFDC)",
+     "https://afdc.energy.gov/laws/11730"
+    ],
+    [
+     "New Orleans truck routes (City Code Sec. 154-1561)",
+     "https://nola.gov/transportation/trucks/"
+    ],
+    [
+     "East Baton Rouge Parish traffic signs (Open Data BR)",
+     "https://data.brla.gov/d/twhu-tihc"
     ]
+   ],
+   "credit": [
+    "LA DOTD (posted bridges)",
+    "City of New Orleans",
+    "Open Data BR",
+    "OpenStreetMap contributors"
    ]
   },
   "ME": {

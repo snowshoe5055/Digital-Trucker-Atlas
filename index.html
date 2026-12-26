@@ -403,8 +403,8 @@
     <div class="row"><span class="line" style="border-color:#455a64"></span>California Legal route: no STAA trucks, 65 ft max (CA)</div>
     <div class="row"><span class="line dash" style="border-color:#e67e22"></span>Kingpin advisory route, e.g. KPRA over 30 ft not advised (CA)</div>
     <div class="row"><span class="line dots" style="border-color:#8d6e63"></span>Permit needed for long trucks (VT)</div>
-    <div class="row"><span class="dot" style="background:white"></span>Weight-limited bridge</div>
-    <div class="row"><span class="dot" style="background:#d7191c"></span>Closed bridge</div>
+    <div class="row"><span class="dot" style="background:white"></span>Weight-limited bridge (LA: tons for single unit / combination trucks)</div>
+    <div class="row"><span class="dot" style="background:#d7191c"></span>Closed bridge; no-trucks sign (Baton Rouge)</div>
     <div class="row"><span class="clearance sign">12' 8"</span>Low clearance, under 15'</div>
     <div class="row"><span class="clearance danger sign">12' 8"</span>Under 13' 6"</div>
     <div class="row"><span class="line" style="border-color:#7b1fa2"></span>Hazmat route (Hazmat button)</div>
@@ -546,6 +546,7 @@
       loadNeRestrictions();
       loadVermontRoutes();
       loadMississippiWeights();
+      loadLouisiana();
       loadNorthCarolina();
       loadKentucky();
       loadCalifornia();
@@ -1884,6 +1885,119 @@
         paint: { 'line-width': 24, 'line-opacity': 0 }
       });
       tapLayers.push({ id: 'ms-weights-tap', info: msInfo });
+    }
+
+    // ---------- Louisiana (DOTD posted bridges, New Orleans truck routes, Baton Rouge truck signs) ----------
+    // scripts/fetch_louisiana.py -> data/la-truck.geojson. k: bridge (post = DOTD posting category), route, sign.
+    function laTons(post) {
+      const m = String(post || '').match(/^(\d+)-(\d+) Tons$/);
+      return m ? { single: m[1], combo: m[2] } : null;
+    }
+
+    function laInfo(p) {
+      if (p.k === 'route') {
+        return {
+          kind: 'va', badge: 'NOLA', title: 'New Orleans truck route', name: p.n || '',
+          desc: 'Trucks over 5 tons (body and load) must use the city\'s truck routes. Leave them only by the shortest ' +
+                'practicable way to or from your pickup or delivery (City Code Sec. 154-1522 and 154-1561).',
+          note: 'Source: City of New Orleans GIS (Ordinance 33,107). Obey posted signs.'
+        };
+      }
+      if (p.k === 'sign') {
+        const titles = { no: 'No trucks sign', weight: 'Weight limit sign', clear: 'Low clearance sign' };
+        return {
+          kind: p.kind === 'clear' ? 'clearance' : 'restrict',
+          badge: p.kind === 'weight' ? 'LIMIT' : p.kind === 'clear' ? 'LOW' : 'NO',
+          title: titles[p.kind] || 'Truck sign',
+          name: p.r || '',
+          desc: [p.t, p.x].filter(x => x).join('\n'),
+          note: 'Source: East Baton Rouge Parish traffic sign inventory (Open Data BR). The sign may face a side street.'
+        };
+      }
+      const tons = laTons(p.post);
+      let desc;
+      if (p.post === 'Closed') desc = 'Bridge closed to traffic.';
+      else if (tons) desc = 'Single unit trucks: ' + tons.single + ' tons (' + (tons.single * 2000).toLocaleString() + ' lb).\n' +
+                            'Combination trucks (tractor-trailers): ' + tons.combo + ' tons (' + (tons.combo * 2000).toLocaleString() + ' lb).';
+      else desc = 'Every vehicle: ' + p.post.replace(' Tons', ' tons') + ' (' + (parseInt(p.post, 10) * 2000).toLocaleString() + ' lb).';
+      return {
+        kind: p.post === 'Closed' ? 'bridge-closed' : 'weight',
+        badge: p.post === 'Closed' ? 'CLOSED' : tons ? tons.single + '/' + tons.combo + ' T' : parseInt(p.post, 10) + ' T',
+        title: p.post === 'Closed' ? 'Bridge closed' : 'Posted bridge',
+        name: p.n || p.c || '',
+        desc: desc + [p.c ? '\nCarries: ' + p.c : '', p.x ? '\nOver: ' + p.x : '', p.l ? '\n' + p.l : '',
+                      p.id ? '\nDOTD recall no. ' + p.id : ''].join(''),
+        note: 'Source: LA DOTD posted bridges. White signs are the law (ticketed); yellow signs are advisory. Check the sign at the bridge.'
+      };
+    }
+
+    async function loadLouisiana() {
+      let data;
+      try {
+        const response = await fetch('data/la-truck.geojson');
+        if (!response.ok) return;
+        data = await response.json();
+      } catch (err) {
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      map.addSource('la', { type: 'geojson', data: data, attribution: 'LA DOTD, City of New Orleans, Open Data BR' });
+      map.addLayer({
+        id: 'la-routes',
+        type: 'line',
+        source: 'la',
+        minzoom: 9,
+        filter: ['==', ['get', 'k'], 'route'],
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': '#1f6fd1', 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1.5, 14, 4],
+                 'line-opacity': 0.85 }
+      });
+      map.addLayer({
+        id: 'la-route-tap',
+        type: 'line',
+        source: 'la',
+        minzoom: 9,
+        filter: ['==', ['get', 'k'], 'route'],
+        paint: { 'line-width': 20, 'line-opacity': 0 }
+      });
+      map.addLayer({
+        id: 'la-bridges',
+        type: 'circle',
+        source: 'la',
+        minzoom: 8,
+        filter: ['==', ['get', 'k'], 'bridge'],
+        paint: {
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, 3.5, 14, 8],
+          'circle-color': ['case', ['==', ['get', 'post'], 'Closed'], '#d7191c', 'white'],
+          'circle-stroke-color': ['case', ['==', ['get', 'post'], 'Closed'], 'white', '#5d4037'],
+          'circle-stroke-width': 2
+        }
+      });
+      map.addLayer({
+        id: 'la-bridge-labels',
+        type: 'symbol',
+        source: 'la',
+        minzoom: 11,
+        filter: ['all', ['==', ['get', 'k'], 'bridge'], ['!=', ['get', 'post'], 'Closed']],
+        layout: { 'text-field': ['concat', ['slice', ['get', 'post'], 0, ['-', ['length', ['get', 'post']], 5]], ' T'],
+                  'text-size': 11, 'text-offset': [0, 1.3], 'text-anchor': 'top', 'text-allow-overlap': false },
+        paint: { 'text-color': '#3e2723', 'text-halo-color': 'white', 'text-halo-width': 1.5 }
+      });
+      map.addLayer({
+        id: 'la-signs',
+        type: 'circle',
+        source: 'la',
+        minzoom: 12,
+        filter: ['==', ['get', 'k'], 'sign'],
+        paint: {
+          'circle-radius': 5,
+          'circle-color': ['match', ['get', 'kind'], 'weight', '#5d4037', 'clear', '#f39c12', '#d7191c'],
+          'circle-stroke-color': 'white',
+          'circle-stroke-width': 1.5
+        }
+      });
+      tapLayers.push({ id: 'la-route-tap', info: laInfo });
+      tapLayers.unshift({ id: 'la-signs', info: laInfo }, { id: 'la-bridges', info: laInfo });   // a point beats the road under it
     }
 
     // ---------- North Carolina (NCDOT Road Characteristics: TrkRoute and PostedRoute) ----------
