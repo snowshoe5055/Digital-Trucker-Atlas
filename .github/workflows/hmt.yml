@@ -44,7 +44,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in data/hmt.json data/segregation.json data/erg.json; do [ -f "$f" ] && git add "$f"; done
+          for f in data/hmt.json data/segregation.json data/erg.json data/rule-pdfs.json; do [ -f "$f" ] && git add "$f"; done
           git diff --cached --quiet && exit 0
           git commit -m "Hazmat data: Hazardous Materials Table, Segregation Table (eCFR), ERG guide numbers"
           for try in 1 2 3 4 5; do
