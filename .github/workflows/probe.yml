@@ -1,0 +1,38 @@
+# One-off look at a public ArcGIS service: lists each layer's id, name, geometry and fields, so we can
+# decide whether a state's layer is worth a fetch script. Run by hand (Actions > Probe a map service).
+name: Probe a map service (one-off)
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: ArcGIS MapServer or FeatureServer address (no /query)
+        required: true
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: List layers and fields
+        env:
+          URL: ${{ inputs.url }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          url = os.environ['URL'].rstrip('/')
+          def get(u):
+              req = urllib.request.Request(u, headers={'User-Agent': 'DigitalTruckerAtlas/1.0 (+https://github.com/snowshoe5055/Digital-Trucker-Atlas)'})
+              with urllib.request.urlopen(req, timeout=120) as r:
+                  return json.load(r)
+          d = get(url + '/layers?f=json')
+          for l in d.get('layers', []) + d.get('tables', []):
+              print('LAYER %s | %s | %s | %s' % (l.get('id'), l.get('name'), l.get('geometryType'), l.get('copyrightText', '')))
+              for f in l.get('fields') or []:
+                  print('    %s (%s) %s' % (f['name'], f.get('alias', ''), f['type'].replace('esriFieldType', '')))
+              try:
+                  n = get('%s/%s/query?where=1%%3D1&returnCountOnly=true&f=json' % (url, l['id'])).get('count')
+                  print('    count:', n)
+              except Exception as e:
+                  print('    count: error', e)
+          PY
