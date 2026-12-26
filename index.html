@@ -20,6 +20,7 @@
     #map { height: 100%; }
     #status {
       position: absolute; top: 62px; left: 10px; z-index: 1;
+      right: 60px; width: fit-content; max-width: 420px; box-sizing: border-box;   /* clear of the zoom buttons */
       background: white; padding: 6px 10px; border-radius: 6px;
       font: 14px sans-serif; box-shadow: 0 1px 4px rgba(0,0,0,0.3);
       white-space: pre-line;
@@ -396,12 +397,12 @@
     <div class="row"><span class="line" style="border-color:#64a8f0"></span>NYC local truck route; Virginia STAA route with no access off it without a permit</div>
     <div class="row"><span class="line" style="border-color:#8e44ad"></span>NYC limited local route</div>
     <div class="row"><span class="line dash" style="border-color:#d7191c"></span>No trucks or restricted</div>
-    <div class="row"><span class="line dash" style="border-color:#e67e22"></span>Local delivery only, or banned some hours</div>
+    <div class="row"><span class="line dash" style="border-color:#8000ff"></span>Local delivery only, or banned some hours</div>
     <div class="row"><span class="line dots" style="border-color:#5d4037"></span>Posted weight, length or width limit, or no hazmat; Mississippi 57,650 lb highways (tap for details)</div>
     <div class="row"><span class="line dots" style="border-color:#00897b"></span>Truck lane rule, e.g. no trucks in the left lane (FL; tap for details)</div>
     <div class="row"><span class="line dash" style="border-color:#2e7d32"></span>Extra heavy duty highway (IN)</div>
     <div class="row"><span class="line" style="border-color:#455a64"></span>California Legal route: no STAA trucks, 65 ft max (CA)</div>
-    <div class="row"><span class="line dash" style="border-color:#e67e22"></span>Kingpin advisory route, e.g. KPRA over 30 ft not advised (CA)</div>
+    <div class="row"><span class="line dash" style="border-color:#8000ff"></span>Kingpin advisory route, e.g. KPRA over 30 ft not advised (CA)</div>
     <div class="row"><span class="line dots" style="border-color:#8d6e63"></span>Permit needed for long trucks (VT)</div>
     <div class="row"><span class="dot" style="background:white"></span>Weight-limited bridge (LA: tons for single unit / combination trucks)</div>
     <div class="row"><span class="dot" style="background:#d7191c"></span>Closed bridge; no-trucks sign (Baton Rouge)</div>
@@ -441,9 +442,14 @@
     let clearanceMarkers = new Map();   // spot id -> sign on the map
     const statusLines = {};
 
+    // The map software comes from unpkg.com. Without it nothing below can run, so say so.
+    if (!window.maplibregl) {
+      document.getElementById('status').textContent = '\u26a0 The map could not load. Check your signal, then reload the page.';
+    }
+    const MAP_STYLE = 'https://tiles.openfreemap.org/styles/liberty';
     const map = new maplibregl.Map({
       container: 'map',
-      style: 'https://tiles.openfreemap.org/styles/liberty',
+      style: MAP_STYLE,
       center: [-98.5, 39.5],
       zoom: 3.5
     });
@@ -490,7 +496,98 @@
         Object.values(statusLines).filter(line => line).join('\n');
     }
 
+    // ---------- Warnings when saved data doesn't load ----------
+    // A layer that fails must say so: otherwise a restricted road just looks clear.
+    const failedFiles = new Map();     // state and city files: address -> { name, retry }
+    const failedSquares = new Map();   // map squares: address -> name (cleared and tried again on every move)
+    const RETRY_MS = 30000;
+    let lastRetry = 0;
+
+    function showLoadProblems() {
+      const names = [...new Set([...[...failedFiles.values()].map(f => f.name), ...failedSquares.values()])];
+      if (!names.length) { showStatus('files', ''); return; }
+      const list = names.slice(0, 3).join(', ') + (names.length > 3 ? ' and ' + (names.length - 3) + ' more' : '');
+      showStatus('files', '\u26a0 Not loaded: ' + list + '. Limits may be missing from the map. ' +
+        (navigator.onLine ? 'Will retry when you move the map.' : 'No signal: will retry when it is back.'));
+    }
+
+    async function getSaved(url, missingIsEmpty) {
+      const response = await fetch(url);
+      if (missingIsEmpty && response.status === 404) return [];
+      if (!response.ok) throw new Error('code ' + response.status);
+      return response.json();
+    }
+
+    // One whole file (a state or city). retry is the function to run again if it fails.
+    async function loadFile(url, name, retry) {
+      try {
+        const data = await getSaved(url);
+        failedFiles.delete(url);
+        showLoadProblems();
+        return data;
+      } catch (err) {
+        failedFiles.set(url, { name: name, retry: retry });
+        showLoadProblems();
+        throw err;
+      }
+    }
+
+    // One map square. missingIsEmpty: this folder has no list of its squares, so "not found" means nothing is there.
+    // Any other failure is an error, so loadOnce forgets the square and asks again on the next move.
+    async function loadSquare(folder, key, name, missingIsEmpty) {
+      const url = 'data/' + folder + '/' + key.replace(',', '_') + '.json';
+      try {
+        const data = await getSaved(url, missingIsEmpty);
+        failedSquares.delete(url);
+        showLoadProblems();
+        return data;
+      } catch (err) {
+        failedSquares.set(url, name);
+        showLoadProblems();
+        throw err;
+      }
+    }
+
+    function retryFailedFiles(now) {
+      if (!failedFiles.size || (!now && Date.now() - lastRetry < RETRY_MS)) return;
+      lastRetry = Date.now();
+      const retries = new Set([...failedFiles.values()].map(f => f.retry));
+      failedFiles.clear();   // whatever fails again is put back, so nothing is asked for twice at once
+      retries.forEach(retry => retry());
+    }
+
+    // The background map itself (OpenFreeMap). If its style never arrives, nothing else can be drawn.
+    let mapStarted = false;
+    function retryMapStyle() {
+      if (!mapStarted) map.setStyle(MAP_STYLE);
+    }
+    map.on('error', (e) => {
+      console.error(e.error || e);
+      if (!mapStarted) {
+        showStatus('basemap', '\u26a0 The map could not load. Check your signal. Trying again\u2026');
+        clearTimeout(retryMapStyle.timer);
+        retryMapStyle.timer = setTimeout(retryMapStyle, 10000);
+      } else if (e.sourceId === 'openmaptiles') {
+        showStatus('basemap', '\u26a0 Part of the background map could not load. Roads and names may be missing.');
+      }
+    });
+    map.on('movestart', () => { if (mapStarted) showStatus('basemap', ''); });
+    // Runs before the square loaders below, which ask again for whatever is on screen now
+    map.on('moveend', () => {
+      failedSquares.clear();
+      showLoadProblems();
+      retryFailedFiles(false);
+    });
+    window.addEventListener('online', () => {
+      if (!mapStarted) { retryMapStyle(); return; }
+      retryFailedFiles(true);
+      map.fire('moveend');   // squares and live layers try again too
+    });
+    window.addEventListener('offline', showLoadProblems);
+
     map.on('load', () => {
+      mapStarted = true;
+      showStatus('basemap', '');
       map.addSource('staa', {
         type: 'geojson',
         data: EMPTY,
@@ -1094,7 +1191,7 @@
     }
 
     const STATE_CLEARANCE_FILES = [
-      { file: 'data/in-clearances.geojson', spot: p => {
+      { file: 'data/in-clearances.geojson', name: 'Indiana low clearances', spot: p => {
           const lines = [];
           if (p.lanes && p.lanes.length) lines.push('Lanes, left to right: ' + p.lanes.join(', '));
           if (p.left || p.right) lines.push('Edges: left ' + (p.left || '?') + ', right ' + (p.right || '?'));
@@ -1110,9 +1207,9 @@
         } },
       // NYSDOT posted (legal) heights, incl. railroad bridges over local streets (NYC, Long Island).
       // Already the number on the sign, so New York's 1-ft rule is NOT applied again.
-      { file: 'data/ny-clearances.geojson', spot: p => nySpot(p) },
+      { file: 'data/ny-clearances.geojson', name: 'New York low clearances', spot: p => nySpot(p) },
       // TDOT sign inventory: posted low clearance signs at the structure (W12-2, overhead W12-2A)
-      { file: 'data/tn-clearances.geojson', spot: p => ({
+      { file: 'data/tn-clearances.geojson', name: 'Tennessee low clearances', spot: p => ({
           id: 'tn' + p.id,
           inches: Math.round(Number(p.feet) * 12),   // the number on the sign
           where: (p.cross ? 'On the side road at ' : 'On ') + (p.route || 'a state route') +
@@ -1121,14 +1218,14 @@
           source: 'TDOT sign inventory (Division of Asset Management)'
         }) },
       // San Francisco (SFMTA): bridges, underpasses, tunnels and railroad crossings, the height on the city's list
-      { file: 'data/sf-clearances.geojson', spot: p => ({
+      { file: 'data/sf-clearances.geojson', name: 'San Francisco low clearances', spot: p => ({
           id: 'sf' + p.id,
           inches: Math.floor(Number(p.feet) * 12 + 1e-6),
           where: tidy(p.where) || 'San Francisco',
           detail: [p.type ? 'Type: ' + p.type : '', p.sign ? 'Listed height: ' + p.sign : ''].filter(x => x).join('\n'),
           source: 'SFMTA clearance heights, bridges and underpasses (DataSF)'
         }) },
-      { file: 'data/chicago-clearances.geojson', spot: p => ({
+      { file: 'data/chicago-clearances.geojson', name: 'Chicago low clearances', spot: p => ({
           id: 'chi' + p.id,
           inches: Math.floor(Number(p.feet) * 12),
           where: tidy(p.where),
@@ -1139,10 +1236,10 @@
 
     async function loadStateClearances() {
       for (const source of STATE_CLEARANCE_FILES) {
+        if (source.loaded) continue;   // a retry only asks for the files that failed
         try {
-          const response = await fetch(source.file);
-          if (!response.ok) continue;
-          const data = await response.json();
+          const data = await loadFile(source.file, source.name, loadStateClearances);
+          source.loaded = true;
           (data.features || []).forEach(f => {
             const [lon, lat] = f.geometry.coordinates;
             const key = Math.floor(lon / CLEARANCE_CELL) + ',' + Math.floor(lat / CLEARANCE_CELL);
@@ -1227,9 +1324,7 @@
     async function loadPaPosted() {
       let data;
       try {
-        const response = await fetch('data/pa-posted.geojson');
-        if (!response.ok) return;
-        data = await response.json();
+        data = await loadFile('data/pa-posted.geojson', 'Pennsylvania posted roads', loadPaPosted);
       } catch (err) {
         console.log('No Pennsylvania posted roads yet:', err);
         return;
@@ -1314,9 +1409,7 @@
     let stateBridges = [];
     async function loadStateBridges() {
       try {
-        const response = await fetch('data/ny-posted-bridges.geojson');
-        if (!response.ok) return;
-        stateBridges = ((await response.json()).features || []).filter(f => f.geometry && f.geometry.coordinates);
+        stateBridges = ((await loadFile('data/ny-posted-bridges.geojson', 'New York posted bridges', loadStateBridges)).features || []).filter(f => f.geometry && f.geometry.coordinates);
         if (bridgesReady) drawBridges(cellsInView(BRIDGE_CELL));
       } catch (err) {
         console.log('No state posted bridges:', err);
@@ -1343,9 +1436,8 @@
     }
 
     async function loadBridgeCell(c) {
-      const response = await fetch('data/bridges/' + c.key.replace(',', '_') + '.json');
       // A missing square just means no posted bridges there
-      bridgeData.set(c.key, response.ok ? await response.json() : []);
+      bridgeData.set(c.key, await loadSquare('bridges', c.key, 'posted bridges', true));
     }
 
     async function loadPostedBridges() {
@@ -1416,9 +1508,7 @@
     async function loadNjNetwork() {
       let data;
       try {
-        const response = await fetch('data/nj-truck-network.geojson');
-        if (!response.ok) return;
-        data = await response.json();
+        data = await loadFile('data/nj-truck-network.geojson', 'New Jersey truck routes', loadNjNetwork);
       } catch (err) {
         return;
       }
@@ -1495,9 +1585,7 @@
     async function loadNycTruckRoutes() {
       let data;
       try {
-        const response = await fetch('data/nyc-truck-routes.geojson');
-        if (!response.ok) return;
-        data = await response.json();
+        data = await loadFile('data/nyc-truck-routes.geojson', 'New York City truck routes', loadNycTruckRoutes);
       } catch (err) {
         return;
       }
@@ -1551,9 +1639,7 @@
     async function loadNyParkways() {
       let data;
       try {
-        const response = await fetch('data/ny-parkways.geojson');
-        if (!response.ok) return;
-        data = await response.json();
+        data = await loadFile('data/ny-parkways.geojson', 'New York parkways', loadNyParkways);
       } catch (err) {
         return;
       }
@@ -1565,7 +1651,7 @@
         source: 'ny-parkways',
         minzoom: 7,
         paint: {
-          'line-color': ['match', ['get', 'k'], 'time', '#e67e22', '#d7191c'],
+          'line-color': ['match', ['get', 'k'], 'time', '#8000ff', '#d7191c'],
           'line-width': ['interpolate', ['linear'], ['zoom'], 7, 2, 14, 6],
           'line-dasharray': [2, 1.5]
         }
@@ -1611,9 +1697,7 @@
     async function loadChicagoTruck() {
       let data;
       try {
-        const response = await fetch('data/chicago-truck.geojson');
-        if (!response.ok) return;
-        data = await response.json();
+        data = await loadFile('data/chicago-truck.geojson', 'Chicago truck limits', loadChicagoTruck);
       } catch (err) {
         return;
       }
@@ -1626,8 +1710,8 @@
         minzoom: 9,
         filter: ['==', ['geometry-type'], 'LineString'],
         paint: {
-          // No trucks: red dashes. Local delivery only: orange dashes.
-          'line-color': ['match', ['get', 'kind'], 'local', '#e67e22', '#d7191c'],
+          // No trucks: red dashes. Local delivery only: violet dashes.
+          'line-color': ['match', ['get', 'kind'], 'local', '#8000ff', '#d7191c'],
           'line-width': ['interpolate', ['linear'], ['zoom'], 9, 2, 14, 5],
           'line-dasharray': [2, 1.5]
         }
@@ -1679,9 +1763,7 @@
     async function loadPhillyNoThru() {
       let data;
       try {
-        const response = await fetch('data/philadelphia-no-thru.geojson');
-        if (!response.ok) return;
-        data = await response.json();
+        data = await loadFile('data/philadelphia-no-thru.geojson', 'Philadelphia no-truck streets', loadPhillyNoThru);
       } catch (err) {
         return;
       }
@@ -1740,9 +1822,7 @@
     async function loadNeRestrictions() {
       let data;
       try {
-        const response = await fetch('data/ne-restrictions.geojson');
-        if (!response.ok) return;
-        data = await response.json();
+        data = await loadFile('data/ne-restrictions.geojson', 'Massachusetts, Connecticut and Baltimore restrictions', loadNeRestrictions);
       } catch (err) {
         return;
       }
@@ -1763,8 +1843,8 @@
         minzoom: 8,
         filter: ['!=', ['get', 'k'], 'route'],
         paint: {
-          // No trucks: red dashes. Some hours or local only: orange dashes.
-          'line-color': ['match', ['get', 'k'], 'no', '#d7191c', '#e67e22'],
+          // No trucks: red dashes. Some hours or local only: violet dashes.
+          'line-color': ['match', ['get', 'k'], 'no', '#d7191c', '#8000ff'],
           'line-width': ['interpolate', ['linear'], ['zoom'], 8, 2, 14, 5],
           'line-dasharray': [2, 1.5]
         }
@@ -1798,9 +1878,7 @@
     async function loadVermontRoutes() {
       let data;
       try {
-        const response = await fetch('data/vt-truck-routes.geojson');
-        if (!response.ok) return;
-        data = await response.json();
+        data = await loadFile('data/vt-truck-routes.geojson', 'Vermont truck routes', loadVermontRoutes);
       } catch (err) {
         return;
       }
@@ -1829,7 +1907,7 @@
         source: 'vt',
         minzoom: 6,
         filter: ['in', ['get', 'k'], ['literal', ['restricted', 'chain']]],
-        paint: { 'line-color': ['match', ['get', 'k'], 'chain', '#e67e22', '#d7191c'],
+        paint: { 'line-color': ['match', ['get', 'k'], 'chain', '#8000ff', '#d7191c'],
                  'line-width': ['interpolate', ['linear'], ['zoom'], 6, 2.5, 14, 6], 'line-dasharray': [2, 1.5] }
       });
       map.addLayer({
@@ -1860,9 +1938,7 @@
     async function loadMississippiWeights() {
       let data;
       try {
-        const response = await fetch('data/ms-truck-weights.geojson');
-        if (!response.ok) return;
-        data = await response.json();
+        data = await loadFile('data/ms-truck-weights.geojson', 'Mississippi weight limits', loadMississippiWeights);
       } catch (err) {
         return;
       }
@@ -1934,9 +2010,7 @@
     async function loadLouisiana() {
       let data;
       try {
-        const response = await fetch('data/la-truck.geojson');
-        if (!response.ok) return;
-        data = await response.json();
+        data = await loadFile('data/la-truck.geojson', 'Louisiana truck limits', loadLouisiana);
       } catch (err) {
         return;
       }
@@ -2066,7 +2140,7 @@
           type: 'line',
           source: 'nc',
           filter: ['in', ['get', 'k'], ['literal', ['parkway', 'no', 'time']]],
-          paint: { 'line-color': ['match', ['get', 'k'], 'time', '#e67e22', '#d7191c'],
+          paint: { 'line-color': ['match', ['get', 'k'], 'time', '#8000ff', '#d7191c'],
                    'line-width': ['interpolate', ['linear'], ['zoom'], 8, 2, 14, 5], 'line-dasharray': [2, 1.5] }
         });
         map.addLayer({
@@ -2086,8 +2160,7 @@
       trim(ncData, new Set(cells.map(c => c.key)), 16, ncLoads);
       drawNc(cells);
       await Promise.allSettled(cells.map(c => loadOnce(ncLoads, c.key, async () => {
-        const response = await fetch('data/nc-truck/' + c.key.replace(',', '_') + '.json');
-        ncData.set(c.key, response.ok ? await response.json() : []);
+        ncData.set(c.key, await loadSquare('nc-truck', c.key, 'North Carolina truck routes', true));
       })));
       drawNc(cellsInView(NC_CELL));
     }
@@ -2168,9 +2241,7 @@
       if (map.getZoom() < KY_ZOOM) { drawKy([]); return; }
       if (!kyIndex) {
         try {
-          const response = await fetch('data/ky-truck/index.json');
-          if (!response.ok) return;
-          kyIndex = new Set(await response.json());
+          kyIndex = new Set(await loadSquare('ky-truck', 'index', 'Kentucky truck routes'));
         } catch (err) {
           return;   // no signal and no saved copy: try again on the next move
         }
@@ -2181,8 +2252,7 @@
       trim(kyData, new Set(cells.map(c => c.key)), 16, kyLoads);
       drawKy(cells);
       await Promise.allSettled(cells.map(c => loadOnce(kyLoads, c.key, async () => {
-        const response = await fetch('data/ky-truck/' + c.key.replace(',', '_') + '.json');
-        kyData.set(c.key, response.ok ? await response.json() : []);
+        kyData.set(c.key, await loadSquare('ky-truck', c.key, 'Kentucky truck routes'));
       })));
       drawKy(cellsInView(KY_CELL).filter(inBox));
     }
@@ -2191,7 +2261,7 @@
     // In 1-degree squares (data/ca-truck/X_Y.json; index.json lists them), loaded as you pan:
     // rows [kind, name, coords, rule, source]. Kinds: staa = STAA route (National Network or Terminal Access,
     // blue), legal = California Legal only (no STAA trucks, dark gray), advisory = kingpin advisory route
-    // (orange dashes), no = special restriction (red dashes), hazmat = hazardous materials restriction and
+    // (violet dashes), no = special restriction (red dashes), hazmat = hazardous materials restriction and
     // weight = no trucks over 3 tons (SF) (brown dots).
     const CA_CELL = 1;          // must match CA_CELL in scripts/fetch_california.py
     const CA_ZOOM = 7;
@@ -2254,7 +2324,7 @@
           type: 'line',
           source: 'ca',
           filter: ['in', ['get', 'k'], ['literal', ['no', 'advisory']]],
-          paint: { 'line-color': ['match', ['get', 'k'], 'advisory', '#e67e22', '#d7191c'],
+          paint: { 'line-color': ['match', ['get', 'k'], 'advisory', '#8000ff', '#d7191c'],
                    'line-width': ['interpolate', ['linear'], ['zoom'], 7, 2, 14, 5],
                    'line-dasharray': [2, 1.5] }
         });
@@ -2270,9 +2340,7 @@
       if (map.getZoom() < CA_ZOOM) { drawCa([]); return; }
       if (!caIndex) {
         try {
-          const response = await fetch('data/ca-truck/index.json');
-          if (!response.ok) return;
-          caIndex = new Set(await response.json());
+          caIndex = new Set(await loadSquare('ca-truck', 'index', 'California truck routes'));
         } catch (err) {
           return;   // no signal and no saved copy: try again on the next move
         }
@@ -2283,8 +2351,7 @@
       trim(caData, new Set(cells.map(c => c.key)), 20, caLoads);
       drawCa(cells);
       await Promise.allSettled(cells.map(c => loadOnce(caLoads, c.key, async () => {
-        const response = await fetch('data/ca-truck/' + c.key.replace(',', '_') + '.json');
-        caData.set(c.key, response.ok ? await response.json() : []);
+        caData.set(c.key, await loadSquare('ca-truck', c.key, 'California truck routes'));
       })));
       drawCa(cellsInView(CA_CELL).filter(inBox));
     }
@@ -2294,7 +2361,7 @@
     // rows [kind, name, coords, rule]. Kinds: nn = STAA routes (National Network, and Virginia routes with
     // one mile of access off them), access = Virginia STAA routes with no access off them except by permit
     // (blue, light blue), no = restricted highway (red dashes),
-    // advisory = not recommended for trucks (orange dashes). VDOT provides the data as is and is not liable.
+    // advisory = not recommended for trucks (violet dashes). VDOT provides the data as is and is not liable.
     const VA_CELL = 1;          // must match VA_CELL in scripts/fetch_virginia.py
     const VA_ZOOM = 8;
     let vaIndex = null;
@@ -2343,7 +2410,7 @@
           type: 'line',
           source: 'va',
           filter: ['in', ['get', 'k'], ['literal', ['no', 'advisory']]],
-          paint: { 'line-color': ['match', ['get', 'k'], 'advisory', '#e67e22', '#d7191c'],
+          paint: { 'line-color': ['match', ['get', 'k'], 'advisory', '#8000ff', '#d7191c'],
                    'line-width': ['interpolate', ['linear'], ['zoom'], 8, 2, 14, 5], 'line-dasharray': [2, 1.5] }
         });
         map.addLayer({
@@ -2358,9 +2425,7 @@
       if (map.getZoom() < VA_ZOOM) { drawVa([]); return; }
       if (!vaIndex) {
         try {
-          const response = await fetch('data/va-truck/index.json');
-          if (!response.ok) return;
-          vaIndex = new Set(await response.json());
+          vaIndex = new Set(await loadSquare('va-truck', 'index', 'Virginia truck routes'));
         } catch (err) {
           return;   // no signal and no saved copy: try again on the next move
         }
@@ -2371,8 +2436,7 @@
       trim(vaData, new Set(cells.map(c => c.key)), 16, vaLoads);
       drawVa(cells);
       await Promise.allSettled(cells.map(c => loadOnce(vaLoads, c.key, async () => {
-        const response = await fetch('data/va-truck/' + c.key.replace(',', '_') + '.json');
-        vaData.set(c.key, response.ok ? await response.json() : []);
+        vaData.set(c.key, await loadSquare('va-truck', c.key, 'Virginia truck routes'));
       })));
       drawVa(cellsInView(VA_CELL).filter(inBox));
     }
@@ -2412,8 +2476,8 @@
           source: 'osmsq',
           filter: ['!=', ['get', 'k'], 'limit'],
           paint: {
-            // No trucks: red dashes. Local delivery only, or banned some hours: orange dashes.
-            'line-color': ['match', ['get', 'k'], 'no', '#d7191c', '#e67e22'],
+            // No trucks: red dashes. Local delivery only, or banned some hours: violet dashes.
+            'line-color': ['match', ['get', 'k'], 'no', '#d7191c', '#8000ff'],
             'line-width': ['interpolate', ['linear'], ['zoom'], 8, 2, 14, 5],
             'line-dasharray': [2, 1.5]
           }
@@ -2443,9 +2507,7 @@
       if (map.getZoom() < OSM_SQ_ZOOM) { drawOsmSq([]); return; }
       if (!osmSqIndex) {
         try {
-          const response = await fetch('data/osm-truck/index.json');
-          if (!response.ok) return;
-          osmSqIndex = new Set(await response.json());
+          osmSqIndex = new Set(await loadSquare('osm-truck', 'index', 'no-truck streets'));
         } catch (err) {
           return;   // no signal and no saved copy: try again on the next move
         }
@@ -2457,8 +2519,7 @@
       trim(osmSqData, new Set(cells.map(c => c.key)), 16, osmSqLoads);
       drawOsmSq(cells);
       await Promise.allSettled(cells.map(c => loadOnce(osmSqLoads, c.key, async () => {
-        const response = await fetch('data/osm-truck/' + c.key.replace(',', '_') + '.json');
-        osmSqData.set(c.key, response.ok ? await response.json() : []);
+        osmSqData.set(c.key, await loadSquare('osm-truck', c.key, 'no-truck streets'));
       })));
       drawOsmSq(cellsInView(OSM_SQ_CELL).filter(inBox));
     }
@@ -2482,9 +2543,7 @@
     async function loadNycCrossings() {
       let data;
       try {
-        const response = await fetch('data/nyc-crossings.json');
-        if (!response.ok) return;
-        data = await response.json();
+        data = await loadFile('data/nyc-crossings.json', 'New York City river crossings', loadNycCrossings);
       } catch (err) {
         return;
       }
@@ -2532,9 +2591,7 @@
     async function loadNcRestrictions() {
       let data;
       try {
-        const response = await fetch('data/nc-restrictions.geojson');
-        if (!response.ok) return;
-        data = await response.json();
+        data = await loadFile('data/nc-restrictions.geojson', 'North Carolina restrictions', loadNcRestrictions);
       } catch (err) {
         return;
       }
@@ -2623,8 +2680,7 @@
       trim(ilData, new Set(cells.map(c => c.key)), 40, ilLoads);
       drawIlTruck(cells);
       await Promise.allSettled(cells.map(c => loadOnce(ilLoads, c.key, async () => {
-        const response = await fetch('data/il-truck/' + c.key.replace(',', '_') + '.json');
-        ilData.set(c.key, response.ok ? await response.json() : []);
+        ilData.set(c.key, await loadSquare('il-truck', c.key, 'Illinois truck routes', true));
       })));
       drawIlTruck(cellsInView(IL_CELL));
     }
@@ -2649,9 +2705,7 @@
     async function loadIlTonStructures() {
       let data;
       try {
-        const response = await fetch('data/il-ton-structures.geojson');
-        if (!response.ok) return;
-        data = await response.json();
+        data = await loadFile('data/il-ton-structures.geojson', 'Illinois bridge weight limits', loadIlTonStructures);
       } catch (err) {
         return;
       }
@@ -2691,9 +2745,7 @@
     async function loadInHeavyDuty() {
       let data;
       try {
-        const response = await fetch('data/in-heavy-duty.geojson');
-        if (!response.ok) return;
-        data = await response.json();
+        data = await loadFile('data/in-heavy-duty.geojson', 'Indiana heavy duty highways', loadInHeavyDuty);
       } catch (err) {
         return;
       }
@@ -2738,9 +2790,7 @@
     async function loadInTruck() {
       let data;
       try {
-        const response = await fetch('data/in-truck.geojson');
-        if (!response.ok) return;
-        data = await response.json();
+        data = await loadFile('data/in-truck.geojson', 'Indiana truck limits', loadInTruck);
       } catch (err) {
         return;
       }
@@ -2778,9 +2828,7 @@
     async function loadManualRestrictions() {
       let data;
       try {
-        const response = await fetch('data/manual-restrictions.geojson');
-        if (!response.ok) return;
-        data = await response.json();
+        data = await loadFile('data/manual-restrictions.geojson', 'extra restrictions', loadManualRestrictions);
       } catch (err) {
         return;
       }
@@ -2792,8 +2840,8 @@
         source: 'manual',
         minzoom: 7,
         paint: {
-          // No trucks: red dashes. No through trucks / local access only: orange dashes.
-          'line-color': ['match', ['get', 'kind'], 'local', '#e67e22', '#d7191c'],
+          // No trucks: red dashes. No through trucks / local access only: violet dashes.
+          'line-color': ['match', ['get', 'kind'], 'local', '#8000ff', '#d7191c'],
           'line-width': ['interpolate', ['linear'], ['zoom'], 7, 3, 14, 6],
           'line-dasharray': [2, 1.5]
         }
@@ -2828,9 +2876,7 @@
     async function loadDcTruck() {
       let data;
       try {
-        const response = await fetch('data/dc-truck.geojson');
-        if (!response.ok) return;
-        data = await response.json();
+        data = await loadFile('data/dc-truck.geojson', 'Washington DC truck limits', loadDcTruck);
       } catch (err) {
         console.log('No DC truck restrictions yet:', err);
         return;
@@ -2885,9 +2931,7 @@
     async function loadFlTruck() {
       let data;
       try {
-        const response = await fetch('data/fl-truck.geojson');
-        if (!response.ok) return;
-        data = await response.json();
+        data = await loadFile('data/fl-truck.geojson', 'Florida truck limits', loadFlTruck);
       } catch (err) {
         return;
       }
@@ -3000,9 +3044,7 @@
     async function loadHazmat() {
       let data;
       try {
-        const response = await fetch('data/hazmat.geojson');
-        if (!response.ok) return;
-        data = await response.json();
+        data = await loadFile('data/hazmat.geojson', 'hazmat routes', loadHazmat);
       } catch (err) {
         console.log('No hazmat data yet:', err);
         return;
