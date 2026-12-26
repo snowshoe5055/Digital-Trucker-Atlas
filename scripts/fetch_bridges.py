@@ -10,7 +10,10 @@ import sys
 import urllib.parse
 import urllib.request
 
-LAYER = 'https://geo.dot.gov/server/rest/services/Hosted/National_Bridge_Inventory/FeatureServer/0'
+# BTS's NTAD copy on ArcGIS Online is the newer one (2025 NBI); geo.dot.gov (2023) is the backup.
+# geo.dot.gov started answering with no fields on Dec 26, 2026.
+LAYERS = ['https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0',
+          'https://geo.dot.gov/server/rest/services/Hosted/National_Bridge_Inventory/FeatureServer/0']
 STATUS = ('P', 'R', 'K')
 CELL = 2   # degrees; must match BRIDGE_CELL in index.html
 
@@ -32,11 +35,22 @@ def find(fields, *starts):
 
 
 def main():
-    info = get(LAYER, {'f': 'json'})
-    fields = [f['name'] for f in info.get('fields', [])]
-    status = find(fields, 'open_close')
-    if not status:
-        sys.exit('No open/closed field. Fields: %s' % fields)
+    LAYER = info = status = None
+    for url in LAYERS:
+        try:
+            info = get(url, {'f': 'json'})
+        except Exception as err:
+            print('%s did not answer: %s' % (url, err))
+            continue
+        fields = [f['name'] for f in info.get('fields', [])]
+        status = find(fields, 'open_close')
+        if status:
+            LAYER = url
+            break
+        print('%s: no open/closed field (fields: %s)' % (url, fields[:20]))
+    if not LAYER:
+        sys.exit('No NBI layer with an open/closed field')
+    print('Using', LAYER)
     wanted = {
         'status': status,
         'carries': find(fields, 'facility_c', 'facility'),
