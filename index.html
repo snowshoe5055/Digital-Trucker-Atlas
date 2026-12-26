@@ -3298,7 +3298,7 @@
       close.addEventListener('click', () => { panel.hidden = true; map.setFilter('state-picked', ['==', ['get', 'STUSPS'], '']); });
       panel.append(close);
       if (!st) {
-        panel.append(el('h3', 'No state here'), el('p', 'Tap inside a state or DC. Hawaii is not on the map yet.'));
+        panel.append(el('h3', 'No state here'), el('p', 'Tap inside a state, DC or Puerto Rico. Hawaii is not on the map yet.'));
         panel.hidden = false;
         return;
       }

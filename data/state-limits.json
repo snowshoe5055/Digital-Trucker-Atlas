@@ -1609,6 +1609,55 @@
     "OpenStreetMap contributors"
    ]
   },
+  "PR": {
+   "name": "Puerto Rico",
+   "width": "8 ft 6 in (102 in); loads may stick out no more than 6 in past the fenders",
+   "height": "14 ft",
+   "trailer": "53 ft semitrailer, with a \"Wide Turn\" sign on the back",
+   "kpra": "Not set: no kingpin limit found in Reglamento 8154 or the Vehicle and Traffic Law",
+   "doubles": "No more than three vehicles coupled together, 80 ft combined including the load (Ley 22-2000 art. 15.02). Tow bars no longer than 15 ft.",
+   "overall": "Single trucks and buses 40 ft; combinations 80 ft including overhang. These length limits don't apply on the National Network (Reglamento 8154, Anejo A), where federal STAA rules apply.",
+   "gross": "The truck's manufacturer rating, up to 110,000 lb at most (Reglamento 8154 sec. 6.4; Ley 22-2000 art. 15.02). That ceiling is far above the mainland 80,000 lb; federal Interstate limits may still apply on Puerto Rico's Interstates (PR-52, PR-22 and others), which we have not confirmed.",
+   "single": "22,000 lb, or the manufacturer's axle rating if lower",
+   "tandem": "42,000 lb (3 axles 60,000 lb; 4 axles 80,000 lb), or the manufacturer's rating if lower",
+   "speed": "Heavy vehicles (over 10,001 lb) must always go 10 mph under the posted limit, and 15 mph in school zones (art. 5.02(f)). Expressways (autopistas) are posted up to 65 mph. Speeding fines for trucks start at $250-$500 plus a one-month license suspension.",
+   "lanes": "On roads with more than one lane each way, heavy vehicles keep to the far right lane except to pass or turn left; $100 fine (art. 6.01).",
+   "idle": "None found in the Vehicle and Traffic Law.",
+   "chain": "Not needed: no snow.",
+   "frost": "None.",
+   "notes": [
+    "Distances and kilometer markers are in kilometers; speed limits are in mph.",
+    "Weigh station: the permanent station is on PR-52 (Autopista Luis A. Ferré) near km 68.8 in Salinas. ACT's Weights and Measures office (Oficina de Control de Pesaje y Medidas) is at PR-52 km 58.0, Salinas.",
+    "Puerto Rico-registered trucks over 10,001 lb need ACT's weight and dimension certification (form ACT-720) from an authorized weigh station to renew their registration.",
+    "Bridges: Reglamento 8154 lists bridges with weight limits (Anejo E, many 15 to 20 tons) and underpasses lower than 14 ft 6 in (Anejo F, some as low as about 8 ft 3 in); no permit is given to cross them. Posted bridges from the National Bridge Inventory show on the map.",
+    "Oversize and overweight: special permit ACT-722, applied for at least 30 working days ahead. Permitted loads move only 6-9 am and 3-7 pm unless the permit says otherwise, and not on New Year's Day, Three Kings Day, Good Friday, July 4, Constitution Day (July 25), Labor Day, Thanksgiving, Election Day or Christmas. Over 10 ft wide needs two escorts.",
+    "Explosives: no night driving, no passengers, 30 mph limit in rural areas, red DANGER (PELIGRO) flag and EXPLOSIVES (EXPLOSIVOS) signs, two fire extinguishers (art. 15.02(a)(9)).",
+    "Loose loads (dirt, sand, gravel, asphalt) need a sealed box and a cover; clean mud off the tires before leaving a site. Loads sticking out the back need a red flag at least 12 by 12 in and a red light.",
+    "Weight fines: $500, or $55 plus 5 cents for every pound over, whichever is more (art. 15.05).",
+    "Guaynabo bans heavy vehicles on urbanization and local streets except its marked heavy-vehicle routes, deliveries and service (Ordinance 68, 2006-2007); Avenida Las Palmas (Sector Amelia) was added to the ban in 2025 (Ordinance 13, 2025-2026). San Juan, Bayamón, Carolina, Ponce and Caguas adopt the state traffic law; no truck route maps found.",
+    "Most expressways are toll roads paid electronically with AutoExpreso.",
+    "Puerto Rico's highway authority (ACT) publishes no truck route or restriction map; no-truck streets come from OpenStreetMap."
+   ],
+   "sources": [
+    [
+     "Ley 22-2000, Vehicle and Traffic Law (rev. Nov 5, 2026), art. 5.02, 6.01, 15.02, 15.05",
+     "https://bvirtualogp.pr.gov/ogp/bvirtual/leyesreferencia/pdf/22-2000.pdf"
+    ],
+    [
+     "DTOP Reglamento 8154 as amended (No. 9635, Dec 17, 2024): dimensions and weights",
+     "https://act.dtop.pr.gov/media/documentos/REGLAMENTO-8154-SEGUN-ENMENDADO-1.pdf"
+    ],
+    [
+     "FHWA freight network map, Puerto Rico",
+     "https://ops.fhwa.dot.gov/freight/infrastructure/ismt/state_maps/states/puerto_rico.htm"
+    ],
+    [
+     "Guaynabo Ordinance 13, 2025-2026 (heavy vehicles)",
+     "https://guaynabocity.gov.pr/wp-content/uploads/2026/02/Ordenanza-13-2025-2026.pdf"
+    ]
+   ],
+   "credit": "Limits from the Puerto Rico Vehicle and Traffic Law and DTOP/ACT Reglamento 8154; checked December 2026."
+  },
   "RI": {
    "name": "Rhode Island",
    "width": "102 in",

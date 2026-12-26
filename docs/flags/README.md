@@ -19,5 +19,7 @@ us-state-flags is under the ISC license:
     DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN
     CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
+Puerto Rico's flag (PR.png) was made from the public-domain Flag of Puerto Rico on Wikipedia (Wikimedia Commons), the same way.
+
 Alaska's flag (AK.png) was made from the public-domain Flag of Alaska on Wikipedia (Wikimedia Commons),
 resized to 46 px tall with the same thin gray border.
