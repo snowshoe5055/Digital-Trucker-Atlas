@@ -12,7 +12,7 @@ It runs in the browser and installs to a phone's home screen (Chrome: **⋮ menu
 
 **Status:** personal testing. VDOT's truck route and restriction data is used with VDOT's written permission (Dec 15, 2026; see [docs/permissions](docs/permissions/README.md)). VDOT provides it as is and is not liable for it; VDOT's logo is not used.
 
-## States on the map
+## <img src="docs/flags/US.png" height="22" alt="United States flag"> USA states on the map
 
 Every state has the federal layers (STAA truck routes, low bridge clearances, weight-posted and closed bridges, hazmat routes) and its size and weight limits in the **Limits** panel. 24 states and DC also have their own data so far:
 
@@ -79,7 +79,7 @@ Puerto Rico is a US territory, not a state, so it has its own rules: the Puerto 
 |:---:|---|---|
 | <img src="docs/flags/PR.png" height="22" alt="Puerto Rico flag"> | Puerto Rico | OpenStreetMap no-truck streets, weigh stations and rest areas (ACT publishes no truck route or restriction map); STAA network and posted bridges from FHWA; full Limits panel from the Vehicle and Traffic Law and DTOP Reglamento 8154 (10 mph under the limit for trucks, right lane rule, 110,000 lb ceiling, permit hours and holidays) |
 
-The Puerto Rico flag picture is the public-domain flag from Wikimedia Commons (see [docs/flags](docs/flags/README.md)).
+The Puerto Rico flag picture is the public-domain flag from Wikimedia Commons, and the US flag is drawn to the official proportions (4 U.S.C. 1, Executive Order 10834) (see [docs/flags](docs/flags/README.md)).
 
 ## Where the data comes from
 

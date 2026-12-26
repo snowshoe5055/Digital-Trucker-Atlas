@@ -23,3 +23,6 @@ Puerto Rico's flag (PR.png) was made from the public-domain Flag of Puerto Rico 
 
 Alaska's flag (AK.png) was made from the public-domain Flag of Alaska on Wikipedia (Wikimedia Commons),
 resized to 46 px tall with the same thin gray border.
+
+
+The US flag (US.png) was drawn in code to the official proportions and colors of Executive Order 10834 (public domain).
