@@ -1,0 +1,28 @@
+# One-off: download a public document (like a state DOT's PDF map) and keep it as a run artifact for 3 days,
+# so it can be looked at without adding it to the repo. Run by hand (Actions > Fetch a document).
+name: Fetch a document (one-off)
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Address of the file
+        required: true
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download
+        env:
+          URL: ${{ inputs.url }}
+        run: |
+          mkdir out
+          curl -fsSL --retry 3 -A 'DigitalTruckerAtlas/1.0 (+https://github.com/snowshoe5055/Digital-Trucker-Atlas)' -o "out/$(basename "${URL%%\?*}" | sed 's/%20/ /g')" "$URL"
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: document
+          path: out/
+          retention-days: 3
