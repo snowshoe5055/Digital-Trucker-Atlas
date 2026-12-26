@@ -1117,7 +1117,7 @@
    "single": "20,000 lb; tires 550 lb per inch of width",
    "tandem": "34,000 lb; two tandems 34,000 lb each if 36 ft or more apart",
    "notes": [
-    "Weight map: MDOT's Legal Truck Weights map shows which state highways carry 80,000 lb and which are held to 57,650 lb. It is a PDF only (July 2020), so those roads are not drawn on this map yet: check it before leaving the Interstate.",
+    "Weight map: the state highways held to 57,650 lb (MDOT's \"black line\") are on this map as brown dotted lines (tap one), matched from MDOT's Legal Truck Weights map (July 2020). Every other state highway, U.S. highway and Interstate carries 80,000 lb. MDOT's map is the legal word; check it and posted signs.",
     "Posted bridges: weight-posted and closed bridges from the National Bridge Inventory are on the map. MDOT's permit rules forbid permit loads on any posted bridge.",
     "57 ft box vans allowed with a permit (41 ft kingpin to rear axles).",
     "Night rear overhang: no more than 4 ft. Projecting loads 4 ft or more past the back travel in daylight only.",
@@ -1159,6 +1159,7 @@
    "chain": "None (no chain law)",
    "frost": "None",
    "credit": [
+    "MDOT (Legal Truck Weights map)",
     "OpenStreetMap contributors"
    ]
   },

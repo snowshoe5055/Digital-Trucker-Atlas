@@ -64,7 +64,7 @@ Every state has the federal layers (STAA truck routes, low bridge clearances, we
 | <img src="docs/flags/MA.png" height="22" alt="Massachusetts flag"> | Massachusetts | MassDOT truck exclusions (Boston, Cambridge, parkways, towns) |
 | <img src="docs/flags/MI.png" height="22" alt="Michigan flag"> | Michigan | MDOT rest areas; Southwest Detroit truck ban; OpenStreetMap no-truck streets |
 | <img src="docs/flags/MN.png" height="22" alt="Minnesota flag"> | Minnesota | Coming soon: federal layers and the Limits panel for now |
-| <img src="docs/flags/MS.png" height="22" alt="Mississippi flag"> | Mississippi | OpenStreetMap no-truck streets, weigh stations and rest areas (MDOT publishes no truck route, rest area or weigh station GIS); full Limits panel with the 80,000 lb vs 57,650 lb highway rule (MDOT's legal truck weight map is a PDF, linked), harvest permits, lanes; Southaven Tulane Road truck fine |
+| <img src="docs/flags/MS.png" height="22" alt="Mississippi flag"> | Mississippi | OpenStreetMap no-truck streets, weigh stations and rest areas (MDOT publishes no truck route, rest area or weigh station GIS); 57,650 lb state highways (MDOT Legal Truck Weights map, July 2020, matched to real roads); full Limits panel, harvest permits, lanes; Southaven Tulane Road truck fine |
 | <img src="docs/flags/MO.png" height="22" alt="Missouri flag"> | Missouri | Coming soon: federal layers and the Limits panel for now |
 | <img src="docs/flags/MT.png" height="22" alt="Montana flag"> | Montana | Coming soon: federal layers and the Limits panel for now |
 | <img src="docs/flags/NE.png" height="22" alt="Nebraska flag"> | Nebraska | Coming soon: federal layers and the Limits panel for now |
@@ -110,6 +110,7 @@ Permission letters from agencies and companies are kept in [docs/permissions](do
 
 | Layer on the map | Area | Source | License / terms | File in this repo | How it updates |
 |---|---|---|---|---|---|
+| Mississippi 57,650 lb state highways | MS | [MDOT Legal Truck Weight Limits map, July 2020](https://mdot.ms.gov/documents/Planning/Maps/Truck%20Weights/2020_LEGAL_TRUCK_WT.pdf) (copy in `data/raw`), lined up with real highways from OpenStreetMap by `scripts/extract_ms_pdf.py` (median 41 m) | State map, public; roads ODbL | `data/ms-truck-weights.geojson` | By hand when MDOT updates the map (or replaced by MDOT's own GIS if they send it) |
 | Rules page: UN/NA number lookup | US | [Hazardous Materials Table, 49 CFR 172.101 (eCFR)](https://www.ecfr.gov/current/title-49/section-172.101) | Federal, public domain | `data/hmt.json` | Monthly job (`hmt.yml`) |
 | Rules page: full rule PDFs (FMCSA parts 382-399, hazmat parts 107, 171-177) | US | [GovInfo annual CFR, title 49](https://www.govinfo.gov/app/collection/cfr) | Federal, public domain | `data/rule-pdfs.json` (links only) | Monthly job (`hmt.yml`) moves the links to each new October 1 edition |
 | Rules page: placard and marking pictures | US | [PHMSA DOT Chart 17](https://www.phmsa.dot.gov/training/hazmat/publications) (copy in `data/raw/phmsa-dot-chart-17.pdf`); OSHA symbols from the PHMSA/OSHA bulk labeling poster (`data/raw/phmsa-osha-hazcom-poster.pdf`) | Federal, public domain | `img/placards/`, `img/marks/` | By hand when PHMSA updates the chart |

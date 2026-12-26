@@ -13,7 +13,7 @@ and then labels each real numbered-highway piece from OpenStreetMap (data/raw/ms
 by the map color under it, so the app gets real road shapes with MDOT's weight class.
 
 Writes data/ms-truck-weights.geojson: only the 57,650 lb state highways (everything else on the state
-system is 80,000 lb). Run by hand: python3 scripts/extract_ms_pdf.py   (needs pdfplumber, numpy, scipy)
+system is 80,000 lb), each with its route name (n); the rule text is in index.html (msInfo). Run by hand: python3 scripts/extract_ms_pdf.py   (needs pdfplumber, numpy, scipy)
 """
 import json
 import math
@@ -40,8 +40,29 @@ ZONES = {  # Mississippi State Plane (NAD83): east and west zones; the better fi
     'east': (-88.833333, 29.5, 0.99995),
     'west': (-90.333333, 29.5, 0.99995),
 }
-RULE = ('State highway held to 57,650 lb gross (MDOT "black line", Miss. Code 63-5-29 Table I). '
-        'Only Interstates and MDOT\'s "red line" highways allow 80,000 lb. Harvest permits and posted bridges can differ.')
+
+def simplify(coords, tol_m):
+    """Douglas-Peucker in meters, to keep the file small (the app loads it whole)."""
+    if len(coords) < 3:
+        return coords
+    xy = [tm.to_tm(lon, lat) for lon, lat in coords]
+    keep = [False] * len(xy)
+    keep[0] = keep[-1] = True
+    stack = [(0, len(xy) - 1)]
+    while stack:
+        a, b = stack.pop()
+        (x0, y0), (x1, y1) = xy[a], xy[b]
+        dx, dy = x1 - x0, y1 - y0
+        seg = math.hypot(dx, dy) or 1e-9
+        best, at = 0, None
+        for i in range(a + 1, b):
+            d = abs(dy * (xy[i][0] - x0) - dx * (xy[i][1] - y0)) / seg
+            if d > best:
+                best, at = d, i
+        if at is not None and best > tol_m:
+            keep[at] = True
+            stack += [(a, at), (at, b)]
+    return [c for c, k in zip(coords, keep) if k]
 
 
 def zone(name):
@@ -145,9 +166,8 @@ def main():
         if kind != 'light':
             continue
         p = f['properties']
-        out.append({'type': 'Feature', 'properties': {
-            'k': 'w57650', 'n': ' '.join(x for x in (ref, p.get('name', '')) if x), 'd': RULE},
-            'geometry': {'type': 'LineString', 'coordinates': coords}})
+        out.append({'type': 'Feature', 'properties': {'n': ' '.join(x for x in (ref, p.get('name', '')) if x)},
+                    'geometry': {'type': 'LineString', 'coordinates': simplify(coords, 8)}})
     print('road pieces labeled:', json.dumps(counts))
     with open(OUT, 'w') as f:
         f.write('{"type":"FeatureCollection","features":[\n')
