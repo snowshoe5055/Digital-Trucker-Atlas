@@ -1,14 +1,13 @@
 // Report button: "Something on the road" (with a spot on the map) and "Problem with the app".
-// GitHub Pages can't send email, so FormSubmit (formsubmit.co, free) passes each report to the owner's inbox.
-// REPORT_CODE is the random code FormSubmit gives out after the owner confirms his address. Never put the
-// email address itself here: this file is public. With no code, reports are kept on the phone and not sent.
+// GitHub Pages can't send email, so a small script in the owner's own Google account does it
+// (scripts/report-mailer.gs has the script and the setup steps). REPORT_URL is that script's web address.
+// Never put the email address itself here: this file is public. With no address, reports stay on the phone.
 // Uses from index.html: map, make, copyText, parseCoords, censusLookup, placeLabel, PHOTON, US_BOX.
 (function () {
-  const REPORT_CODE = '';
-  const SEND_URL = 'https://formsubmit.co/ajax/';
+  const REPORT_URL = '';
   const MAX_PHOTOS = 5;
   const PHOTO_SIDE = 1600;                    // longest side in pixels: signs stay readable, files stay small
-  const MAX_BYTES = 9 * 1024 * 1024;          // FormSubmit takes 10 MB in all
+  const MAX_BYTES = 9 * 1024 * 1024;          // the script takes about 10 MB in all
 
   const ROAD_TYPES = ['Low bridge or wrong height', 'Weigh station', 'Rest area, plaza or parking', 'Truck route or no-truck road',
                       'Weight limit or bridge', 'Closed road or detour', 'Something else'];
@@ -140,7 +139,7 @@
     document.querySelector('label[for=report-text]').textContent = road ? 'What did you see?' : 'What happened?';
     $('text').placeholder = road ? 'Example: sign says 12\' 6", the map says 13\' 2"' : 'What did you tap, and what did you expect to see?';
     $('extra').textContent = (road ? '' : 'Your phone type and the map area on your screen are sent too, to help find the problem. ') +
-      'Reports go to the map\u2019s owner by email through FormSubmit, which keeps the text for 30 days. Don\u2019t include private details.';
+      'Reports are emailed to the map\u2019s owner through Google. Don\u2019t include private details.';
     for (const x of ['spot', 'text', 'shots']) $(x + '-err').textContent = '';
     screen('form');
     $('title').focus();
@@ -316,24 +315,29 @@
     $('waiting').textContent = n ? n + (n === 1 ? ' report is' : ' reports are') + ' saved on this phone, waiting to send.' : '';
   }
 
+  const toBase64 = blob => new Promise((resolve, reject) => {
+    const f = new FileReader();
+    f.onload = () => resolve(f.result.slice(f.result.indexOf(',') + 1));
+    f.onerror = () => reject(f.error);
+    f.readAsDataURL(blob);
+  });
   async function post(report) {
-    if (!REPORT_CODE) throw new Error('reports are not set up');
-    const data = new FormData();
-    for (const [k, v] of report.fields) data.append(k, v);
-    data.append('_subject', report.subject);
-    data.append('_template', 'table');
-    data.append('_captcha', 'false');
-    report.photos.forEach((b, i) => data.append('picture' + (i + 1), b, 'picture' + (i + 1) + '.jpg'));
+    if (!REPORT_URL) throw new Error('reports are not set up');
+    const { id, kind, about, place, fields } = report;
+    const body = JSON.stringify({ id, kind, about, place, fields, pictures: await Promise.all(report.photos.map(toBase64)) });
     const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 90000);
     try {
-      const r = await fetch(SEND_URL + REPORT_CODE, { method: 'POST', headers: { Accept: 'application/json' }, body: data, signal: stop.signal });
+      // Sent as plain text: Google's script addresses don't answer the extra check browsers make before sending JSON.
+      // The report's id lets the script skip a second copy when an answer got lost on the way back.
+      const r = await fetch(REPORT_URL, { method: 'POST', body, credentials: 'omit', signal: stop.signal });
       const answer = await r.json();
-      if (!r.ok || String(answer.success) !== 'true') throw new Error(answer.message || 'HTTP ' + r.status);
+      if (answer.drop) console.log('Report refused:', answer.message);
+      else if (!answer.ok) throw new Error(answer.message || 'HTTP ' + r.status);
     } finally { clearTimeout(timer); }
   }
   let sending = false;
   async function sendWaiting() {
-    if (sending || !REPORT_CODE || !navigator.onLine) return;
+    if (sending || !REPORT_URL || !navigator.onLine) return;
     sending = true;
     const run = async () => {
       for (const r of await waiting()) {
@@ -370,7 +374,6 @@
     if (road && spot) {
       fields.push(['Coordinates', text5(spot)], ['Spot from', spot.from]);
       if (spot.place) fields.push(['Address nearby', spot.place]);
-      fields.push(['Google Maps', 'https://www.google.com/maps/search/?api=1&query=' + spot.lat.toFixed(6) + '%2C' + spot.lon.toFixed(6)]);
     } else if (road) fields.push(['Address as typed', where]);
     else {
       fields.push(['Map on screen', m ? c.lat.toFixed(4) + ', ' + c.lng.toFixed(4) + ', zoom ' + m.getZoom().toFixed(1) : 'map did not load'],
@@ -379,8 +382,7 @@
     }
     fields.push(['App version', document.lastModified], ['Written', now.toString().replace(/ \(.*/, '')], ['Pictures', String(photos.length)]);
     const place = road ? (spot ? spot.place || text5(spot) : where) : '';
-    const report = { id, fields, photos: photos.map(p => p.blob),
-                     subject: ('[Atlas ' + (road ? 'road' : 'app') + ' report] ' + type + (place ? ' - ' + place : '')).slice(0, 180) };
+    const report = { id, kind, about: type, place, fields, photos: photos.map(p => p.blob) };
 
     busy = true;
     $('send').disabled = true; $('send').textContent = 'Sending\u2026';
