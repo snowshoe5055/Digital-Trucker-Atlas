@@ -177,12 +177,13 @@ def day(ms):
 
 
 def limits(layer, kind):
+    """Load-limited highways. One without an end date is in force all year: k=limit."""
     feats = []
     for p, g in rows(LOADS + layer, extra=LINES):
         start, end = p.get('SPRING_START_DATE') or p.get('START_DATE'), p.get('SPRING_END_DATE') or p.get('END_DATE')
         if not g:
             continue
-        feats.append(feature(g, {'k': kind if end else 'limit',   # no end date: in force all year 'n': tidy(p.get('ROUTE_LABEL')), 'tons': number(p.get('POSTING_TONS')),
+        feats.append(feature(g, {'k': kind if end else 'limit', 'n': tidy(p.get('ROUTE_LABEL')), 'tons': number(p.get('POSTING_TONS')),
                                  'd': tidy(p.get('RESTRICTED_ROUTE_DESCRIPTION')), 'on': day(start), 'off': day(end)}))
     return feats
 
@@ -192,7 +193,14 @@ def loads():
     now = limits('Current_Load_Limits_(hosted)_view/FeatureServer/13', 'season')
     listed = {f['properties'].get('d') for f in now}
     more = [f for f in limits('Exceptions_view/FeatureServer/1', 'limit') if f['properties'].get('d') not in listed]
-    loads.all_year = [f for f in now + more if f['properties']['k'] == 'limit']
+    loads.all_year, loads.ends = [], []
+    for f in now + more:   # the two lists word the same stretch differently
+        lines = f['geometry']['coordinates']
+        ends = [lines[0], lines[-1]] if f['geometry']['type'] == 'LineString' else [lines[0][0], lines[-1][-1]]
+        if f['properties']['k'] == 'limit' and not any(meters(a, b) < 50 and meters(c, d) < 50 for (a, c), (b, d) in
+                                                       [(ends, other) for other in loads.ends]):
+            loads.ends.append(ends)
+            loads.all_year.append(f)
     return [f for f in now + more if f['properties']['k'] == 'season']
 
 

@@ -60,3 +60,7 @@ owner said there's no scale there: left out.
 Iowa (Dec 27, 2026): `IA-rest` and `IA-weigh` are written by `scripts/fetch_iowa.py` from Iowa DOT's Rest_Areas_All layer: 52 rest, parking and
 welcome areas and 11 scales. The scales match the 11 in Iowa DOT's May 2026 parking study and the Highway Patrol's count, and each was checked on USGS
 aerial photos.
+
+Minnesota (Dec 27, 2026): `MN-weigh` is made by hand: the nine stations on MnDOT's weigh station page. Seven are placed from MnDOT's facilities layer;
+Red River (Moorhead) and Carlton northbound from USGS aerial photos (OpenStreetMap has a scale at the same Carlton spot). `MN-rest` is written by
+`scripts/fetch_minnesota.py` from MnDOT's REST_AREAS layer, with truck spaces from the federal truck parking survey.
