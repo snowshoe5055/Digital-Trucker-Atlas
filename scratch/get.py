@@ -1,25 +1,42 @@
 import json,urllib.request as r,urllib.parse as u,time
 UA={'User-Agent':'Mozilla/5.0 (compatible; DigitalTruckerAtlas/1.0; +https://github.com/snowshoe5055/Digital-Trucker-Atlas)'}
-def go(U,n=3):
+def raw(U,n=3):
     for t in range(n):
-        try:return json.loads(r.urlopen(r.Request(U,headers=UA),timeout=90).read())
+        try:return r.urlopen(r.Request(U,headers=UA),timeout=90).read()
         except Exception as e:print(U[:200],e,flush=True);time.sleep(3)
-A='https://services.arcgis.com/8lRhdTsQyJpO52F1/ArcGIS/rest/services/';G='https://gis.iowadot.gov/agshost/rest/services/'
+def go(U,n=3):
+    b=raw(U,n)
+    try:return json.loads(b) if b else None
+    except ValueError:return None
 q=lambda U,**k:go(U+'/query?'+u.urlencode({'where':'1=1','f':'json','outSR':4326,**k}))
 out={}
-for x in ('Bridges_Structures/Bridges_Structures/FeatureServer/0','Bridges_Structures/Bridges_Structures_SNBI/FeatureServer/0'):
-    j=go(G+x+'?f=json') or {}
-    s=q(G+x,outFields='*',resultRecordCount=4)
-    out[x]={'j':{k:j.get(k) for k in('name','description','copyrightText','maxRecordCount')},'n':q(G+x,returnCountOnly='true'),'fields':[(f['name'],f['alias'],[(c['code'],c['name']) for c in ((f.get('domain') or {}).get('codedValues') or [])][:40]) for f in j.get('fields',[])],'rows':[a['attributes'] for a in (s or {}).get('features',[])]}
-S=A+'Sign_View/FeatureServer/0'
-st=json.dumps([{'statisticType':'count','onStatisticField':'OBJECTID','outStatisticFieldName':'n'}])
-for f in ('MUTCD_FED','MUTCD_IOWA','SUBCATEGORY'):
-    out['stat-'+f]=[a['attributes'] for a in (q(S,groupByFieldsForStatistics=f,outStatistics=st) or {}).get('features',[])]
-W="UPPER(MESSAGE) LIKE '%TRUCK%' OR UPPER(MESSAGE) LIKE '%TONS%' OR UPPER(MESSAGE) LIKE '% TON%' OR UPPER(MESSAGE) LIKE '%WEIGHT%' OR UPPER(MESSAGE) LIKE '%EMBARGO%' OR UPPER(MESSAGE) LIKE '%CLEARANCE%' OR UPPER(MESSAGE) LIKE '%HAZ%' OR SUBCATEGORY='Overhead Low Clearance' OR MUTCD_FED LIKE 'W12%' OR MUTCD_FED LIKE 'R12%' OR MUTCD_FED LIKE 'R14%' OR MUTCD_FED LIKE 'R5-2%' OR MUTCD_IOWA LIKE 'W12%' OR MUTCD_IOWA LIKE 'R12%' OR UPPER(DESCRIPTION) LIKE '%TRUCK%' OR UPPER(DESCRIPTION) LIKE '%WEIGHT%' OR UPPER(DESCRIPTION) LIKE '%CLEARANCE%' OR UPPER(DESCRIPTION) LIKE '%LOAD%'"
+L='https://gis.iowadot.gov/rams/rest/services/lrs/FeatureServer'
+j=go(L+'?f=json') or {};out['rams']=[(l['id'],l['name']) for l in j.get('layers',[])+j.get('tables',[])]
+out['truck']=go(L+'/82?f=json')
+out['truckn']=q(L+'/82',returnCountOnly='true');out['truckrow']=q(L+'/82',outFields='*',resultRecordCount=3)
+st=lambda f:json.dumps([{'statisticType':'count','onStatisticField':'OBJECTID','outStatisticFieldName':'n'}])
+B='https://gis.iowadot.gov/agshost/rest/services/Bridges_Structures/Bridges_Structures/FeatureServer/0'
+for g in ('NBI41','NBI41,NBI22','RESTRICTIONS','NBI1','NBI54A'):
+    out['b-'+g]=[a['attributes'] for a in (q(B,groupByFieldsForStatistics=g,outStatistics=st(g)) or {}).get('features',[])]
+F='OBJECTID,NBI1,NBI6,NBI7,NBI9,NBI8,NBI22,NBI41,NBI70,NBI5B,NBI5D,NBI10_FEET,NBI10_INCHES,NBI53_FEET,NBI53_INCHES,NBI54A,NBI54B_FEET,NBI54B_INCHES,VERTUNDERCLEAR_FEET,VERTUNDERCLEAR_INCHES,NBI16,NBI17,BRIDGE_ID,ROUTENAME,RESTRICTIONS,ACTUAL_TONS_3_3_STATE,ACTUAL_TONS_3S3_STATE,ACTUAL_TONS_4_STATE,ACTUAL_TONS_3_3_COUNTY,ACTUAL_TONS_3S3_COUNTY,ACTUAL_TONS_4_COUNTY,NBI90'
 rows=[];off=0
 while True:
-    j=q(S,where=W,outFields='OBJECTID,SIGNTYPE,SUBCATEGORY,MUTCD_IOWA,MUTCD_FED,MESSAGE,DESCRIPTION,REMARKS,COMMENTS,STATUS,DATEINSTALLED,SIGNFACEDIRECTION,GLOBALID_REL',resultOffset=off,resultRecordCount=1000,orderByFields='OBJECTID')
-    fs=(j or {}).get('features',[]);rows+=[{**f['attributes'],'c':[round(f['geometry']['x'],5),round(f['geometry']['y'],5)] if f.get('geometry') else None} for f in fs];off+=len(fs)
-    if not fs or not j.get('exceededTransferLimit'):break
-print('signs',len(rows));json.dump(rows,open('scratch/signs.json','w'),separators=(',',':'))
-json.dump(out,open('scratch/look2.json','w'))
+    x=q(B,outFields=F,resultOffset=off,resultRecordCount=2000,orderByFields='OBJECTID');fs=(x or {}).get('features',[])
+    rows+=[{**{k:v for k,v in f['attributes'].items() if v is not None},'c':[round(f['geometry'][z],5) for z in 'xy'] if f.get('geometry') else None} for f in fs];off+=len(fs)
+    if not fs:break
+print('bridges',len(rows));json.dump(rows,open('scratch/bridges.json','w'),separators=(',',':'))
+find=[]
+for t in ('"truck route" iowa','truck routes Des Moines Iowa','truck routes Cedar Rapids','truck routes Davenport Iowa','truck routes Sioux City','truck routes Council Bluffs','truck routes Waterloo Iowa','truck routes Dubuque','truck routes Ames Iowa','truck routes Iowa City','truck routes Ankeny','truck routes West Des Moines'):
+    x=go('https://www.arcgis.com/sharing/rest/search?'+u.urlencode({'q':t+' AND (type:"Feature Service" OR type:"Map Service")','num':20,'f':'json'})) or {}
+    find+=[(t,i['title'],i['owner'],i.get('url'),(i.get('snippet') or '')[:120],i.get('extent')) for i in x.get('results',[])]
+out['find']=find
+json.dump(out,open('scratch/look3.json','w'))
+for s in ('321.285','321.297','321.457','321.463','321.456','321.471','321.473','321.474','321.442','321.477','321.476'):
+    b=raw(f'https://www.legis.iowa.gov/docs/code/2027/{s}.pdf',2) or raw(f'https://www.legis.iowa.gov/docs/code/{s}.pdf',1)
+    if b:open(f'scratch/c{s}.pdf','wb').write(b)
+for n,m in (('embargo',1137),('springmap',1132)):
+    b=raw(f'https://iowadot.gov/media/{m}/download')
+    if b:open(f'scratch/{n}.pdf','wb').write(b)
+for n,U in (('hf1132','https://www.legis.iowa.gov/docs/publications/iactc/91.2/CH1132.pdf'),('dsm','https://councildocs.dsm.city/ordinances/13984.pdf')):
+    b=raw(U)
+    if b:open(f'scratch/{n}.pdf','wb').write(b)
