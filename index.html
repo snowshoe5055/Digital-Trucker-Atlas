@@ -3727,7 +3727,7 @@
 
     // Runaway truck ramp: words on warning-sign yellow. A picture of a truck on a hill reads as "steep grade".
     function rampSign() {
-      const w = 116, h = 64, k = 2;   // drawn at double size so the words stay sharp
+      const w = 116, h = 100, k = 2;   // drawn at double size so the words stay sharp
       const canvas = document.createElement('canvas');
       canvas.width = w * k; canvas.height = h * k;
       const c = canvas.getContext('2d');
@@ -3740,6 +3740,15 @@
         c.fillStyle = color;
         c.fill();
       };
+      // Line from the sign down to a dot on the ramp's entrance; the dot's center is 10 up from the bottom edge
+      const pointer = (color, line, dot) => {
+        c.strokeStyle = c.fillStyle = color;
+        c.lineWidth = line;
+        c.beginPath(); c.moveTo(w / 2, 50); c.lineTo(w / 2, 90); c.stroke();
+        c.beginPath(); c.arc(w / 2, 90, dot, 0, 7); c.fill();
+      };
+      pointer('white', 10, 10);
+      pointer('#1c1c1c', 5, 7);
       box(3, 7, 110, 50, 11, 'white');
       box(6, 10, 104, 44, 9, '#ffcc00');
       c.fillStyle = '#1c1c1c';
@@ -3822,6 +3831,8 @@
             : ['match', ['get', 'k'], 'plaza', 'stop-plaza', 'parking', 'stop-parking', 'text', 'stop-text', 'stop-rest'],
           'icon-size': id === 'escape-ramps' ? ['interpolate', ['linear'], ['zoom'], 6, 0.6, 9, 1]   // words need the size sooner
             : ['interpolate', ['linear'], ['zoom'], 6, 0.55, 9, 0.8, 12, 1],
+          'icon-anchor': id === 'escape-ramps' ? 'bottom' : 'center',
+          'icon-offset': id === 'escape-ramps' ? [0, 5] : [0, 0],   // puts the dot, not the edge below it, on the spot
           'icon-allow-overlap': true,      // never hide a stop because another sign is close
           'icon-ignore-placement': true,
           visibility: stopsOn ? 'visible' : 'none'
