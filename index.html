@@ -815,6 +815,10 @@
     map.on('click', (e) => {
       if (limitsOn) return;   // limits mode: a tap picks a state instead (see State size and weight limits)
       const extra = tapLayers.filter(t => map.getLayer(t.id));
+      extra.filter(t => t.before).forEach(t => {   // a fuller official note opens ahead of the OpenStreetMap one
+        const to = extra.findIndex(o => o.id === t.before), from = extra.indexOf(t);
+        if (to >= 0 && to < from) extra.splice(to, 0, extra.splice(from, 1)[0]);
+      });
       const layers = extra.map(t => t.id).concat(['staa-tap'], STOP_LAYERS.filter(id => map.getLayer(id)));
       const hits = map.queryRenderedFeatures(e.point, { layers: layers });
       if (!hits.length) return;
@@ -2607,7 +2611,7 @@
         map.addLayer({ id: id, type: 'line', source: 'mn', minzoom: zoom, filter: filter, layout: { 'line-cap': dash ? 'butt' : 'round' },
           paint: Object.assign({ 'line-color': color, 'line-width': ['interpolate', ['linear'], ['zoom'], zoom, 1.5, 14, width] }, dash ? { 'line-dasharray': dash } : {}) });
         map.addLayer({ id: id + '-tap', type: 'line', source: 'mn', minzoom: zoom, filter: filter, paint: { 'line-width': 20, 'line-opacity': 0 } });
-        tapLayers.push({ id: id + '-tap', info: mnInfo });
+        tapLayers.push({ id: id + '-tap', info: mnInfo, before: id === 'mn-no' ? 'osmsq-tap' : null });
       };
       line('mn-no', 9, kind('no'), '#d7191c', 5, [2, 1.5]);
       line('mn-limit', 7, kind('limit'), '#5d4037', 5, [0.1, 2]);
