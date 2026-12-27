@@ -9,6 +9,7 @@
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-148.00518,64.84499]},"properties":{"n":"Ester weigh station","d":"AK 3 (Parks Highway), mile 351.8","src":"Alaska DOT&PF","s":"AK"}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-147.61676,64.96022]},"properties":{"n":"Fox weigh station","d":"AK 2 (Steese Highway), mile 11","src":"Alaska DOT&PF","s":"AK"}},
 {"type":"Feature","properties":{"s":"AL","n":"Cleburne County weigh station","d":"I-20 Westbound, near the Georgia line","src":"OpenStreetMap, checked on USGS aerial photos"},"geometry":{"type":"Point","coordinates":[-85.43907,33.64536]}},
+{"type":"Feature","properties":{"s":"AR","src":"osm"},"geometry":{"type":"Point","coordinates":[-94.19881,35.99741]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-116.92686,32.55463]},"properties":{"n":"Otay Mesa (CHP commercial vehicle enforcement facility)","d":"State route Northbound, 0.1 miles North of USA/Mexico Border Line","src":"Caltrans","s":"CA"}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-116.62292,32.5778]},"properties":{"n":"Tecate (CHP commercial vehicle enforcement facility)","d":"SR 188 Northbound, 0.6 miles North of USA/Mexico Border Line","src":"Caltrans","s":"CA"}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-115.38509,32.68073]},"properties":{"n":"Calexico (CHP commercial vehicle enforcement facility)","d":"SR 7 Northbound, 0.5 miles North of USA/Mexico Border Line","src":"Caltrans","s":"CA"}},

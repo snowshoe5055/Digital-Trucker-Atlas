@@ -1,0 +1,10 @@
+hwy: 145
+  bridge names: 12894
+bridge: 1413
+sign: 843
+  roadside low clearance signs left out: 171; overhead with no readable height: ['18 4']
+clear: 89
+highways by limit: {"0": 4, "40000": 4, "46000": 1, "48000": 1, "64000": 84, "73280": 51}
+bridges: 41 closed, 647 with tons, 766 without
+wrote data/ar-truck.geojson (2401 features)
+wrote data/ar-clearances.geojson (89 features)

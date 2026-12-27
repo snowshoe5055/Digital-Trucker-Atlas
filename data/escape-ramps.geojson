@@ -1,6 +1,8 @@
 {"type":"FeatureCollection","features":[
 {"type":"Feature","properties":{"s":"AL","src":"osm","k":"ramp"},"geometry":{"type":"Point","coordinates":[-85.78524,33.65435]}},
 {"type":"Feature","properties":{"s":"AL","src":"osm","k":"ramp"},"geometry":{"type":"Point","coordinates":[-86.31155,34.32017]}},
+{"type":"Feature","properties":{"s":"AR","src":"osm","k":"ramp"},"geometry":{"type":"Point","coordinates":[-92.5432,35.78469]}},
+{"type":"Feature","properties":{"s":"AR","src":"osm","k":"ramp"},"geometry":{"type":"Point","coordinates":[-93.18092,35.99393]}},
 {"type":"Feature","properties":{"s":"CA","src":"osm","k":"ramp"},"geometry":{"type":"Point","coordinates":[-116.08436,32.67267]}},
 {"type":"Feature","properties":{"s":"CA","src":"osm","k":"ramp"},"geometry":{"type":"Point","coordinates":[-118.35936,33.78684]}},
 {"type":"Feature","properties":{"s":"CA","src":"osm","k":"ramp"},"geometry":{"type":"Point","coordinates":[-118.80204,34.02323]}},
