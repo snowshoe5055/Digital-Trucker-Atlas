@@ -471,6 +471,26 @@
     [
      "CTDOT: legal semitrailer length",
      "https://portal.ct.gov/dot/knowledge-base/articles/faqs/what-is-the-legal-length-of-the-semi-trailer"
+    ],
+    [
+     "Speed limits by state (IIHS)",
+     "https://www.iihs.org/iihs/topics/speed/speed-limit-laws"
+    ],
+    [
+     "C.G.S. 14-230a (left lane)",
+     "https://law.justia.com/codes/connecticut/2019/title-14/chapter-248/section-14-230a/"
+    ],
+    [
+     "State idling rules, Sept 2024 (ATRI)",
+     "https://truckingresearch.org/wp-content/uploads/2024/09/2024-ATRI-IdlingCompendium-Sept.pdf"
+    ],
+    [
+     "Governor's truck ban, February 2026",
+     "https://portal.ct.gov/governor/news/press-releases/2026/02-2026/governor-lamont-declares-state-of-emergency-prohibits-commercial-vehicle-travel"
+    ],
+    [
+     "Frost laws by state (Hello Gravel)",
+     "https://hellogravel.com/guides/spring-frost-laws-by-state/"
     ]
    ],
    "apu": {
@@ -482,7 +502,12 @@
    "credit": [
     "CTDOT Office of the State Traffic Administration (used with permission)",
     "OpenStreetMap contributors"
-   ]
+   ],
+   "speed": "Same as cars: up to 65 mph on rural Interstates and 55 on urban ones and other roads, as posted.",
+   "lanes": "Commercial plates, or pulling a trailer: stay out of the far left lane on freeways with 3 or more lanes your way where the state has set that rule, except for a left entrance or exit. Follow the signs.",
+   "idle": "3 minutes; no limit when it is under 20°F. Exceptions include traffic, breakdowns, repairs, running needed equipment, and keeping the driver safe or healthy. Sleeper berths are not named.",
+   "chain": "Not required by state law. In big winter storms the state can ban some or all trucks from highways: check CTroads.org.",
+   "frost": "No statewide spring weight season found. Towns can post their own roads."
   },
   "DE": {
    "name": "Delaware",
@@ -520,8 +545,8 @@
      "https://delcode.delaware.gov/title21/c043/sc01/index.html"
     ],
     [
-     "Frost law list (VeriTread)",
-     "https://www.veritread.com/?p=2162"
+     "Frost laws by state (Hello Gravel)",
+     "https://hellogravel.com/guides/spring-frost-laws-by-state/"
     ]
    ],
    "apu": {
@@ -537,7 +562,7 @@
    "lanes": "Over 26,000 lb GVWR: right lane only on the freeway parts of DE 1 and I-495, except to pass, enter or exit, get around something, or for traffic or an emergency. Elsewhere, slower traffic keeps right.",
    "idle": "Over 8,500 lb GVWR: 3 minutes. Up to 15 minutes to heat the cab from 32°F down to -10°F, and no limit below that. Sleeper berth rest is exempt unless truck parking with plug-in power is open within 25 miles. No exception is listed for loading.",
    "chain": "Not required by state law; chains are allowed when needed for snow or ice.",
-   "frost": "None found: Delaware is not on trucking lists of states with spring weight seasons. Posted road and bridge limits still apply."
+   "frost": "No statewide spring weight season found. Posted road and bridge limits still apply."
   },
   "DC": {
    "name": "District of Columbia",
@@ -1138,6 +1163,30 @@
     [
      "Maine BMV: 53 foot trailers",
      "https://www.maine.gov/sos/bmv/vehicles/commercial-vehicles-motor-carrier-services/53-foot-trailer-permits"
+    ],
+    [
+     "Speed limits by state (IIHS)",
+     "https://www.iihs.org/iihs/topics/speed/speed-limit-laws"
+    ],
+    [
+     "Maine Turnpike and I-95 truck lane rule",
+     "https://www.maine.gov/sos/sites/maine.gov.sos/files/content/assets/229c300.doc"
+    ],
+    [
+     "State idling rules, Sept 2024 (ATRI)",
+     "https://truckingresearch.org/wp-content/uploads/2024/09/2024-ATRI-IdlingCompendium-Sept.pdf"
+    ],
+    [
+     "Chain laws by state (The Trucker)",
+     "https://www.thetrucker.com/?p=793474"
+    ],
+    [
+     "MaineDOT posted roads rule",
+     "https://www.maine.gov/mdot/rulemaking/docs/2019/Rule-Revised-5.23.19.pdf"
+    ],
+    [
+     "MaineDOT posted roads",
+     "https://www.maine.gov/dot/programs-services/cslr/posted-roads"
     ]
    ],
    "apu": {
@@ -1148,7 +1197,12 @@
    },
    "credit": [
     "OpenStreetMap contributors"
-   ]
+   ],
+   "speed": "Same as cars: up to 65 mph on most Interstates, or as posted.",
+   "lanes": "Trucks may use only the two right lanes on the 3-lane parts of I-95 and the Maine Turnpike in southern Maine.",
+   "idle": "5 minutes in any hour; 15 minutes from 0°F to 32°F; no limit below 0°F. Sleeper berth heat or air conditioning on a rest period is allowed, and so is running it while waiting to load or unload.",
+   "chain": "Not required by state law; chains are allowed when needed for snow or ice.",
+   "frost": "November 15 to June 1 on posted roads: closed to trucks registered over 23,000 lb, with some exceptions and permits. You may use a posted road while it is frozen: 32°F or colder with no water showing in the cracks. Towns post their own roads too."
   },
   "MD": {
    "name": "Maryland",
@@ -1191,8 +1245,8 @@
      "https://afdc.energy.gov/laws/5836"
     ],
     [
-     "Frost law list (VeriTread)",
-     "https://www.veritread.com/?p=2162"
+     "Frost laws by state (Hello Gravel)",
+     "https://hellogravel.com/guides/spring-frost-laws-by-state/"
     ]
    ],
    "apu": {
@@ -1205,10 +1259,10 @@
     "Baltimore City DOT"
    ],
    "speed": "No separate truck speed found in state law: follow the posted limit, and any truck speed signs.",
-   "lanes": "No statewide left lane ban for trucks found. Running 10 mph or more under the limit, or slower than traffic, keep in the right lane except to pass or turn left. Follow any truck lane signs.",
+   "lanes": "No statewide left lane ban for trucks found, but watch for truck lane signs, mostly on I-95. Running 10 mph or more under the limit, or slower than traffic, keep in the right lane except to pass or turn left.",
    "idle": "5 minutes in a row when not moving. Exceptions: stuck in traffic, running heating, cooling or other equipment, warming up to the maker's temperature, or when the job needs the engine on.",
    "chain": "Only in a snow emergency: on signed snow emergency routes you need chains or snow tires on at least one wheel at each end of a driving axle, and no parking there. State Police call it county by county (chart.maryland.gov).",
-   "frost": "None found: Maryland is not on trucking lists of states with spring weight seasons. Posted road and bridge limits still apply."
+   "frost": "No statewide spring weight season found. Posted road and bridge limits still apply."
   },
   "MA": {
    "name": "Massachusetts",
@@ -1228,6 +1282,30 @@
     [
      "Mass. General Laws ch. 90 sec. 19",
      "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXIV/Chapter90/Section19"
+    ],
+    [
+     "Speed limits by state (IIHS)",
+     "https://www.iihs.org/iihs/topics/speed/speed-limit-laws"
+    ],
+    [
+     "M.G.L. ch. 89 sec. 4C (truck lanes)",
+     "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXIV/Chapter89/Section4C"
+    ],
+    [
+     "700 CMR 7.09 (Turnpike and tunnels)",
+     "https://law.cornell.edu/regulations/massachusetts/700-CMR-7-09"
+    ],
+    [
+     "State idling rules, Sept 2024 (ATRI)",
+     "https://truckingresearch.org/wp-content/uploads/2024/09/2024-ATRI-IdlingCompendium-Sept.pdf"
+    ],
+    [
+     "Chain laws by state (The Trucker)",
+     "https://www.thetrucker.com/?p=793474"
+    ],
+    [
+     "Frost laws by state (Hello Gravel)",
+     "https://hellogravel.com/guides/spring-frost-laws-by-state/"
     ]
    ],
    "apu": {
@@ -1238,7 +1316,12 @@
    },
    "credit": [
     "MassDOT"
-   ]
+   ],
+   "speed": "Same as cars: up to 65 mph on the Turnpike and other freeways, as posted. Boston tunnels are 35 to 45 mph.",
+   "lanes": "Over 2.5 tons, on highways with 3 or more lanes your way: drive in the right lane, and use only the next lane over to pass. No other lane except in an emergency. In the Boston tunnels, trucks keep right.",
+   "idle": "5 minutes. Exceptions: being serviced, or when a delivery or other work needs engine power and nothing else will do. Sleeper berths are not listed.",
+   "chain": "Not required by state law; chains are allowed when needed for snow or ice, but not from May 1 to November 1 without a permit. In big winter storms the state can ban some or all trucks from highways: check mass511.com.",
+   "frost": "No statewide season found. Towns can post their roads for spring or bad weather."
   },
   "MI": {
    "name": "Michigan",
@@ -1629,6 +1712,26 @@
     [
      "N.H. RSA 266:18 (Interstate weights)",
      "https://gc.nh.gov/rsa/html/xxi/266/266-18.htm"
+    ],
+    [
+     "Speed limits by state (IIHS)",
+     "https://www.iihs.org/iihs/topics/speed/speed-limit-laws"
+    ],
+    [
+     "State idling rules, Sept 2024 (ATRI)",
+     "https://truckingresearch.org/wp-content/uploads/2024/09/2024-ATRI-IdlingCompendium-Sept.pdf"
+    ],
+    [
+     "NHDOT spring road postings",
+     "https://dot.nh.gov/news-and-media/annual-road-postings-underway-sections-state-highways"
+    ],
+    [
+     "Chain laws by state (ATS)",
+     "https://www.atsinc.com/blog/state-tire-chain-laws-trucking"
+    ],
+    [
+     "Frost laws by state (Hello Gravel)",
+     "https://hellogravel.com/guides/spring-frost-laws-by-state/"
     ]
    ],
    "apu": {
@@ -1639,7 +1742,12 @@
    },
    "credit": [
     "OpenStreetMap contributors"
-   ]
+   ],
+   "speed": "Same as cars: 65 mph on Interstates (70 on some parts) and 55 on other roads, as posted.",
+   "lanes": "No left lane ban for trucks found. Follow any truck lane signs.",
+   "idle": "5 minutes above 32°F; 15 minutes from 32°F down to -10°F; no limit below that. Exceptions include traffic, repairs, running equipment and defrosting. Sleeper berths are not named.",
+   "chain": "No chain law found for trucks.",
+   "frost": "Every spring, usually March to May, on posted state roads: 30,000 lb gross, or 300 lb for each inch of tire width, whichever is less. Towns post their own limits. Heating oil, milk, maple sap and septic trucks can be exempt. Check newengland511.org."
   },
   "NJ": {
    "name": "New Jersey",
@@ -2139,11 +2247,40 @@
     [
      "R.I. Gen. Laws 31-25-6",
      "https://webserver.rilegislature.gov/Statutes/TITLE31/31-25/31-25-6.htm"
+    ],
+    [
+     "Speed limits by state (IIHS)",
+     "https://www.iihs.org/iihs/topics/speed/speed-limit-laws"
+    ],
+    [
+     "R.I.G.L. 31-27-6 (truck lanes)",
+     "https://webserver.rilegislature.gov/Statutes/TITLE31/31-27/31-27-6.htm"
+    ],
+    [
+     "250-RICR-120-05-45 (idling)",
+     "https://rules.sos.ri.gov/Regulations/part/250-120-05-45"
+    ],
+    [
+     "State idling rules, Sept 2024 (ATRI)",
+     "https://truckingresearch.org/wp-content/uploads/2024/09/2024-ATRI-IdlingCompendium-Sept.pdf"
+    ],
+    [
+     "Chain laws by state (The Trucker)",
+     "https://www.thetrucker.com/?p=793474"
+    ],
+    [
+     "Frost laws by state (Hello Gravel)",
+     "https://hellogravel.com/guides/spring-frost-laws-by-state/"
     ]
    ],
    "credit": [
     "OpenStreetMap contributors"
-   ]
+   ],
+   "speed": "Same as cars: up to 65 mph on rural Interstates and 55 elsewhere, as posted.",
+   "lanes": "Interstates, where signs are up: trucks must stay in the two right lanes. For a left exit you may move over one mile before it.",
+   "idle": "Diesels: 5 minutes in any hour; 15 minutes for heat from 0°F to 32°F, and no limit below 0°F. The sleeper berth exception ran out July 1, 2010.",
+   "chain": "Not required by state law; chains are allowed when needed for snow or ice. In big winter storms the state can ban some or all trucks from highways: check RIDOT.",
+   "frost": "No statewide season found. Towns can restrict roads for up to 90 days a year because of weather, with signs."
   },
   "SC": {
    "name": "South Carolina",
@@ -2334,12 +2471,37 @@
     [
      "23 V.S.A. 1432 (length)",
      "https://legislature.vermont.gov/statutes/section/23/013/01432"
+    ],
+    [
+     "Speed limits by state (IIHS)",
+     "https://www.iihs.org/iihs/topics/speed/speed-limit-laws"
+    ],
+    [
+     "State idling rules, Sept 2024 (ATRI)",
+     "https://truckingresearch.org/wp-content/uploads/2024/09/2024-ATRI-IdlingCompendium-Sept.pdf"
+    ],
+    [
+     "23 V.S.A. 1006c (chains)",
+     "https://legislature.vermont.gov/statutes/section/23/013/01006c"
+    ],
+    [
+     "Vermont DMV chain-up law",
+     "https://dmv.vermont.gov/node/1074"
+    ],
+    [
+     "VTrans spring weight rule, town notice",
+     "https://moretownvt.org/2022-weight-limit"
     ]
    ],
    "credit": [
     "VTrans",
     "OpenStreetMap contributors"
-   ]
+   ],
+   "speed": "Same as cars: up to 65 mph on rural Interstates, 55 on urban ones and 50 on other roads, as posted.",
+   "lanes": "No left lane ban for trucks found. Slower traffic keeps right.",
+   "idle": "5 minutes in any hour. Sleeper berth heat or air conditioning is allowed only in trucks of model year 2017 or older.",
+   "chain": "Over 26,000 lb: chains are required when the state turns the chain law on, with signs up. It covers VT 9 between Wilmington and Bennington. A tandem-drive tractor chains two tires on each side of the main drive axle, or one on each side of both if both are powered, plus one on each side of a semitrailer axle. Fine: $1,000, or $2,000 if you block traffic. Check newengland511.org.",
+   "frost": "November 15 to May 15 on posted roads. Tractor-trailers: 40,000 lb on state highways and 20,000 lb on town roads. Three-axle trucks: 30,000 and 18,000 lb. Only roads with signs at each end."
   },
   "VA": {
    "name": "Virginia",
