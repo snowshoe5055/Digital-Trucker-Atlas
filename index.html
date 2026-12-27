@@ -611,6 +611,7 @@
         { file: 'data/ms-truck-weights.geojson', zoom: 6, box: [-91.8, 30.0, -87.9, 35.2], load: loadMississippiWeights },
         { file: 'data/la-truck.geojson', zoom: 7, box: [-94.2, 28.8, -88.7, 33.2], load: loadLouisiana },
         { file: 'data/mo-truck.geojson', zoom: 6, box: [-95.8, 35.9, -89.0, 40.7], load: loadMissouri },
+        { file: 'data/ia-truck.geojson', zoom: 6, box: [-96.7, 40.3, -90.1, 43.6], load: loadIowa },
         { file: 'data/ar-truck.geojson', zoom: 6, box: [-94.7, 32.9, -89.6, 36.6], load: loadArkansas },
         { file: 'data/nc-restrictions.geojson', zoom: 6, box: [-84.5, 33.7, -75.3, 36.8], load: loadNcRestrictions },
         { file: 'data/nyc-crossings.json', zoom: 7, box: [-74.4, 40.4, -73.6, 41.0], load: loadNycCrossings }
@@ -1325,6 +1326,15 @@
           detail: p.over ? 'Under: ' + p.over + '.' : '',
           source: 'MoDOT vertical clearance map'
         }) },
+      { file: 'data/ia-clearances.geojson', box: [-96.7, 40.3, -90.1, 43.6], name: 'Iowa low clearances', spot: p => ({
+          id: 'ia' + p.id,
+          inches: Number(p.inches),   // the lower of the sign and the measured height
+          where: (p.deck ? 'On ' + (p.route || 'a local road') + ', over ' + (p.over || 'a stream') + ' (overhead steel of the bridge)'
+            : 'On ' + (p.route || 'a local road') + (p.over ? ', under ' + p.over : '')),
+          detail: [p.where || '', p.posted ? 'On the sign: ' + feetLabel(Number(p.posted)) : p.deck ? '' : 'Iowa DOT lists no height sign here.',
+                   p.measured ? 'Measured: ' + feetLabel(Number(p.measured)) : ''].filter(x => x).join('\n'),
+          source: 'Iowa DOT structure list'
+        }) },
       { file: 'data/ar-clearances.geojson', box: [-94.7, 32.9, -89.6, 36.6], name: 'Arkansas low clearances', spot: p => ({
           id: 'ar' + p.id,
           inches: Math.floor(Number(p.feet) * 12 + 0.01),   // the number on the sign
@@ -1541,6 +1551,7 @@
       state.forEach(f => features.push(f));
       cells.forEach(c => (bridgeData.get(c.key) || []).forEach(r => {
         if (state.length && nearState(r[0], r[1])) return;
+        if (onIowaList(r[0], r[1])) return;
         features.push({
           type: 'Feature',
           geometry: { type: 'Point', coordinates: [r[0], r[1]] },
@@ -2400,6 +2411,133 @@
       });
       tapLayers.push({ id: 'mo-zones-tap', info: moInfo });
       tapLayers.unshift({ id: 'mo-bridges', info: moInfo });   // a point beats the line under it
+    }
+
+    // ---------- Iowa (Iowa DOT truck routes, posted bridges, truck signs) ----------
+    // scripts/fetch_iowa.py -> data/ia-truck.geojson. k: route (t fed|state), bridge (s = federal posting letter:
+    // P posted, K closed, R other limit, B advised, D/E temporary; tons: one straight truck, semi, trl truck and trailer),
+    // sign (kind no|weight, tons, text).
+    function iaTons(p) {
+      const all = [p.one, p.semi, p.trl].filter(x => x).map(Number);
+      return all.length ? Math.min(...all) : 0;
+    }
+
+    function iaInfo(p) {
+      if (p.k === 'route') {
+        return {
+          kind: 'va', badge: 'TRUCK', title: p.t === 'fed' ? 'Federal truck route' : 'Iowa truck route', name: p.n || '',
+          desc: p.t === 'fed' ? 'On the federal truck network in Iowa.' : 'State-designated truck route.',
+          note: 'Source: Iowa DOT road database. Posted signs and bridge limits still apply.'
+        };
+      }
+      if (p.k === 'sign') {
+        const no = p.kind === 'no';
+        return {
+          kind: no ? 'restrict' : 'weight', badge: no ? 'NO TRUCKS' : p.tons ? p.tons + ' T' : 'WEIGHT',
+          title: no ? 'No trucks sign' : 'Weight limit sign', name: '',
+          desc: p.text ? 'Sign: ' + p.text : no ? 'No trucks symbol.' : p.tons ? 'Weight limit ' + p.tons + ' tons.' : 'Weight limit: read the sign.',
+          note: 'Source: Iowa DOT sign inventory. The sign stands along a state highway but may face a side street.'
+        };
+      }
+      const shut = p.s === 'K', min = iaTons(p);
+      const t = n => n + ' tons (' + (n * 2000).toLocaleString() + ' lb)';
+      const lines = [p.one ? 'Straight truck: ' + t(p.one) : '', p.semi ? 'Semi: ' + t(p.semi) : '',
+                     p.trl ? 'Truck and trailer: ' + t(p.trl) : ''].filter(x => x);
+      const other = p.s === 'R' ? 'Special limit, like low speed or one truck at a time. Read the sign.'
+        : p.s === 'B' ? 'A weight limit is advised here but was not posted at the last inspection.'
+        : p.s === 'D' || p.s === 'E' ? 'Temporary bridge or supports.' : lines.length ? '' : 'Weight limit posted. The list doesn\'t give the tons: read the sign.';
+      return {
+        kind: shut ? 'bridge-closed' : min ? 'weight' : 'restrict',
+        badge: shut ? 'CLOSED' : min ? min + ' T' : 'LIMIT',
+        title: shut ? 'Bridge closed' : p.s === 'P' ? 'Posted bridge' : 'Bridge with a limit',
+        name: p.n || '',
+        desc: (shut ? ['Bridge closed to traffic.'] : [other].concat(lines)).concat([p.x ? 'Over: ' + p.x : '',
+              p.id ? 'Bridge no. ' + p.id : '']).filter(x => x).join('\n'),
+        note: 'Source: Iowa DOT bridge list (state, county and city), copied monthly. Check the sign at the bridge.'
+      };
+    }
+
+    // Iowa's own list covers every bridge in the state, so the federal dot at the same bridge is left off
+    const iaSpots = new Set();
+    const iaKey = (lon, lat) => Math.round(lon / 0.002) + ',' + Math.round(lat / 0.0015);
+    function onIowaList(lon, lat) {
+      if (!iaSpots.size) return false;
+      for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) if (iaSpots.has(iaKey(lon + i * 0.002, lat + j * 0.0015))) return true;
+      return false;
+    }
+
+    async function loadIowa() {
+      let data;
+      try {
+        data = await loadFile('data/ia-truck.geojson', 'Iowa truck limits', loadIowa);
+      } catch (err) {
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      data.features.forEach(f => {
+        if (f.properties.k !== 'bridge') return;
+        f.properties.m = f.properties.s === 'K' ? 0 : iaTons(f.properties);
+        iaSpots.add(iaKey(...f.geometry.coordinates));
+      });
+      if (bridgesReady) drawBridges(cellsInView(BRIDGE_CELL));
+      map.addSource('ia', { type: 'geojson', data: data, attribution: 'Iowa DOT' });
+      const kind = k => ['==', ['get', 'k'], k];
+      map.addLayer({
+        id: 'ia-routes',
+        type: 'line',
+        source: 'ia',
+        minzoom: 8,
+        filter: ['all', kind('route'), ['==', ['get', 't'], 'state']],   // the federal ones are the orange network lines
+        layout: { 'line-cap': 'round' },
+        paint: { 'line-color': '#1f6fd1', 'line-width': ['interpolate', ['linear'], ['zoom'], 8, 1.5, 14, 4], 'line-opacity': 0.8 }
+      });
+      map.addLayer({
+        id: 'ia-routes-tap',
+        type: 'line',
+        source: 'ia',
+        minzoom: 8,
+        filter: ['all', kind('route'), ['==', ['get', 't'], 'state']],
+        paint: { 'line-width': 20, 'line-opacity': 0 }
+      });
+      const shut = ['==', ['get', 's'], 'K'];
+      map.addLayer({
+        id: 'ia-bridges',
+        type: 'circle',
+        source: 'ia',
+        minzoom: 9,
+        filter: kind('bridge'),
+        paint: {
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 2.5, 14, 8],
+          'circle-color': ['case', shut, '#d7191c', 'white'],
+          'circle-stroke-color': ['case', shut, 'white', '#5d4037'],
+          'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 9, 1, 13, 2]
+        }
+      });
+      map.addLayer({
+        id: 'ia-bridge-labels',
+        type: 'symbol',
+        source: 'ia',
+        minzoom: 11,
+        filter: ['all', kind('bridge'), ['>', ['get', 'm'], 0]],
+        layout: { 'text-field': ['concat', ['to-string', ['get', 'm']], ' T'], 'text-size': 11, 'text-offset': [0, 1.3],
+                  'text-anchor': 'top', 'text-allow-overlap': false },
+        paint: { 'text-color': '#3e2723', 'text-halo-color': 'white', 'text-halo-width': 1.5 }
+      });
+      map.addLayer({
+        id: 'ia-signs',
+        type: 'circle',
+        source: 'ia',
+        minzoom: 12,
+        filter: kind('sign'),
+        paint: {
+          'circle-radius': 5,
+          'circle-color': ['match', ['get', 'kind'], 'no', '#d7191c', '#5d4037'],
+          'circle-stroke-color': 'white',
+          'circle-stroke-width': 1.5
+        }
+      });
+      tapLayers.push({ id: 'ia-routes-tap', info: iaInfo });
+      tapLayers.unshift({ id: 'ia-signs', info: iaInfo }, { id: 'ia-bridges', info: iaInfo });   // a point beats the line under it
     }
 
     // ---------- North Carolina (NCDOT Road Characteristics: TrkRoute and PostedRoute) ----------

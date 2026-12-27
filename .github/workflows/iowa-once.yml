@@ -2,7 +2,7 @@ name: Iowa first download (branch only)
 on:
   push:
     branches: [iowa]
-    paths: [.github/workflows/iowa-once.yml, scripts/fetch_iowa.py]
+    paths: [.github/workflows/iowa-once.yml, scripts/fetch_iowa.py, scripts/fetch_northeast.py]
 permissions:
   contents: write
 jobs:
@@ -38,5 +38,6 @@ jobs:
           git add data/ia-truck.geojson data/ia-clearances.geojson data/raw/ia-report.txt data/osm-truck data/*.geojson data/official-stops || true
           git diff --cached --quiet && exit 0
           git commit -qm "Iowa data (first download)"
+          git stash -q -u || true
           git pull -q --rebase origin iowa
           git push -q origin HEAD:iowa
