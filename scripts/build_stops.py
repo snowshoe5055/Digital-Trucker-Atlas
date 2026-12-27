@@ -62,6 +62,7 @@ FEDERAL_PLAZA = re.compile(r'service (plaza|area)|turnpike .*plaza|travel plaza|
 # trucks are banned on the Merritt and Wilbur Cross Parkways.
 OSM_PLAZA = re.compile(r'service (plaza|area)|turnpike', re.I)
 NO_TRUCK_ROAD = re.compile(r'\b(CT-|RT\. ?)15\b', re.I)
+NOTES = 'data/rest-area-notes.json'   # extra lines for rest areas, by state and name
 FIXES = 'data/federal-stop-fixes.json'   # names, kinds and closings for FHWA's survey, by state and survey name
 
 
@@ -217,6 +218,7 @@ def main():
     fed_weigh, fed_rest = federal_sites()
     weigh = official(federal(weigh + kept_w, fed_weigh, 'weigh stations'), 'weigh')
     rest = official(federal([f for f in rest + kept_r if osm_rest_ok(f)], fed_rest, 'rest areas'), 'rest')
+    add_notes(rest)
     write(WEIGH_OUT, weigh)
     write(REST_OUT, rest)
     stops = official(stops + kept_t, 'stop')
@@ -273,6 +275,28 @@ def federal(feats, fed, what):
             not any(meters(f['geometry']['coordinates'], c) < MERGE_M for c in by_state.get(f['properties']['s'], []))]
     print('Federal %s: %d sites; %d OpenStreetMap ones left out as duplicates' % (what, len(fed), len(feats) - len(kept)))
     return kept + fed
+
+
+def add_notes(rest):
+    """Extra lines for rest areas, like New York's police stations and portable scales (x = the line shown)."""
+    if not os.path.exists(NOTES):
+        return
+    notes, used = json.load(open(NOTES)), set()
+    for f in rest:
+        p = f['properties']
+        p.pop('x', None)
+        state = notes.get(p['s'])
+        if not isinstance(state, dict) or p.get('k') != 'rest':
+            continue
+        name = (p.get('n') or '').replace(' (Texting Zone)', '')
+        line = state.get('places', {}).get(name) or state.get('every')
+        used.add((p['s'], name))
+        if line:
+            p['x'] = line
+    for st, state in notes.items():
+        for name in state.get('places', {}) if isinstance(state, dict) else ():
+            if (st, name) not in used:
+                print('WARNING: %s rest area note matches nothing: %s' % (st, name))
 
 
 def official(feats, layer):

@@ -21,3 +21,8 @@ Weigh stations still to place or check on USGS aerial photos (lists found Dec 26
 - Mississippi: I-10, I-20, I-55 and I-59 stations, both sides
 - Rhode Island: I-95 SB Richmond; Maryland: US 40 Hatem Bridge
 - Service plazas: Ohio Turnpike Blue Heron/Wyandot (MP 76.9) and Erie Islands/Commodore Perry (MP 100); Mass Pike Lee, Blandford, Ludlow (both ways)
+
+New York (Dec 26, 2026): no regular scale houses. Police use rest areas with portable scales, so those lines are in
+`data/rest-area-notes.json`. `NY-weigh.geojson` holds the one inspection station NYSDOT places by exits (I-495 WB Huntington, put on its
+pull-off from the USGS photo). NYSDOT says there are three more on the Long Island Expressway but doesn't say where. The four
+OpenStreetMap "weigh stations" were left out: on the photos they are a truck yard, a landfill and other private lots.

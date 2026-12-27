@@ -1,0 +1,17 @@
+{
+ "about": "Extra lines shown when a driver taps a rest area. 'every' goes on all of that state's rest areas (k = rest), 'places' replaces it for the named ones. New York: State Police satellite stations are from NYSDOT's Statewide Rest Areas page (dot.ny.gov/travel/statewide-rest-areas, read Dec 26, 2026); portable scales at rest areas are from the atlas owner, a truck driver, and trucker weigh station lists.",
+ "NY": {
+  "every": "Police may set up portable scales here.",
+  "places": {
+   "Chautauqua Lake Rest Area": "State Police satellite station here. Police may set up portable scales.",
+   "Allegany River Rest Area": "State Police satellite station here. Police may set up portable scales.",
+   "Broome Gateway Rest Area": "State Police satellite station here. Police may set up portable scales.",
+   "Whitney Point Rest Area": "State Police satellite station here. Police may set up portable scales.",
+   "Preble Rest Area": "State Police satellite station here. Police may set up portable scales.",
+   "Clifton Park Rest Area": "State Police satellite station here. Police may set up portable scales.",
+   "High Peaks North Rest Area": "State Police satellite station here. Police may set up portable scales.",
+   "High Peaks South Rest Area": "State Police satellite station here. Police may set up portable scales.",
+   "Valcour Rest Area": "State Police satellite station here. Police may set up portable scales."
+  }
+ }
+}

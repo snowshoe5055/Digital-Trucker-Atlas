@@ -3265,6 +3265,7 @@
       const lines = [];
       if (Number(p.p) > 0) lines.push('Truck spaces: ' + p.p + (p.src === 'fhwa' ? ' (federal survey, may have changed)' : ''));
       if (Number(p.t)) lines.push('Restrooms');
+      if (p.x) lines.push(p.x);
       if (isWeigh) lines.push("The map can't tell if it's open. Follow the signs.");
       else lines.push('May be closed. Check the signs.');
       const source = p.src === 'osm' ? 'OpenStreetMap (mapped by volunteers)'
