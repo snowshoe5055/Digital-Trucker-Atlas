@@ -4,7 +4,7 @@
 // Never put the email address itself here: this file is public. With no address, reports stay on the phone.
 // Uses from index.html: map, make, copyText, parseCoords, censusLookup, placeLabel, PHOTON, US_BOX.
 (function () {
-  const REPORT_URL = '';
+  const REPORT_URL = 'https://script.google.com/macros/s/AKfycbwSQtEUbwDAPqEjSSygVZFPdFT-2vlioc1gLH3JKTHBUD2VWnhQKQVC_5ck_azjpbT0dw/exec';
   const MAX_PHOTOS = 5;
   const PHOTO_SIDE = 1600;                    // longest side in pixels: signs stay readable, files stay small
   const MAX_BYTES = 9 * 1024 * 1024;          // the script takes about 10 MB in all
