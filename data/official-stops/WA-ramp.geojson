@@ -1,0 +1,8 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-119.92981,47.83525]},"properties":{"k":"ramp","r":"McNeil Canyon Rd","c":"Douglas County, near Beebe","to":"northwest","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-117.34471,46.43519]},"properties":{"k":"ramp","r":"US 12 eastbound","c":"Alpowa Summit, Garfield County","to":"southeast","src":"OpenStreetMap (mapped by volunteers)"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-121.54455,46.68243]},"properties":{"k":"ramp","r":"US 12 westbound","c":"west side of White Pass, Lewis County","to":"northwest","src":"OpenStreetMap (mapped by volunteers)"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-120.21123,47.6264]},"properties":{"k":"ramp","r":"US 2 westbound","c":"Pine Canyon, Douglas County","to":"west","src":"OpenStreetMap (mapped by volunteers)"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-119.74124,46.2073]},"properties":{"k":"ramp","r":"WA 22","c":"Prosser, Benton County","to":"west","src":"OpenStreetMap (mapped by volunteers)"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.37268,46.3112]},"properties":{"k":"ramp","r":"WA 504 westbound","c":"Spirit Lake Highway, Cowlitz County","to":"west","src":"OpenStreetMap (mapped by volunteers)"}}
+]}

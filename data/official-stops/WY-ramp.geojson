@@ -1,0 +1,12 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-107.60172,44.58517]},"properties":{"k":"ramp","r":"US 14 westbound","c":"east of Shell Falls, Big Horn County","to":"northwest","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-107.90542,44.79984]},"properties":{"k":"ramp","r":"US 14A westbound","c":"west of Burgess Junction, Big Horn County (first ramp)","to":"southwest","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-107.96184,44.79951]},"properties":{"k":"ramp","r":"US 14A westbound","c":"west of Burgess Junction, Big Horn County (second ramp)","to":"west","src":"OpenStreetMap (mapped by volunteers)"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-107.96989,44.78709]},"properties":{"k":"ramp","r":"US 14A westbound","c":"west of Burgess Junction, Big Horn County (third ramp)","to":"south","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-106.82776,44.33197]},"properties":{"k":"ramp","r":"US 16 eastbound","c":"Mosier Gulch, west of Buffalo, Johnson County","to":"east","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-107.26732,44.11412]},"properties":{"k":"ramp","r":"US 16 westbound","c":"above Ten Sleep, Washakie County","to":"southwest","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-109.40681,41.03449]},"properties":{"k":"ramp","r":"US 191","c":"near the Utah line, Sweetwater County","to":"northwest","src":"OpenStreetMap (mapped by volunteers)"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-110.92194,43.49485]},"properties":{"k":"ramp","r":"WY 22 eastbound","c":"Teton Pass (mile 8.3). On the left: crosses oncoming traffic","to":"southeast","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-110.90958,43.49439]},"properties":{"k":"ramp","r":"WY 22 eastbound","c":"Teton Pass (mile 7). Net arrestor","to":"northeast","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-109.48905,41.49474]},"properties":{"k":"ramp","r":"WY 530 northbound","c":"Green River, Sweetwater County","to":"northeast","src":"OpenStreetMap, checked on USGS aerial photos"}}
+]}

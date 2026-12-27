@@ -1,0 +1,9 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.60051,42.0847]},"properties":{"k":"ramp","r":"I-5 northbound","c":"Siskiyou Pass, Jackson County","to":"northwest","src":"OpenStreetMap (mapped by volunteers)"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-118.63115,45.60078]},"properties":{"k":"ramp","r":"I-84 westbound","c":"Cabbage Hill, Umatilla County (mile 220)","to":"northwest","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-118.61869,45.58829]},"properties":{"k":"ramp","r":"I-84 westbound","c":"Cabbage Hill, Umatilla County","to":"east","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.18799,43.6446]},"properties":{"k":"ramp","r":"OR 58 westbound","c":"below Willamette Pass, Lane County (second ramp)","to":"northwest","src":"OpenStreetMap (mapped by volunteers)"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.16081,43.6363]},"properties":{"k":"ramp","r":"OR 58 westbound","c":"below Willamette Pass, Lane County (first ramp)","to":"northwest","src":"OpenStreetMap (mapped by volunteers)"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-121.81471,45.30608]},"properties":{"k":"ramp","r":"US 26 westbound","c":"Mt. Hood, Clackamas County","to":"southwest","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-120.93044,44.83787]},"properties":{"k":"ramp","r":"US 97 southbound","c":"Cow Canyon, Wasco County","to":"south","src":"OpenStreetMap, checked on USGS aerial photos"}}
+]}

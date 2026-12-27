@@ -1,0 +1,10 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-114.54356,35.18854]},"properties":{"k":"ramp","r":"AZ 68 westbound","c":"above Bullhead City, Mohave County","to":"west","src":"OpenStreetMap (mapped by volunteers)"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-114.47494,35.18551]},"properties":{"k":"ramp","r":"AZ 68 westbound","c":"above Bullhead City, Mohave County","to":"west","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-111.42257,33.94785]},"properties":{"k":"ramp","r":"AZ 87 northbound","c":"Mazatzal Mountains, Maricopa County","to":"northeast","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-111.73807,34.70957]},"properties":{"k":"ramp","r":"I-17","c":"Verde Valley grade, Yavapai County","to":"southwest","src":"OpenStreetMap (mapped by volunteers)"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-111.92545,34.53742]},"properties":{"k":"ramp","r":"I-17 northbound","c":"above Camp Verde, Yavapai County","to":"east","src":"OpenStreetMap (mapped by volunteers)"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-110.49432,33.78794]},"properties":{"k":"ramp","r":"US 60 eastbound","c":"Salt River Canyon, Gila County","to":"southeast","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-111.08771,33.30379]},"properties":{"k":"ramp","r":"US 60 westbound","c":"above Superior, Pinal County","to":"west","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-111.64659,36.63511]},"properties":{"k":"ramp","r":"US 89","c":"south of Page, Coconino County","to":"west","src":"OpenStreetMap (mapped by volunteers)"}}
+]}

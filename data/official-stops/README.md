@@ -75,5 +75,12 @@ The owner confirmed the PA 93, US 40 and PA 711 ramps, and the OpenStreetMap ram
 `VA-ramp`, `WV-ramp` and `MD-ramp` (Dec 27, 2026) are made by hand. No state list was found for any of the three, so the ramps come from OpenStreetMap
 (`highway=escape`). Each point is the ramp entrance. Road names are from the USGS topographic map, and each ramp was looked at on USGS aerial photos, except:
 the US 33 ramp west of Swift Run Gap is mostly hidden by trees; the first two I-77 Fancy Gap ramps look grown over; and the US 250 Afton one is newer than the photos (VDOT news, April 2024).
-The US 33 eastbound ramp west of Stanardsville, VA is at the spot the owner gave (38.32260, -78.47693, approximate); trees hide it on the photos.
+The US 33 eastbound ramp west of Stanardsville, VA is at the spot the owner gave (38.32260, -78.47693, approximate); trees hide it on the aerial photos, but a March 2026 street photo he sent shows the ramp sign and the ramp on the right.
 On Dec 27, 2026 the owner confirmed five of them: I-68 westbound and MD 135 (MD), the first two I-77 Fancy Gap ramps and US 33 westbound (VA).
+
+`AZ, CO, ID, MA, MT, NM, NV, OR, SD, TX, UT, WA, WY-ramp` (Dec 27, 2026) are made by hand, because the monthly OpenStreetMap download only covers finished states.
+Points are ramp entrances from OpenStreetMap `highway=escape`; some lines there are drawn backwards, so doubtful ones were checked on USGS aerial photos and turned around.
+Colorado's 13 are the same 13 as Colorado DOT's published list. Utah's 14 are on Utah DOT's asset layer (ATOM, RUNAWAY TRUCK).
+Left out: OpenStreetMap ways that are not ramps (US 93 Wikieup AZ; CO 149 near Creede; two oilfield tracks in New Mexico near 36.52, -107.33).
+Not placed yet, no ramp seen on the photos: UT 20 (38.06103, -112.65982) and UT 167 (41.24113, -111.77459) from Utah DOT's list, and two on US 191 north of Vernal
+(40.63703, -109.47966 and 40.61455, -109.46149) from OpenStreetMap.
