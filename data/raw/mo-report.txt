@@ -1,0 +1,6 @@
+  signs only for commercial zone loads or fire trucks, left out: 286; unknown codes: {}
+bridge: 447
+zone: 11
+clear: 207
+wrote data/mo-truck.geojson (458 features)
+wrote data/mo-clearances.geojson (207 features)
