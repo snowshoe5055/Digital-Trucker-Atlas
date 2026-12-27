@@ -110,8 +110,8 @@
     .badge.stop.weigh { background: #1c1c1c; color: #ffd400; }
     #key .stop-sign { flex: 0 0 22px; margin: 0 4px; height: 22px; line-height: 22px; text-align: center; border-radius: 5px; font-weight: bold; background: #0b4f9e; color: white; }
     #key .stop-sign.weigh { background: #1c1c1c; color: #ffd400; }
-    .badge.stop.ramp { background: #ffcc00; color: #1c1c1c; font-size: 13px; }
-    #key .stop-sign.ramp { background: #ffcc00; color: #1c1c1c; }
+    .badge.stop.ramp { box-sizing: border-box; flex: 0 0 62px; width: 62px; padding: 7px 2px; background: #ffcc00; color: #1c1c1c; font-size: 11px; line-height: 1.15; text-align: center; }
+    #key .stop-sign.ramp { flex: 0 0 52px; height: 24px; font-size: 9px; line-height: 10px; padding-top: 2px; box-sizing: border-box; background: #ffcc00; color: #1c1c1c; }
     .badge.hazmat { background: #7b1fa2; color: white; border-radius: 6px; font-size: 14px; }
     .badge.bridge-closed { background: #d7191c; color: white; border-radius: 6px; font-size: 13px; }
     /* Weight limit sign: black on white, like the real one */
@@ -431,7 +431,7 @@
     <div class="row"><span class="stop-sign">S</span>Service plaza (toll roads)</div>
     <div class="row"><span class="stop-sign">P</span>Truck parking lot</div>
     <div class="row"><span class="stop-sign">T</span>Text stop (NY)</div>
-    <div class="row"><span class="stop-sign ramp"><svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true"><path d="M3 18h16V7z"/></svg></span>Runaway truck ramp (Stops button). Not every ramp is mapped</div>
+    <div class="row"><span class="stop-sign ramp">RUNAWAY<br>RAMP</span>Runaway truck ramp (Stops button). Not every ramp is mapped</div>
     <div class="row"><span class="line" style="border-color:#7b1fa2"></span>Hazmat route (Hazmat button)</div>
     <div class="row"><span class="line" style="border-color:#c2185b"></span>Hazmat restricted</div>
     <div class="row"><span class="line" style="border-color:#3d3d3d"></span>State border</div>
@@ -3725,26 +3725,36 @@
       return c.getImageData(0, 0, size, size);
     }
 
-    // Runaway truck ramp: the highway warning sign's yellow, with a truck lane climbing off to the side
+    // Runaway truck ramp: words on warning-sign yellow. A picture of a truck on a hill reads as "steep grade".
     function rampSign() {
-      const image = stopSign('', '#ffcc00', '#1c1c1c');
+      const w = 116, h = 64, k = 2;   // drawn at double size so the words stay sharp
       const canvas = document.createElement('canvas');
-      canvas.width = canvas.height = 64;
+      canvas.width = w * k; canvas.height = h * k;
       const c = canvas.getContext('2d');
-      c.putImageData(image, 0, 0);
+      c.scale(k, k);
+      const box = (x, y, bw, bh, radius, color) => {
+        c.beginPath();
+        c.moveTo(x + radius, y);
+        c.arcTo(x + bw, y, x + bw, y + bh, radius); c.arcTo(x + bw, y + bh, x, y + bh, radius);
+        c.arcTo(x, y + bh, x, y, radius); c.arcTo(x, y, x + bw, y, radius);
+        c.fillStyle = color;
+        c.fill();
+      };
+      box(3, 7, 110, 50, 11, 'white');
+      box(6, 10, 104, 44, 9, '#ffcc00');
       c.fillStyle = '#1c1c1c';
-      c.beginPath(); c.moveTo(14, 48); c.lineTo(50, 48); c.lineTo(50, 22); c.closePath(); c.fill();   // the uphill bed
-      c.save();
-      c.translate(27, 29); c.rotate(-Math.atan2(26, 36));
-      c.fillRect(-12, -9, 15, 9); c.fillRect(5, -6, 7, 6);   // trailer and cab going up it
-      c.restore();
-      return c.getImageData(0, 0, 64, 64);
+      c.font = 'bold 19px sans-serif';
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText('RUNAWAY', w / 2, 23, 96);
+      c.fillText('RAMP', w / 2, 43, 96);
+      return c.getImageData(0, 0, w * k, h * k);
     }
 
     function rampInfo(p) {
       const where = [p.r, p.c].filter(x => x).join(', ');
       return {
-        kind: 'stop ramp', badge: 'RAMP',
+        kind: 'stop ramp', badge: 'RUNAWAY RAMP',
         title: 'Runaway truck ramp',
         name: where,
         desc: (p.to ? 'The ramp points ' + p.to + ' from its entrance\n' : '') + 'For emergencies only. Not every ramp is mapped, and one can be closed: follow the signs.',
@@ -3810,7 +3820,8 @@
         layout: {
           'icon-image': id === 'weigh-stations' ? 'stop-weigh' : id === 'escape-ramps' ? 'stop-ramp'
             : ['match', ['get', 'k'], 'plaza', 'stop-plaza', 'parking', 'stop-parking', 'text', 'stop-text', 'stop-rest'],
-          'icon-size': ['interpolate', ['linear'], ['zoom'], 6, 0.55, 9, 0.8, 12, 1],
+          'icon-size': id === 'escape-ramps' ? ['interpolate', ['linear'], ['zoom'], 6, 0.6, 9, 1]   // words need the size sooner
+            : ['interpolate', ['linear'], ['zoom'], 6, 0.55, 9, 0.8, 12, 1],
           'icon-allow-overlap': true,      // never hide a stop because another sign is close
           'icon-ignore-placement': true,
           visibility: stopsOn ? 'visible' : 'none'
@@ -3884,7 +3895,7 @@
 
     function startStops() {
       map.addImage('stop-weigh', stopSign('W', '#1c1c1c', '#ffd400'), { pixelRatio: 2 });
-      map.addImage('stop-ramp', rampSign(), { pixelRatio: 2 });
+      map.addImage('stop-ramp', rampSign(), { pixelRatio: 4 });
       ['rest', 'plaza', 'parking', 'text'].forEach(k =>
         map.addImage('stop-' + k, stopSign(STOP_KINDS[k].letter, '#0b4f9e', 'white'), { pixelRatio: 2 }));
       let on = true;
