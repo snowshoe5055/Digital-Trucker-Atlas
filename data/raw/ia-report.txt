@@ -1,0 +1,10 @@
+route: 1448
+bridge: 4584
+sign: 75
+clear: 443
+rest: 52
+weigh: 11
+wrote data/ia-truck.geojson (6107 features)
+wrote data/ia-clearances.geojson (443 features)
+wrote data/official-stops/IA-rest.geojson (52 features)
+wrote data/official-stops/IA-weigh.geojson (11 features)
