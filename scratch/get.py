@@ -1,5 +1,8 @@
+import traceback
 import subprocess as s,sys,os,time,threading,http.server,functools
-s.run([sys.executable,'-m','pip','install','-q','--break-system-packages','playwright','pillow'],check=True)
+if 'go' not in sys.argv:
+    s.run([sys.executable,'-m','pip','install','-q','--break-system-packages','playwright','pillow'],check=True)
+    sys.exit(s.run([sys.executable,'-u',__file__,'go']).returncode)
 s.run(['git','clone','-q','--depth','1','-b','reports','https://github.com/snowshoe5055/Digital-Trucker-Atlas.git','/tmp/a'],check=True)
 from PIL import Image,ImageDraw
 im=Image.new('RGB',(3000,2000),(20,90,60));d=ImageDraw.Draw(im);d.rectangle((900,600,2100,1400),fill='white');d.text((1000,900),"TEST PICTURE",fill='black',font_size=130);im.save('/tmp/t.jpg')
