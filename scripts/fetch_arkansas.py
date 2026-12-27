@@ -5,19 +5,22 @@ All from ARDOT's public map server, https://gis.ardot.gov/referenced/rest/servic
 2. BridgeOperations/Bridges_WeightRestrictions/FeatureServer/0   weight-restricted and closed bridges, state,
    county and city, with the tons on the sign: a25 = truck with 2-5 axles, a6 = truck with 6 or more axles,
    TruckTrailer = truck and trailer (tractor-trailer), Dual = truck with two trailers. "Actual" is the sign
-   as found; BEG and END are the signs at each end of the bridge. The lowest one is used.
+   as found; BEG and END are the signs at each end of the bridge. The lowest one is used. Where those are
+   empty (mostly county and city bridges) ARDOT's posting trucks are used: Code4 = 3 axles, Code9 = 4 axles,
+   Code5 = 5 axles (ardot.gov/news/22-281). Bridges posted only for emergency vehicles (EV) are left out.
    BridgeOperations/PublicBridgeDashboard/FeatureServer/0   the road and creek names for those bridges
 3. TPP_GISMapping/Signs_Public/FeatureServer/3   state highway sign inventory (2019 on): no-truck (R5-2),
-   truck route (R14-1) and no-hazmat (R14-3) signs; low clearance signs (W12-2, W12-2A) only when mounted
-   overhead, so a sign stands at the low bridge and not a mile before it. Weight signs (R12) are skipped:
+   truck route (R14-1) and no-hazmat (R14-3) signs; low clearance signs (W12-2, W12-2A): overhead ones
+   hang on the low bridge. Roadside ones are warnings: two with the same height on the same road mark a low spot
+   between them (the dot goes halfway), a single one is shown where it stands. at = over|between|sign. Weight signs (R12) are skipped:
    they repeat 1 and 2.
 
 ARDOT gives no license on the server. Its metadata for the same highway data (gis.arkansas.gov) lets others
 use it with credit to the Arkansas Department of Transportation and U.S. DOT, as is, for information only.
 
 Writes data/ar-truck.geojson: lines k=hwy (w pounds, r route, e effective date), points k=bridge
-(n road, x crossing, l location, c county, s1/s6/tt/dd tons, shut), points k=sign (kind no|route|haz, x text, r road).
-Writes data/ar-clearances.geojson: points id, feet, route.
+(n road, x crossing, l location, c county, s1/s6/tt/dd or c3/c4/c5 tons, shut), points k=sign (kind no|route|haz, x text, r road).
+Writes data/ar-clearances.geojson: points id, feet, route, at.
 """
 import json
 import math
@@ -75,7 +78,7 @@ def rows(url, where, fields, order, geometry=True, page=1000, extra=None):
 
 def tidy(v):
     text = ' '.join(str(v).split()) if v not in (None, '', '<Null>') else ''
-    return '' if text.upper() in ('N/A', 'NONE', 'NULL', 'UNKNOWN') else text
+    return '' if text.upper() in ('N/A', 'NONE', 'NULL', 'UNKNOWN', 'DEPRECATED', 'UNABLE TO READ') else text
 
 
 def rnd(coords):
@@ -108,9 +111,25 @@ def highways():
     return feats
 
 
+INTERSTATES = {'30', '40', '55', '430', '440', '530', '540', '555', '630'}
+US = {'61', '62', '63', '64', '65', '67', '70', '71', '79', '82', '165', '167', '270', '271', '278', '371', '412', '425'}
+
+
+def road(number, c):
+    """The sign inventory gives only the number. 49 is I-49 in the west and US 49 in the east; 59 is both US and AR."""
+    number = tidy(number)
+    if number in INTERSTATES or (number == '49' and c[0] < -93):
+        return 'I-' + number
+    if number in US or number == '49':
+        return 'US ' + number
+    if number.isdigit():
+        return ('Highway ' if number == '59' or int(number) >= 600 else 'AR ') + number
+    return ''
+
+
 def tons(p, base):
     found = []
-    for name in ('%sActual' % base, '%sBEG' % base, '%sBeg' % base, '%sEND' % base):
+    for name in ('%sActual' % base, '%sBEG' % base, '%sBeg' % base, '%sEND' % base, base):
         try:
             value = float(p.get(name))
         except (TypeError, ValueError):
@@ -134,8 +153,9 @@ def bridges():
         names.setdefault(tidy(p.get('StructureNumber')), p)
     print('  bridge names: %d' % len(names))
     fields = ('ID,StructureNumber,SNBIPostingStatus,RecordType,ARNOLD,County,PlaceCode,a25Actual,a25BEG,a25END,'
-              'a6Actual,a6Beg,a6END,TruckTrailerActual,TruckTrailerBEG,TruckTrailerEND,DualActual,DualBEG,DualEND')
-    feats, seen = [], set()
+              'a6Actual,a6Beg,a6END,TruckTrailerActual,TruckTrailerBEG,TruckTrailerEND,DualActual,DualBEG,DualEND,'
+              'Code4,Code9,Code5,EV2,EV3,EVGrossActual,EVSingleAxleActual,EVTandemActual')
+    feats, seen, ev_only = [], set(), 0
     for p, g in rows(BRIDGES, where, fields, 'ID'):
         number = tidy(p.get('StructureNumber'))
         # a bridge can have a second record for the road under it: one dot is enough
@@ -145,13 +165,21 @@ def bridges():
         if not inside(c):
             continue
         seen.add(number)
+        shut = p.get('SNBIPostingStatus') == 'Closed to Traffic'
+        limits = {'s1': tons(p, 'a25'), 's6': tons(p, 'a6'), 'tt': tons(p, 'TruckTrailer'), 'dd': tons(p, 'Dual')}
+        if not any(limits.values()):
+            limits = {'c3': tons(p, 'Code4'), 'c4': tons(p, 'Code9'), 'c5': tons(p, 'Code5')}
+        if not shut and not any(limits.values()) and any(
+                tidy(p.get(k)) for k in ('EV2', 'EV3', 'EVGrossActual', 'EVSingleAxleActual', 'EVTandemActual')):
+            ev_only += 1
+            continue
         more = names.get(number, {})
         feats.append(feature('bridge', 'Point', c, {
             'n': tidy(more.get('FeatureName')) or tidy(more.get('Route')) or road_from_id(p.get('ARNOLD')),
             'x': tidy(more.get('FeaturesIntersected')), 'l': tidy(more.get('Location')),
             'c': tidy(p.get('County')), 'id': number,
-            's1': tons(p, 'a25'), 's6': tons(p, 'a6'), 'tt': tons(p, 'TruckTrailer'), 'dd': tons(p, 'Dual'),
-            'shut': 1 if p.get('SNBIPostingStatus') == 'Closed to Traffic' else None}))
+            **limits, 'shut': 1 if shut else None}))
+    print('  posted only for emergency vehicles, left out: %d' % ev_only)
     return feats
 
 
@@ -172,6 +200,8 @@ def signs():
         kind = next((v for k, v in kinds.items() if tidy(p.get('MUTCDCode')).startswith(k)), None)
         if not kind or not inside(c):
             continue
+        if kind == 'no' and re.search(r'PARK|U.?TURN', tidy(p.get('SignText')).upper()):
+            continue   # no truck parking, no U turns
         # the symbol sign and its plaque share a post; signs for both directions stand across the road
         spot = next((s for s in spots if s['kind'] == kind and abs(s['c'][1] - c[1]) < 0.0004 and
                      meters(s['c'], c) < 30), None)
@@ -182,7 +212,7 @@ def signs():
         if text and text not in spot['x']:
             spot['x'].append(text)
     return [feature('sign', 'Point', s['c'], {'kind': s['kind'], 'x': ' / '.join(s['x'])[:160],
-                                              'r': 'Highway ' + s['r'] if s['r'] else ''}) for s in spots]
+                                              'r': road(s['r'], s['c'])}) for s in spots]
 
 
 def feet(text):
@@ -196,23 +226,41 @@ def feet(text):
 
 
 def clearances():
-    spots, side, unread = [], 0, []
+    over, side, unread = [], [], []
     for p, g in rows(SIGNS, "MUTCDCode LIKE 'W12-2%'", 'OBJECTID,MUTCDCode,SignText,AH_Route,SideOfRoad', 'OBJECTID'):
-        if tidy(p.get('SideOfRoad')).lower() != 'overhead':
-            side += 1
-            continue
         height = feet(tidy(p.get('SignText')))
-        if height is None or not g:
+        if height is None or not g or not inside(g['coordinates']):
             unread.append(tidy(p.get('SignText')))
             continue
         c = rnd(g['coordinates'])
-        if not inside(c) or any(s['feet'] == height and meters(s['c'], c) < 40 for s in spots):
+        number = tidy(p.get('AH_Route'))
+        s = {'c': c, 'feet': height, 'number': number, 'route': road(number, c), 'id': p.get('OBJECTID')}
+        overhead = tidy(p.get('SideOfRoad')).lower() == 'overhead'
+        # 7' 6" and the like on an Interstate is a sign for a side lot, not the highway
+        if height < (13 if s['route'].startswith('I-') else 9):
             continue
-        spots.append({'c': c, 'feet': height, 'route': tidy(p.get('AH_Route')), 'id': p.get('OBJECTID')})
-    print('  roadside low clearance signs left out: %d; overhead with no readable height: %s' % (side, unread))
+        near = over if overhead else side
+        if any(o['feet'] == height and meters(o['c'], c) < 40 for o in near):
+            continue
+        near.append(s)
+    # a roadside warning for a low spot that has its own overhead sign adds nothing
+    side = [s for s in side if not any(abs(o['feet'] - s['feet']) < 0.26 and meters(o['c'], s['c']) < 1200 for o in over)]
+    out, used = [dict(s, at='over') for s in over], set()
+    pairs = sorted((meters(a['c'], b['c']), i, j) for i, a in enumerate(side) for j, b in enumerate(side)
+                   if i < j and a['feet'] == b['feet'] and a['number'] == b['number'] and meters(a['c'], b['c']) < 900)
+    for _, i, j in pairs[::-1]:   # farthest apart first: the two approaches
+        if i in used or j in used:
+            continue
+        a, b = side[i], side[j]
+        middle = rnd([(a['c'][0] + b['c'][0]) / 2, (a['c'][1] + b['c'][1]) / 2])
+        out.append(dict(a, c=middle, at='between'))
+        used.update(k for k, s in enumerate(side) if s['feet'] == a['feet'] and s['number'] == a['number'] and
+                    meters(s['c'], middle) < 900)
+    out += [dict(s, at='sign') for k, s in enumerate(side) if k not in used]
+    print('  overhead %d, between two warning signs %d, single warning sign %d; no readable height: %s' % tuple(
+        [sum(1 for s in out if s['at'] == k) for k in ('over', 'between', 'sign')] + [unread]))
     return [{'type': 'Feature', 'geometry': {'type': 'Point', 'coordinates': s['c']},
-             'properties': {'id': s['id'], 'feet': s['feet'], 'route': 'Highway ' + s['route'] if s['route'] else ''}}
-            for s in spots]
+             'properties': {'id': s['id'], 'feet': s['feet'], 'route': s['route'], 'at': s['at']}} for s in out]
 
 
 def load(path):
@@ -249,7 +297,7 @@ def main():
     for f in parts['hwy']:
         limits[f['properties']['w']] = limits.get(f['properties']['w'], 0) + 1
     print('highways by limit:', json.dumps(limits, sort_keys=True))
-    known = [f for f in parts['bridge'] if any(k in f['properties'] for k in ('s1', 's6', 'tt', 'dd'))]
+    known = [f for f in parts['bridge'] if any(k in f['properties'] for k in ('s1', 's6', 'tt', 'dd', 'c3', 'c4', 'c5'))]
     print('bridges: %d closed, %d with tons, %d without' % (
         sum(1 for f in parts['bridge'] if f['properties'].get('shut')), len(known), len(parts['bridge']) - len(known)))
     if parts['hwy'] or parts['bridge'] or parts['sign']:
