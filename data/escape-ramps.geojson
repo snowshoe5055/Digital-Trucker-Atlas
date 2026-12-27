@@ -34,6 +34,7 @@
 {"type":"Feature","properties":{"s":"KY","src":"osm","k":"ramp"},"geometry":{"type":"Point","coordinates":[-83.70633,37.57535]}},
 {"type":"Feature","properties":{"s":"KY","src":"osm","k":"ramp"},"geometry":{"type":"Point","coordinates":[-85.36953,38.72278]}},
 {"type":"Feature","properties":{"s":"MI","src":"osm","k":"ramp","n":"M-72 Runaway Truck Ramp"},"geometry":{"type":"Point","coordinates":[-85.65288,44.77572]}},
+{"type":"Feature","properties":{"s":"MN","src":"osm","k":"ramp"},"geometry":{"type":"Point","coordinates":[-90.34404,47.7624]}},
 {"type":"Feature","properties":{"s":"NC","src":"osm","k":"ramp"},"geometry":{"type":"Point","coordinates":[-83.53807,35.12916]}},
 {"type":"Feature","properties":{"s":"NC","src":"osm","k":"ramp"},"geometry":{"type":"Point","coordinates":[-83.51511,35.1312]}},
 {"type":"Feature","properties":{"s":"NC","src":"osm","k":"ramp"},"geometry":{"type":"Point","coordinates":[-83.33186,35.23853]}},

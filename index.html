@@ -611,6 +611,7 @@
         { file: 'data/ms-truck-weights.geojson', zoom: 6, box: [-91.8, 30.0, -87.9, 35.2], load: loadMississippiWeights },
         { file: 'data/la-truck.geojson', zoom: 7, box: [-94.2, 28.8, -88.7, 33.2], load: loadLouisiana },
         { file: 'data/mo-truck.geojson', zoom: 6, box: [-95.8, 35.9, -89.0, 40.7], load: loadMissouri },
+        { file: 'data/mn-truck.geojson', zoom: 6, box: [-97.3, 43.4, -89.4, 49.5], load: loadMinnesota },
         { file: 'data/ia-truck.geojson', zoom: 6, box: [-96.7, 40.3, -90.1, 43.6], load: loadIowa },
         { file: 'data/ar-truck.geojson', zoom: 6, box: [-94.7, 32.9, -89.6, 36.6], load: loadArkansas },
         { file: 'data/nc-restrictions.geojson', zoom: 6, box: [-84.5, 33.7, -75.3, 36.8], load: loadNcRestrictions },
@@ -814,6 +815,10 @@
     map.on('click', (e) => {
       if (limitsOn) return;   // limits mode: a tap picks a state instead (see State size and weight limits)
       const extra = tapLayers.filter(t => map.getLayer(t.id));
+      extra.filter(t => t.before).forEach(t => {   // a fuller official note opens ahead of the OpenStreetMap one
+        const to = extra.findIndex(o => o.id === t.before), from = extra.indexOf(t);
+        if (to >= 0 && to < from) extra.splice(to, 0, extra.splice(from, 1)[0]);
+      });
       const layers = extra.map(t => t.id).concat(['staa-tap'], STOP_LAYERS.filter(id => map.getLayer(id)));
       const hits = map.queryRenderedFeatures(e.point, { layers: layers });
       if (!hits.length) return;
@@ -1326,6 +1331,15 @@
           detail: p.over ? 'Under: ' + p.over + '.' : '',
           source: 'MoDOT vertical clearance map'
         }) },
+      { file: 'data/mn-clearances.geojson', box: [-97.3, 43.4, -89.4, 49.5], name: 'Minnesota low clearances', spot: p => ({
+          id: 'mn' + p.id,
+          inches: Number(p.inches),   // the lower of MnDOT's and Minneapolis's number
+          where: (p.deck ? 'On ' + (p.route || 'a local road') + ', over ' + (p.over || 'a stream') + ' (overhead part of the bridge)'
+            : p.feet || !p.route ? 'On ' + (p.route || 'a local road') + (p.over ? ', under ' + p.over : '') : p.route),
+          detail: [p.feet ? 'MnDOT\'s list: ' + p.feet + ' ft' : '',
+                   p.city ? 'Measured by Minneapolis: ' + feetLabel(Number(p.city)) : ''].filter(x => x).join('\n'),
+          source: p.feet ? 'MnDOT bridge list' + (p.city ? ' and City of Minneapolis (2025)' : '') : 'City of Minneapolis bridge clearances (2025)'
+        }) },
       { file: 'data/ia-clearances.geojson', box: [-96.7, 40.3, -90.1, 43.6], name: 'Iowa low clearances', spot: p => ({
           id: 'ia' + p.id,
           inches: Number(p.inches),   // the lower of the sign and the measured height
@@ -1551,7 +1565,7 @@
       state.forEach(f => features.push(f));
       cells.forEach(c => (bridgeData.get(c.key) || []).forEach(r => {
         if (state.length && nearState(r[0], r[1])) return;
-        if (onIowaList(r[0], r[1])) return;
+        if (onStateList(r[0], r[1])) return;
         features.push({
           type: 'Feature',
           geometry: { type: 'Point', coordinates: [r[0], r[1]] },
@@ -2457,12 +2471,12 @@
       };
     }
 
-    // Iowa's own list covers every bridge in the state, so the federal dot at the same bridge is left off
-    const iaSpots = new Set();
-    const iaKey = (lon, lat) => Math.round(lon / 0.002) + ',' + Math.round(lat / 0.0015);
-    function onIowaList(lon, lat) {
-      if (!iaSpots.size) return false;
-      for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) if (iaSpots.has(iaKey(lon + i * 0.002, lat + j * 0.0015))) return true;
+    // Iowa's and Minnesota's own lists cover every bridge in the state, so the federal dot at the same bridge is left off
+    const ownSpots = new Set();
+    const spotKey = (lon, lat) => Math.round(lon / 0.002) + ',' + Math.round(lat / 0.0015);
+    function onStateList(lon, lat) {
+      if (!ownSpots.size) return false;
+      for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) if (ownSpots.has(spotKey(lon + i * 0.002, lat + j * 0.0015))) return true;
       return false;
     }
 
@@ -2477,7 +2491,7 @@
       data.features.forEach(f => {
         if (f.properties.k !== 'bridge') return;
         f.properties.m = f.properties.s === 'K' ? 0 : iaTons(f.properties);
-        iaSpots.add(iaKey(...f.geometry.coordinates));
+        ownSpots.add(spotKey(...f.geometry.coordinates));
       });
       if (bridgesReady) drawBridges(cellsInView(BRIDGE_CELL));
       map.addSource('ia', { type: 'geojson', data: data, attribution: 'Iowa DOT' });
@@ -2538,6 +2552,97 @@
       });
       tapLayers.push({ id: 'ia-routes-tap', info: iaInfo });
       tapLayers.unshift({ id: 'ia-signs', info: iaInfo }, { id: 'ia-bridges', info: iaInfo });   // a point beats the line under it
+    }
+
+    // ---------- Minnesota (MnDOT truck routes, load limits and bridges; Minneapolis and St. Paul truck routes) ----------
+    // scripts/fetch_minnesota.py -> data/mn-truck.geojson. k: route (by mndot|mpls|stp, tons an axle, twin), no (lb),
+    // season (spring only: tons, on, off), limit (all year: tons), bridge (as in Iowa: s, one, semi, trl)
+    function mnInfo(p) {
+      if (p.k === 'route') {
+        const city = { mpls: 'Minneapolis', stp: 'St. Paul' }[p.by];
+        return {
+          kind: 'va', badge: 'TRUCK', title: city ? city + ' truck route' : 'Minnesota truck route', name: p.n || '',
+          desc: city ? [city + ' truck route.', p.tons ? 'Built for ' + p.tons + ' tons an axle.' : '', p.twin ? 'Twin trailers allowed.' : ''].filter(x => x).join('\n')
+            : 'State-designated: combinations over 75 ft may use it.',
+          note: 'Source: ' + (city ? 'City of ' + city : 'MnDOT') + '. Posted signs and bridge limits still apply.'
+        };
+      }
+      if (p.k === 'no') {
+        const lb = Number(p.lb).toLocaleString();
+        return {
+          kind: 'restrict', badge: 'NO TRUCKS', title: 'No trucks over ' + lb + ' lb', name: 'St. Paul parkway',
+          desc: 'Vehicles over ' + lb + ' lb gross are not allowed.',
+          note: 'Source: City of St. Paul truck route map (2026). Follow the signs.'
+        };
+      }
+      if (p.k === 'season' || p.k === 'limit') {
+        const lb = (p.tons * 2000).toLocaleString(), i35e = /35E/.test(p.n || '');
+        return {
+          kind: 'weight', badge: p.tons + ' T AXLE', title: p.k === 'season' ? 'Spring load limit' : 'Axle load limit, all year', name: (p.n || '').replace(/^I /, 'I-'),
+          desc: [(p.d || '').replace(/\bI (\d)/g, 'I-$1') + '.', 'No more than ' + p.tons + ' tons (' + lb + ' lb) on one axle.',
+                 p.k === 'season' ? 'Only during the spring thaw (last time ' + p.on + ' to ' + p.off + '). MnDOT sets the dates each year.' : 'No end date is listed.',
+                 i35e ? 'Trucks over 9,000 lb are not allowed on this stretch.' : ''].filter(x => x).join('\n'),
+          note: 'Source: MnDOT load limits. Follow the signs.'
+        };
+      }
+      const info = iaInfo(p);
+      info.desc = info.desc.replace('Bridge no. ', 'MnDOT bridge ');
+      info.note = 'Source: MnDOT bridge list (state, county and city), copied monthly. Check the sign at the bridge.';
+      return info;
+    }
+
+    async function loadMinnesota() {
+      let data;
+      try {
+        data = await loadFile('data/mn-truck.geojson', 'Minnesota truck limits', loadMinnesota);
+      } catch (err) {
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      data.features.forEach(f => {
+        if (f.properties.k !== 'bridge') return;
+        f.properties.m = f.properties.s === 'K' ? 0 : iaTons(f.properties);
+        ownSpots.add(spotKey(...f.geometry.coordinates));
+      });
+      if (bridgesReady) drawBridges(cellsInView(BRIDGE_CELL));
+      map.addSource('mn', { type: 'geojson', data: data, attribution: 'MnDOT, City of Minneapolis, City of St. Paul' });
+      const kind = k => ['==', ['get', 'k'], k];
+      const line = (id, zoom, filter, color, width, dash) => {
+        map.addLayer({ id: id, type: 'line', source: 'mn', minzoom: zoom, filter: filter, layout: { 'line-cap': dash ? 'butt' : 'round' },
+          paint: Object.assign({ 'line-color': color, 'line-width': ['interpolate', ['linear'], ['zoom'], zoom, 1.5, 14, width] }, dash ? { 'line-dasharray': dash } : {}) });
+        map.addLayer({ id: id + '-tap', type: 'line', source: 'mn', minzoom: zoom, filter: filter, paint: { 'line-width': 20, 'line-opacity': 0 } });
+        tapLayers.push({ id: id + '-tap', info: mnInfo, before: id === 'mn-no' ? 'osmsq-tap' : null });
+      };
+      line('mn-no', 9, kind('no'), '#d7191c', 5, [2, 1.5]);
+      line('mn-limit', 7, kind('limit'), '#5d4037', 5, [0.1, 2]);
+      line('mn-season', 8, kind('season'), '#8d6e63', 4, [1, 2]);
+      line('mn-routes', 8, ['all', kind('route'), ['==', ['get', 'by'], 'mndot']], '#1f6fd1', 4);
+      line('mn-city', 10, ['all', kind('route'), ['!=', ['get', 'by'], 'mndot']], '#1f6fd1', 4);
+      const shut = ['==', ['get', 's'], 'K'];
+      map.addLayer({
+        id: 'mn-bridges',
+        type: 'circle',
+        source: 'mn',
+        minzoom: 9,
+        filter: kind('bridge'),
+        paint: {
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 2.5, 14, 8],
+          'circle-color': ['case', shut, '#d7191c', 'white'],
+          'circle-stroke-color': ['case', shut, 'white', '#5d4037'],
+          'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 9, 1, 13, 2]
+        }
+      });
+      map.addLayer({
+        id: 'mn-bridge-labels',
+        type: 'symbol',
+        source: 'mn',
+        minzoom: 11,
+        filter: ['all', kind('bridge'), ['>', ['get', 'm'], 0]],
+        layout: { 'text-field': ['concat', ['to-string', ['get', 'm']], ' T'], 'text-size': 11, 'text-offset': [0, 1.3],
+                  'text-anchor': 'top', 'text-allow-overlap': false },
+        paint: { 'text-color': '#3e2723', 'text-halo-color': 'white', 'text-halo-width': 1.5 }
+      });
+      tapLayers.unshift({ id: 'mn-bridges', info: mnInfo });   // a point beats the line under it
     }
 
     // ---------- North Carolina (NCDOT Road Characteristics: TrkRoute and PostedRoute) ----------
