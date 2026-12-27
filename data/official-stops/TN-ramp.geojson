@@ -1,0 +1,7 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-85.81355,35.19874]},"properties":{"k":"ramp","r":"I-24 eastbound","c":"Monteagle Mountain, Marion County (first ramp)","to":"south","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-85.81188,35.18324]},"properties":{"k":"ramp","r":"I-24 eastbound","c":"Monteagle Mountain, Marion County (second ramp, on the left)","to":"southeast","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-82.54397,35.99218]},"properties":{"k":"ramp","r":"I-26 westbound","c":"below Sams Gap, Unicoi County (second ramp)","to":"north","src":"OpenStreetMap (mapped by volunteers)"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-82.55182,35.96971]},"properties":{"k":"ramp","r":"I-26 westbound","c":"below Sams Gap, Unicoi County (first ramp)","to":"northeast","src":"OpenStreetMap (mapped by volunteers)"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-85.16387,35.30922]},"properties":{"k":"ramp","r":"TN 111 southbound","c":"Waldens Ridge, Soddy-Daisy","to":"south","src":"OpenStreetMap (mapped by volunteers)"}}
+]}

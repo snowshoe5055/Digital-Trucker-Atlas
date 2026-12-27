@@ -37,6 +37,7 @@ WEIGH_OUT = 'data/weigh-stations.geojson'
 REST_OUT = 'data/rest-areas.geojson'
 STOP_OUT = 'data/truck-stops.geojson'
 RAMP_OUT = 'data/escape-ramps.geojson'   # runaway truck ramps (OpenStreetMap highway=escape)
+NOT_RAMPS = [(-71.02047, 43.02983)]   # tagged as ramps in OpenStreetMap, but race track run-offs: Epping, NH dragway
 # Private truck stops: no government source lists them, so OpenStreetMap only (truck diesel tagged, or a
 # truck stop chain). CAT scale locations are NOT used: CAT Scale's terms forbid redistributing them.
 TRUCK_WASH = re.compile(r'truck wash|blue beacon|truck-o-mat', re.I)
@@ -234,7 +235,8 @@ def main():
     write(REST_OUT, rest)
     stops = official(stops + kept_t, 'stop')
     write(STOP_OUT, stops)
-    ramps = official(ramps + kept_e, 'ramp')
+    ramps = [f for f in ramps + kept_e if all(meters(f['geometry']['coordinates'], q) > 400 for q in NOT_RAMPS)]
+    ramps = official(ramps, 'ramp')
     write(RAMP_OUT, ramps)
     print('Total: %d weigh stations, %d rest areas, plazas and parking, %d truck stops, %d escape ramps'
           % (len(weigh), len(rest), len(stops), len(ramps)))

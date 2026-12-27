@@ -1,0 +1,3 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-84.88474,38.91977]},"properties":{"k":"ramp","r":"IN 56 eastbound","c":"at IN 156, Ohio County","to":"southeast","src":"OpenStreetMap, checked on USGS aerial photos"}}
+]}

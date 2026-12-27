@@ -1,0 +1,3 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-85.65442,44.77534]},"properties":{"k":"ramp","r":"M-72 eastbound","c":"Traverse City, Leelanau County","to":"east","src":"OpenStreetMap, checked on USGS aerial photos"}}
+]}

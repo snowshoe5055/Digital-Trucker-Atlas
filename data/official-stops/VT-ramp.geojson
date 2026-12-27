@@ -1,0 +1,6 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-72.6521,44.11719]},"properties":{"k":"ramp","r":"VT 64 westbound","c":"Northfield, Washington County","to":"northwest","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-72.96616,42.89596]},"properties":{"k":"ramp","r":"VT 9 eastbound","c":"Searsburg (first ramp)","to":"east","src":"OpenStreetMap (mapped by volunteers)"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-72.95614,42.89384]},"properties":{"k":"ramp","r":"VT 9 eastbound","c":"Searsburg (second ramp)","to":"south","src":"OpenStreetMap (mapped by volunteers)"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-73.11107,42.87898]},"properties":{"k":"ramp","r":"VT 9 westbound","c":"Woodford, Bennington County","to":"west","src":"OpenStreetMap, checked on USGS aerial photos"}}
+]}

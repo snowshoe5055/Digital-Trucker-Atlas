@@ -1,0 +1,12 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-66.64363,18.0935]},"properties":{"k":"ramp","r":"PR-10","c":"Ponce","src":"OpenStreetMap (mapped by volunteers)"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-66.30982,18.36091]},"properties":{"k":"ramp","r":"PR-142","c":"Corozal","src":"OpenStreetMap (mapped by volunteers)"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-66.06058,18.2112]},"properties":{"k":"ramp","r":"PR-172","c":"Caguas","src":"OpenStreetMap (mapped by volunteers)"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-66.07256,18.2058]},"properties":{"k":"ramp","r":"PR-172","c":"Caguas","src":"OpenStreetMap (mapped by volunteers)"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-66.45962,18.4434]},"properties":{"k":"ramp","r":"PR-22 eastbound","c":"Manatí","to":"east","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-66.61534,18.44438]},"properties":{"k":"ramp","r":"PR-22 westbound","c":"Arecibo","to":"northwest","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-66.08053,18.16605]},"properties":{"k":"ramp","r":"PR-52","c":"Caguas","src":"OpenStreetMap (mapped by volunteers)"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-66.16864,18.09946]},"properties":{"k":"ramp","r":"PR-52 northbound","c":"Cayey","src":"OpenStreetMap (mapped by volunteers)"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-66.22337,18.05957]},"properties":{"k":"ramp","r":"PR-52 southbound","c":"Salinas","to":"south","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-66.23014,18.04672]},"properties":{"k":"ramp","r":"PR-52 southbound","c":"Salinas","to":"northwest","src":"OpenStreetMap, checked on USGS aerial photos"}}
+]}

@@ -84,3 +84,11 @@ Colorado's 13 are the same 13 as Colorado DOT's published list. Utah: 15 of 17 a
 Left out: OpenStreetMap ways that are not ramps (US 93 Wikieup AZ; CO 149 near Creede; two oilfield tracks in New Mexico near 36.52, -107.33).
 The owner confirmed UT 20, the two extra US 191 ramps, MA 2 Williamstown and WA 22 Prosser on Dec 27, 2026.
 Not placed: UT 167 (Trappers Loop, 41.24113, -111.77459 near mile 10.6) is on Utah DOT's list, but the owner saw no ramp there and none shows on the photos of the grade.
+
+`AL, AR, CA, CT, GA, IA, IN, KY, MI, MN, NC, NY, PR, TN, VT-ramp` (Dec 27, 2026) are made by hand: ramps from OpenStreetMap, moved to their entrance and given
+a road name and place from the USGS topographic map. `src` says which were seen on USGS aerial photos. These files replace the monthly OpenStreetMap ramps, so new ones have to be added here.
+California: the CHP's April 2026 General Order 100.73, Annex A, lists 15 Caltrans ramps; 14 are here. Montgomery Creek (CA 299) was placed from its post mile and the photo.
+Missing: Oregon Mountain, CA 299 westbound at post mile 47.13, west of Weaverville (about 40.7377, -123.0071; in shadow on the photo).
+Left out, not truck ramps: Sonoma Raceway run-offs (CA), Epping dragway (NH, `NOT_RAMPS` in build_stops.py), a brake check pull-off on NY 12 near Paris Hill (NY),
+and a second line for the same US 101 ramp (CA).
+The owner confirmed on Dec 27, 2026: Montgomery Creek (CA 299), US 221 North Cove and US 23/441 Cowee Gap (NC), PR-10 Ponce and PR-172 Caguas (18.20580, -66.07256).
