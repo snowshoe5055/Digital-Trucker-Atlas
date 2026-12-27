@@ -1,4 +1,4 @@
 {"type":"FeatureCollection","features":[
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-93.18018,35.99295]},"properties":{"k":"ramp","r":"AR 7 northbound","c":"near Jasper, Newton County","to":"northwest","src":"OpenStreetMap (mapped by volunteers)"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-93.18018,35.99295]},"properties":{"k":"ramp","r":"AR 7 northbound","c":"near Jasper, Newton County","to":"northwest","src":"OpenStreetMap, confirmed by the atlas owner"}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-92.54291,35.78401]},"properties":{"k":"ramp","r":"US 65 northbound","c":"Van Buren County, near the Searcy County line","to":"north","src":"OpenStreetMap, checked on USGS aerial photos"}}
 ]}

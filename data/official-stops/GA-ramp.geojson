@@ -1,4 +1,4 @@
 {"type":"FeatureCollection","features":[
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-83.92231,34.76338]},"properties":{"k":"ramp","r":"US 19 / US 129 northbound","c":"above Lake Trahlyta, Union County","to":"northeast","src":"OpenStreetMap, checked on USGS aerial photos"}},
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-84.68013,32.87968]},"properties":{"k":"ramp","r":"US 27 Alt / GA 85 northbound","c":"Pine Mountain, Warm Springs","to":"north","src":"OpenStreetMap (mapped by volunteers)"}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-84.68053,32.88105]},"properties":{"k":"ramp","r":"US 27 Alt / GA 85 northbound","c":"Pine Mountain, Warm Springs. In the center of the road","to":"north","src":"OpenStreetMap, confirmed by the atlas owner"}}
 ]}

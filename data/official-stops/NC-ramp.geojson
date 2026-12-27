@@ -13,6 +13,6 @@
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-81.59397,36.04861]},"properties":{"k":"ramp","r":"US 321 southbound","c":"below Blowing Rock, Caldwell County","to":"south","src":"OpenStreetMap (mapped by volunteers)"}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-81.4545,36.20848]},"properties":{"k":"ramp","r":"US 421 eastbound","c":"below Deep Gap, Wilkes County (first ramp)","to":"southeast","src":"OpenStreetMap, checked on USGS aerial photos"}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-81.44099,36.2045]},"properties":{"k":"ramp","r":"US 421 eastbound","c":"below Deep Gap, Wilkes County (second ramp)","to":"southeast","src":"OpenStreetMap, checked on USGS aerial photos"}},
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-83.51615,35.13101]},"properties":{"k":"ramp","r":"US 64 eastbound","c":"Winding Stair Gap, Macon County (second ramp)","to":"east","src":"OpenStreetMap (mapped by volunteers)"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-83.51615,35.13101]},"properties":{"k":"ramp","r":"US 64 eastbound","c":"Winding Stair Gap, Macon County (second ramp)","to":"east","src":"OpenStreetMap, confirmed by the atlas owner"}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-83.53898,35.1285]},"properties":{"k":"ramp","r":"US 64 eastbound","c":"Winding Stair Gap, Macon County (first ramp)","to":"northeast","src":"OpenStreetMap (mapped by volunteers)"}}
 ]}
