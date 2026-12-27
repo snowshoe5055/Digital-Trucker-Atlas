@@ -60,4 +60,6 @@ KY rest: 27 from the state's own data (OpenStreetMap left out)
 MI rest: 74 from the state's own data (OpenStreetMap left out)
 MN rest: 60 from the state's own data (OpenStreetMap left out)
 NY rest: 86 from the state's own data (OpenStreetMap left out)
-Total: 458 weigh stations, 1996 rest areas, plazas and parking, 935 truck stops, 96 escape ramps
+Rest areas moved onto their lot: 337 of 337
+PA ramp: 28 from the state's own data (OpenStreetMap left out)
+Total: 458 weigh stations, 1980 rest areas, plazas and parking, 935 truck stops, 124 escape ramps
