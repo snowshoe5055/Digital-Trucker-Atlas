@@ -1,0 +1,1545 @@
+[
+{
+"name": "511_IA_Counties_View",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"Closed_Routes",
+"esriGeometryPolyline"
+],
+[
+1,
+"Closed_Points",
+"esriGeometryPoint"
+]
+]
+},
+{
+"name": "511_IA_Event_Lines_View",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"_511_Event_Extents",
+"esriGeometryPolyline"
+]
+]
+},
+{
+"name": "511_IA_Road_Conditions_Change_View",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"Iowa DOT Winter Road Conditions",
+"esriGeometryPolyline"
+]
+]
+},
+{
+"name": "511_IA_Road_Conditions_View",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"Iowa DOT Winter Road Conditions",
+"esriGeometryPolyline"
+]
+]
+},
+{
+"name": "511_MO_View",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"511 Traveler Information Events (Points) - Missouri",
+"esriGeometryPoint"
+],
+[
+1,
+"511 Traveler Information Events (Lines) - Missouri",
+"esriGeometryPolyline"
+]
+]
+},
+{
+"name": "511Incidents_RestAreas",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"Iowa 511",
+"esriGeometryPoint"
+]
+]
+},
+{
+"name": "AADT_Traffic_Information_Layers_View_2",
+"type": "FeatureServer"
+},
+{
+"name": "Access_Categories_View",
+"type": "FeatureServer"
+},
+{
+"name": "Access_Priority_Classification_View",
+"type": "FeatureServer"
+},
+{
+"name": "AccessCategories",
+"type": "FeatureServer"
+},
+{
+"name": "AdoptAHighway_Current_Adopted_View",
+"type": "FeatureServer"
+},
+{
+"name": "AdoptAHighway_Never_Adoptable_View",
+"type": "FeatureServer"
+},
+{
+"name": "Airports_All_View",
+"type": "FeatureServer"
+},
+{
+"name": "Airports_Zones_5K_10K_20K_View",
+"type": "FeatureServer"
+},
+{
+"name": "All_Systems_Permit",
+"type": "FeatureServer",
+"desc": "Check with local officials when traveling on county roads or city streets for bridge embargo, detour, road embargo and vertical clearance information.",
+"layers": [
+[
+0,
+"AllSystemsPermit",
+"esriGeometryPolyline"
+],
+[
+1,
+"AllSystemsPermitCounty",
+"esriGeometryPolygon"
+]
+]
+},
+{
+"name": "AllSystemsPermitCounty",
+"type": "FeatureServer",
+"desc": "Check with local officials when traveling on county roads or city streets for bridge embargo, detour, road embargo and vertical clearance information.",
+"layers": [
+[
+0,
+"AllSystemsPermit",
+"esriGeometryPolyline"
+],
+[
+1,
+"AllSystemsPermitCounty",
+"esriGeometryPolygon"
+]
+]
+},
+{
+"name": "AllSystemsPermitOversize",
+"type": "FeatureServer",
+"desc": "Layers showing which routes are restricted based on the All Systems Oversize Restrictions",
+"layers": [
+[
+0,
+"AllSystemsPermitOversized",
+"esriGeometryPolyline"
+],
+[
+2,
+"AllSystemsPermitoOversizeCounty",
+"esriGeometryPolygon"
+]
+]
+},
+{
+"name": "AllSystemsPermitOverweight",
+"type": "FeatureServer",
+"desc": "Layers showing which routes are restricted based on the All Systems Overweight Restrictions",
+"layers": [
+[
+0,
+"AllSystemsPermitOverweight",
+"esriGeometryPolyline"
+],
+[
+2,
+"AllSystemsPermitOverweightCounty",
+"esriGeometryPolygon"
+]
+]
+},
+{
+"name": "Automatic_Traffic_Recorders_View",
+"type": "FeatureServer"
+},
+{
+"name": "AVL_Direct_View",
+"type": "FeatureServer"
+},
+{
+"name": "AVL_Images_By_Region_View",
+"type": "FeatureServer"
+},
+{
+"name": "AVL_Images_Past_1HR_View",
+"type": "FeatureServer"
+},
+{
+"name": "AVL_Local_View",
+"type": "FeatureServer"
+},
+{
+"name": "AWOS_Data_View",
+"type": "FeatureServer"
+},
+{
+"name": "Bicyclist_Intersection_View",
+"type": "FeatureServer"
+},
+{
+"name": "BIIP_Investigators_view",
+"type": "FeatureServer"
+},
+{
+"name": "Bridgelet_View",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"Bridgelet",
+"esriGeometryPoint"
+]
+]
+},
+{
+"name": "CARS511_Iowa_Critical_View",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"Iowa 511",
+"esriGeometryPoint"
+]
+]
+},
+{
+"name": "CARS511_Iowa_Media_View",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"Iowa 511",
+"esriGeometryPoint"
+]
+]
+},
+{
+"name": "CARS511_Iowa_View",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"Iowa 511",
+"esriGeometryPoint"
+]
+]
+},
+{
+"name": "CARS511_MN_Events_View",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"Minnesota 511 Events",
+"esriGeometryPoint"
+]
+]
+},
+{
+"name": "CARS511_NE_Events_View",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"Nebraska 511 Events",
+"esriGeometryPoint"
+]
+]
+},
+{
+"name": "CDL_SkillsTesting_Locations_View",
+"type": "FeatureServer"
+},
+{
+"name": "City_View",
+"type": "FeatureServer"
+},
+{
+"name": "Closure_Gate_View",
+"type": "FeatureServer"
+},
+{
+"name": "County_Forecast_Data_View",
+"type": "FeatureServer"
+},
+{
+"name": "County_View",
+"type": "FeatureServer"
+},
+{
+"name": "Dallas_County_I_80_WFL1",
+"type": "FeatureServer"
+},
+{
+"name": "Disaster_Declaration_None_View",
+"type": "FeatureServer"
+},
+{
+"name": "DLSv2_View",
+"type": "FeatureServer"
+},
+{
+"name": "DMS_View",
+"type": "FeatureServer"
+},
+{
+"name": "Drone_Image_Points_View",
+"type": "FeatureServer"
+},
+{
+"name": "Enriched_Heat_Map",
+"type": "FeatureServer"
+},
+{
+"name": "ERLocations",
+"type": "FeatureServer"
+},
+{
+"name": "Existing_ROW_View",
+"type": "FeatureServer"
+},
+{
+"name": "Flood_Images_View",
+"type": "FeatureServer"
+},
+{
+"name": "FloodImages_StrategicCommunications_View",
+"type": "FeatureServer"
+},
+{
+"name": "Flooding_Bridges_View",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"Bridge Flood Location",
+"esriGeometryPoint"
+]
+]
+},
+{
+"name": "Floodplain_IA_View",
+"type": "FeatureServer"
+},
+{
+"name": "Footage_Requests_View",
+"type": "FeatureServer"
+},
+{
+"name": "Freight_Barge_Terminal_View",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"Barge Terminal",
+"esriGeometryPoint"
+]
+]
+},
+{
+"name": "Freight_Biodiesel_Plant_View",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"Biodiesel Plant",
+"esriGeometryPoint"
+]
+]
+},
+{
+"name": "Freight_Coal_Burning_Facility_View",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"Coal Burning Facility",
+"esriGeometryPoint"
+]
+]
+},
+{
+"name": "Freight_Ethanol_Plant_View",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"Ethanol Plant",
+"esriGeometryPoint"
+]
+]
+},
+{
+"name": "Freight_Grain_Facility_View",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"Grain Facility",
+"esriGeometryPoint"
+]
+]
+},
+{
+"name": "Freight_Processing_Facility_View",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"Processing Facility",
+"esriGeometryPoint"
+]
+]
+},
+{
+"name": "Freight_Transload_Facility_View",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"Transload Facilities",
+"esriGeometryMultipoint"
+]
+]
+},
+{
+"name": "Freight_Warehouse_View",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"Warehouse",
+"esriGeometryPoint"
+]
+]
+},
+{
+"name": "Fuel_Stations_and_IA_State_Parks",
+"type": "FeatureServer",
+"desc": "Electrical vehicle charging stations and state park locations. Created by geocoding addresses. This layer was created to be added to a map for a presentation. It is not authoritative, and should not b",
+"layers": [
+[
+0,
+"Fuel_stations",
+"esriGeometryPoint"
+],
+[
+1,
+"IA_State_Parks",
+"esriGeometryPoint"
+]
+]
+},
+{
+"name": "Heliports_View",
+"type": "FeatureServer"
+},
+{
+"name": "Hickman_Rd_Interchange",
+"type": "FeatureServer"
+},
+{
+"name": "Highway_Helper",
+"type": "FeatureServer"
+},
+{
+"name": "Historic_Iowa_Road_Conditions_View",
+"type": "FeatureServer"
+},
+{
+"name": "HP_Paint_Locations",
+"type": "FeatureServer"
+},
+{
+"name": "I_35_Ankeny_to_Huxley",
+"type": "FeatureServer"
+},
+{
+"name": "IA_Driver_Education_School_Data",
+"type": "FeatureServer"
+},
+{
+"name": "ICE_Data_View",
+"type": "FeatureServer"
+},
+{
+"name": "IDOT_John_Deere_Corridor_view",
+"type": "FeatureServer"
+},
+{
+"name": "IDOT_JohnDeere_Equipment_History_VIEW",
+"type": "FeatureServer"
+},
+{
+"name": "IDOT_JohnDeere_Equipment_ROW_VIEW",
+"type": "FeatureServer"
+},
+{
+"name": "IDOT_JohnDeere_Equipment_VIEW",
+"type": "FeatureServer"
+},
+{
+"name": "IFC_HLM_Network",
+"type": "FeatureServer",
+"desc": "This is a snapshot layer based on the network provide by the Iowa Flood Center (IFC) for the Hillslope Link Model (HLM).  This is used only for updating data in the RIDB",
+"layers": [
+[
+0,
+"HLM202310_network",
+"esriGeometryPolyline"
+]
+]
+},
+{
+"name": "IFIS_River_Sensors_View",
+"type": "FeatureServer"
+},
+{
+"name": "IFIS_Sensors",
+"type": "FeatureServer"
+},
+{
+"name": "Intersection__PCR___Severe_Crashes__KAB_20162020",
+"type": "FeatureServer"
+},
+{
+"name": "Intersection_PCR___2018_2022",
+"type": "FeatureServer"
+},
+{
+"name": "intersections_all",
+"type": "FeatureServer"
+},
+{
+"name": "Intersections_All__KABCO__Crashes___2016_2020",
+"type": "FeatureServer"
+},
+{
+"name": "Intersections_PCR__KAB_2020_2024_view",
+"type": "FeatureServer"
+},
+{
+"name": "Intersections_PCR_2018_2022",
+"type": "FeatureServer"
+},
+{
+"name": "Intersections_PCR_2018_2022__Broadside_Crashes",
+"type": "FeatureServer"
+},
+{
+"name": "Intersections_PCR_2020_2024",
+"type": "FeatureServer"
+},
+{
+"name": "Intersections_PCR_KABCO_2020_2024",
+"type": "FeatureServer"
+},
+{
+"name": "Intersections_PCR_KABCO_2020_2024_view",
+"type": "FeatureServer"
+},
+{
+"name": "Intersections_Severe__KAB__Crashes___2016_2020",
+"type": "FeatureServer"
+},
+{
+"name": "Interstate_Crossover_View",
+"type": "FeatureServer"
+},
+{
+"name": "Iowa_Border_View",
+"type": "FeatureServer"
+},
+{
+"name": "Iowa_DOT_Five_Year_Program_Project_Data_V2_Public_VIEW",
+"type": "FeatureServer"
+},
+{
+"name": "Iowa_DOT_I_35_80_235_Southwest_Mixmaster_Construction_WFL1",
+"type": "FeatureServer",
+"desc": "Map depicts the stages of construction for the I-35/80/235 southwest mixmaster project scheduled to begin in 2027.",
+"layers": [
+[
+0,
+"SWMM_Stage8_Closures",
+"esriGeometryPoint"
+],
+[
+1,
+"SWMM_Stage7",
+"esriGeometryPolyline"
+],
+[
+2,
+"SWMM_Stage6",
+"esriGeometryPolyline"
+],
+[
+3,
+"SWMM_Stage5",
+"esriGeometryPolyline"
+],
+[
+4,
+"SWMM_Stage4",
+"esriGeometryPolyline"
+],
+[
+5,
+"SWMM_Stage3",
+"esriGeometryPolyline"
+],
+[
+6,
+"SWMM_Stage2",
+"esriGeometryPolyline"
+],
+[
+7,
+"SWMM_Stage1",
+"esriGeometryPolyline"
+]
+]
+},
+{
+"name": "Iowa_Historic_Deer_Kill_Locations_Public_View",
+"type": "FeatureServer"
+},
+{
+"name": "Iowa_Memorial_Bridges_and_Highways_WFL1",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"Memorial Bridges",
+"esriGeometryPoint"
+],
+[
+1,
+"Memorial Highways",
+"esriGeometryPolyline"
+]
+]
+},
+{
+"name": "Iowa_Rest_Area_System_10_Year_Plan_Symbology",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"Iowa Rest Area System 10 Year Plan",
+"esriGeometryPoint"
+]
+]
+},
+{
+"name": "IowaDOTDistrictOffice_View",
+"type": "FeatureServer"
+},
+{
+"name": "IowaGTFS_View",
+"type": "FeatureServer"
+},
+{
+"name": "IowaVRU_Intersections",
+"type": "FeatureServer"
+},
+{
+"name": "IowaVRU_Segments",
+"type": "FeatureServer"
+},
+{
+"name": "LDP",
+"type": "FeatureServer"
+},
+{
+"name": "LDP_Zone_View",
+"type": "FeatureServer"
+},
+{
+"name": "Leg17Bridges",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"Bridges",
+"esriGeometryPoint"
+]
+]
+},
+{
+"name": "Leg17Bridges_GFP",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"Bridges",
+"esriGeometryPoint"
+]
+]
+},
+{
+"name": "Leg17Bridges_Posting",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"Bridges",
+"esriGeometryPoint"
+]
+]
+},
+{
+"name": "Leg17Bridges_SDFO",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"Bridges",
+"esriGeometryPoint"
+]
+]
+},
+{
+"name": "LegNBI_ALL",
+"type": "FeatureServer"
+},
+{
+"name": "Levees_Location",
+"type": "FeatureServer"
+},
+{
+"name": "Loess_Hills_View",
+"type": "FeatureServer"
+},
+{
+"name": "Maintenance_Cost_Center_View",
+"type": "FeatureServer"
+},
+{
+"name": "Maintenance_District_View",
+"type": "FeatureServer"
+},
+{
+"name": "Maintenance_Garage_View",
+"type": "FeatureServer"
+},
+{
+"name": "Midwest_Winter_Road_Conditions_View",
+"type": "FeatureServer"
+},
+{
+"name": "MPO_Border_View",
+"type": "FeatureServer"
+},
+{
+"name": "MVE_Captain_Area_Public",
+"type": "FeatureServer"
+},
+{
+"name": "National_Highway_System",
+"type": "FeatureServer"
+},
+{
+"name": "National_Rivers_Inventory_IA_View",
+"type": "FeatureServer"
+},
+{
+"name": "NEMM",
+"type": "FeatureServer"
+},
+{
+"name": "Noise_Reduction_Strategies",
+"type": "FeatureServer"
+},
+{
+"name": "Northeast_Mixmaster",
+"type": "FeatureServer"
+},
+{
+"name": "Operations_Manager_Office_View",
+"type": "FeatureServer"
+},
+{
+"name": "OTO_ATMS_EVENTS_VIEW",
+"type": "FeatureServer"
+},
+{
+"name": "Park_and_Ride_Existing_view",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"FindExistingLocationsOutput",
+"esriGeometryPoint"
+]
+]
+},
+{
+"name": "Park_and_Ride_View",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"Park_and_Ride_System",
+"esriGeometryPoint"
+]
+]
+},
+{
+"name": "Park_Institutional_Federal_Land_View",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"Federal__Park__Institution_Lands",
+"esriGeometryPolygon"
+]
+]
+},
+{
+"name": "Parking_Area_View",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"Parking Areas",
+"esriGeometryPoint"
+]
+]
+},
+{
+"name": "Paved_Secondary_Road_Segments_Severe__KAB___2016_2020",
+"type": "FeatureServer"
+},
+{
+"name": "Paved_Secondary_Roads_PCR_All_Crashes__2016_2020_",
+"type": "FeatureServer"
+},
+{
+"name": "Paved_Secondary_Roads_PCR_Severe_Crashes__2016_2020",
+"type": "FeatureServer"
+},
+{
+"name": "Pavement_View",
+"type": "FeatureServer"
+},
+{
+"name": "Pedestrian_Intersection_View",
+"type": "FeatureServer"
+},
+{
+"name": "PIN_Compare",
+"type": "FeatureServer"
+},
+{
+"name": "PLSS_Section_View",
+"type": "FeatureServer"
+},
+{
+"name": "PLSS_Township_View",
+"type": "FeatureServer"
+},
+{
+"name": "Political_Township_View",
+"type": "FeatureServer"
+},
+{
+"name": "Potential_Crash_Reduction__PCR____2016_2020",
+"type": "FeatureServer"
+},
+{
+"name": "Potential_Crash_Reduction__PCR__2014_2018",
+"type": "FeatureServer"
+},
+{
+"name": "Potential_for_Crash_Reduction__PCR_2016_2020_all_WFL1",
+"type": "FeatureServer"
+},
+{
+"name": "Preliminary_Bridges_View",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"Bridge Point",
+"esriGeometryPoint"
+],
+[
+1,
+"Bridge Line",
+"esriGeometryPolyline"
+]
+]
+},
+{
+"name": "Primary_Road_Segments_All__KABCO__Crashes___2016_2020",
+"type": "FeatureServer"
+},
+{
+"name": "Primary_Road_Segments_PCR_20016_2020",
+"type": "FeatureServer"
+},
+{
+"name": "Primary_Road_Segments_PCR_All_Crashes__2016_2020_",
+"type": "FeatureServer"
+},
+{
+"name": "Primary_Road_Segments_PCR_All_Crashes__2016_2020_KABCO",
+"type": "FeatureServer"
+},
+{
+"name": "Primary_Road_Segments_PCR_Severe_Crashes__2016_2020_",
+"type": "FeatureServer"
+},
+{
+"name": "Project_Scheduling_Public_Bid_Line_View",
+"type": "FeatureServer"
+},
+{
+"name": "Project_Scheduling_Public_Bid_Multipoint_View",
+"type": "FeatureServer"
+},
+{
+"name": "Project_Scheduling_Public_Bid_Point_View",
+"type": "FeatureServer"
+},
+{
+"name": "Project_Scheduling_Public_Bid_Polygon_View",
+"type": "FeatureServer"
+},
+{
+"name": "RAGBRAI_2026",
+"type": "FeatureServer"
+},
+{
+"name": "Rail_Crossing_View",
+"type": "FeatureServer"
+},
+{
+"name": "Rail_Line_Abandoned_View",
+"type": "FeatureServer"
+},
+{
+"name": "Rail_Line_Active_View",
+"type": "FeatureServer"
+},
+{
+"name": "Rail_Line_Historic_View",
+"type": "FeatureServer"
+},
+{
+"name": "Reference_Post_View",
+"type": "FeatureServer"
+},
+{
+"name": "Resident_Construction_Office_view",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"Resident_Construction_Office",
+"esriGeometryPoint"
+]
+]
+},
+{
+"name": "Rest_Area_TPIMS",
+"type": "FeatureServer",
+"desc": "Temporary data for TOB TPIMS RFP",
+"layers": [
+[
+0,
+"TPIMS - Private Truck Stop",
+"esriGeometryPoint"
+],
+[
+1,
+"TPIMS - Rest Area",
+"esriGeometryPoint"
+],
+[
+2,
+"Non-TPIMS Rest Area",
+"esriGeometryPoint"
+]
+]
+},
+{
+"name": "Rest_Area_View",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"Rest Areas",
+"esriGeometryPoint"
+]
+]
+},
+{
+"name": "Rest_Area_Welcome_Center_View",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"Rest Areas  - Welcome Centers",
+"esriGeometryPoint"
+]
+]
+},
+{
+"name": "Rest_Areas_All",
+"type": "FeatureServer",
+"desc": "Rest areas, welcome centers, parking only sites, weigh scales that are part of the Iowa DOT interstate network.",
+"layers": [
+[
+0,
+"Parking Areas",
+"esriGeometryPoint"
+],
+[
+1,
+"Rest Areas",
+"esriGeometryPoint"
+],
+[
+2,
+"Rest Areas  - Welcome Centers",
+"esriGeometryPoint"
+],
+[
+3,
+"Weigh Scales",
+"esriGeometryPoint"
+]
+]
+},
+{
+"name": "RIDB_Direct_Input",
+"type": "FeatureServer"
+},
+{
+"name": "RIDB_Feature_Monitor",
+"type": "FeatureServer"
+},
+{
+"name": "RIDB_Flood_Frequency",
+"type": "FeatureServer"
+},
+{
+"name": "RIDB_Flooding_Field_Notes_view",
+"type": "FeatureServer"
+},
+{
+"name": "RIDB_Public",
+"type": "FeatureServer"
+},
+{
+"name": "RIDB_Site_Monitor",
+"type": "FeatureServer"
+},
+{
+"name": "Road_Network_View",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"Road Network",
+"esriGeometryPolyline"
+]
+]
+},
+{
+"name": "RoadClosures_public_2b1be8a7c229405d920da7d335a1a01c",
+"type": "FeatureServer"
+},
+{
+"name": "RoadsideVegetation",
+"type": "FeatureServer"
+},
+{
+"name": "Route_By_Service_Level_View",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"Maintenance Service Level",
+"esriGeometryPolyline"
+]
+]
+},
+{
+"name": "RPA_Border_View",
+"type": "FeatureServer"
+},
+{
+"name": "RR_STORY_view",
+"type": "FeatureServer"
+},
+{
+"name": "RTN_Base_Station_View",
+"type": "FeatureServer"
+},
+{
+"name": "RWIS_Atmospheric_Data_View",
+"type": "FeatureServer"
+},
+{
+"name": "RWIS_Camera_Info_View",
+"type": "FeatureServer"
+},
+{
+"name": "RWIS_Station_Info_View",
+"type": "FeatureServer"
+},
+{
+"name": "RWIS_SubSurface_All_View",
+"type": "FeatureServer"
+},
+{
+"name": "RWIS_Surface_Data_View",
+"type": "FeatureServer"
+},
+{
+"name": "RWIS_Traffic_Data_View",
+"type": "FeatureServer"
+},
+{
+"name": "Salvage_Vehicle_Inspection_Locations_view",
+"type": "FeatureServer"
+},
+{
+"name": "Scenic_Byway_View",
+"type": "FeatureServer"
+},
+{
+"name": "scenic_byways_MAP_TOUR",
+"type": "FeatureServer"
+},
+{
+"name": "Scoping_Bottlenecks_View",
+"type": "FeatureServer"
+},
+{
+"name": "Scoping_Capacity_View",
+"type": "FeatureServer"
+},
+{
+"name": "Scoping_Operation_View",
+"type": "FeatureServer"
+},
+{
+"name": "Scoping_Park_and_Ride_View",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"Park_and_Ride",
+"esriGeometryPolyline"
+]
+]
+},
+{
+"name": "Scoping_PCR_Safety_View",
+"type": "FeatureServer"
+},
+{
+"name": "Scoping_Resiliency_View",
+"type": "FeatureServer"
+},
+{
+"name": "Scoping_Super2_View",
+"type": "FeatureServer"
+},
+{
+"name": "Segment_PCR_2016_2020",
+"type": "FeatureServer"
+},
+{
+"name": "Segments_PCR_2019_2023",
+"type": "FeatureServer"
+},
+{
+"name": "Segments_PCR_2020_2024",
+"type": "FeatureServer"
+},
+{
+"name": "Segments_PCR_KAB_2020_2024",
+"type": "FeatureServer"
+},
+{
+"name": "Segments_PCR_KABCO_2020_2024",
+"type": "FeatureServer"
+},
+{
+"name": "Sensors_View",
+"type": "FeatureServer"
+},
+{
+"name": "Sign_View",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"Signs",
+"esriGeometryPoint"
+],
+[
+1,
+"Posts",
+"esriGeometryPoint"
+]
+]
+},
+{
+"name": "Smart_Arrow_Board",
+"type": "FeatureServer"
+},
+{
+"name": "SpecialBridges",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"FeaturedBridges",
+"esriGeometryPoint"
+],
+[
+1,
+"HistoricBridges",
+"esriGeometryPoint"
+]
+]
+},
+{
+"name": "Speed_Limit_Transition_Plan_view",
+"type": "FeatureServer"
+},
+{
+"name": "State_Plane_Zone_IA_View",
+"type": "FeatureServer"
+},
+{
+"name": "survey123_13bed390d23a4675908c35ff00bf18d2_form",
+"type": "FeatureServer"
+},
+{
+"name": "survey123_1db2dc0339344313a6c0ff353290e0a2_form",
+"type": "FeatureServer"
+},
+{
+"name": "survey123_20c279de44294083abd6c6a34eac3f17",
+"type": "FeatureServer"
+},
+{
+"name": "survey123_20c279de44294083abd6c6a34eac3f17_form",
+"type": "FeatureServer"
+},
+{
+"name": "survey123_20c279de44294083abd6c6a34eac3f17_results",
+"type": "FeatureServer"
+},
+{
+"name": "survey123_6c7bd0d3d0eb4544800714e5aa27f8ab",
+"type": "FeatureServer"
+},
+{
+"name": "survey123_6c7bd0d3d0eb4544800714e5aa27f8ab_form",
+"type": "FeatureServer"
+},
+{
+"name": "survey123_6e25d7b9ca264bad900f9a701fe8fbf8_form",
+"type": "FeatureServer"
+},
+{
+"name": "survey123_85efca2bdf304dd0b23afa13a81fae92",
+"type": "FeatureServer"
+},
+{
+"name": "survey123_85efca2bdf304dd0b23afa13a81fae92_form",
+"type": "FeatureServer"
+},
+{
+"name": "survey123_85efca2bdf304dd0b23afa13a81fae92_results",
+"type": "FeatureServer"
+},
+{
+"name": "survey123_c42076f4629d459fa034f37a4b1df539",
+"type": "FeatureServer"
+},
+{
+"name": "survey123_c42076f4629d459fa034f37a4b1df539_results",
+"type": "FeatureServer"
+},
+{
+"name": "survey123_d263bb0a885c4f16990913e86ad9e357",
+"type": "FeatureServer"
+},
+{
+"name": "survey123_dc5ed77f68ff45728e89bd0f2691cc8f_form",
+"type": "FeatureServer"
+},
+{
+"name": "TAP_View",
+"type": "FeatureServer"
+},
+{
+"name": "TCP_Management_View",
+"type": "FeatureServer"
+},
+{
+"name": "TIM_Attendee_Archive_view",
+"type": "FeatureServer"
+},
+{
+"name": "TIM_DMS_Messages_view",
+"type": "FeatureServer"
+},
+{
+"name": "TIM_Instructor_Survey_v3_view",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"Upcoming TIM Training",
+"esriGeometryPoint"
+]
+]
+},
+{
+"name": "TIM_Plans_Status_Active",
+"type": "FeatureServer"
+},
+{
+"name": "TIM_Plans_Status_V",
+"type": "FeatureServer"
+},
+{
+"name": "TIMS_Instructor_Contact_Information_view",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"TIM_Trainer_Contact_Info",
+"esriGeometryPoint"
+]
+]
+},
+{
+"name": "Tow_Program_Location_Areas_view",
+"type": "FeatureServer"
+},
+{
+"name": "Traffic_Cameras_Video_Request_Form",
+"type": "FeatureServer"
+},
+{
+"name": "Traffic_Cameras_View",
+"type": "FeatureServer"
+},
+{
+"name": "Traffic_Data_view",
+"type": "FeatureServer"
+},
+{
+"name": "Traffic_Log_Book_AADT_View",
+"type": "FeatureServer"
+},
+{
+"name": "Trail_Amenities_View",
+"type": "FeatureServer"
+},
+{
+"name": "Trail_View",
+"type": "FeatureServer"
+},
+{
+"name": "Transit_Agency_Area_View",
+"type": "FeatureServer"
+},
+{
+"name": "Transit_Bus_Replacement_Data_View",
+"type": "FeatureServer"
+},
+{
+"name": "Transit_Dependency_Analysis_(Factors)_view",
+"type": "FeatureServer"
+},
+{
+"name": "Transit_Dependency_Analysis_(Weighted_Composites)_view",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"Weighted (Large Urban Transit Agencies)",
+"esriGeometryPolygon"
+],
+[
+1,
+"Non-Weighted (All Transit Agencies)",
+"esriGeometryPolygon"
+],
+[
+2,
+"Weighted (Regional Transit Agencies)",
+"esriGeometryPolygon"
+],
+[
+3,
+"Weighted (Small Urban Transit Agencies)",
+"esriGeometryPolygon"
+],
+[
+4,
+"Weighted (All Transit Agencies)",
+"esriGeometryPolygon"
+]
+]
+},
+{
+"name": "Transit_Mobility_Coordinator_View",
+"type": "FeatureServer"
+},
+{
+"name": "Transit_Office_View",
+"type": "FeatureServer"
+},
+{
+"name": "Transportation_District_view",
+"type": "FeatureServer"
+},
+{
+"name": "TSMO_Engineer_View",
+"type": "FeatureServer"
+},
+{
+"name": "TSMO_Region",
+"type": "FeatureServer"
+},
+{
+"name": "Turning_Movement_View",
+"type": "FeatureServer"
+},
+{
+"name": "Urban_Area_View",
+"type": "FeatureServer"
+},
+{
+"name": "UTM_Zone_IA_View",
+"type": "FeatureServer"
+},
+{
+"name": "Video_Footage_Requests_view",
+"type": "FeatureServer"
+},
+{
+"name": "WeedSprayLocations_NonEditable",
+"type": "FeatureServer"
+},
+{
+"name": "Weigh_Scale_View",
+"type": "FeatureServer",
+"desc": "",
+"layers": [
+[
+0,
+"Weigh Scales",
+"esriGeometryPoint"
+]
+]
+},
+{
+"name": "Wildlife_Management_Area_IA_View",
+"type": "FeatureServer"
+},
+{
+"name": "Winter_Storm_Analysis_48HR_View",
+"type": "FeatureServer"
+},
+{
+"name": "Iowa_Airport_Runways_View",
+"type": "FeatureServer"
+},
+{
+"name": "Rail_Trails",
+"type": "FeatureServer"
+},
+{
+"name": "Iowa_Rail_Lines",
+"type": "FeatureServer"
+},
+{
+"name": "HPComplete2026_x",
+"type": "FeatureServer"
+}
+]
