@@ -1,29 +1,24 @@
 import json,urllib.request as r,urllib.parse as u,time
 UA={'User-Agent':'Mozilla/5.0 (compatible; DigitalTruckerAtlas/1.0; +https://github.com/snowshoe5055/Digital-Trucker-Atlas)'}
-def go(U,n=3):
+def go(U,n=2):
     for t in range(n):
-        try:return r.urlopen(r.Request(U,headers=UA),timeout=60).read()
-        except Exception as e:print(U[:140],e,flush=True);time.sleep(4)
-def save(n,U):
-    b=go(U)
-    if b:open('scratch/'+n,'wb').write(b);print(n,len(b),b[:12],flush=True)
-for n,m in (('guide.pdf',1146),('clear-log.pdf',1147),('parking.pdf',15010),('oneway.pdf',1121)):save(n,f'https://iowadot.gov/media/{m}/download')
-save('maps.html','https://www.iowadot.gov/motor-carriers/maps')
-save('scales.json','https://data.iowa.gov/resource/9eyt-ykyw.json?$limit=500')
-save('scales-view.json','https://data.iowa.gov/api/views/9eyt-ykyw.json')
-save('socrata.json','https://data.iowa.gov/api/catalog/v1?domains=data.iowa.gov&search_context=data.iowa.gov&q=transportation%20road%20bridge&limit=100')
-save('cmvu.html','https://dps.iowa.gov/commercial-motor-vehicle-unit-cmvu')
-b=go('https://services.arcgis.com/8lRhdTsQyJpO52F1/ArcGIS/rest/services?f=json');S=json.loads(b)['services'];out=[]
-print(len(S))
-import re
-for s in S:
-    e={'name':s['name'],'type':s['type']}
-    if re.search(r'truck|clear|bridge|weigh|scale|rest.?area|restrict|embargo|weight|permit|freight|commerc|park|posted|haz|spring|load|511|struct|sign|network|ltv|route',s['name'],re.I):
-        x=go(s['url']+'?f=json',1)
-        if x:
-            j=json.loads(x);e['desc']=(j.get('serviceDescription') or '')[:200];e['layers']=[(l['id'],l['name'],l.get('geometryType')) for l in j.get('layers',[])]
-    out.append(e)
-json.dump(out,open('scratch/services.json','w'),indent=0)
-for h in ('https://gis.iowadot.gov/agshost/rest/services?f=json','https://gis.iowadot.gov/ams/rest/services?f=json','https://gis.iowadot.gov/public/rest/services?f=json','https://gis.iowadot.gov/arcgis/rest/services?f=json','https://gis.iowadot.gov/server/rest/services?f=json'):
-    b=go(h,1)
-    if b:open('scratch/gis-'+h.split('/')[3]+'.json','wb').write(b);print(h,b[:300])
+        try:return json.loads(r.urlopen(r.Request(U,headers=UA),timeout=60).read())
+        except Exception as e:print(U[:160],e,flush=True);time.sleep(3)
+A='https://services.arcgis.com/8lRhdTsQyJpO52F1/ArcGIS/rest/services/';G='https://gis.iowadot.gov/agshost/rest/services/'
+q=lambda U,**k:go(U+'/query?'+u.urlencode({'where':'1=1','f':'json','outSR':4326,**k}))
+out={}
+def look(U,sample=3):
+    j=go(U+'?f=json')
+    if not j:return
+    n=q(U,returnCountOnly='true');s=q(U,outFields='*',resultRecordCount=sample)
+    out[U]={'name':j.get('name'),'copy':j.get('copyrightText'),'desc':(j.get('description') or '')[:400],'geom':j.get('geometryType'),'n':n,'fields':[(f['name'],f['alias'],[(c['code'],c['name']) for c in ((f.get('domain') or {}).get('codedValues') or [])][:60]) for f in j.get('fields',[])],'rows':[x['attributes'] for x in (s or {}).get('features',[])]}
+for x in ('Sign_View/FeatureServer/0','Sign_View/FeatureServer/1','Leg17Bridges_Posting/FeatureServer/0','Leg17Bridges/FeatureServer/0','All_Systems_Permit/FeatureServer/0','Rest_Area_TPIMS/FeatureServer/1','CARS511_Iowa_View/FeatureServer/0','Bridgelet_View/FeatureServer/0'):look(A+x)
+for x in ('Rest_Areas_All/FeatureServer/0','Rest_Areas_All/FeatureServer/1','Rest_Areas_All/FeatureServer/2','Rest_Areas_All/FeatureServer/3','Weigh_Scale_View/FeatureServer/0'):
+    look(A+x,1);out[A+x+'#all']=q(A+x,outFields='*')
+cat={}
+for f in ('Bridges_Structures','RAMS','Traffic','Traffic_Safety','Traffic_Operations','Maintenance','Hosted','Systems_Planning','Roadside_Development','Emergency'):
+    j=go(G+f+'?f=json') or {}
+    for s in j.get('services',[]):
+        d=go(G+s['name']+'/'+s['type']+'?f=json',1) or {}
+        cat[s['name']+'/'+s['type']]=[(l['id'],l['name']) for l in d.get('layers',[])]
+json.dump(out,open('scratch/look.json','w'));json.dump(cat,open('scratch/cat.json','w'),indent=0)
