@@ -827,30 +827,84 @@
   },
   "IA": {
    "name": "Iowa",
-   "width": "102 in",
-   "height": "13' 6\"",
-   "trailer": "53 ft (lowboys 57 ft)",
-   "kpra": "Not set in state law",
-   "doubles": "28' 6\" each trailer",
-   "overall": "65 ft for a power unit with a trailer; tractor-semitrailers set by the 53 ft trailer limit",
-   "gross": "80,000 lb on Interstates",
-   "single": "20,000 lb on Interstates (federal)",
-   "tandem": "34,000 lb on Interstates (federal)",
+   "width": "102 in (8 ft 6 in)",
+   "height": "13 ft 6 in; auto transporters hauling vehicles 14 ft. Go by the sign at each bridge",
+   "trailer": "53 ft semitrailer, loaded or empty; lowboys used only for construction equipment 57 ft",
+   "kpra": "Not set in state law (checked \"kingpin\" and \"axle\" in 321.457)",
+   "doubles": "28 ft 6 in each trailer; no overall limit with a truck tractor",
+   "overall": "No overall limit for a truck tractor with a semitrailer. Single truck 45 ft; truck and trailer 65 ft; stinger-steered auto transporters 80 ft; saddlemounts 97 ft",
+   "gross": "80,000 lb. Off the Interstate by axle count and spacing: 6 axles up to 90,000 lb, 7 or more up to 96,000 lb, livestock on a 5-axle spread-axle semi up to 86,000 lb. County and city roads use a lower weight table",
+   "single": "20,000 lb",
+   "tandem": "34,000 lb",
+   "speed": "Same as cars: 70 mph on Interstates, 65 mph on other fully controlled divided highways, 60 mph on other paved highways (55 mph before July 1, 2026; go by the sign), gravel roads 55 mph by day and 50 at night (321.285)",
+   "lanes": "None found for trucks only. Anyone slower than traffic keeps to the right lane except to pass (321.297)",
+   "idle": "None found (no state idling law)",
+   "chain": "None found (chains are never required). Tire chains are allowed when snow or ice calls for them (321.442)",
+   "frost": "Counties and cities may close roads or cut weights up to 90 days a year when thaw or rain would damage them; posted by signs (321.471). Iowa DOT's own spring map only touches trucks over 80,000 lb",
+   "apu": {
+    "amount": "550 lb",
+    "rule": "Up to 550 lb over the gross or axle limit. Carry written proof of the unit's weight; show that it works.",
+    "cite": "Iowa Code 321.463",
+    "url": "https://www.legis.iowa.gov/docs/code/2027/321.463.pdf"
+   },
    "notes": [
-    "Single truck 45 ft."
+    "Weigh stations: 11 state scales are on the map. When a scale is open, vehicles over 10,000 lb must stop. Many are open only part of the time.",
+    "Low bridges: over 400 spots under 15 ft on state, county and city roads. The atlas shows the lower of the sign and the measured height. In downtown Davenport the railroad crosses Brady and Harrison streets with 11 ft 8 in signs.",
+    "Posted bridges: about 4,300 bridges with a limit and 265 closed ones, nearly all on county roads (white and red dots, tap one). Tons are given for a straight truck, a semi, and a truck and trailer.",
+    "Blue lines are Iowa's own truck routes; the federal ones are part of the orange network. Cities may ban trucks or set weights on their streets by sign (321.473). Des Moines keeps trucks over 12,000 lb on its truck routes.",
+    "The old I-680 east of Loveland is I-880 now.",
+    "Permits and questions: Iowa DOT Motor Carrier Services, 515-237-3268."
    ],
    "sources": [
     [
+     "Iowa Truck Information Guide, July 2025 to July 2026 (Iowa DOT)",
+     "https://iowadot.gov/media/1146/download"
+    ],
+    [
+     "Iowa Code 321.456 (height)",
+     "https://www.legis.iowa.gov/docs/code/2027/321.456.pdf"
+    ],
+    [
      "Iowa Code 321.457 (length)",
-     "https://www.legis.iowa.gov/docs/code/2023/321.457.pdf"
+     "https://www.legis.iowa.gov/docs/code/2027/321.457.pdf"
+    ],
+    [
+     "Iowa Code 321.463 (weight, APU)",
+     "https://www.legis.iowa.gov/docs/code/2027/321.463.pdf"
+    ],
+    [
+     "Iowa Code 321.285 (speed)",
+     "https://www.legis.iowa.gov/docs/code/2027/321.285.pdf"
+    ],
+    [
+     "Iowa Code 321.297 (lanes)",
+     "https://www.legis.iowa.gov/docs/code/2027/321.297.pdf"
+    ],
+    [
+     "Iowa Code 321.442 (chains)",
+     "https://www.legis.iowa.gov/docs/code/2027/321.442.pdf"
+    ],
+    [
+     "Iowa Code 321.471 (seasonal limits)",
+     "https://www.legis.iowa.gov/docs/code/2027/321.471.pdf"
+    ],
+    [
+     "Iowa Code 321.473 (local truck limits)",
+     "https://www.legis.iowa.gov/docs/code/2027/321.473.pdf"
+    ],
+    [
+     "2026 Spring Pavement Restrictions map (Iowa DOT)",
+     "https://iowadot.gov/media/1132/download"
+    ],
+    [
+     "Curious Iowa: weigh stations (The Gazette, Sept 2025)",
+     "https://www.thegazette.com/?p=404517"
+    ],
+    [
+     "Des Moines Ordinance 13,984 (truck routes)",
+     "https://councildocs.dsm.city/ordinances/13984.pdf"
     ]
-   ],
-   "apu": {
-    "amount": "550 lb",
-    "rule": "Written proof of the weight; demonstrate or certify it works.",
-    "cite": "Iowa Code 321.463",
-    "url": "https://afdc.energy.gov/fuels/laws/IR?state=ia"
-   }
+   ]
   },
   "KS": {
    "name": "Kansas",
