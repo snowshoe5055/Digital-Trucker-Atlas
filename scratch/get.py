@@ -8,3 +8,4 @@ def one(s):
         except Exception as e:time.sleep(4)
     print('no',n,flush=True)
 with cf.ThreadPoolExecutor(5) as p:list(p.map(one,json.load(open('scratch/shots.json'))))
+# hand
