@@ -1,0 +1,4 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-105.79463,32.9609]},"properties":{"k":"ramp","r":"US 82 westbound","c":"below Cloudcroft, Otero County","to":"northwest","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-105.89077,32.95269]},"properties":{"k":"ramp","r":"US 82 westbound","c":"above High Rolls and La Luz, Otero County","to":"northwest","src":"OpenStreetMap (mapped by volunteers)"}}
+]}

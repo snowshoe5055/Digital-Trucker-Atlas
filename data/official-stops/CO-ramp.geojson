@@ -1,0 +1,15 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-108.9169,38.01895]},"properties":{"k":"ramp","r":"CO 141 eastbound","c":"near Slick Rock (mile 18)","to":"east","src":"OpenStreetMap; listed by Colorado DOT"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-105.23965,39.70009]},"properties":{"k":"ramp","r":"I-70 eastbound","c":"Mt. Vernon Canyon (mile 257)","to":"east","src":"OpenStreetMap; listed by Colorado DOT"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-105.96811,39.67384]},"properties":{"k":"ramp","r":"I-70 westbound","c":"Upper Straight Creek (mile 212)","to":"west","src":"OpenStreetMap; listed by Colorado DOT"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-106.01389,39.65247]},"properties":{"k":"ramp","r":"I-70 westbound","c":"Lower Straight Creek (mile 209)","to":"west","src":"OpenStreetMap; listed by Colorado DOT"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-106.27842,39.62192]},"properties":{"k":"ramp","r":"I-70 westbound","c":"Upper Vail (mile 182)","to":"northeast","src":"OpenStreetMap; listed by Colorado DOT"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-106.24582,39.58629]},"properties":{"k":"ramp","r":"I-70 westbound","c":"Lower Vail (mile 186)","to":"northeast","src":"OpenStreetMap; listed by Colorado DOT"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-106.87182,37.47271]},"properties":{"k":"ramp","r":"US 160 westbound","c":"Wolf Creek Pass (mile 162)","to":"southwest","src":"OpenStreetMap; listed by Colorado DOT"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-106.88806,37.45567]},"properties":{"k":"ramp","r":"US 160 westbound","c":"Wolf Creek Pass (mile 160)","to":"south","src":"OpenStreetMap; listed by Colorado DOT"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-106.78192,40.36472]},"properties":{"k":"ramp","r":"US 40 westbound","c":"Rabbit Ears Pass (mile 142)","to":"north","src":"OpenStreetMap; listed by Colorado DOT"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-106.30303,38.54809]},"properties":{"k":"ramp","r":"US 50 eastbound","c":"Monarch Pass (mile 204)","to":"east","src":"OpenStreetMap; listed by Colorado DOT"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-106.35779,38.44736]},"properties":{"k":"ramp","r":"US 50 westbound","c":"Monarch Pass (mile 194)","to":"east","src":"OpenStreetMap; listed by Colorado DOT"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-107.79757,37.66581]},"properties":{"k":"ramp","r":"US 550 southbound","c":"Coal Bank Pass (mile 52)","to":"southwest","src":"OpenStreetMap; listed by Colorado DOT"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-105.91019,39.62651]},"properties":{"k":"ramp","r":"US 6","c":"west side of Loveland Pass (mile 218)","to":"west","src":"OpenStreetMap; listed by Colorado DOT"}}
+]}

@@ -1,0 +1,6 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-114.59368,35.1757]},"properties":{"k":"ramp","r":"NV 163 eastbound","c":"above Laughlin, Clark County","to":"southeast","src":"OpenStreetMap (mapped by volunteers)"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-119.97003,39.25409]},"properties":{"k":"ramp","r":"NV 431","c":"Mt. Rose Highway, above Incline Village","to":"west","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-119.84182,39.11879]},"properties":{"k":"ramp","r":"US 50","c":"Clear Creek grade, west of Carson City","to":"northeast","src":"OpenStreetMap (mapped by volunteers)"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-119.78065,39.11629]},"properties":{"k":"ramp","r":"US 50 eastbound","c":"Clear Creek grade, Carson City","to":"northeast","src":"OpenStreetMap, checked on USGS aerial photos"}}
+]}

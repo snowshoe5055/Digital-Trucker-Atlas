@@ -1,0 +1,5 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-72.82268,42.15864]},"properties":{"k":"ramp","r":"I-90 eastbound","c":"Massachusetts Turnpike, Russell","to":"southeast","src":"OpenStreetMap (mapped by volunteers)"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-73.23459,42.68813]},"properties":{"k":"ramp","r":"MA 2 eastbound","c":"Taconic Trail, Williamstown","to":"southeast","src":"OpenStreetMap (mapped by volunteers)"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-73.07319,42.09343]},"properties":{"k":"ramp","r":"MA 57 westbound","c":"New Boston, Sandisfield","to":"north","src":"OpenStreetMap, checked on USGS aerial photos"}}
+]}

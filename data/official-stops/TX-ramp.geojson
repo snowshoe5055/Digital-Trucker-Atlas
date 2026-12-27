@@ -1,0 +1,5 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-106.52096,31.90424]},"properties":{"k":"ramp","r":"Loop 375","c":"Transmountain Rd, El Paso, west side","to":"northwest","src":"OpenStreetMap (mapped by volunteers)"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-106.44949,31.90263]},"properties":{"k":"ramp","r":"Loop 375","c":"Transmountain Rd, El Paso, east side","to":"southeast","src":"OpenStreetMap (mapped by volunteers)"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-106.46685,31.89408]},"properties":{"k":"ramp","r":"Loop 375","c":"Transmountain Rd, El Paso, east side","to":"southeast","src":"OpenStreetMap (mapped by volunteers)"}}
+]}

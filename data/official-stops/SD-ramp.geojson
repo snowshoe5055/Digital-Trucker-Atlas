@@ -1,0 +1,5 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-99.3142,43.82482]},"properties":{"k":"ramp","r":"I-90 westbound","c":"Chamberlain, Brule County","to":"west","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-103.47506,43.41973]},"properties":{"k":"ramp","r":"US 18 / US 385 truck route","c":"Hot Springs, Fall River County","to":"southeast","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-103.72957,44.346]},"properties":{"k":"ramp","r":"US 385 northbound","c":"Strawberry Hill, near Deadwood","to":"north","src":"OpenStreetMap, checked on USGS aerial photos"}}
+]}

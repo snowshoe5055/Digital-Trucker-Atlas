@@ -1,0 +1,3 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.31293,45.91005]},"properties":{"k":"ramp","r":"I-90 eastbound","c":"east side of Homestake Pass, Jefferson County","to":"east","src":"OpenStreetMap (mapped by volunteers)"}}
+]}
