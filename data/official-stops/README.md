@@ -53,4 +53,6 @@ state's permit rules, each placed from USGS aerial photos and cross-checked with
 
 Missouri (Dec 27, 2026): the ten stations on the State Highway Patrol's current Scale House Locations page, each side placed from USGS
 aerial photos and cross-checked with Google Maps. Not on that page any more, and marked permanently closed on Google Maps: I-35 Kearney,
-I-49 Harrisonville, I-155 Caruthersville. I-29 NB Platte City has a lot (39.43076, -94.7893) but isn't on the page either: left out.
+I-49 Harrisonville, I-155 Caruthersville. I-29 NB Platte City isn't on the
+page either, but the owner confirmed it's in use. I-44 EB Joplin (mile 2) is on the page; the photo shows only the welcome center lot and the
+owner said there's no scale there: left out.
