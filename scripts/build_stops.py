@@ -287,6 +287,14 @@ def federal_sites():
             name = ''   # a survey number is no name
         if p['s'] == 'AR':   # ARDOT's site codes: "Van Buren (WC) (4-8-A)" is the Van Buren Welcome Center
             name = re.sub(r'\s*\(\d+-\d+-[A-Z]\)$', ' Rest Area', name).replace(' (WC) Rest Area', ' Welcome Center')
+        if p['s'] == 'MO':   # MoDOT's codes: TPF = truck parking only, RA = rest area, WC = welcome center
+            what = re.search(r'\((TPF|RA|WC)\)$', name)
+            name = re.sub(r'\s*(Truck Parking Facility|Rest Area|Welcome Center)?\s*\((TPF|RA|WC)\)$', '', name)
+            name = re.sub(r' [NSEW]B$', '', name).replace('Joesph', 'Joseph').replace('Booneville', 'Boonville')
+            if what and what.group(1) == 'TPF':
+                kind = 'parking'
+            if what:
+                name += {'TPF': ' truck parking', 'RA': ' Rest Area', 'WC': ' Welcome Center'}[what.group(1)]
         p['n'] = name
         if not name:
             p.pop('n')

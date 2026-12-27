@@ -82,8 +82,27 @@ def road(kind, name):
     if kind == 'RP':   # "IS35N TO INDEPENDENCE AVE"
         name = re.sub(r'\bIS ?(\d+)', r'I-\1', name)
     if kind in ('CRD', 'CST', 'RP'):
-        name = re.sub(r"[A-Za-z']{3,}", lambda m: m.group(0).capitalize() if m.group(0) != 'TO' else 'to', name)
-    return (ROADS.get(kind, kind + ' ') + name).strip()
+        name = re.sub(r"[A-Za-z']{3,}", lambda m: m.group(0).capitalize(), name)
+        name = re.sub(r'\bTO\b', 'to', re.sub(r'\b(ST|RD|DR|LN)\b', lambda m: m.group(0).capitalize(), name))
+    return (ROADS.get(kind, kind + ' ') + name).strip().replace(' ST ', ' St ')
+
+
+WORDS = {'CST': '', 'CRD': '', 'RP': 'ramp', 'RT': 'Route', 'RVR': 'River', 'CR': 'Creek', 'BR': 'Branch', 'DTCH': 'Ditch',
+         'RR': 'Railroad', 'LK': 'Lake', 'FK': 'Fork', 'BYU': 'Bayou', 'MO': 'MO', 'US': 'US', 'TO': 'to', 'OF': 'of',
+         'OVER': 'over', 'PED': 'footbridge', 'LIT': 'Little', 'MID': 'Middle', 'BU': 'Business', 'OR': 'Outer road', 'ST': 'St',
+         'BNSF': 'BNSF', 'KCT': 'KCT', 'MNA': 'MNA', 'KCS': 'KCS', 'UP': 'UP', 'METROLINK': 'MetroLink'}
+
+
+def crossing(text):
+    """MoDOT's short words for what a bridge crosses: "IS 44, CST 4TH ST" -> "I-44, 4th St"."""
+    text = re.sub(r'\bIS ?(\d+)', r'I-\1', tidy(text).upper())
+    words = [WORDS[w.strip(',')] + (',' if w.endswith(',') and WORDS[w.strip(',')] else '') if w.strip(',') in WORDS
+             else w if re.match(r'I-|[A-Z]{1,2}\d*,?$', w) else w.capitalize() for w in text.split()]
+    return ' '.join(w for w in words if w).strip(', ')
+
+
+def place(name):
+    return tidy(name).title().replace('Mcdonald', 'McDonald').replace('Ste. ', 'Ste. ')
 
 
 def meters(a, b):
@@ -148,8 +167,8 @@ def bridges():
             if name not in twin['properties']['n'].split(', '):
                 twin['properties']['n'] += ', ' + name
             continue
-        props = {'k': 'bridge', 'n': name, 'x': tidy(p.get('FEATURE_INTERSECTED')).title(),
-                 'c': tidy(p.get('COUNTY')).title(), 'id': number}
+        props = {'k': 'bridge', 'n': name, 'x': crossing(p.get('FEATURE_INTERSECTED')),
+                 'c': place(p.get('COUNTY')), 'id': number}
         props.update(limits)
         feats.append({'type': 'Feature', 'geometry': {'type': 'Point', 'coordinates': c},
                       'properties': {k: v for k, v in props.items() if v not in (None, '')}})
@@ -180,6 +199,8 @@ def clearances():
     for p, g in rows(4, 'QUERY_INCHES < 180 AND QUERY_INCHES > 84', fields, 'STRUCTURE_ID,QUERY_INCHES'):
         if not g or not inside(g['coordinates']):
             continue
+        if tidy(p.get('ROUTE_DESIGNATION')) == 'BK':   # bike trails on the same road
+            continue
         c = [round(v, 5) for v in g['coordinates'][:2]]
         inches = int(math.floor(float(p['QUERY_INCHES'])))
         name = road(p.get('ROUTE_DESIGNATION'), p.get('ROUTE_CHECK'))
@@ -194,8 +215,8 @@ def clearances():
             continue
         under = re.search(r'\bUnder (.+)$', tidy(p.get('MYDESCRIPTION')))
         spots.append({'c': c, 'no': number, 'inches': inches, 'routes': [name], 'way': way,
-                      'over': re.sub(r' [NSEW]$', '', under.group(1)).title() if under else '',
-                      'county': tidy(p.get('COUNTY_NAME')).title()})
+                      'over': crossing(re.sub(r' [NSEW]$', '', under.group(1))) if under else '',
+                      'county': place(p.get('COUNTY_NAME'))})
     return [{'type': 'Feature', 'geometry': {'type': 'Point', 'coordinates': s['c']},
              'properties': {'id': '%s-%d-%d' % (s['no'], s['inches'], i), 'inches': s['inches'],
                             'route': ', '.join(s['routes'][:3]) + (' ' + s['way'] if s['way'] else ''),

@@ -50,3 +50,7 @@ only one old list; the owner confirmed it on Dec 27, 2026.
 
 Arkansas (Dec 27, 2026): the eight stations on the Arkansas Highway Police page (ardot.gov, command staff), with mile markers from the
 state's permit rules, each placed from USGS aerial photos and cross-checked with Google Maps.
+
+Missouri (Dec 27, 2026): the ten stations on the State Highway Patrol's current Scale House Locations page, each side placed from USGS
+aerial photos and cross-checked with Google Maps. Not on that page any more, and marked permanently closed on Google Maps: I-35 Kearney,
+I-49 Harrisonville, I-155 Caruthersville. I-29 NB Platte City has a lot (39.43076, -94.7893) but isn't on the page either: left out.

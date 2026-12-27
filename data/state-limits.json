@@ -1292,30 +1292,81 @@
   },
   "MO": {
    "name": "Missouri",
-   "width": "102 in",
-   "height": "14 ft on Interstates and designated routes; 13' 6\" on other highways",
-   "trailer": "53 ft",
-   "kpra": "Not set in state law",
-   "doubles": "28 ft each (28' 6\" if grandfathered) on Interstates and designated highways",
-   "overall": "60 ft for tractor-semitrailers off the Interstate (no limit on the Interstate beyond the trailer); 65 ft for other combinations on primary highways, 55 ft on other roads",
-   "gross": "80,000 lb on Interstates (federal)",
-   "single": "20,000 lb on Interstates (federal)",
-   "tandem": "34,000 lb on Interstates (federal)",
+   "width": "102 in (8 ft 6 in), not counting mirrors and lights",
+   "height": "14 ft on Interstates, designated routes and within 10 miles of them; 13 ft 6 in on other roads; 15 ft in a commercial zone. Go by the sign at each bridge",
+   "trailer": "53 ft semitrailer with load. More than 10 miles off the Interstate or designated routes the whole tractor-semitrailer is held to 60 ft",
+   "kpra": "Not set in state law (checked \"kingpin\" and \"wheelbase\"); the 53 ft trailer limit is the only trailer rule",
+   "doubles": "28 ft each trailer (28 ft 6 in for older units) on Interstates and designated routes; 65 ft overall on other primary highways",
+   "overall": "Single truck 45 ft; other combinations 65 ft, or 55 ft more than 10 miles off primary highways; stinger-steered auto transporters 80 ft; saddlemounts 97 ft",
+   "gross": "80,000 lb. Off the Interstate: livestock and milk (farm to plant) 85,500 lb. Natural gas trucks up to 82,000 lb",
+   "single": "20,000 lb on Interstates, 22,000 lb on other highways, 22,400 lb in a commercial zone",
+   "tandem": "34,000 lb on Interstates, 36,000 lb on other highways (the extra axle weight can't push the gross over 80,000 lb)",
+   "speed": "Same as cars: up to 70 mph on rural Interstates and freeways; go by the signs in cities (RSMo 304.010)",
+   "lanes": "Trucks registered over 48,000 lb must stay out of the far left lane on Interstates, freeways and expressways with 3 or more lanes each way in urban areas. Everywhere: keep right except to pass (RSMo 304.015)",
+   "idle": "5 minutes in any hour for diesels over 10,000 lb in the St. Louis area (St. Louis City and St. Louis, St. Charles, Jefferson and Franklin counties) and the Kansas City area (Jackson, Clay and Platte counties). St. Louis County's own limit is 3 minutes. The rules have exemptions",
+   "chain": "None found (no chain law)",
+   "frost": "None found",
+   "apu": {
+    "amount": "550 lb",
+    "rule": "Up to 550 lb on gross or axle weight. Carry proof of the unit's weight and that it works at all times.",
+    "cite": "RSMo 304.180",
+    "url": "https://afdc.energy.gov/fuels/laws/IR?state=mo"
+   },
    "notes": [
-    "Longer combinations may run up to 10 miles off Interstates and designated routes."
+    "Commercial zones (teal lines on the map): St. Louis, Kansas City, Springfield, Columbia and St. Joseph. Inside them trucks may be 15 ft high and carry 22,400 lb an axle. In the outer parts that does not count on Interstates; tap the line to see which.",
+    "Posted bridges: state bridges with a truck limit are on the map (white dots, tap one). The number is the lowest tons for any truck. \"15 mph\" means trucks over the posted tons must cross at 15 mph; some bridges also want trucks on the centerline. County and city bridges come from the federal bridge list.",
+    "Low bridges: 210 or so spots under 15 ft, from MoDOT's clearance map. The lowest are railroad bridges, like 9 ft 7 in on Route CC in Newton County.",
+    "Weigh stations: every vehicle licensed for more than 18,000 lb must stop when open. The Highway Patrol lists Joplin, St. Clair, Mayview, Foristell, Bloomsdale, Steele, Charleston, Willow Springs, Eagleville and Watson.",
+    "St. Louis City bans or limits trucks on some streets, by the clock on some (McCausland Avenue is one). No city map data was found; follow the signs.",
+    "Permits and questions: MoDOT Motor Carrier Services, 866-831-6277."
    ],
    "sources": [
     [
      "RSMo 304.170 (size)",
      "https://revisor.mo.gov/main/OneSection.aspx?section=304.170"
+    ],
+    [
+     "RSMo 304.180 (weight)",
+     "https://revisor.mo.gov/main/OneSection.aspx?section=304.180"
+    ],
+    [
+     "MoDOT Trucking Guide 2025",
+     "https://www.modot.org/sites/default/files/documents/Missouri%20Trucking%20Guide2025%20Final_1.pdf"
+    ],
+    [
+     "Highway Patrol commercial vehicle rules (SHP-216)",
+     "https://www.mshp.dps.missouri.gov/WebContent/Brochures/SHP-216.html"
+    ],
+    [
+     "RSMo 304.015 (lanes)",
+     "https://revisor.mo.gov/main/OneSection.aspx?section=304.015"
+    ],
+    [
+     "MoDOT size and weight map (bridges, clearances, commercial zones)",
+     "https://traveler.modot.org/mcmaps/"
+    ],
+    [
+     "MoDOT bridge posting codes (EPG 753.15)",
+     "https://epg.modot.org/files/8/8c/EPG_753.15.pdf"
+    ],
+    [
+     "Highway Patrol scale house locations",
+     "https://statepatrol.dps.mo.gov/divisions/commercial-vehicle-enforcement/scale-house-locations"
+    ],
+    [
+     "Missouri DNR idling limits",
+     "https://dnr.mo.gov/success-stories/air/no-idling"
+    ],
+    [
+     "APU allowance (DOE AFDC)",
+     "https://afdc.energy.gov/fuels/laws/IR?state=mo"
     ]
    ],
-   "apu": {
-    "amount": "550 lb",
-    "rule": "Proof of the weight and that it works at all times.",
-    "cite": "RSMo 304.180",
-    "url": "https://afdc.energy.gov/fuels/laws/IR?state=mo"
-   }
+   "credit": [
+    "MoDOT",
+    "Missouri State Highway Patrol",
+    "OpenStreetMap contributors"
+   ]
   },
   "MT": {
    "name": "Montana",

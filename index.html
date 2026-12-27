@@ -416,10 +416,11 @@
     <div class="row"><span class="line dots" style="border-color:#5d4037"></span>Posted weight, length or width limit, or no hazmat; Mississippi 57,650 lb and Arkansas weight-restricted highways (tap for details)</div>
     <div class="row"><span class="line dots" style="border-color:#00897b"></span>Truck lane rule, e.g. no trucks in the left lane (FL; tap for details)</div>
     <div class="row"><span class="line dash" style="border-color:#2e7d32"></span>Extra heavy duty highway (IN)</div>
+    <div class="row"><span class="line dash" style="border-color:#00838f"></span>Commercial zone line: 15 ft high allowed inside (MO)</div>
     <div class="row"><span class="line" style="border-color:#455a64"></span>California Legal route: no STAA trucks, 65 ft max (CA)</div>
     <div class="row"><span class="line dash" style="border-color:#8000ff"></span>Kingpin advisory route, e.g. KPRA over 30 ft not advised (CA)</div>
     <div class="row"><span class="line dots" style="border-color:#8d6e63"></span>Permit needed for long trucks (VT)</div>
-    <div class="row"><span class="dot" style="background:white"></span>Weight-limited bridge (LA: tons for single unit / combination trucks; AR: the lowest tons on the sign)</div>
+    <div class="row"><span class="dot" style="background:white"></span>Weight-limited bridge (LA: tons for single unit / combination trucks; AR and MO: the lowest tons on the sign, or 15 mph for heavy trucks)</div>
     <div class="row"><span class="dot" style="background:#d7191c"></span>Closed bridge; no-trucks sign (Baton Rouge, Arkansas)</div>
     <div class="row"><span class="clearance sign">12' 8"</span>Low clearance, under 15'</div>
     <div class="row"><span class="clearance danger sign">12' 8"</span>Under 13' 6"</div>
@@ -609,6 +610,7 @@
         { file: 'data/vt-truck-routes.geojson', zoom: 5, box: [-73.6, 42.6, -71.3, 45.2], load: loadVermontRoutes },
         { file: 'data/ms-truck-weights.geojson', zoom: 6, box: [-91.8, 30.0, -87.9, 35.2], load: loadMississippiWeights },
         { file: 'data/la-truck.geojson', zoom: 7, box: [-94.2, 28.8, -88.7, 33.2], load: loadLouisiana },
+        { file: 'data/mo-truck.geojson', zoom: 6, box: [-95.8, 35.9, -89.0, 40.7], load: loadMissouri },
         { file: 'data/ar-truck.geojson', zoom: 6, box: [-94.7, 32.9, -89.6, 36.6], load: loadArkansas },
         { file: 'data/nc-restrictions.geojson', zoom: 6, box: [-84.5, 33.7, -75.3, 36.8], load: loadNcRestrictions },
         { file: 'data/nyc-crossings.json', zoom: 7, box: [-74.4, 40.4, -73.6, 41.0], load: loadNycCrossings }
@@ -1315,6 +1317,13 @@
                  (p.county ? ', ' + p.county + ' County' : ''),
           detail: 'Posted height on TDOT\'s low clearance sign' + (p.cross ? ' (the sign faces the side road).' : '.'),
           source: 'TDOT sign inventory (Division of Asset Management)'
+        }) },
+      { file: 'data/mo-clearances.geojson', box: [-95.8, 35.9, -89.0, 40.7], name: 'Missouri low clearances', spot: p => ({
+          id: 'mo' + p.id,
+          inches: Number(p.inches),
+          where: 'On ' + (p.route || 'a state road') + (p.county ? ', ' + p.county + (/city/i.test(p.county) ? '' : ' County') : ''),
+          detail: p.over ? 'Under: ' + p.over + '.' : '',
+          source: 'MoDOT vertical clearance map'
         }) },
       { file: 'data/ar-clearances.geojson', box: [-94.7, 32.9, -89.6, 36.6], name: 'Arkansas low clearances', spot: p => ({
           id: 'ar' + p.id,
@@ -2295,6 +2304,101 @@
       });
       tapLayers.push({ id: 'ar-hwy-tap', info: arInfo });
       tapLayers.unshift({ id: 'ar-signs', info: arInfo }, { id: 'ar-bridges', info: arInfo });   // a point beats the road under it
+    }
+
+    // ---------- Missouri (MoDOT posted state bridges and commercial zones) ----------
+    // scripts/fetch_missouri.py -> data/mo-truck.geojson. k: zone (city line; all = Interstates count too), bridge
+    // (tons: all every vehicle, one single unit, cmb combination; slow = 15 mph over these tons, slow6 for 6-axle trucks;
+    // mid = use the centerline, lane = one lane, cz = commercial zone sign, shut).
+    function moInfo(p) {
+      if (p.k === 'zone') {
+        return {
+          kind: 'va', badge: '15 FT', title: (p.n || 'Missouri') + ' commercial zone line',
+          name: '',
+          desc: 'Inside this zone trucks may be 15 ft high and carry 22,400 lb an axle on ' +
+                (p.all ? 'all routes, Interstates included.' : 'all routes except Interstates.') + ' Bridge signs still apply.',
+          note: 'Source: MoDOT motor carrier map (RSMo 304.190). Lines are approximate.'
+        };
+      }
+      const t = n => n + ' tons (' + (n * 2000).toLocaleString() + ' lb).';
+      const lines = [p.shut ? 'Bridge closed to traffic.' : '', p.all ? 'Every vehicle: ' + t(p.all) : '',
+        p.one ? 'Single unit trucks: ' + t(p.one) : '', p.cmb ? 'Combinations (tractor-trailers): ' + t(p.cmb) : '',
+        p.slow ? 'Trucks over ' + p.slow + ' tons: 15 mph on the bridge.' : '',
+        p.slow6 ? '6-axle trucks over ' + p.slow6 + ' tons: 15 mph on the bridge.' : '',
+        p.mid ? 'Drive on the centerline of the bridge.' : '', p.lane ? 'One lane bridge.' : '',
+        p.cz ? 'Signed for commercial zone loads.' : ''];
+      const min = moTons(p);
+      return {
+        kind: p.shut ? 'bridge-closed' : min ? 'weight' : 'restrict',
+        badge: p.shut ? 'CLOSED' : min ? min + ' T' : p.slow || p.slow6 ? '15 MPH' : 'LIMIT',
+        title: p.shut ? 'Bridge closed' : min ? 'Posted bridge' : p.slow || p.slow6 ? 'Slow truck bridge' : 'Centerline bridge',
+        name: p.n || '',
+        desc: lines.concat([p.x ? 'Over: ' + p.x : '', p.c ? p.c + (/city/i.test(p.c) ? '' : ' County') : '',
+                            p.id ? 'MoDOT bridge ' + p.id : '']).filter(x => x).join('\n'),
+        note: 'Source: MoDOT state bridges, updated daily by MoDOT. Check the sign at the bridge.'
+      };
+    }
+
+    function moTons(p) {
+      const all = [p.all, p.one, p.cmb].filter(x => x).map(Number);
+      return all.length ? Math.min(...all) : 0;
+    }
+
+    async function loadMissouri() {
+      let data;
+      try {
+        data = await loadFile('data/mo-truck.geojson', 'Missouri truck limits', loadMissouri);
+      } catch (err) {
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      data.features.forEach(f => {
+        const p = f.properties;
+        if (p.k === 'bridge') p.t = moTons(p) ? moTons(p) + ' T' : p.slow || p.slow6 ? '15 mph' : '';
+      });
+      map.addSource('mo', { type: 'geojson', data: data, attribution: 'MoDOT' });
+      map.addLayer({
+        id: 'mo-zones',
+        type: 'line',
+        source: 'mo',
+        minzoom: 8,
+        filter: ['==', ['get', 'k'], 'zone'],
+        paint: { 'line-color': '#00838f', 'line-width': 2, 'line-dasharray': [6, 2, 1, 2], 'line-opacity': 0.8 }
+      });
+      map.addLayer({
+        id: 'mo-zones-tap',
+        type: 'line',
+        source: 'mo',
+        minzoom: 8,
+        filter: ['==', ['get', 'k'], 'zone'],
+        paint: { 'line-width': 16, 'line-opacity': 0 }
+      });
+      const shut = ['==', ['get', 'shut'], 1];
+      map.addLayer({
+        id: 'mo-bridges',
+        type: 'circle',
+        source: 'mo',
+        minzoom: 8,
+        filter: ['==', ['get', 'k'], 'bridge'],
+        paint: {
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, 3, 14, 8],
+          'circle-color': ['case', shut, '#d7191c', 'white'],
+          'circle-stroke-color': ['case', shut, 'white', '#5d4037'],
+          'circle-stroke-width': 2
+        }
+      });
+      map.addLayer({
+        id: 'mo-bridge-labels',
+        type: 'symbol',
+        source: 'mo',
+        minzoom: 11,
+        filter: ['all', ['==', ['get', 'k'], 'bridge'], ['!', shut], ['!=', ['get', 't'], '']],
+        layout: { 'text-field': ['get', 't'], 'text-size': 11, 'text-offset': [0, 1.3], 'text-anchor': 'top',
+                  'text-allow-overlap': false },
+        paint: { 'text-color': '#3e2723', 'text-halo-color': 'white', 'text-halo-width': 1.5 }
+      });
+      tapLayers.push({ id: 'mo-zones-tap', info: moInfo });
+      tapLayers.unshift({ id: 'mo-bridges', info: moInfo });   // a point beats the line under it
     }
 
     // ---------- North Carolina (NCDOT Road Characteristics: TrkRoute and PostedRoute) ----------
