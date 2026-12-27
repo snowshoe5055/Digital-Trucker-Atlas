@@ -56,3 +56,7 @@ aerial photos and cross-checked with Google Maps. Not on that page any more, and
 I-49 Harrisonville, I-155 Caruthersville. I-29 NB Platte City isn't on the
 page either, but the owner confirmed it's in use. I-44 EB Joplin (mile 2) is on the page; the photo shows only the welcome center lot and the
 owner said there's no scale there: left out.
+
+Iowa (Dec 27, 2026): `IA-rest` and `IA-weigh` are written by `scripts/fetch_iowa.py` from Iowa DOT's Rest_Areas_All layer: 52 rest, parking and
+welcome areas and 11 scales. The scales match the 11 in Iowa DOT's May 2026 parking study and the Highway Patrol's count, and each was checked on USGS
+aerial photos.

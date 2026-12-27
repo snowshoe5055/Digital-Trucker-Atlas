@@ -37,7 +37,7 @@ The installed atlas opens in its own window with no browser bars, and saves the 
 
 ## <img src="docs/flags/US.png" height="22" alt="United States flag"> USA states on the map
 
-Every state has the federal layers (STAA truck routes, low bridge clearances, weight-posted and closed bridges, hazmat routes) and its size and weight limits in the **Limits** panel. 30 states, DC and Puerto Rico also have their own data so far:
+Every state has the federal layers (STAA truck routes, low bridge clearances, weight-posted and closed bridges, hazmat routes) and its size and weight limits in the **Limits** panel. 31 states, DC and Puerto Rico also have their own data so far:
 
 | Flag | State | State and city data on the map |
 |:---:|---|---|
@@ -55,7 +55,7 @@ Every state has the federal layers (STAA truck routes, low bridge clearances, we
 | <img src="docs/flags/ID.png" height="22" alt="Idaho flag"> | Idaho | Coming soon: federal layers and the Limits panel for now |
 | <img src="docs/flags/IL.png" height="22" alt="Illinois flag"> | Illinois | IDOT truck routes and ton structures; Chicago low clearances, weight limits and no-truck streets |
 | <img src="docs/flags/IN.png" height="22" alt="Indiana flag"> | Indiana | INDOT bridge clearances; extra heavy duty highways; INDOT weigh stations, rest areas, truck parking and Toll Road plazas; Indianapolis weight-limited streets; OpenStreetMap no-truck streets |
-| <img src="docs/flags/IA.png" height="22" alt="Iowa flag"> | Iowa | Coming soon: federal layers and the Limits panel for now |
+| <img src="docs/flags/IA.png" height="22" alt="Iowa flag"> | Iowa | Iowa DOT truck routes, posted and closed bridges with tons for each truck type (state, county and city), low clearances under 15 ft on every kind of road, no-truck and weight limit signs, rest areas, parking areas and weigh stations, OpenStreetMap no-truck streets |
 | <img src="docs/flags/KS.png" height="22" alt="Kansas flag"> | Kansas | Coming soon: federal layers and the Limits panel for now |
 | <img src="docs/flags/KY.png" height="22" alt="Kentucky flag"> | Kentucky | KYTC truck routes, no-truck roads, weight classes and rest areas; OpenStreetMap no-truck streets |
 | <img src="docs/flags/LA.png" height="22" alt="Louisiana flag"> | Louisiana | DOTD posted bridges with the tons on the sign (single unit / combination) and closed bridges; New Orleans truck routes; Baton Rouge no-truck and weight-limit signs; OpenStreetMap no-truck streets, weigh stations and rest areas; full Limits panel (59 ft 6 in trailers, 83,400 / 88,000 lb tridem rule, Interstate vs other highway axle weights, tunnels, keep-right law) |
@@ -116,6 +116,7 @@ Permission letters from agencies and companies are kept in [docs/permissions](do
 | Baton Rouge truck signs | LA | [Open Data BR traffic signs](https://data.brla.gov/d/twhu-tihc) (no-truck R5-2, weight R12, low clearance W12) | City-parish open data | `data/la-truck.geojson` | Monthly (data job) |
 | Arkansas truck limits | AR | [ARDOT map server](https://gis.ardot.gov/referenced/rest/services) (weight-restricted highways, posted bridges, sign inventory), by `scripts/fetch_arkansas.py` | State public data, as is; credit to the Arkansas Department of Transportation and U.S. DOT | `data/ar-truck.geojson`, `data/ar-clearances.geojson` | Monthly (data job) |
 | Missouri posted bridges, low clearances, commercial zones | MO | [MoDOT State Bridges map service](https://mapping.modot.mo.gov/arcgis/rest/services/BaseMap/StateBridges/MapServer), by `scripts/fetch_missouri.py` | State public data (no license stated); credit: Missouri Department of Transportation | `data/mo-truck.geojson`, `data/mo-clearances.geojson` | Monthly (data job) |
+| Iowa truck routes, posted bridges, low clearances, signs, rest areas, weigh stations | IA | Iowa DOT map servers ([RAMS road database](https://gis.iowadot.gov/rams/rest/services/lrs/FeatureServer), [bridges](https://gis.iowadot.gov/agshost/rest/services/Bridges_Structures/Bridges_Structures/FeatureServer/0), signs, rest areas), by `scripts/fetch_iowa.py` | State public data (no license stated); credit: Iowa Department of Transportation | `data/ia-truck.geojson`, `data/ia-clearances.geojson`, `data/official-stops/IA-*.geojson` | Monthly (data job) |
 | Rules page: UN/NA number lookup | US | [Hazardous Materials Table, 49 CFR 172.101 (eCFR)](https://www.ecfr.gov/current/title-49/section-172.101) | Federal, public domain | `data/hmt.json` | Monthly job (`hmt.yml`) |
 | Rules page: full rule PDFs (FMCSA parts 382-399, hazmat parts 107, 171-177) | US | [GovInfo annual CFR, title 49](https://www.govinfo.gov/app/collection/cfr) | Federal, public domain | `data/rule-pdfs.json` (links only) | Monthly job (`hmt.yml`) moves the links to each new October 1 edition |
 | Rules page: placard and marking pictures | US | [PHMSA DOT Chart 17](https://www.phmsa.dot.gov/training/hazmat/publications) (copy in `data/raw/phmsa-dot-chart-17.pdf`); OSHA symbols from the PHMSA/OSHA bulk labeling poster (`data/raw/phmsa-osha-hazcom-poster.pdf`) | Federal, public domain | `img/placards/`, `img/marks/` | By hand when PHMSA updates the chart |
