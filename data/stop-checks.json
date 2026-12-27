@@ -254,6 +254,16 @@
     -72.44826,
     43.23498
    ]
+  },
+  {
+   "s": "WV",
+   "n": "Wheeling weigh station",
+   "d": "I-70 Westbound, near mile 4",
+   "src": "Truck scale lists, confirmed by the atlas owner",
+   "at": [
+    -80.6776,
+    40.05546
+   ]
   }
  ],
  "rest": [

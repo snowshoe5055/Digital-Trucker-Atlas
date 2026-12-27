@@ -412,5 +412,6 @@
 {"type":"Feature","properties":{"s":"WV","n":"Fairmont weigh station","d":"I-79 Northbound, mile 140","src":"Truck scale lists, checked on USGS aerial photos"},"geometry":{"type":"Point","coordinates":[-80.0655,39.51186]}},
 {"type":"Feature","properties":{"s":"WV","n":"Fairmont weigh station","d":"I-79 Southbound, mile 141","src":"Truck scale lists, checked on USGS aerial photos"},"geometry":{"type":"Point","coordinates":[-80.0663,39.51252]}},
 {"type":"Feature","properties":{"s":"WV","n":"Cheat Lake Weigh Station WB","r":"I-68W","m":"15","c":"Cheat Lake","p":9,"src":"fhwa"},"geometry":{"type":"Point","coordinates":[-79.77643,39.65725]}},
+{"type":"Feature","properties":{"s":"WV","n":"Wheeling weigh station","d":"I-70 Westbound, near mile 4","src":"Truck scale lists, confirmed by the atlas owner"},"geometry":{"type":"Point","coordinates":[-80.6776,40.05546]}},
 {"type":"Feature","properties":{"s":"WV","n":"Wheeling weigh station","d":"I-70 Eastbound, near mile 4","src":"Truck scale lists, checked on USGS aerial photos"},"geometry":{"type":"Point","coordinates":[-80.67988,40.05633]}}
 ]}

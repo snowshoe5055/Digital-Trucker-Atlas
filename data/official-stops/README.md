@@ -45,4 +45,5 @@ the owner said it doesn't look in use.
 Alabama, Vermont and West Virginia (Dec 27, 2026): no agency list found, so trucker lists (Drivewyze, Fleetworthy, Trucker Path,
 J. J. Keller, coopsareopen.com), each lot checked on USGS aerial photos; they are in `data/stop-checks.json`. Alabama has one regular station, I-20 WB
 Heflin (Cleburne County); the rest of the state is weigh-in-motion and portable scales. Vermont weighs mostly with mobile crews at
-parking areas; Fair Haven and Putney SB are the fixed ones. Not sure: I-70 WB Wheeling, West Virginia (lot at 40.05546, -80.6776; only one old list has it).
+parking areas; Fair Haven and Putney SB are the fixed ones. I-70 WB Wheeling, West Virginia is on
+only one old list; the owner confirmed it on Dec 27, 2026.
