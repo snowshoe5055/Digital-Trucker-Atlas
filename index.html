@@ -413,14 +413,14 @@
     <div class="row"><span class="line" style="border-color:#8e44ad"></span>NYC limited local route</div>
     <div class="row"><span class="line dash" style="border-color:#d7191c"></span>No trucks or restricted</div>
     <div class="row"><span class="line dash" style="border-color:#8000ff"></span>Local delivery only, or banned some hours</div>
-    <div class="row"><span class="line dots" style="border-color:#5d4037"></span>Posted weight, length or width limit, or no hazmat; Mississippi 57,650 lb highways (tap for details)</div>
+    <div class="row"><span class="line dots" style="border-color:#5d4037"></span>Posted weight, length or width limit, or no hazmat; Mississippi 57,650 lb and Arkansas weight-restricted highways (tap for details)</div>
     <div class="row"><span class="line dots" style="border-color:#00897b"></span>Truck lane rule, e.g. no trucks in the left lane (FL; tap for details)</div>
     <div class="row"><span class="line dash" style="border-color:#2e7d32"></span>Extra heavy duty highway (IN)</div>
     <div class="row"><span class="line" style="border-color:#455a64"></span>California Legal route: no STAA trucks, 65 ft max (CA)</div>
     <div class="row"><span class="line dash" style="border-color:#8000ff"></span>Kingpin advisory route, e.g. KPRA over 30 ft not advised (CA)</div>
     <div class="row"><span class="line dots" style="border-color:#8d6e63"></span>Permit needed for long trucks (VT)</div>
-    <div class="row"><span class="dot" style="background:white"></span>Weight-limited bridge (LA: tons for single unit / combination trucks)</div>
-    <div class="row"><span class="dot" style="background:#d7191c"></span>Closed bridge; no-trucks sign (Baton Rouge)</div>
+    <div class="row"><span class="dot" style="background:white"></span>Weight-limited bridge (LA: tons for single unit / combination trucks; AR: the lowest tons on the sign)</div>
+    <div class="row"><span class="dot" style="background:#d7191c"></span>Closed bridge; no-trucks sign (Baton Rouge, Arkansas)</div>
     <div class="row"><span class="clearance sign">12' 8"</span>Low clearance, under 15'</div>
     <div class="row"><span class="clearance danger sign">12' 8"</span>Under 13' 6"</div>
     <div class="row"><span class="stop-sign weigh">W</span>Weigh or inspection station (Stops button). Not every station is listed, and the map can't tell if one is open</div>
@@ -609,6 +609,7 @@
         { file: 'data/vt-truck-routes.geojson', zoom: 5, box: [-73.6, 42.6, -71.3, 45.2], load: loadVermontRoutes },
         { file: 'data/ms-truck-weights.geojson', zoom: 6, box: [-91.8, 30.0, -87.9, 35.2], load: loadMississippiWeights },
         { file: 'data/la-truck.geojson', zoom: 7, box: [-94.2, 28.8, -88.7, 33.2], load: loadLouisiana },
+        { file: 'data/ar-truck.geojson', zoom: 6, box: [-94.7, 32.9, -89.6, 36.6], load: loadArkansas },
         { file: 'data/nc-restrictions.geojson', zoom: 6, box: [-84.5, 33.7, -75.3, 36.8], load: loadNcRestrictions },
         { file: 'data/nyc-crossings.json', zoom: 7, box: [-74.4, 40.4, -73.6, 41.0], load: loadNycCrossings }
       ].concat(STATE_CLEARANCE_FILES.map(source => (
@@ -1314,6 +1315,14 @@
                  (p.county ? ', ' + p.county + ' County' : ''),
           detail: 'Posted height on TDOT\'s low clearance sign' + (p.cross ? ' (the sign faces the side road).' : '.'),
           source: 'TDOT sign inventory (Division of Asset Management)'
+        }) },
+      { file: 'data/ar-clearances.geojson', box: [-94.7, 32.9, -89.6, 36.6], name: 'Arkansas low clearances', spot: p => ({
+          id: 'ar' + p.id,
+          inches: Math.floor(Number(p.feet) * 12 + 0.01),   // the number on the sign
+          where: 'On ' + (p.route || 'a state highway'),
+          detail: p.at === 'sign' ? 'ARDOT\'s warning sign with this height stands here; the low spot is nearby.'
+            : 'Posted height on ARDOT\'s overhead low clearance sign.',
+          source: 'ARDOT sign inventory (2019 and later)'
         }) },
       // San Francisco (SFMTA): bridges, underpasses, tunnels and railroad crossings, the height on the city's list
       { file: 'data/sf-clearances.geojson', box: [-122.6, 37.6, -122.3, 37.9], name: 'San Francisco low clearances', spot: p => ({
@@ -2168,6 +2177,124 @@
       });
       tapLayers.push({ id: 'la-route-tap', info: laInfo });
       tapLayers.unshift({ id: 'la-signs', info: laInfo }, { id: 'la-bridges', info: laInfo });   // a point beats the road under it
+    }
+
+    // ---------- Arkansas (ARDOT weight-restricted highways, posted bridges, truck signs) ----------
+    // scripts/fetch_arkansas.py -> data/ar-truck.geojson. k: hwy (w pounds, 0 = no trucks), bridge (s1 truck with
+    // 2-5 axles, s6 truck with 6 or more, tt truck and trailer, dd truck with two trailers, or c3/c4/c5 truck with
+    // that many axles, all tons), sign.
+    function arInfo(p) {
+      if (p.k === 'hwy') {
+        const none = Number(p.w) === 0;
+        const lb = Number(p.w).toLocaleString();
+        return {
+          kind: 'restrict',
+          badge: none ? 'NO' : Math.floor(p.w / 1000) + 'K',
+          title: none ? 'Arkansas: no trucks on this highway' : 'Arkansas: ' + lb + ' lb highway',
+          name: p.r || '',
+          desc: none ? 'ARDOT lists this stretch as no trucks allowed.'
+            : 'ARDOT holds this stretch to ' + lb + ' lb gross instead of 80,000 lb.',
+          note: 'Source: ARDOT weight restriction map (Arkansas Department of Transportation, U.S. DOT). Obey posted signs.'
+        };
+      }
+      if (p.k === 'sign') {
+        const titles = { no: 'No trucks sign', route: 'Truck route sign', haz: 'No hazardous materials sign' };
+        return {
+          kind: p.kind === 'route' ? 'va' : 'restrict',
+          badge: p.kind === 'route' ? 'TRUCK' : p.kind === 'haz' ? 'HAZ' : 'NO',
+          title: titles[p.kind] || 'Truck sign',
+          name: p.r || '',
+          desc: p.x ? 'The sign says: ' + p.x : '',
+          note: 'Source: ARDOT sign inventory (2019 and later). The sign may face a side street or cover only the left lane.'
+        };
+      }
+      const rows = [['s1', 'Truck, 2 to 5 axles'], ['s6', 'Truck, 6 or more axles'], ['tt', 'Truck and trailer'],
+                    ['dd', 'Truck with two trailers'], ['c3', '3-axle truck'], ['c4', '4-axle truck'], ['c5', '5-axle truck']]
+        .filter(r => p[r[0]]).map(r => r[1] + ': ' + p[r[0]] + ' tons (' + (p[r[0]] * 2000).toLocaleString() + ' lb).');
+      return {
+        kind: p.shut ? 'bridge-closed' : 'weight',
+        badge: p.shut ? 'CLOSED' : arTons(p) ? arTons(p) + ' T' : 'LIMIT',
+        title: p.shut ? 'Bridge closed' : 'Weight-restricted bridge',
+        name: p.n || '',
+        desc: [p.shut ? 'Bridge closed to traffic.' : rows.join('\n') || 'Weight restricted. ARDOT\'s data doesn\'t give the tons: read the sign.',
+               p.x ? 'Over: ' + p.x : '', p.l || '', p.c ? p.c + (/county/i.test(p.c) ? '' : ' County') : '',
+               p.id ? 'ARDOT bridge no. ' + p.id : ''].filter(x => x).join('\n'),
+        note: 'Source: ARDOT posted bridges (state, county and city). Check the sign at the bridge.'
+      };
+    }
+
+    function arTons(p) {
+      const all = [p.s1, p.s6, p.tt, p.dd, p.c3, p.c4, p.c5].filter(x => x).map(Number);
+      return all.length ? Math.min(...all) : 0;
+    }
+
+    async function loadArkansas() {
+      let data;
+      try {
+        data = await loadFile('data/ar-truck.geojson', 'Arkansas truck limits', loadArkansas);
+      } catch (err) {
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      data.features.forEach(f => { if (f.properties.k === 'bridge') f.properties.t = arTons(f.properties); });
+      map.addSource('ar', { type: 'geojson', data: data, attribution: 'ARDOT' });
+      const banned = ['==', ['get', 'w'], 0];
+      [['ar-hwy', false, '#5d4037', [0.1, 2]], ['ar-hwy-no', true, '#d7191c', [2, 1.5]]].forEach(([id, no, color, dash]) => map.addLayer({
+        id: id,
+        type: 'line',
+        source: 'ar',
+        minzoom: 7,
+        filter: ['all', ['==', ['get', 'k'], 'hwy'], no ? banned : ['!', banned]],
+        layout: { 'line-cap': no ? 'butt' : 'round' },
+        paint: { 'line-color': color, 'line-width': ['interpolate', ['linear'], ['zoom'], 7, 1.5, 14, 5], 'line-dasharray': dash }
+      }));
+      map.addLayer({
+        id: 'ar-hwy-tap',
+        type: 'line',
+        source: 'ar',
+        minzoom: 7,
+        filter: ['==', ['get', 'k'], 'hwy'],
+        paint: { 'line-width': 24, 'line-opacity': 0 }
+      });
+      const shut = ['==', ['get', 'shut'], 1];
+      map.addLayer({
+        id: 'ar-bridges',
+        type: 'circle',
+        source: 'ar',
+        minzoom: 8,
+        filter: ['==', ['get', 'k'], 'bridge'],
+        paint: {
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, 3, 14, 8],
+          'circle-color': ['case', shut, '#d7191c', 'white'],
+          'circle-stroke-color': ['case', shut, 'white', '#5d4037'],
+          'circle-stroke-width': 2
+        }
+      });
+      map.addLayer({
+        id: 'ar-bridge-labels',
+        type: 'symbol',
+        source: 'ar',
+        minzoom: 11,
+        filter: ['all', ['==', ['get', 'k'], 'bridge'], ['!', shut], ['>', ['get', 't'], 0]],
+        layout: { 'text-field': ['concat', ['to-string', ['get', 't']], ' T'],
+                  'text-size': 11, 'text-offset': [0, 1.3], 'text-anchor': 'top', 'text-allow-overlap': false },
+        paint: { 'text-color': '#3e2723', 'text-halo-color': 'white', 'text-halo-width': 1.5 }
+      });
+      map.addLayer({
+        id: 'ar-signs',
+        type: 'circle',
+        source: 'ar',
+        minzoom: 12,
+        filter: ['==', ['get', 'k'], 'sign'],
+        paint: {
+          'circle-radius': 5,
+          'circle-color': ['match', ['get', 'kind'], 'route', '#1f6fd1', 'haz', '#8000ff', '#d7191c'],
+          'circle-stroke-color': 'white',
+          'circle-stroke-width': 1.5
+        }
+      });
+      tapLayers.push({ id: 'ar-hwy-tap', info: arInfo });
+      tapLayers.unshift({ id: 'ar-signs', info: arInfo }, { id: 'ar-bridges', info: arInfo });   // a point beats the road under it
     }
 
     // ---------- North Carolina (NCDOT Road Characteristics: TrkRoute and PostedRoute) ----------

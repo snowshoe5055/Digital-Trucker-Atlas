@@ -249,21 +249,85 @@
   },
   "AR": {
    "name": "Arkansas",
-   "width": "102 in",
-   "height": "13' 6\"",
-   "trailer": "53' 6\"",
-   "kpra": "Not found in state law",
-   "doubles": "28 ft each (federal minimum on the National Network)",
-   "overall": "Set by the trailer limit for tractor-semitrailers",
-   "gross": "80,000 lb",
-   "single": "20,000 lb on Interstates (federal)",
-   "tandem": "34,000 lb on Interstates (federal)",
-   "notes": [],
+   "width": "102 in (8 ft 6 in), not counting safety devices",
+   "height": "14 ft (raised from 13 ft 6 in by Act 871 of 2021). Many overpasses are lower: go by the sign",
+   "trailer": "53 ft 6 in semitrailer, no limit on the whole tractor-semitrailer. A longer trailer is legal if the whole combination is 60 ft or less",
+   "kpra": "Not set in state law (checked \"kingpin\", \"king pin\" and \"wheelbase\"); the 53 ft 6 in trailer limit is the only trailer rule",
+   "doubles": "28 ft each trailer (28 ft 6 in if in use on December 1, 1982); no more than two trailing units",
+   "overall": "Single truck 40 ft (55 ft hauling cotton modules farm to gin, not on Interstates); auto transporters 80 ft plus 4 ft front and 6 ft rear overhang",
+   "gross": "80,000 lb on 5 or more axles, by the bridge formula. Off the Interstate: 85,000 lb for 5-axle combinations hauling unfinished farm, forest or soil products",
+   "single": "20,000 lb. Steering axle: up to the maker's rating, 20,000 lb at most (12,000 lb if there is no rating plate)",
+   "tandem": "34,000 lb; tridem 50,000 lb. Unfinished farm, forest and soil products off the Interstate: 36,500 lb tandem",
+   "speed": "70 mph for trucks on rural Interstates and other controlled-access highways (cars 75). Elsewhere state law sets 50 mph for trucks of 1.5 ton capacity or more unless signs say otherwise (Ark. Code 27-51-201)",
+   "lanes": "Keep right: the left lane is for passing (Ark. Code 27-51-301). Trucks are kept out of the far left lane on freeways with 6 or more lanes where signs say so (27-65-107)",
+   "idle": "None found: no statewide truck idling limit",
+   "chain": "None required; chains are allowed when needed for safety (Ark. Code 27-37-401)",
+   "frost": "None found",
+   "apu": {
+    "amount": "400 lb",
+    "rule": "Idle-reduction (APU) equipment may add up to 400 lb to axle and gross limits, by Highway Police policy, not by law",
+    "cite": "Arkansas Highway Police Enforcement Policy 07-03-030",
+    "url": "https://afdc.energy.gov/laws/6508"
+   },
+   "notes": [
+    "Weight-restricted highways: ARDOT holds 141 stretches below 80,000 lb, mostly to 64,000 or 73,280 lb (brown dotted lines), and bans trucks on 4 (red dashes: parts of AR 59, 88, 133 and 237).",
+    "Posted bridges: about 1,300 state, county and city bridges are on the map (white dots, tap one). The number is the lowest tons for any truck; tap it for the tons by truck type. Red dots are closed bridges.",
+    "Signs at close zoom: no trucks (red), truck route (blue) and no hazmat (purple), from ARDOT's sign inventory of 2019 and later.",
+    "Hazmat through Little Rock: I-630, and I-30 between I-440 and I-40, are closed to placarded through loads (local delivery excepted). Use I-440.",
+    "North Little Rock: no through trucks on residential streets, and no trucks over 3/4 ton on Edmonds Street or East 19th Street (city code chapter 102).",
+    "Fort Smith: since May 2024 the downtown truck bypass uses North 4th Street instead of North 5th Street between North H and North P Streets.",
+    "Weigh stations: Arkansas Highway Police run eight, at Alma (I-40 both ways), Hope (I-30 both ways), Lehi (I-40 east), Riverside (I-40 west), Bridgeport (I-55 north) and Marion (I-55 south)."
+   ],
    "sources": [
     [
-     "GAO-15-235SP: Arkansas",
-     "https://files.gao.gov/special.pubs/gao-15-235sp/ar.htm"
+     "Ark. Code 27-35-203 (weight)",
+     "https://codes.findlaw.com/ar/title-27-transportation/ar-code-sect-27-35-203/"
+    ],
+    [
+     "Ark. Code 27-35-208 (length)",
+     "https://law.justia.com/codes/arkansas/title-27/subtitle-3/chapter-35/subchapter-2/section-27-35-208/"
+    ],
+    [
+     "ARDOT Permit Rules 2023 (legal limits)",
+     "https://media.ark.org/ardot/2023-Permit-Rules.pdf"
+    ],
+    [
+     "ARDOT maps (weight-restricted highways and bridges)",
+     "https://ardot.gov/resources/maps/"
+    ],
+    [
+     "ARDOT bridge posting trucks",
+     "https://ardot.gov/news/22-281/"
+    ],
+    [
+     "Arkansas Highway Police stations",
+     "https://ardot.gov/divisions/arkansas-highway-police/commandstaff/"
+    ],
+    [
+     "Ark. Code 27-65-107 (left lane, freeways with 6 or more lanes)",
+     "https://codes.findlaw.com/ar/title-27-transportation/ar-code-sect-27-65-107/"
+    ],
+    [
+     "Ark. Code 27-37-401 (chains)",
+     "https://law.justia.com/codes/arkansas/title-27/subtitle-3/chapter-37/subchapter-4/section-27-37-401/"
+    ],
+    [
+     "APU weight policy (DOE AFDC)",
+     "https://afdc.energy.gov/laws/6508"
+    ],
+    [
+     "North Little Rock code chapter 102",
+     "https://library.municode.com/ar/north_little_rock/codes/code_of_ordinances?nodeId=MUCO_CH102TR"
+    ],
+    [
+     "Fort Smith truck bypass change",
+     "https://content.govdelivery.com/accounts/ARFORTSMITH/bulletins/39e116c"
     ]
+   ],
+   "credit": [
+    "ARDOT and U.S. DOT",
+    "Arkansas Highway Police",
+    "OpenStreetMap contributors"
    ]
   },
   "CA": {
