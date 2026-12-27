@@ -71,3 +71,9 @@ Carlton southbound isn't on MnDOT's page: placed from the photo and confirmed by
 
 `PA-ramp.geojson`: 28 runaway truck ramps from PennDOT's road segments (state routes 9300-9399), written by `scripts/fetch_pa_dc.py`. Each point is the ramp entrance. `r` is the highway, `c` the place, `to` the way the ramp points, `id` PennDOT's county code and route number.
 The owner confirmed the PA 93, US 40 and PA 711 ramps, and the OpenStreetMap ramp near Waynesboro, VA (38.03281, -78.81133), on Dec 27, 2026.
+
+`VA-ramp`, `WV-ramp` and `MD-ramp` (Dec 27, 2026) are made by hand. No state list was found for any of the three, so the ramps come from OpenStreetMap
+(`highway=escape`). Each point is the ramp entrance. Road names are from the USGS topographic map, and each ramp was looked at on USGS aerial photos, except:
+the US 33 ramp west of Swift Run Gap is mostly hidden by trees; the first two I-77 Fancy Gap ramps look grown over; and the US 250 Afton one is newer than the photos (VDOT news, April 2024).
+Not placed: a ramp drivers report on US 33 eastbound about 3 miles west of Stanardsville, VA. No confirmed spot yet.
+On Dec 27, 2026 the owner confirmed five of them: I-68 westbound and MD 135 (MD), the first two I-77 Fancy Gap ramps and US 33 westbound (VA).

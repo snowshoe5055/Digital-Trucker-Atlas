@@ -1,0 +1,5 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-78.30683,39.70919]},"properties":{"k":"ramp","r":"I-68 westbound","c":"Sideling Hill, Washington County (about mile 73)","to":"southwest","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-78.26713,39.70878]},"properties":{"k":"ramp","r":"I-68 eastbound","c":"Sideling Hill, Washington County","to":"east","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-79.09759,39.48266]},"properties":{"k":"ramp","r":"MD 135 eastbound","c":"above Bloomington, Garrett County","to":"southeast","src":"OpenStreetMap, checked on USGS aerial photos"}}
+]}
