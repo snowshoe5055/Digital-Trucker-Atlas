@@ -8,5 +8,6 @@
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-80.72388,37.19023]},"properties":{"k":"ramp","r":"VA 100 northbound","c":"Cloyds Mountain, Pulaski County","to":"north","src":"OpenStreetMap, checked on USGS aerial photos"}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-80.29891,36.70774]},"properties":{"k":"ramp","r":"US 58 eastbound","c":"near Stuart, Patrick County","to":"south","src":"OpenStreetMap, checked on USGS aerial photos"}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-78.81161,38.03358]},"properties":{"k":"ramp","r":"US 250 eastbound","c":"Afton Mountain, before the VA 151 roundabout (steel nets)","to":"south","src":"OpenStreetMap and VDOT (opened April 2024)"}},
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-78.56573,38.37031]},"properties":{"k":"ramp","r":"US 33 westbound","c":"west of Swift Run Gap, Rockingham County","to":"northwest","src":"OpenStreetMap (mapped by volunteers)"}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-78.56573,38.37031]},"properties":{"k":"ramp","r":"US 33 westbound","c":"west of Swift Run Gap, Rockingham County","to":"northwest","src":"OpenStreetMap (mapped by volunteers)"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-78.47693,38.3226]},"properties":{"k":"ramp","r":"US 33 eastbound","c":"about 3 miles west of Stanardsville, Greene County","src":"Reported by a truck driver (approximate spot)"}}
 ]}
