@@ -227,10 +227,44 @@ def feet(text):
     return round(ft + inch / 12, 4)
 
 
-# Low railroad bridges placed from USGS photos and confirmed by the atlas owner on Dec 27, 2026; the height is on
-# ARDOT's warning signs nearby, which these replace (id, place, feet, route)
-BRIDGES_SEEN = [('camden', (-92.82018, 33.60663), round(12 + 8 / 12, 4), 'AR 7'),
-                ('trumann', (-90.5101, 35.67836), 9.5, 'AR 69')]
+# Low bridges found near ARDOT's roadside warning signs (Dec 27, 2026) with OpenStreetMap, USGS photos and the
+# federal bridge list. The height is the one on the signs, which these replace (id, place, (feet, inches), road, what is overhead).
+# Camden and Trumann were confirmed by the atlas owner.
+BRIDGES_SEEN = [
+    ('camden', (-92.82018, 33.60663), (12, 8), 'AR 7', 'Railroad bridge'),
+    ('trumann', (-90.5101, 35.67836), (9, 6), 'AR 69', 'Railroad bridge'),
+    ('morrilton-cherokee', (-92.75041, 35.1537), (9, 5), 'South Cherokee Street', 'Railroad bridge'),
+    ('turrell', (-90.2543, 35.36531), (11, 1), 'AR 42', 'Railroad bridge'),
+    ('rison', (-92.19593, 33.9555), (12, 6), '2nd Street', 'AR 35 bridge'),
+    ('blytheville-arch', (-89.89823, 35.99958), (12, 8), 'US 61', 'Concrete arch'),
+    ('morrilton-cedar', (-92.75383, 35.15479), (13, 0), 'South Cedar Street', 'Railroad bridge'),
+    ('garland', (-93.71775, 33.36933), (13, 5), 'AR 134', 'Railroad bridge'),
+    ('fort-smith-y', (-94.42834, 35.35974), (13, 6), 'South Y Street', 'Railroad bridge'),
+    ('camden-79b', (-92.82704, 33.58787), (13, 8), 'US 79B', 'Railroad bridge'),
+    ('forrest-city', (-90.79957, 35.00339), (14, 1), 'US 70', 'Railroad bridge'),
+    ('wynne', (-90.78658, 35.22488), (14, 2), 'AR 1', 'Railroad bridge'),
+    ('west-memphis', (-90.11003, 35.142), (14, 2), 'Bridgeport Road', 'I-55 bridge'),
+    ('old-cove', (-93.06949, 35.2678), (14, 3), 'Old Cove Road', 'I-40 bridge'),
+    ('buckner', (-93.40029, 33.3542), (14, 6), 'US 82', 'Railroad bridge'),
+    ('pine-bluff-5th', (-92.00278, 34.22485), (14, 7), 'AR 190', 'Walkway between buildings'),
+    ('knoxville', (-93.31509, 35.34279), (14, 7), 'AR 359', 'I-40 bridge'),
+    ('cr-512', (-90.52031, 35.12816), (14, 7), 'County Road 512', 'I-40 bridge'),
+    ('old-warren', (-92.04109, 34.18129), (14, 7), 'Old Warren Road', 'I-530 bridge'),
+    ('ar-50', (-90.72131, 35.03519), (14, 8), 'AR 50', 'I-40 bridge'),
+    ('ar-162', (-94.32002, 35.43616), (14, 10), 'AR 162', 'I-540 bridge'),
+    ('alma', (-94.22598, 35.48918), (14, 10), 'US 71', 'I-40 bridge'),
+    ('camden-lincoln', (-92.8294, 33.56893), (14, 10), 'US 79', 'Lincoln Drive bridge'),
+    ('camden-79-7', (-92.82776, 33.56886), (14, 10), 'US 79', 'AR 7 bridge'),
+    ('fordyce', (-92.46766, 33.79117), (15, 3), 'US 79', 'US 167 bridge'),
+    ('hope', (-93.59697, 33.668), (15, 3), 'US 278B', 'Railroad bridge'),
+    ('cotter', (-92.52018, 36.27055), (15, 5), 'AR 345', 'Railroad bridge'),
+    ('pine-bluff-7th', (-92.07517, 34.22306), (15, 5), 'West 7th Avenue', 'I-530 bridge'),
+    ('ar-32', (-93.91872, 33.70945), (15, 6), 'AR 32', 'Railroad bridge'),
+    ('marked-tree', (-90.40903, 35.52473), (15, 7), 'AR 308', 'Railroad bridge'),
+    ('pine-bluff-79b', (-92.0601, 34.19332), (16, 0), 'US 79B', 'I-530 bridge'),
+]
+# Signs for a bridge that is gone: the AR 289 steel truss over English Creek was replaced in 2020 (place, meters)
+BRIDGES_GONE = [((-91.5670, 36.4457), 400)]
 
 
 def clearances():
@@ -253,12 +287,15 @@ def clearances():
         near.append(s)
     # a roadside warning for a low spot that has its own overhead sign adds nothing
     side = [s for s in side if not any(abs(o['feet'] - s['feet']) < 0.26 and meters(o['c'], s['c']) < 1200 for o in over)]
-    side = [s for s in side if not any(s['feet'] == ft and meters(s['c'], c) < 1100 for _, c, ft, _ in BRIDGES_SEEN)]
+    seen = [{'c': list(c), 'feet': round(ft + inch / 12, 4), 'route': road_name, 'id': i, 'at': 'seen', 'what': what}
+            for i, c, (ft, inch), road_name, what in BRIDGES_SEEN]
+    side = [s for s in side if not any(abs(s['feet'] - b['feet']) < 0.35 and meters(s['c'], b['c']) < 1100 for b in seen)]
+    over, side = ([s for s in part if not any(meters(s['c'], c) < far for c, far in BRIDGES_GONE)] for part in (over, side))
     out = [dict(s, at='over') for s in over] + [dict(s, at='sign') for s in side]
-    out += [{'c': list(c), 'feet': ft, 'route': route, 'id': i, 'at': 'seen'} for i, c, ft, route in BRIDGES_SEEN]
+    out += seen
     print('  overhead %d, roadside warning signs %d; no readable height: %s' % (len(over), len(side), unread))
     return [{'type': 'Feature', 'geometry': {'type': 'Point', 'coordinates': s['c']},
-             'properties': {'id': s['id'], 'feet': s['feet'], 'route': s['route'], 'at': s['at']}} for s in out]
+             'properties': {k: s[k] for k in ('id', 'feet', 'route', 'at', 'what') if k in s}} for s in out]
 
 
 def load(path):

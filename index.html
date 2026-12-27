@@ -1329,7 +1329,7 @@
           id: 'ar' + p.id,
           inches: Math.floor(Number(p.feet) * 12 + 0.01),   // the number on the sign
           where: 'On ' + (p.route || 'a state highway'),
-          detail: p.at === 'seen' ? 'Low railroad bridge. The height is from ARDOT\'s warning signs nearby.'
+          detail: p.at === 'seen' ? (p.what || 'Bridge') + ' over the road. The height is from ARDOT\'s warning signs there.'
             : p.at === 'sign' ? 'ARDOT\'s warning sign with this height stands here; the low spot is nearby.'
             : 'Posted height on ARDOT\'s overhead low clearance sign.',
           source: 'ARDOT sign inventory (2019 and later)'
