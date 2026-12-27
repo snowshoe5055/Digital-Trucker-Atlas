@@ -13,7 +13,7 @@ Corrections to FHWA's truck parking survey (real plaza names, closed plazas, wei
 
 Weigh stations still to place (looked for on USGS aerial photos Dec 26, 2026, no scale lot found yet):
 - Not looked for yet: Alaska DOT&PF's Potter (Seward Hwy MP 114), Ester (Parks Hwy MP 351) and one Glenn Hwy side
-- Mississippi: US 82 Greenville, US 78 Olive Branch (looked for, not seen), MS 26 Crossroads, MS 35 Sandy Hook, MS 24/33 Centreville
+- Mississippi: MS 35 Sandy Hook (maybe the wide spot at 31.01674, -89.79608) and MS 24/33 Centreville (maybe the paved lot at 31.0771, -91.07215); neither is confirmed
 
 Rhode Island: the State Police scale at Richmond is from news reports and the federal survey, not a published list.
 
@@ -37,3 +37,7 @@ Grass Lake westbound was first put about 3.5 miles too far west (at mile 147) on
 Dec 27, 2026: Connecticut, Maine and New Jersey now have every station on their agencies' lists, and the older signs there were
 checked against mile markers. The owner confirmed two
 more on Dec 27, 2026: PA 100 NB at Marchwood Road, and US 40 in Cecil County, Maryland (both sides; not on SHA's list of stations).
+
+Alaska (Dec 27, 2026): the nine fixed stations and mileposts in Alaska DOT&PF's Commercial Vehicle Safety Plans, each placed from
+OpenStreetMap or USGS aerial photos and cross-checked with Google Maps. Mississippi gained Olive Branch (both sides), Greenville and
+Crossroads the same day; Greenville is on J. J. Keller's list but not on Drivewyze's, so it may not be in use.
