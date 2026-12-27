@@ -1,0 +1,309 @@
+{
+ "about": "Checked by hand on USGS aerial photos, Dec 26, 2026. 'not_weigh_stations' are OpenStreetMap points that turned out to be gas stations, warehouses, quarries and yards (scripts/build_stops.py drops the ones at truck stops by itself). 'weigh' and 'rest' are placed on their own lot, one for each side of the highway. Ohio plaza names and miles: Ohio Turnpike's list; Massachusetts: MassDOT's list.",
+ "not_weigh_stations": [
+  [
+   -151.64173,
+   59.66062,
+   "AK Homer yard"
+  ],
+  [
+   -84.908,
+   34.37969,
+   "GA commercial lot"
+  ],
+  [
+   -85.67562,
+   42.825,
+   "MI warehouse street"
+  ],
+  [
+   -77.87695,
+   34.44005,
+   "NC store"
+  ],
+  [
+   -82.50574,
+   35.39407,
+   "NC gas station"
+  ],
+  [
+   -77.36518,
+   35.71578,
+   "NC truck stop"
+  ],
+  [
+   -80.48912,
+   36.37624,
+   "NC shops"
+  ],
+  [
+   -89.87934,
+   35.02138,
+   "TN trailer yard"
+  ],
+  [
+   -86.04511,
+   35.45571,
+   "TN truck lot in town"
+  ],
+  [
+   -84.02062,
+   36.11129,
+   "TN truck stops"
+  ],
+  [
+   -86.40266,
+   36.13281,
+   "TN gas station"
+  ],
+  [
+   -77.97374,
+   39.43821,
+   "WV cement plant"
+  ]
+ ],
+ "weigh": [
+  {
+   "s": "AL",
+   "n": "Cleburne County weigh station",
+   "d": "I-20 Westbound, near the Georgia line",
+   "src": "OpenStreetMap, checked on USGS aerial photos",
+   "at": [
+    -85.43907,
+    33.64536
+   ]
+  },
+  {
+   "s": "DE",
+   "n": "US 301 weigh station",
+   "d": "US 301 Northbound, near Middletown",
+   "src": "OpenStreetMap, checked on USGS aerial photos",
+   "at": [
+    -75.7635,
+    39.41945
+   ]
+  },
+  {
+   "s": "MS",
+   "n": "Kewanee weigh station",
+   "d": "I-20/I-59 Westbound, near the Alabama line",
+   "src": "OpenStreetMap, checked on USGS aerial photos",
+   "at": [
+    -88.43709,
+    32.43863
+   ]
+  },
+  {
+   "s": "MS",
+   "n": "Kewanee weigh station",
+   "d": "I-20/I-59 Eastbound, near the Alabama line",
+   "src": "OpenStreetMap, checked on USGS aerial photos",
+   "at": [
+    -88.43506,
+    32.43706
+   ]
+  },
+  {
+   "s": "NC",
+   "n": "Orange County weigh station (Hillsborough)",
+   "d": "I-40/I-85 Westbound",
+   "src": "OpenStreetMap, checked on USGS aerial photos",
+   "at": [
+    -79.20692,
+    36.07832
+   ]
+  },
+  {
+   "s": "NC",
+   "n": "Orange County weigh station (Hillsborough)",
+   "d": "I-40/I-85 Eastbound",
+   "src": "OpenStreetMap, checked on USGS aerial photos",
+   "at": [
+    -79.20723,
+    36.07636
+   ]
+  },
+  {
+   "s": "NC",
+   "n": "Surry County weigh station",
+   "d": "I-77 Northbound, near the Virginia line",
+   "src": "OpenStreetMap, checked on USGS aerial photos",
+   "at": [
+    -80.74818,
+    36.52951
+   ]
+  },
+  {
+   "s": "NC",
+   "n": "Surry County weigh station",
+   "d": "I-77 Southbound, near the Virginia line",
+   "src": "OpenStreetMap, checked on USGS aerial photos",
+   "at": [
+    -80.74787,
+    36.5249
+   ]
+  },
+  {
+   "s": "NH",
+   "n": "Windham weigh station",
+   "d": "I-93 Northbound",
+   "src": "OpenStreetMap, checked on USGS aerial photos",
+   "at": [
+    -71.28914,
+    42.82452
+   ]
+  },
+  {
+   "s": "NH",
+   "n": "Windham weigh station",
+   "d": "I-93 Southbound",
+   "src": "OpenStreetMap, checked on USGS aerial photos",
+   "at": [
+    -71.29024,
+    42.8228
+   ]
+  },
+  {
+   "s": "TN",
+   "n": "Coffee County weigh station",
+   "d": "I-24 Westbound, near mile 115",
+   "src": "OpenStreetMap, checked on USGS aerial photos",
+   "at": [
+    -85.99048,
+    35.39262
+   ]
+  },
+  {
+   "s": "TN",
+   "n": "Coffee County weigh station",
+   "d": "I-24 Eastbound, near mile 115",
+   "src": "OpenStreetMap, checked on USGS aerial photos",
+   "at": [
+    -85.98845,
+    35.38895
+   ]
+  }
+ ],
+ "rest": [
+  {
+   "s": "OH",
+   "k": "plaza",
+   "n": "Blue Heron Service Plaza",
+   "d": "Ohio Turnpike Westbound, mile 76.9",
+   "t": 1,
+   "src": "Ohio Turnpike",
+   "at": [
+    -83.36819,
+    41.49132
+   ]
+  },
+  {
+   "s": "OH",
+   "k": "plaza",
+   "n": "Wyandot Service Plaza",
+   "d": "Ohio Turnpike Eastbound, mile 76.9",
+   "t": 1,
+   "src": "Ohio Turnpike",
+   "at": [
+    -83.36928,
+    41.48936
+   ]
+  },
+  {
+   "s": "OH",
+   "k": "plaza",
+   "n": "Erie Islands Service Plaza",
+   "d": "Ohio Turnpike Westbound, mile 100",
+   "t": 1,
+   "src": "Ohio Turnpike",
+   "at": [
+    -82.95656,
+    41.36919
+   ]
+  },
+  {
+   "s": "OH",
+   "k": "plaza",
+   "n": "Commodore Perry Service Plaza",
+   "d": "Ohio Turnpike Eastbound, mile 100",
+   "t": 1,
+   "src": "Ohio Turnpike",
+   "at": [
+    -82.95875,
+    41.36778
+   ]
+  },
+  {
+   "s": "MA",
+   "k": "plaza",
+   "n": "Lee Service Plaza",
+   "d": "Mass Pike (I-90) Westbound, mile 8",
+   "t": 1,
+   "src": "MassDOT",
+   "at": [
+    -73.27455,
+    42.2985
+   ]
+  },
+  {
+   "s": "MA",
+   "k": "plaza",
+   "n": "Lee Service Plaza",
+   "d": "Mass Pike (I-90) Eastbound, mile 8",
+   "t": 1,
+   "src": "MassDOT",
+   "at": [
+    -73.2747,
+    42.29691
+   ]
+  },
+  {
+   "s": "MA",
+   "k": "plaza",
+   "n": "Blandford Service Plaza",
+   "d": "Mass Pike (I-90) Westbound, mile 29",
+   "t": 1,
+   "src": "MassDOT",
+   "at": [
+    -72.93256,
+    42.19553
+   ]
+  },
+  {
+   "s": "MA",
+   "k": "plaza",
+   "n": "Blandford Service Plaza",
+   "d": "Mass Pike (I-90) Eastbound, mile 29",
+   "t": 1,
+   "src": "MassDOT",
+   "at": [
+    -72.93397,
+    42.19421
+   ]
+  },
+  {
+   "s": "MA",
+   "k": "plaza",
+   "n": "Ludlow Service Plaza",
+   "d": "Mass Pike (I-90) Westbound, mile 56",
+   "t": 1,
+   "src": "MassDOT",
+   "at": [
+    -72.45569,
+    42.17102
+   ]
+  },
+  {
+   "s": "MA",
+   "k": "plaza",
+   "n": "Ludlow Service Plaza",
+   "d": "Mass Pike (I-90) Eastbound, mile 55",
+   "t": 1,
+   "src": "MassDOT",
+   "at": [
+    -72.45397,
+    42.16914
+   ]
+  }
+ ]
+}

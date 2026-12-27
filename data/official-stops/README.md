@@ -11,16 +11,17 @@ Hand-made files (no fetch script; edit by hand):
 Corrections to FHWA's truck parking survey (real plaza names, closed plazas, weigh stations listed as "Truck Facility 14") are in
 `data/federal-stop-fixes.json`, not here.
 
-Weigh stations still to place or check on USGS aerial photos (lists found Dec 26, 2026):
-- Connecticut DMV: I-84 EB Danbury, I-95 NB Greenwich, I-91 NB Middletown, I-84 WB Union, I-95 NB (and SB) Waterford
-- Maine State Police: I-95 NB York, SB Kittery, SB Sidney (mile 117), SB Old Town (mile 199)
-- New Jersey State Police: I-78 EB/WB Greenwich (MP 6), I-80 EB Knowlton (MP 2.3), I-287 NB Piscataway (MP 9.3), I-295 NB Carneys Point (MP 3.5) and Springfield (MP 49.9)
-- Michigan State Police: I-96 Fowlerville and Ionia, I-94 Grass Lake and New Buffalo (both ways), I-75 Monroe (both), Pontiac SB, Mackinac Bridge, I-69 NB Coldwater, US 2/41 Powers. The three OpenStreetMap points in Michigan match none of these.
-- Tennessee Highway Patrol: I-24 WB mile 115 (Coffee County); the other five are in FHWA's survey
-- Alaska DOT&PF: nine stations; Potter (Seward Hwy MP 114), Ester (Parks Hwy MP 351) and one Glenn Hwy side are missing
-- Mississippi: I-10, I-20, I-55 and I-59 stations, both sides
-- Rhode Island: I-95 SB Richmond; Maryland: US 40 Hatem Bridge
-- Service plazas: Ohio Turnpike Blue Heron/Wyandot (MP 76.9) and Erie Islands/Commodore Perry (MP 100); Mass Pike Lee, Blandford, Ludlow (both ways)
+Weigh stations still to place (looked for on USGS aerial photos Dec 26, 2026, no scale lot found yet):
+- Connecticut DMV: I-91 NB Middletown, I-95 NB (and SB) Waterford
+- Maine State Police: I-95 NB York, SB Kittery
+- New Jersey State Police: I-80 EB Knowlton (MP 2.3)
+- Michigan State Police: I-94 EB Grass Lake, I-96 Ionia (both ways), I-94 New Buffalo (both), I-75 SB Pontiac, Mackinac Bridge, I-69 NB Coldwater, US 2/41 Powers
+- Not looked for yet: Alaska DOT&PF's Potter (Seward Hwy MP 114), Ester (Parks Hwy MP 351) and one Glenn Hwy side; Mississippi's I-10, I-20 Vicksburg, I-55 and I-59 stations; the rest of North Carolina's eight; Maryland's US 40 Hatem Bridge
+
+Rhode Island: the State Police scale at Richmond is from news reports and the federal survey, not a published list.
+
+`data/stop-checks.json` has the places checked on aerial photos in states without a file here, and the OpenStreetMap "weigh stations"
+that aren't: most were pay scales at truck stops, which `scripts/build_stops.py` now leaves out in every state.
 
 New York (Dec 26, 2026): no regular scale houses. Police use rest areas with portable scales, so those lines are in
 `data/rest-area-notes.json`. `NY-weigh.geojson` holds the one inspection station NYSDOT places by exits (I-495 WB Huntington, put on its
