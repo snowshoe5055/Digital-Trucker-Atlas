@@ -1,0 +1,6 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-83.70592,37.5769]},"properties":{"k":"ramp","r":"KY 11 southbound","c":"Beattyville, Lee County","to":"south","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-83.38532,37.16034]},"properties":{"k":"ramp","r":"KY 118","c":"Hyden Spur, Leslie County","to":"east","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-82.6414,37.15814]},"properties":{"k":"ramp","r":"US 23 northbound","c":"Pound Gap, Letcher County","to":"west","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-85.36771,38.72247]},"properties":{"k":"ramp","r":"US 421 northbound","c":"Milton Hill, Trimble County","to":"west","src":"OpenStreetMap, checked on USGS aerial photos"}}
+]}

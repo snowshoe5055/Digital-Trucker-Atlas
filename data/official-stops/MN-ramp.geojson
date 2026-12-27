@@ -1,0 +1,3 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-90.34144,47.76282]},"properties":{"k":"ramp","r":"Gunflint Trail (County Rd 12)","c":"above Grand Marais, Cook County","to":"west","src":"OpenStreetMap, checked on USGS aerial photos"}}
+]}

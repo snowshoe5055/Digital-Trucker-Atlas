@@ -1,0 +1,3 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-72.81356,41.80473]},"properties":{"k":"ramp","r":"US 44 westbound","c":"Avon Mountain, Avon. Net arrestor","to":"west","src":"OpenStreetMap, checked on USGS aerial photos"}}
+]}

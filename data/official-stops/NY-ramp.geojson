@@ -1,0 +1,4 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-75.31335,43.06869]},"properties":{"k":"ramp","r":"NY 12 northbound","c":"New Hartford, Oneida County","to":"northeast","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-75.00808,42.99594]},"properties":{"k":"ramp","r":"NY 28 northbound","c":"Mohawk, Herkimer County","to":"north","src":"OpenStreetMap, checked on USGS aerial photos"}}
+]}

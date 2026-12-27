@@ -1,0 +1,3 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-91.20482,43.02696]},"properties":{"k":"ramp","r":"US 18 eastbound","c":"near Marquette, Clayton County","to":"northeast","src":"OpenStreetMap, checked on USGS aerial photos"}}
+]}
