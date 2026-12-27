@@ -80,7 +80,7 @@ On Dec 27, 2026 the owner confirmed five of them: I-68 westbound and MD 135 (MD)
 
 `AZ, CO, ID, MA, MT, NM, NV, OR, SD, TX, UT, WA, WY-ramp` (Dec 27, 2026) are made by hand, because the monthly OpenStreetMap download only covers finished states.
 Points are ramp entrances from OpenStreetMap `highway=escape`; some lines there are drawn backwards, so doubtful ones were checked on USGS aerial photos and turned around.
-Colorado's 13 are the same 13 as Colorado DOT's published list. Utah's 14 are on Utah DOT's asset layer (ATOM, RUNAWAY TRUCK).
+Colorado's 13 are the same 13 as Colorado DOT's published list. Utah: 15 of 17 are on Utah DOT's asset layer (ATOM, RUNAWAY TRUCK); the other two are on US 191 north of Vernal.
 Left out: OpenStreetMap ways that are not ramps (US 93 Wikieup AZ; CO 149 near Creede; two oilfield tracks in New Mexico near 36.52, -107.33).
-Not placed yet, no ramp seen on the photos: UT 20 (38.06103, -112.65982) and UT 167 (41.24113, -111.77459) from Utah DOT's list, and two on US 191 north of Vernal
-(40.63703, -109.47966 and 40.61455, -109.46149) from OpenStreetMap.
+The owner confirmed UT 20, the two extra US 191 ramps, MA 2 Williamstown and WA 22 Prosser on Dec 27, 2026.
+Not placed: UT 167 (Trappers Loop, 41.24113, -111.77459 near mile 10.6) is on Utah DOT's list, but the owner saw no ramp there and none shows on the photos of the grade.
