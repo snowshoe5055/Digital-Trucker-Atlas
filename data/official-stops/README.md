@@ -70,3 +70,4 @@ Carlton southbound isn't on MnDOT's page: placed from the photo and confirmed by
 `scripts/fetch_minnesota.py` from MnDOT's REST_AREAS layer, with truck spaces from the federal truck parking survey.
 
 `PA-ramp.geojson`: 28 runaway truck ramps from PennDOT's road segments (state routes 9300-9399), written by `scripts/fetch_pa_dc.py`. Each point is the ramp entrance. `r` is the highway, `c` the place, `to` the way the ramp points, `id` PennDOT's county code and route number.
+The owner confirmed the PA 93, US 40 and PA 711 ramps, and the OpenStreetMap ramp near Waynesboro, VA (38.03281, -78.81133), on Dec 27, 2026.
