@@ -1,0 +1,12 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-80.71413,36.64306]},"properties":{"k":"ramp","r":"I-77 southbound","c":"Fancy Gap Mountain, Carroll County (first ramp)","to":"southwest","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-80.73095,36.6256]},"properties":{"k":"ramp","r":"I-77 southbound","c":"Fancy Gap Mountain, Carroll County (second ramp)","to":"west","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-80.74108,36.59876]},"properties":{"k":"ramp","r":"I-77 southbound","c":"Fancy Gap Mountain, Carroll County (third ramp)","to":"southwest","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-81.12738,37.13976]},"properties":{"k":"ramp","r":"I-77 northbound","c":"near Bastian, Bland County","to":"west","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-79.33338,37.73965]},"properties":{"k":"ramp","r":"US 60 westbound","c":"Buena Vista, Rockbridge County","to":"north","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-78.62678,38.6437]},"properties":{"k":"ramp","r":"US 211 westbound","c":"Massanutten Mountain, Shenandoah County","to":"southwest","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-80.72388,37.19023]},"properties":{"k":"ramp","r":"VA 100 northbound","c":"Cloyds Mountain, Pulaski County","to":"north","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-80.29891,36.70774]},"properties":{"k":"ramp","r":"US 58 eastbound","c":"near Stuart, Patrick County","to":"south","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-78.81161,38.03358]},"properties":{"k":"ramp","r":"US 250 eastbound","c":"Afton Mountain, before the VA 151 roundabout (steel nets)","to":"south","src":"OpenStreetMap and VDOT (opened April 2024)"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-78.56573,38.37031]},"properties":{"k":"ramp","r":"US 33 westbound","c":"west of Swift Run Gap, Rockingham County","to":"northwest","src":"OpenStreetMap (mapped by volunteers)"}}
+]}

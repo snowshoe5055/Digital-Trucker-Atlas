@@ -1,0 +1,13 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-81.3008,37.32654]},"properties":{"k":"ramp","r":"US 52 northbound","c":"Bramwell, Mercer County","to":"north","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-80.93699,37.78045]},"properties":{"k":"ramp","r":"I-64 eastbound","c":"Sandstone Mountain (first ramp)","to":"east","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-80.91798,37.78381]},"properties":{"k":"ramp","r":"I-64 eastbound","c":"Sandstone Mountain (second ramp)","to":"east","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-80.76773,37.83552]},"properties":{"k":"ramp","r":"I-64 westbound","c":"about mile 147","to":"west","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-79.17788,38.59859]},"properties":{"k":"ramp","r":"US 33 westbound","c":"Shenandoah Mountain, east of Brandywine, Pendleton County","to":"northwest","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-79.00333,39.14175]},"properties":{"k":"ramp","r":"US 48 eastbound","c":"Hardy County","to":"northeast","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-79.16703,39.22986]},"properties":{"k":"ramp","r":"US 48 eastbound","c":"near WV 93, Grant County","to":"southeast","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-81.19188,39.39107]},"properties":{"k":"ramp","r":"WV 16 northbound","c":"Saint Marys, Pleasants County","to":"north","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-79.64503,39.45621]},"properties":{"k":"ramp","r":"WV 7 westbound","c":"east of Kingwood, Preston County","to":"northwest","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-79.7458,39.65428]},"properties":{"k":"ramp","r":"I-68 eastbound","c":"Preston County","to":"east","src":"OpenStreetMap, checked on USGS aerial photos"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-79.83714,39.65871]},"properties":{"k":"ramp","r":"I-68 westbound","c":"above Cheat Lake, Monongalia County","to":"northwest","src":"OpenStreetMap, checked on USGS aerial photos"}}
+]}
