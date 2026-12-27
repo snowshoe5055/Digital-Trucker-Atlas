@@ -12,7 +12,7 @@ Corrections to FHWA's truck parking survey (real plaza names, closed plazas, wei
 `data/federal-stop-fixes.json`, not here.
 
 Weigh stations still to place (looked for on USGS aerial photos Dec 26, 2026, no scale lot found yet):
-- Mississippi: MS 35 Sandy Hook (maybe the wide spot at 31.01674, -89.79608) and MS 24/33 Centreville (maybe the paved lot at 31.0771, -91.07215); neither is confirmed
+- Mississippi: MS 35 Sandy Hook (maybe the wide spot at 31.01674, -89.79608) not confirmed; and MS 24/33 Centreville (the owner said the paved lot at 31.0771, -91.07215 isn't it)
 
 Rhode Island: the State Police scale at Richmond is from news reports and the federal survey, not a published list.
 
@@ -38,5 +38,6 @@ checked against mile markers. The owner confirmed two
 more on Dec 27, 2026: PA 100 NB at Marchwood Road, and US 40 in Cecil County, Maryland (both sides; not on SHA's list of stations).
 
 Alaska (Dec 27, 2026): the nine fixed stations and mileposts in Alaska DOT&PF's Commercial Vehicle Safety Plans, each placed from
-OpenStreetMap or USGS aerial photos and cross-checked with Google Maps. Mississippi gained Olive Branch (both sides), Greenville and
-Crossroads the same day; Greenville is on J. J. Keller's list but not on Drivewyze's, so it may not be in use.
+OpenStreetMap or USGS aerial photos and cross-checked with Google Maps. Mississippi gained Olive Branch (both sides) and
+Crossroads the same day. Left out: US 82 WB Greenville (lot at 33.32246, -91.11618). It is on J. J. Keller's list but not Drivewyze's, and
+the owner said it doesn't look in use.
