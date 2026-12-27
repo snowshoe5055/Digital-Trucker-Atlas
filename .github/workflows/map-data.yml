@@ -23,6 +23,7 @@ on:
       - scripts/fetch_michigan.py
       - scripts/fetch_tennessee.py
       - scripts/fetch_louisiana.py
+      - scripts/fetch_arkansas.py
       - scripts/fetch_florida.py
       - scripts/fetch_california.py
       - scripts/fetch_weigh.py
@@ -122,7 +123,7 @@ jobs:
             osmium export --overwrite -f geojsonseq -x print_record_separator=false \
               /tmp/osm/stops-$2.osm.pbf -o osm-results/stops-$2.geojsonseq
           }
-          for st in new-york new-hampshire vermont maine delaware rhode-island connecticut virginia west-virginia north-carolina south-carolina ohio pennsylvania kentucky michigan georgia tennessee florida alabama california indiana alaska puerto-rico mississippi louisiana; do
+          for st in new-york new-hampshire vermont maine delaware rhode-island connecticut virginia west-virginia north-carolina south-carolina ohio pennsylvania kentucky michigan georgia tennessee florida alabama california indiana alaska puerto-rico mississippi louisiana arkansas; do
             # Mississippi's numbered highways (ms-roads) were added after its first run: fetch it again once to cut them
             if [ -e osm-results/$st.done ] && ! { [ "$st" = mississippi ] && [ ! -e osm-results/ms-roads.geojsonseq ]; }; then
               # Saved before weigh stations were added: pick them out of an old saved copy if there is one,
@@ -271,6 +272,10 @@ jobs:
         id: louisiana
         continue-on-error: true
         run: python scripts/fetch_louisiana.py | tee data/raw/la-report.txt
+      - name: Arkansas weight-restricted highways, posted bridges, truck signs and low clearances (ARDOT)
+        id: arkansas
+        continue-on-error: true
+        run: python scripts/fetch_arkansas.py | tee data/raw/ar-report.txt
       - name: Northeast truck restrictions (MA, CT, Baltimore) and OpenStreetMap no-truck streets
         id: northeast
         continue-on-error: true
