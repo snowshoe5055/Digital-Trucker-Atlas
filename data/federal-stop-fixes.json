@@ -383,6 +383,10 @@
    "k": "plaza",
    "n": "Indian Meadow Service Plaza",
    "m": "20.8"
+  },
+  "ME|NHS Rest Stop or Truck Facility 14|-69.75202,44.40324": {
+   "k": "closed",
+   "why": "same lot as the Sidney weigh station"
   }
  }
 }

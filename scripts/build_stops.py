@@ -62,6 +62,8 @@ FEDERAL_PLAZA = re.compile(r'service (plaza|area)|turnpike .*plaza|travel plaza|
 # trucks are banned on the Merritt and Wilbur Cross Parkways.
 OSM_PLAZA = re.compile(r'service (plaza|area)|turnpike', re.I)
 NO_TRUCK_ROAD = re.compile(r'\b(CT-|RT\. ?)15\b', re.I)
+CHECKS = 'data/stop-checks.json'   # places checked by hand on USGS aerial photos: added ones, and ones that aren't weigh stations
+TRUCK_STOP_M = 250   # OpenStreetMap "weigh stations" this close to a truck stop are its pay scale (CAT scale)
 NOTES = 'data/rest-area-notes.json'   # extra lines for rest areas, by state and name
 FIXES = 'data/federal-stop-fixes.json'   # names, kinds and closings for FHWA's survey, by state and survey name
 
@@ -216,8 +218,11 @@ def main():
         print('Kept from the last run (no file this run): %s' %
               ', '.join(sorted({f['properties']['s'] for f in kept_w + kept_r})))
     fed_weigh, fed_rest = federal_sites()
-    weigh = official(federal(weigh + kept_w, fed_weigh, 'weigh stations'), 'weigh')
-    rest = official(federal([f for f in rest + kept_r if osm_rest_ok(f)], fed_rest, 'rest areas'), 'rest')
+    checks = json.load(open(CHECKS)) if os.path.exists(CHECKS) else {}
+    weigh = real_scales(weigh + kept_w, stops + kept_t, checks.get('not_weigh_stations', []))
+    weigh = official(checked(federal(weigh, fed_weigh, 'weigh stations'), checks.get('weigh', [])), 'weigh')
+    rest = federal([f for f in rest + kept_r if osm_rest_ok(f)], fed_rest, 'rest areas')
+    rest = official(checked(rest, checks.get('rest', [])), 'rest')
     add_notes(rest)
     write(WEIGH_OUT, weigh)
     write(REST_OUT, rest)
@@ -227,6 +232,30 @@ def main():
     write(RAMP_OUT, ramps)
     print('Total: %d weigh stations, %d rest areas, plazas and parking, %d truck stops, %d escape ramps'
           % (len(weigh), len(rest), len(stops), len(ramps)))
+
+
+def real_scales(feats, truck_stops, wrong):
+    """Leave out OpenStreetMap 'weigh stations' that are pay scales at truck stops or private yards."""
+    pay = [f['geometry']['coordinates'] for f in truck_stops]
+    kept = []
+    for f in feats:
+        xy = f['geometry']['coordinates']
+        if f['properties'].get('src') == 'osm' and (
+                any(abs(c[1] - xy[1]) < 0.01 and meters(xy, c) < TRUCK_STOP_M for c in pay) or
+                any(meters(xy, c[:2]) < 100 for c in wrong)):
+            continue
+        kept.append(f)
+    print('Weigh stations: %d OpenStreetMap ones left out (truck stop pay scales, private yards)' % (len(feats) - len(kept)))
+    return kept
+
+
+def checked(feats, adds):
+    """Put in the places checked by hand; they replace OpenStreetMap's point for the same place."""
+    spots = [a['at'] for a in adds]
+    feats = [f for f in feats if f['properties'].get('src') == 'fhwa' or
+             not any(meters(f['geometry']['coordinates'], c) < MERGE_M for c in spots)]
+    return feats + [{'type': 'Feature', 'properties': {k: v for k, v in a.items() if k != 'at'},
+                     'geometry': {'type': 'Point', 'coordinates': a['at']}} for a in adds]
 
 
 def federal_sites():
