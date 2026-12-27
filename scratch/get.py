@@ -11,25 +11,19 @@ def go(U,n=2):
 A='https://services.arcgis.com/qWbGMYB49y8mLbRt/arcgis/rest/services/';M='https://webgis.dot.state.mn.us/65agsf1/rest/services/'
 q=lambda U,**k:go(U+'/query?'+u.urlencode({'where':'1=1','f':'json','outSR':4326,**k}))
 out={}
-for U in (M+'sdw_infra/BRIDGES/FeatureServer/0',M+'sdw_infra/REST_AREAS/FeatureServer/0',M+'sdw_incdt/NATL_TRUCK_NETWORK/FeatureServer/0',A+'Current_Load_Limits_(hosted)_view/FeatureServer',A+'Exceptions_view/FeatureServer',A+'Frost_Zones_view/FeatureServer','https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Truck_Routes/FeatureServer','https://services.arcgis.com/sLe4VrKqV1JxToKz/arcgis/rest/services/MnDOT_Truck_Parking_Data_with_Attachments/FeatureServer'):
-    j=go(U+'?f=json') or {}
-    for L in ([U] if U[-2:]=='/0' else [U+'/%d'%l['id'] for l in j.get('layers',[])]):
-        m=j if L==U else go(L+'?f=json') or {}
-        out[L]={'name':m.get('name'),'copy':m.get('copyrightText'),'desc':(m.get('description') or '')[:900],'geom':m.get('geometryType'),'n':q(L,returnCountOnly='true'),'edit':(m.get('editingInfo') or {}).get('lastEditDate'),'fields':[(f['name'],f.get('alias'),[(c['code'],c['name']) for c in ((f.get('domain') or {}).get('codedValues') or [])][:20]) for f in m.get('fields',[])],'rows':[f['attributes'] for f in (q(L,outFields='*',resultRecordCount=4,returnGeometry='false') or {}).get('features',[])]}
-B=M+'sdw_infra/BRIDGES/FeatureServer/0'
-rows=[];off=0
-while True:
-    x=q(B,outFields='*',resultOffset=off,resultRecordCount=1000,orderByFields='OBJECTID');fs=(x or {}).get('features',[])
-    rows+=[{**{k:v for k,v in f['attributes'].items() if v not in(None,'')},'c':[round(f['geometry'][z],5) for z in 'xy'] if f.get('geometry') and 'x' in f['geometry'] else None} for f in fs];off+=len(fs)
-    if not fs:break
-print('bridges',len(rows));json.dump(rows,open('scratch/bridges.json','w'),separators=(',',':'))
-out['rest']=q(M+'sdw_infra/REST_AREAS/FeatureServer/0',outFields='*')
-json.dump(out,open('scratch/look.json','w'))
-for n,U in [('weigh.html','https://www.dot.mn.gov/cvo/weigh-stations.html'),('book.html','https://www.dot.state.mn.us/cvo/mntruckbook/index.html'),('stp.pdf','https://www.stpaul.gov/sites/default/files/public-works/2026dtbridgemap34x22.pdf'),('ll.html','https://www.dot.state.mn.us/loadlimits/index.html'),('commons.html','https://gisdata.mn.gov/dataset?q=truck'),('sec4.pdf','https://www.dot.state.mn.us/cvo/mntruckbook/2022/section-04.pdf')]+[('book%02d.pdf'%i,'https://www.dot.state.mn.us/cvo/mntruckbook/section-%02d.pdf'%i) for i in range(1,9)]+[(f's{s}.html','https://www.revisor.mn.gov/statutes/cite/'+s) for s in ('169.80','169.81','169.824','169.826','169.87','169.14','169.18','169.832','169.85','169.72')]:
-    b=raw(U)
+x=q(M+'sdw_infra/MNDOT_FACILITIES/FeatureServer/0',outFields='*') or {}
+out['fac']=[{**f['attributes'],'g':f.get('geometry')} for f in x.get('features',[]) if 'weigh' in json.dumps(f['attributes']).lower() or 'scale' in json.dumps(f['attributes']).lower()];out['facn']=len(x.get('features',[]))
+for a in ('9225 US Highway 10 NW, Elk River, MN 55303','23647 US Highway 2 SE, Erskine, MN 56535','2951 41 1/2 Street South, Moorhead, MN 56560','7426 Highway 2, Saginaw, MN 55779','15800 Hudson Boulevard, Stillwater, MN 55082','1473 North Spring Avenue, Worthington, MN 56187','1384 I-35 North, Carlton, MN 55718','26466 I-35, Clarks Grove, MN 56016','14400 Interstate 35 Service Road, Columbus, MN 55025'):
+    j=go('https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?'+u.urlencode({'address':a,'benchmark':'Public_AR_Current','format':'json'})) or {}
+    out['geo '+a]=[(m['matchedAddress'],m['coordinates']) for m in (j.get('result') or {}).get('addressMatches',[])]
+oq='[out:json][timeout:80];area["ISO3166-2"="US-MN"]->.m;(nwr(area.m)[amenity=weighbridge];nwr(area.m)[highway=weigh_station];nwr(area.m)[name~"weigh station|truck scale|weigh scale",i];way(area.m)[highway=service][name~"weigh",i];);out tags center;'
+for H in ('https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter')*2:
+    try:out['osm']=json.loads(r.urlopen(r.Request(H,data=u.urlencode({'data':oq}).encode(),headers=UA),timeout=100).read())['elements'];break
+    except Exception as e:print(H,e);time.sleep(6)
+fb=go('https://511mn.org/api/graphql',1)
+for U in ('https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services?f=json','https://services1.arcgis.com/9meaaHE3uiba0zr8/arcgis/rest/services?f=json'):
+    j=go(U) or {};out['org '+U[:50]]=[s['name'] for s in j.get('services',[])]
+for n,U in (('duluth.html','https://duluthmn.gov/engineering/truck-routes/'),('stptruck.html','https://www.stpaul.gov/departments/public-works/traffic-lighting/truck-routes'),('mplscode.html','https://www.minneapolismn.gov/getting-around/trucks/'),('idl.html','https://library.municode.com/mn/minneapolis'),('bk2.html','https://www.dot.state.mn.us/cvo/mntruckbook.html'),('book2026.html','https://www.dot.state.mn.us/cvo/mntruckbook/')):
+    b=raw(U,1)
     if b:open('scratch/'+n,'wb').write(b)
-sp=[]
-for x in ('St Paul truck route','Saint Paul truck routes','stpaul low clearance bridges','Duluth truck route','truck route Hennepin','truck route Bloomington','truck route Rochester MN','truck route St Cloud','Minneapolis bridge clearance','Minneapolis truck restriction','Minnesota posted roads tonnage','county road weight limits Minnesota','axle weight limit Minnesota county'):
-    j=go('https://www.arcgis.com/sharing/rest/search?'+u.urlencode({'q':'('+x+') AND type:"Feature Service"','num':25,'f':'json'})) or {}
-    sp+=[(i['title'],i['owner'],i.get('url'),(i.get('snippet') or '')[:120],i.get('extent')) for i in j.get('results',[])]
-json.dump(sp,open('scratch/more.json','w'))
+json.dump(out,open('scratch/w.json','w'))
