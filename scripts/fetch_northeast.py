@@ -46,6 +46,7 @@ OSM_STATES = {'new-hampshire': 'NH', 'vermont': 'VT', 'maine': 'ME', 'delaware':
               'puerto-rico': 'PR',   # town bans; ACT publishes no truck route or restriction layer
               'arkansas': 'AR',      # town bans; ARDOT weight limits, posted bridges and signs are in data/ar-truck
               'missouri': 'MO',      # town bans; MoDOT posted bridges, clearances and commercial zones are in data/mo-truck
+              'iowa': 'IA',          # town bans; Iowa DOT truck routes, bridges, clearances and signs are in data/ia-truck
               'mississippi': 'MS', 'louisiana': 'LA',   # town bans; MDOT's 57,650 lb highway list is a PDF map only
               'new-york': 'NY'}      # NY: posted limits only (its no-truck streets come from NYC data and the parkways)
 # OpenStreetMap streets go into 1-degree map squares (data/osm-truck/X_Y.json, plus index.json listing the
