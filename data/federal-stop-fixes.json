@@ -391,6 +391,18 @@
   "MD|NHS Rest Stop or Truck Facility 23": {
    "k": "closed",
    "why": "both lots are in stop-checks.json as weigh stations"
+  },
+  "VT|Putney North Weight Station": {
+   "k": "weigh",
+   "n": "Putney weigh station"
+  },
+  "VT|Putney South Weight Station": {
+   "k": "weigh",
+   "n": "Putney weigh station"
+  },
+  "VT|Colchester North Weight Station": {
+   "k": "weigh",
+   "n": "Colchester weigh station"
   }
  }
 }
