@@ -88,12 +88,13 @@ def words(v):
         elif re.match(r'\d+(ST|ND|RD|TH)$', bare):
             out.append(w.lower())
         elif bare in ('RR', 'UP', 'BNSF', 'IAIS', 'DME', 'CC', 'KCS', 'CN', 'US', 'IA', 'I', 'NB', 'SB', 'EB', 'WB', 'NE',
-                      'NW', 'SE', 'SW', 'N', 'S', 'E', 'W', 'APNC', 'ISRY', 'IMRL', 'CP', 'FM', 'CBEC') or re.search(r'\d', bare):
+                      'NW', 'SE', 'SW', 'N', 'S', 'E', 'W', 'APNC', 'ISRY', 'IMRL', 'CP', 'FM', 'CBEC', 'IANR', 'BJRY', 'CNW') or re.search(r'\d', bare):
             out.append(w)
         else:
             out.append(w.lower().title() if '-' in w or '/' in w else w.capitalize())
     text = ' '.join(out)
     text = re.sub(r'\bI[ -](\d+)', r'I-\1', text)
+    text = re.sub(r'^[NSEW]B under ', '', text.replace('Aband RR', 'abandoned RR'))
     return re.sub(r'\bRR\b', 'railroad', text)
 
 
@@ -208,9 +209,10 @@ def signs():
             continue
         code, text = tidy(p.get('MUTCD_FED')), tidy(re.sub(r'[|¶\n/]+', ' ', p.get('MESSAGE') or ''))
         said = (text + ' ' + tidy(p.get('DESCRIPTION'))).upper()
-        if re.search(r'YIELD|PARKING|TRUCK ROUTE', text.upper()):
+        if re.search(r'YIELD|PARKING|TRUCK ROUTE|HISTORIC', text.upper()):   # "BENTONSPORT" has TONS in it
             continue
-        heavy = [int(n) for n in re.findall(r'(\d+) ?T(?:ONS?)?\b', said)] or ([int(text)] if text.isdigit() else [])
+        heavy = [int(n) for n in re.findall(r'(\d+) ?T(?:ONS?)?\b', said) + re.findall(r'TON (\d+)$', text.upper())]
+        heavy = heavy or ([int(text)] if text.isdigit() else [])
         kind = 'no' if code == 'R5-2' or 'NO TRUCKS' in said else 'weight'
         if any(f['properties']['kind'] == kind and meters(f['geometry']['coordinates'], g['coordinates']) < 30 for f in feats):
             continue
