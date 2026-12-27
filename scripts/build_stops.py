@@ -54,8 +54,25 @@ COMMERCIAL_SCALE = re.compile(r"\bcat\b|certified automated|truck ?stop|travel (
 TEXT_STOP = re.compile(r'text(ing)? (stop|zone)', re.I)
 MERGE_M = 400
 # The federal truck parking survey also lists weigh stations with parking: those are weigh stations, not rest areas
-FEDERAL_WEIGH = re.compile(r'weigh|\bscale|weight (station|enf)', re.I)
-CLOSED = re.compile(r'not in operation|closed', re.I)
+FEDERAL_WEIGH = re.compile(r'weigh|\bscale|weight (station|enf)|^WS ', re.I)   # Illinois writes "WS I-57 NB Marion"
+# Toll road service plazas and Illinois "oases" (not California's Desert Oasis rest area: that's Caltrans data)
+FEDERAL_PLAZA = re.compile(r'service (plaza|area)|turnpike .*plaza|travel plaza|\boasis\b', re.I)
+# OpenStreetMap's highway=services is mostly gas stations and even a few shops in the US, so an OpenStreetMap
+# place counts as a service plaza only when its name says so. Connecticut's Route 15 plazas are left out:
+# trucks are banned on the Merritt and Wilbur Cross Parkways.
+OSM_PLAZA = re.compile(r'service (plaza|area)|turnpike', re.I)
+NO_TRUCK_ROAD = re.compile(r'\b(CT-|RT\. ?)15\b', re.I)
+FIXES = 'data/federal-stop-fixes.json'   # names, kinds and closings for FHWA's survey, by state and survey name
+
+
+def osm_rest_ok(f):
+    p = f['properties']
+    name = p.get('n') or ''
+    if p.get('src') != 'osm':
+        return True
+    if NO_TRUCK_ROAD.search(name) or STATION_NAME.search(name):
+        return False
+    return p.get('k') != 'plaza' or bool(OSM_PLAZA.search(name))
 
 
 def state_codes():
@@ -199,7 +216,7 @@ def main():
               ', '.join(sorted({f['properties']['s'] for f in kept_w + kept_r})))
     fed_weigh, fed_rest = federal_sites()
     weigh = official(federal(weigh + kept_w, fed_weigh, 'weigh stations'), 'weigh')
-    rest = official(federal(rest + kept_r, fed_rest, 'rest areas'), 'rest')
+    rest = official(federal([f for f in rest + kept_r if osm_rest_ok(f)], fed_rest, 'rest areas'), 'rest')
     write(WEIGH_OUT, weigh)
     write(REST_OUT, rest)
     stops = official(stops + kept_t, 'stop')
@@ -213,6 +230,7 @@ def main():
 def federal_sites():
     """FHWA truck parking sites, split into (weigh stations, rest areas and parking)."""
     weigh, rest, seen = [], [], set()
+    fixes = json.load(open(FIXES))['fixes'] if os.path.exists(FIXES) else {}
     if not os.path.exists(FEDERAL_PARKING):
         return weigh, rest
     for f in json.load(open(FEDERAL_PARKING))['features']:
@@ -225,11 +243,23 @@ def federal_sites():
             p.pop('m', None)
         p['src'] = 'fhwa'
         name = p.get('n') or ''
-        if FEDERAL_WEIGH.search(name) and not CLOSED.search(name):
-            weigh.append({'type': 'Feature', 'properties': p, 'geometry': f['geometry']})
-        else:
-            p['k'] = 'parking' if FEDERAL_WEIGH.search(name) else 'rest'   # a closed scale used for parking
-            rest.append({'type': 'Feature', 'properties': p, 'geometry': f['geometry']})
+        kind = 'weigh' if FEDERAL_WEIGH.search(name) else 'plaza' if FEDERAL_PLAZA.search(name) else 'rest'
+        # Fixes: by name, or by name and position when the survey uses one name for several places
+        xy = f['geometry']['coordinates']
+        fix = (fixes.get('%s|%s|%s,%s' % (p['s'], name, xy[0], xy[1])) or fixes.get('%s|%s' % (p['s'], name)) or {})
+        kind = fix.get('k', kind)
+        if kind == 'closed':
+            continue
+        p.update({k: v for k, v in fix.items() if k in ('n', 'r', 'm')})
+        name = re.sub(r'^NHS (Rest Stop \d+: |[^\n]*\n)', '', p.get('n') or '').strip()   # Mississippi: "NHS Welcome Center\nPike County ..."
+        if re.match(r'NHS Rest Stop or Truck Facility \d+$|UNKNOWN$', name):
+            name = ''   # a survey number is no name
+        p['n'] = name
+        if not name:
+            p.pop('n')
+        if kind != 'weigh':
+            p['k'] = kind
+        (weigh if kind == 'weigh' else rest).append({'type': 'Feature', 'properties': p, 'geometry': f['geometry']})
     return weigh, rest
 
 
