@@ -1,0 +1,388 @@
+{
+ "about": "Corrections to FHWA's truck parking survey (data/truck-parking.geojson), used by scripts/build_stops.py. Key: state|survey name, or state|survey name|longitude,latitude when one name is used for several places. k: weigh, plaza, rest, parking or closed (left out). Checked Dec 26, 2026 against the agencies' lists: PA Turnpike, Ohio Turnpike, NJTA, Maine Turnpike, MassDOT, Maryland SHA (TWIS); Illinois oases closed for tollway widening; Rhode Island State Police still use the Richmond scale.",
+ "fixes": {
+  "PA|NHS Rest Stop or Truck Facility 64": {
+   "k": "plaza",
+   "n": "South Somerset Service Plaza"
+  },
+  "PA|NHS Rest Stop or Truck Facility 58": {
+   "k": "plaza",
+   "n": "North Somerset Service Plaza"
+  },
+  "PA|NHS Rest Stop or Truck Facility 63": {
+   "k": "plaza",
+   "n": "South Midway Service Plaza"
+  },
+  "PA|NHS Rest Stop or Truck Facility 57": {
+   "k": "plaza",
+   "n": "North Midway Service Plaza"
+  },
+  "PA|NHS Rest Stop or Truck Facility 62": {
+   "k": "plaza",
+   "n": "Sideling Hill Service Plaza"
+  },
+  "PA|NHS Rest Stop or Truck Facility 65": {
+   "k": "plaza",
+   "n": "Valley Forge Service Plaza"
+  },
+  "PA|NHS Rest Stop or Truck Facility 54": {
+   "k": "plaza",
+   "n": "King of Prussia Service Plaza"
+  },
+  "PA|NHS Rest Stop or Truck Facility 60": {
+   "k": "plaza",
+   "n": "Peter J. Camiel Service Plaza"
+  },
+  "PA|NHS Rest Stop or Truck Facility 50": {
+   "k": "plaza",
+   "n": "Blue Mountain Service Plaza"
+  },
+  "PA|NHS Rest Stop or Truck Facility 51": {
+   "k": "plaza",
+   "n": "Bowmansville Service Plaza"
+  },
+  "PA|NHS Rest Stop or Truck Facility 61": {
+   "k": "plaza",
+   "n": "Cumberland Valley Service Plaza"
+  },
+  "PA|NHS Rest Stop or Truck Facility 56": {
+   "k": "plaza",
+   "n": "New Stanton Service Plaza"
+  },
+  "PA|NHS Rest Stop or Truck Facility 55": {
+   "k": "plaza",
+   "n": "Lawn Service Plaza"
+  },
+  "PA|NHS Rest Stop or Truck Facility 53": {
+   "k": "plaza",
+   "n": "Highspire Service Plaza"
+  },
+  "PA|NHS Rest Stop or Truck Facility 59": {
+   "k": "plaza",
+   "n": "Oakmont Plum Service Plaza"
+  },
+  "PA|NHS Rest Stop or Truck Facility 49": {
+   "k": "plaza",
+   "n": "Allentown Service Plaza"
+  },
+  "PA|NHS Rest Stop or Truck Facility 52": {
+   "k": "plaza",
+   "n": "Hickory Run Service Plaza"
+  },
+  "ME|NHS Rest Stop or Truck Facility 18": {
+   "k": "plaza",
+   "n": "Kennebunk Service Plaza"
+  },
+  "ME|NHS Rest Stop or Truck Facility 17": {
+   "k": "plaza",
+   "n": "Kennebunk Service Plaza"
+  },
+  "ME|NHS Rest Stop or Truck Facility 16": {
+   "k": "plaza",
+   "n": "Cumberland Service Plaza"
+  },
+  "ME|NHS Rest Stop or Truck Facility 15": {
+   "k": "plaza",
+   "n": "Gray Service Plaza"
+  },
+  "ME|NHS Rest Stop or Truck Facility 13": {
+   "k": "plaza",
+   "n": "West Gardiner Service Plaza"
+  },
+  "MD|NHS Rest Stop or Truck Facility 4": {
+   "k": "plaza",
+   "n": "Maryland House"
+  },
+  "MD|NHS Rest Stop or Truck Facility 5": {
+   "k": "plaza",
+   "n": "Chesapeake House"
+  },
+  "MD|NHS Rest Stop or Truck Facility 11": {
+   "k": "weigh",
+   "n": "Finzel Truck Weigh and Inspection Station"
+  },
+  "MD|NHS Rest Stop or Truck Facility 12": {
+   "k": "weigh",
+   "n": "West Friendship Truck Weigh and Inspection Station"
+  },
+  "MD|NHS Rest Stop or Truck Facility 13": {
+   "k": "weigh",
+   "n": "New Market Truck Weigh and Inspection Station"
+  },
+  "MD|NHS Rest Stop or Truck Facility 14": {
+   "k": "weigh",
+   "n": "Perryville Truck Weigh and Inspection Station"
+  },
+  "MD|NHS Rest Stop or Truck Facility 15": {
+   "k": "weigh",
+   "n": "Perryville Truck Weigh and Inspection Station"
+  },
+  "MD|NHS Rest Stop or Truck Facility 16": {
+   "k": "weigh",
+   "n": "Hyattstown Truck Weigh and Inspection Station"
+  },
+  "MD|NHS Rest Stop or Truck Facility 17": {
+   "k": "weigh",
+   "n": "Hyattstown Truck Weigh and Inspection Station"
+  },
+  "MD|NHS Rest Stop or Truck Facility 18": {
+   "k": "weigh",
+   "n": "Cecilton Truck Weigh and Inspection Station"
+  },
+  "MD|NHS Rest Stop or Truck Facility 19": {
+   "k": "weigh",
+   "n": "College Park Truck Weigh and Inspection Station"
+  },
+  "MD|NHS Rest Stop or Truck Facility 20": {
+   "k": "weigh",
+   "n": "Vienna Truck Weigh and Inspection Station"
+  },
+  "MD|NHS Rest Stop or Truck Facility 21": {
+   "k": "weigh",
+   "n": "Conowingo Truck Weigh and Inspection Station"
+  },
+  "MD|NHS Rest Stop or Truck Facility 24": {
+   "k": "weigh",
+   "n": "Upper Marlboro Truck Weigh and Inspection Station"
+  },
+  "RI|Weigh Station Not In Operation  Parking Avalible": {
+   "k": "weigh",
+   "n": "Richmond weigh station"
+  },
+  "IL|TW Hinsdale Oasis": {
+   "k": "closed"
+  },
+  "IL|TW O'Hare Oasis": {
+   "k": "closed"
+  },
+  "IL|TW Des Plaines Oasis": {
+   "k": "closed"
+  },
+  "IL|TW Chicago Southland Lincoln Oasis": {
+   "k": "plaza",
+   "n": "Chicago Southland Lincoln Oasis"
+  },
+  "IL|TW Dekalb Oasis": {
+   "k": "plaza",
+   "n": "DeKalb Oasis"
+  },
+  "IL|TW Belvidere Oasis": {
+   "k": "plaza",
+   "n": "Belvidere Oasis"
+  },
+  "IL|TW Lake Forest Oasis": {
+   "k": "plaza",
+   "n": "Lake Forest Oasis"
+  },
+  "CT|CT Service Plaza- Darien SB": {
+   "k": "plaza",
+   "n": "Darien Service Plaza"
+  },
+  "CT|CT Service Plaza-Darien NB": {
+   "k": "plaza",
+   "n": "Darien Service Plaza"
+  },
+  "CT|CT Service Plaza- Fairfield NB": {
+   "k": "plaza",
+   "n": "Fairfield Service Plaza"
+  },
+  "CT|CT Service Plaza- Fairfield SB": {
+   "k": "plaza",
+   "n": "Fairfield Service Plaza"
+  },
+  "CT|CT Service Plaza- Milford NB": {
+   "k": "plaza",
+   "n": "Milford Service Plaza"
+  },
+  "CT|CT Service Plaza- Milford SB": {
+   "k": "plaza",
+   "n": "Milford Service Plaza"
+  },
+  "CT|CT Service Plaza- Branford NB": {
+   "k": "plaza",
+   "n": "Branford Service Plaza"
+  },
+  "CT|CT Service Plaza- Branford SB": {
+   "k": "plaza",
+   "n": "Branford Service Plaza"
+  },
+  "CT|CT Service Plaza- Madison NB": {
+   "k": "plaza",
+   "n": "Madison Service Plaza"
+  },
+  "CT|CT Service Plaza- Madison SB": {
+   "k": "plaza",
+   "n": "Madison Service Plaza"
+  },
+  "CT|CT Service Plaza- Montville SB": {
+   "k": "plaza",
+   "n": "Montville Service Plaza"
+  },
+  "CT|CT Service Plaza- Plainfield NB": {
+   "k": "plaza",
+   "n": "Plainfield Service Plaza"
+  },
+  "CT|CT Service Plaza- Plainfield SB": {
+   "k": "plaza",
+   "n": "Plainfield Service Plaza"
+  },
+  "OH|Ohio Turnpike Glacier Hills Service Plaza": {
+   "n": "Glacier Hills Service Plaza",
+   "m": "237.2"
+  },
+  "OH|Ohio Turnpike Mahoning Valley Service Plaza": {
+   "n": "Mahoning Valley Service Plaza",
+   "m": "237.2"
+  },
+  "WV|Morton Travel Plaza": {
+   "k": "plaza",
+   "n": "Bluestone Travel Plaza"
+  },
+  "WV|Bluestone Travel Plaza": {
+   "k": "plaza",
+   "n": "Morton Travel Plaza"
+  },
+  "WV|Tamarack": {
+   "k": "plaza",
+   "n": "Beckley Travel Plaza (Tamarack)"
+  },
+  "NJ|Clara Barton": {
+   "k": "plaza",
+   "n": "Clara Barton Service Area",
+   "r": "NJ Turnpike SB"
+  },
+  "NJ|John Fenwick": {
+   "k": "plaza",
+   "n": "John Fenwick Service Area",
+   "r": "NJ Turnpike NB"
+  },
+  "NJ|Walt Whitman": {
+   "k": "plaza",
+   "n": "Walt Whitman Service Area"
+  },
+  "NJ|James Fenimore Cooper": {
+   "k": "plaza",
+   "n": "James Fenimore Cooper Service Area"
+  },
+  "NJ|Woodrow Wilson": {
+   "k": "plaza",
+   "n": "Woodrow Wilson Service Area"
+  },
+  "NJ|Richard Stockton": {
+   "k": "plaza",
+   "n": "Richard Stockton Service Area"
+  },
+  "NJ|Molly Pitcher": {
+   "k": "plaza",
+   "n": "Molly Pitcher Service Area"
+  },
+  "NJ|Joyce Kilmer": {
+   "k": "plaza",
+   "n": "Joyce Kilmer Service Area"
+  },
+  "NJ|Grover Cleveland": {
+   "k": "plaza",
+   "n": "Grover Cleveland Service Area"
+  },
+  "NJ|Thomas Edison": {
+   "k": "plaza",
+   "n": "Thomas Edison Service Area"
+  },
+  "NJ|Alexander Hamilton": {
+   "k": "plaza",
+   "n": "Alexander Hamilton Service Area"
+  },
+  "NJ|Vince Lombardi": {
+   "k": "plaza",
+   "n": "Vince Lombardi Service Area"
+  },
+  "NH|Hooksett Welcome Center North": {
+   "k": "plaza"
+  },
+  "NH|Hooksett Welcome Center South": {
+   "k": "plaza"
+  },
+  "MA|Service Plaza SB|-70.6616,41.93595": {
+   "k": "plaza",
+   "n": "Plymouth Service Plaza"
+  },
+  "MA|Service Plaza NB|-71.02573,41.95637": {
+   "k": "plaza",
+   "n": "Bridgewater Service Plaza"
+  },
+  "MA|Service Plaza SB|-71.02573,41.95637": {
+   "k": "plaza",
+   "n": "Bridgewater Service Plaza"
+  },
+  "MA|Service Plaza EB|-72.02665,42.13948": {
+   "k": "plaza",
+   "n": "Charlton Service Plaza"
+  },
+  "MA|Service Plaza WB|-71.96257,42.15673": {
+   "k": "plaza",
+   "n": "Charlton Service Plaza"
+  },
+  "MA|Service Plaza WB|-71.59074,42.24619": {
+   "k": "plaza",
+   "n": "Westborough Service Plaza"
+  },
+  "MA|Service Plaza EB|-71.36533,42.31177": {
+   "k": "plaza",
+   "n": "Natick Service Plaza"
+  },
+  "MA|Service Plaza WB|-71.42842,42.31266": {
+   "k": "plaza",
+   "n": "Framingham Service Plaza"
+  },
+  "MA|Service Plaza SB|-70.88469,42.87975": {
+   "k": "rest",
+   "n": "Salisbury Rest Area"
+  },
+  "OH|Ohio Turnpike Plaza|-81.17724,41.24257": {
+   "k": "plaza",
+   "n": "Brady's Leap Service Plaza",
+   "m": "197"
+  },
+  "OH|Ohio Turnpike Plaza|-81.1762,41.24462": {
+   "k": "plaza",
+   "n": "Portage Service Plaza",
+   "m": "197"
+  },
+  "OH|Ohio Turnpike Plaza|-81.67568,41.29163": {
+   "k": "plaza",
+   "n": "Towpath Service Plaza",
+   "m": "170.1"
+  },
+  "OH|Ohio Turnpike Plaza|-81.67177,41.29256": {
+   "k": "plaza",
+   "n": "Great Lakes Service Plaza",
+   "m": "170.1"
+  },
+  "OH|Ohio Turnpike Plaza|-82.22326,41.37971": {
+   "k": "plaza",
+   "n": "Middle Ridge Service Plaza",
+   "m": "139.5"
+  },
+  "OH|Ohio Turnpike Plaza|-82.22304,41.37972": {
+   "k": "plaza",
+   "n": "Vermilion Valley Service Plaza",
+   "m": "139.5"
+  },
+  "OH|Ohio Turnpike Plaza|-83.87091,41.59931": {
+   "k": "closed"
+  },
+  "OH|Ohio Turnpike Plaza|-83.87167,41.60083": {
+   "k": "closed"
+  },
+  "OH|Ohio Turnpike Plaza|-84.40798,41.60437": {
+   "k": "plaza",
+   "n": "Tiffin River Service Plaza",
+   "m": "20.8"
+  },
+  "OH|Ohio Turnpike Plaza|-84.40779,41.60578": {
+   "k": "plaza",
+   "n": "Indian Meadow Service Plaza",
+   "m": "20.8"
+  }
+ }
+}
