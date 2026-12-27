@@ -1,26 +1,20 @@
-# moved plazas
-import json,urllib.request as r,urllib.parse as u,time,math
-UA={'User-Agent':'DigitalTruckerAtlas/1.0 (github.com/snowshoe5055/Digital-Trucker-Atlas)'}
-P=json.load(open('scratch/pl.json'));H=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter']
-out={}
-for k in range(0,len(P),20):
-    q='[out:json][timeout:90];('
-    for s,n,d,(x,y),src in P[k:k+20]:
-        a=f'(around:1200,{y},{x})';q+=f'nwr{a}[highway~"^(services|rest_area)$"];nwr{a}[amenity=fuel];'
-    q+=');out tags center;'
-    for t in range(9):
-        try:
-            d=json.load(r.urlopen(r.Request(H[t%3],data=u.urlencode({'data':q}).encode(),headers=UA),timeout=110))
-            if d['elements']:
-                for e in d['elements']:out[e['type']+str(e['id'])]=e
-                break
-        except Exception as e:print(k,t,e,flush=True)
-        time.sleep(12)
-    time.sleep(5)
-print(len(out));json.dump(out,open('scratch/osm.json','w'))
-for i,(s,n,d,(x,y),src) in enumerate(P):
-    h=450;dy=h/110540;dx=h/(111320*math.cos(math.radians(y)))
-    U='https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?'+u.urlencode({'bbox':f'{x-dx},{y-dy},{x+dx},{y+dy}','bboxSR':4326,'imageSR':3857,'size':'600,600','format':'jpg','f':'image'})
-    for t in range(4):
-        try:open(f'scratch/q{i}.jpg','wb').write(r.urlopen(r.Request(U,headers=UA),timeout=60).read());break
-        except Exception as e:print(i,e,flush=True);time.sleep(5)
+import subprocess as s,sys,os,time,threading,http.server,functools
+s.run([sys.executable,'-m','pip','install','-q','--break-system-packages','playwright','pillow'],check=True)
+s.run(['git','clone','-q','--depth','1','-b','reports','https://github.com/snowshoe5055/Digital-Trucker-Atlas.git','/tmp/a'],check=True)
+from PIL import Image,ImageDraw
+im=Image.new('RGB',(3000,2000),(20,90,60));d=ImageDraw.Draw(im);d.rectangle((900,600,2100,1400),fill='white');d.text((1000,900),"TEST PICTURE",fill='black',font_size=130);im.save('/tmp/t.jpg')
+class Q(http.server.SimpleHTTPRequestHandler):
+    def log_message(self,*a):pass
+threading.Thread(target=http.server.ThreadingHTTPServer(('127.0.0.1',8123),functools.partial(Q,directory='/tmp/a')).serve_forever,daemon=True).start()
+from playwright.sync_api import sync_playwright
+L=open('scratch/log.txt','w')
+def say(*a):print(*a,flush=True);print(*a,file=L,flush=True)
+with sync_playwright() as pw:
+    b=pw.chromium.launch(channel='chrome',args=['--use-gl=swiftshader','--enable-unsafe-swiftshader'])
+    p=b.new_page(viewport={'width':390,'height':700});p.on('console',lambda m:'eport' in m.text and say('console',m.text[:300]));p.on('pageerror',lambda e:say('ERR',str(e)[:200]))
+    p.on('response',lambda r:'google' in r.url and 'macros' in r.url and say('http',r.status,r.url[:60]))
+    p.goto('http://127.0.0.1:8123/index.html');p.wait_for_timeout(4000);p.check('#terms-check');p.click('#terms-agree');p.wait_for_timeout(1500)
+    p.click('#report-toggle');p.click('[data-kind=road]');p.fill('#report-spot','41.60337, -84.40683');p.click('#report-find');p.wait_for_timeout(3000);say('spot info:',p.inner_text('#report-spot-info'))
+    p.fill('#report-text','TEST from setup. Not a real problem.');p.set_input_files('#report-files','/tmp/t.jpg');p.wait_for_timeout(1500)
+    t=time.time();p.click('#report-send');p.wait_for_selector('#report-done:not([hidden])',timeout=100000);say('result:',p.inner_text('#report-result'),round(time.time()-t,1),'s');p.screenshot(path='scratch/end.png')
+L.close();os._exit(0)
