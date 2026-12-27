@@ -6,7 +6,7 @@ only where the state publishes none.
    data/official-stops/<ST>-weigh.geojson and/or <ST>-ramp.geojson (runaway truck ramps): points with the short keys below plus src (the source's name).
    When a state has an official file for a layer, that layer uses ONLY the official file for that state, and
    OpenStreetMap is left out there.
-2. FEDERAL (rest areas only, for states with no official file): FHWA's Jason's Law truck parking survey
+2. FEDERAL (for states with no official file; its weigh stations go to the weigh station layer): FHWA's Jason's Law truck parking survey
    (data/truck-parking.geojson, public domain): public rest areas, welcome centers and turnpike plazas with
    truck space counts. OpenStreetMap rest areas within 400 m of one of these are left out as duplicates.
 3. OPENSTREETMAP (fallback, only for what the state and federal data don't have). The monthly job already downloads one OpenStreetMap file per state (Geofabrik) for the no-truck streets. From the
@@ -53,6 +53,9 @@ COMMERCIAL_SCALE = re.compile(r"\bcat\b|certified automated|truck ?stop|travel (
                               re.I)
 TEXT_STOP = re.compile(r'text(ing)? (stop|zone)', re.I)
 MERGE_M = 400
+# The federal truck parking survey also lists weigh stations with parking: those are weigh stations, not rest areas
+FEDERAL_WEIGH = re.compile(r'weigh|\bscale|weight (station|enf)', re.I)
+CLOSED = re.compile(r'not in operation|closed', re.I)
 
 
 def state_codes():
@@ -194,7 +197,9 @@ def main():
     if kept_w or kept_r:
         print('Kept from the last run (no file this run): %s' %
               ', '.join(sorted({f['properties']['s'] for f in kept_w + kept_r})))
-    weigh, rest = official(weigh + kept_w, 'weigh'), official(federal(rest + kept_r), 'rest')
+    fed_weigh, fed_rest = federal_sites()
+    weigh = official(federal(weigh + kept_w, fed_weigh, 'weigh stations'), 'weigh')
+    rest = official(federal(rest + kept_r, fed_rest, 'rest areas'), 'rest')
     write(WEIGH_OUT, weigh)
     write(REST_OUT, rest)
     stops = official(stops + kept_t, 'stop')
@@ -205,25 +210,38 @@ def main():
           % (len(weigh), len(rest), len(stops), len(ramps)))
 
 
-def federal(feats):
-    """FHWA truck parking sites first; OpenStreetMap rest areas only where the survey has nothing within 400 m."""
+def federal_sites():
+    """FHWA truck parking sites, split into (weigh stations, rest areas and parking)."""
+    weigh, rest, seen = [], [], set()
     if not os.path.exists(FEDERAL_PARKING):
-        return feats
-    fed = []
+        return weigh, rest
     for f in json.load(open(FEDERAL_PARKING))['features']:
         p = dict(f['properties'])
+        key = (p.get('n'), p.get('r'), tuple(f['geometry']['coordinates']))
+        if key in seen:   # the survey lists a few places twice
+            continue
+        seen.add(key)
         if str(p.get('m', '')).upper() in ('NA', 'N/A', ''):
             p.pop('m', None)
-        p.update(k='rest', src='fhwa')
-        fed.append({'type': 'Feature', 'properties': p, 'geometry': f['geometry']})
+        p['src'] = 'fhwa'
+        name = p.get('n') or ''
+        if FEDERAL_WEIGH.search(name) and not CLOSED.search(name):
+            weigh.append({'type': 'Feature', 'properties': p, 'geometry': f['geometry']})
+        else:
+            p['k'] = 'parking' if FEDERAL_WEIGH.search(name) else 'rest'   # a closed scale used for parking
+            rest.append({'type': 'Feature', 'properties': p, 'geometry': f['geometry']})
+    return weigh, rest
+
+
+def federal(feats, fed, what):
+    """Federal sites first; OpenStreetMap only where the survey has nothing within 400 m."""
     by_state = {}
     for f in fed:
         by_state.setdefault(f['properties']['s'], []).append(f['geometry']['coordinates'])
+    feats = [f for f in feats if f['properties'].get('src') != 'fhwa']   # the old run's copies
     kept = [f for f in feats if f['properties'].get('src') != 'osm' or
             not any(meters(f['geometry']['coordinates'], c) < MERGE_M for c in by_state.get(f['properties']['s'], []))]
-    kept = [f for f in kept if f['properties'].get('src') != 'fhwa']   # the old run's copies
-    print('Federal truck parking: %d sites; %d OpenStreetMap rest areas left out as duplicates'
-          % (len(fed), len(feats) - len(kept)))
+    print('Federal %s: %d sites; %d OpenStreetMap ones left out as duplicates' % (what, len(fed), len(feats) - len(kept)))
     return kept + fed
 
 
