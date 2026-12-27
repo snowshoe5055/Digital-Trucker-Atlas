@@ -16,7 +16,8 @@ Weigh stations still to place (looked for on USGS aerial photos Dec 26, 2026, no
 - Maine State Police: I-95 NB York, SB Kittery
 - New Jersey State Police: I-80 EB Knowlton (MP 2.3)
 - Michigan State Police: I-94 EB Grass Lake, I-96 Ionia (both ways), I-94 New Buffalo (both), I-75 SB Pontiac, Mackinac Bridge, I-69 NB Coldwater, US 2/41 Powers
-- Not looked for yet: Alaska DOT&PF's Potter (Seward Hwy MP 114), Ester (Parks Hwy MP 351) and one Glenn Hwy side; Mississippi's I-10, I-20 Vicksburg, I-55 and I-59 stations; the rest of North Carolina's eight; Maryland's US 40 Hatem Bridge
+- Not looked for yet: Alaska DOT&PF's Potter (Seward Hwy MP 114), Ester (Parks Hwy MP 351) and one Glenn Hwy side; Maryland's US 40 Hatem Bridge
+- Mississippi: US 82 Greenville, US 78 Olive Branch (looked for, not seen), MS 26 Crossroads, MS 35 Sandy Hook, MS 24/33 Centreville
 
 Rhode Island: the State Police scale at Richmond is from news reports and the federal survey, not a published list.
 
@@ -27,3 +28,7 @@ New York (Dec 26, 2026): no regular scale houses. Police use rest areas with por
 `data/rest-area-notes.json`. `NY-weigh.geojson` holds the one inspection station NYSDOT places by exits (I-495 WB Huntington, put on its
 pull-off from the USGS photo). NYSDOT says there are three more on the Long Island Expressway but doesn't say where. The four
 OpenStreetMap "weigh stations" were left out: on the photos they are a truck yard, a landfill and other private lots.
+
+North Carolina: the Highway Patrol's page (ncshp.gov/ncshp/commercial-vehicles/weigh-stations) lists eight stations by road and distance;
+each side was placed on its lot from USGS aerial photos. Mississippi: no agency list found. Station names come from truck scale lists
+(J. J. Keller, checked against Drivewyze's); only stations whose lot shows on the aerial photo were put in.

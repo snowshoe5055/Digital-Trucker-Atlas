@@ -84,66 +84,6 @@
    ]
   },
   {
-   "s": "MS",
-   "n": "Kewanee weigh station",
-   "d": "I-20/I-59 Westbound, near the Alabama line",
-   "src": "OpenStreetMap, checked on USGS aerial photos",
-   "at": [
-    -88.43709,
-    32.43863
-   ]
-  },
-  {
-   "s": "MS",
-   "n": "Kewanee weigh station",
-   "d": "I-20/I-59 Eastbound, near the Alabama line",
-   "src": "OpenStreetMap, checked on USGS aerial photos",
-   "at": [
-    -88.43506,
-    32.43706
-   ]
-  },
-  {
-   "s": "NC",
-   "n": "Orange County weigh station (Hillsborough)",
-   "d": "I-40/I-85 Westbound",
-   "src": "OpenStreetMap, checked on USGS aerial photos",
-   "at": [
-    -79.20692,
-    36.07832
-   ]
-  },
-  {
-   "s": "NC",
-   "n": "Orange County weigh station (Hillsborough)",
-   "d": "I-40/I-85 Eastbound",
-   "src": "OpenStreetMap, checked on USGS aerial photos",
-   "at": [
-    -79.20723,
-    36.07636
-   ]
-  },
-  {
-   "s": "NC",
-   "n": "Surry County weigh station",
-   "d": "I-77 Northbound, near the Virginia line",
-   "src": "OpenStreetMap, checked on USGS aerial photos",
-   "at": [
-    -80.74818,
-    36.52951
-   ]
-  },
-  {
-   "s": "NC",
-   "n": "Surry County weigh station",
-   "d": "I-77 Southbound, near the Virginia line",
-   "src": "OpenStreetMap, checked on USGS aerial photos",
-   "at": [
-    -80.74787,
-    36.5249
-   ]
-  },
-  {
    "s": "NH",
    "n": "Windham weigh station",
    "d": "I-93 Northbound",
