@@ -37,7 +37,7 @@ The installed atlas opens in its own window with no browser bars, and saves the 
 
 ## <img src="docs/flags/US.png" height="22" alt="United States flag"> USA states on the map
 
-Every state has the federal layers (STAA truck routes, low bridge clearances, weight-posted and closed bridges, hazmat routes) and its size and weight limits in the **Limits** panel. XX states and DC also have their own data so far:
+Every state has the federal layers (STAA truck routes, low bridge clearances, weight-posted and closed bridges, hazmat routes) and its size and weight limits in the **Limits** panel. 29 states, DC and Puerto Rico also have their own data so far:
 
 | Flag | State | State and city data on the map |
 |:---:|---|---|
