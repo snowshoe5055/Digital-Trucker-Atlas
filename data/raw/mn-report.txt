@@ -1,10 +1,10 @@
 route: 640
 no: 25
 season: 23
-limit: 6
+limit: 5
 bridge: 1244
 clear: 368
 rest: 60
-wrote data/mn-truck.geojson (1938 features)
+wrote data/mn-truck.geojson (1937 features)
 wrote data/mn-clearances.geojson (368 features)
 wrote data/official-stops/MN-rest.geojson (60 features)
