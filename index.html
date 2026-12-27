@@ -110,6 +110,8 @@
     .badge.stop.weigh { background: #1c1c1c; color: #ffd400; }
     #key .stop-sign { flex: 0 0 22px; margin: 0 4px; height: 22px; line-height: 22px; text-align: center; border-radius: 5px; font-weight: bold; background: #0b4f9e; color: white; }
     #key .stop-sign.weigh { background: #1c1c1c; color: #ffd400; }
+    .badge.stop.ramp { background: #ffcc00; color: #1c1c1c; font-size: 13px; }
+    #key .stop-sign.ramp { background: #ffcc00; color: #1c1c1c; }
     .badge.hazmat { background: #7b1fa2; color: white; border-radius: 6px; font-size: 14px; }
     .badge.bridge-closed { background: #d7191c; color: white; border-radius: 6px; font-size: 13px; }
     /* Weight limit sign: black on white, like the real one */
@@ -401,7 +403,7 @@
   <button id="key-toggle" type="button" aria-expanded="false" aria-controls="key">Key</button>
   <button id="limits-toggle" type="button" aria-pressed="false">Limits</button>
   <button id="satellite-toggle" type="button" aria-pressed="false" title="Aerial photos under the map">Satellite</button>
-  <button id="stops-toggle" type="button" aria-pressed="false" title="Weigh stations, rest areas, service plazas and truck parking">Stops</button>
+  <button id="stops-toggle" type="button" aria-pressed="false" title="Weigh stations, rest areas, service plazas, truck parking and runaway truck ramps">Stops</button>
   <a id="rules-link" href="rules.html" title="Hours of service, hazmat and FMCSA rules">Rules</a>
   <button id="overview-toggle" type="button" aria-pressed="false" title="Show STAA routes when zoomed out">Far view</button>
   <div id="state-panel" hidden></div>
@@ -429,6 +431,7 @@
     <div class="row"><span class="stop-sign">S</span>Service plaza (toll roads)</div>
     <div class="row"><span class="stop-sign">P</span>Truck parking lot</div>
     <div class="row"><span class="stop-sign">T</span>Text stop (NY)</div>
+    <div class="row"><span class="stop-sign ramp"><svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true"><path d="M3 18h16V7z"/></svg></span>Runaway truck ramp (Stops button). Not every ramp is mapped</div>
     <div class="row"><span class="line" style="border-color:#7b1fa2"></span>Hazmat route (Hazmat button)</div>
     <div class="row"><span class="line" style="border-color:#c2185b"></span>Hazmat restricted</div>
     <div class="row"><span class="line" style="border-color:#3d3d3d"></span>State border</div>
@@ -3681,9 +3684,11 @@
     // survey (rest areas), then OpenStreetMap. Location only: whether a scale is open is not public data.
     const WEIGH_FILE = 'data/weigh-stations.geojson';
     const REST_FILE = 'data/rest-areas.geojson';
-    const STOP_LAYERS = ['weigh-stations', 'rest-areas'];
+    const RAMP_FILE = 'data/escape-ramps.geojson';
+    const STOP_LAYERS = ['weigh-stations', 'rest-areas', 'escape-ramps'];
     const WEIGH_ZOOM = 5.5;
     const REST_ZOOM = 6.5;
+    const RAMP_ZOOM = 6.5;
     const STOP_KINDS = {
       weigh: { letter: 'W', word: 'Weigh station' },
       rest: { letter: 'R', word: 'Rest area' },
@@ -3718,6 +3723,33 @@
       c.textBaseline = 'middle';
       c.fillText(letter, size / 2, size / 2 + 2);
       return c.getImageData(0, 0, size, size);
+    }
+
+    // Runaway truck ramp: the highway warning sign's yellow, with a truck lane climbing off to the side
+    function rampSign() {
+      const image = stopSign('', '#ffcc00', '#1c1c1c');
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 64;
+      const c = canvas.getContext('2d');
+      c.putImageData(image, 0, 0);
+      c.fillStyle = '#1c1c1c';
+      c.beginPath(); c.moveTo(14, 48); c.lineTo(50, 48); c.lineTo(50, 22); c.closePath(); c.fill();   // the uphill bed
+      c.save();
+      c.translate(27, 29); c.rotate(-Math.atan2(26, 36));
+      c.fillRect(-12, -9, 15, 9); c.fillRect(5, -6, 7, 6);   // trailer and cab going up it
+      c.restore();
+      return c.getImageData(0, 0, 64, 64);
+    }
+
+    function rampInfo(p) {
+      const where = [p.r, p.c].filter(x => x).join(', ');
+      return {
+        kind: 'stop ramp', badge: 'RAMP',
+        title: 'Runaway truck ramp',
+        name: where,
+        desc: (p.to ? 'The ramp points ' + p.to + ' from its entrance\n' : '') + 'For emergencies only. Not every ramp is mapped, and one can be closed: follow the signs.',
+        note: 'Source: ' + (p.src === 'osm' ? 'OpenStreetMap (mapped by volunteers)' : p.src)
+      };
     }
 
     // Where along the road, from whatever the source gives (a ready-made text, or FHWA's road and mile marker)
@@ -3763,7 +3795,7 @@
         const id = h.layer.id + JSON.stringify(h.properties);
         if (seen.has(id) || seen.size >= 6) return;
         seen.add(id);
-        box.append(popupContent(stopInfo(h.properties, h.layer.id === 'weigh-stations')));
+        box.append(popupContent(h.layer.id === 'escape-ramps' ? rampInfo(h.properties) : stopInfo(h.properties, h.layer.id === 'weigh-stations')));
       });
       return box;
     }
@@ -3776,7 +3808,7 @@
         source: id,
         minzoom: minzoom,
         layout: {
-          'icon-image': id === 'weigh-stations' ? 'stop-weigh'
+          'icon-image': id === 'weigh-stations' ? 'stop-weigh' : id === 'escape-ramps' ? 'stop-ramp'
             : ['match', ['get', 'k'], 'plaza', 'stop-plaza', 'parking', 'stop-parking', 'text', 'stop-text', 'stop-rest'],
           'icon-size': ['interpolate', ['linear'], ['zoom'], 6, 0.55, 9, 0.8, 12, 1],
           'icon-allow-overlap': true,      // never hide a stop because another sign is close
@@ -3810,6 +3842,17 @@
       addStopLayer('rest-areas', data, REST_ZOOM, '');
     }
 
+    async function loadRamps() {
+      let data;
+      try {
+        data = await loadFile(RAMP_FILE, 'runaway truck ramps', loadRamps);
+      } catch (err) {
+        console.log('No runaway truck ramps:', err);
+        return;
+      }
+      addStopLayer('escape-ramps', data, RAMP_ZOOM, '');
+    }
+
     // Says so when the state in the middle of the screen has no weigh stations in our data,
     // so a map without any W signs isn't read as a state without scales.
     function showStopsNote() {
@@ -3834,12 +3877,14 @@
         stopsAsked = true;
         loadWeighStations();
         loadRestAreas();
+        loadRamps();
       }
       showStopsNote();
     }
 
     function startStops() {
       map.addImage('stop-weigh', stopSign('W', '#1c1c1c', '#ffd400'), { pixelRatio: 2 });
+      map.addImage('stop-ramp', rampSign(), { pixelRatio: 2 });
       ['rest', 'plaza', 'parking', 'text'].forEach(k =>
         map.addImage('stop-' + k, stopSign(STOP_KINDS[k].letter, '#0b4f9e', 'white'), { pixelRatio: 2 }));
       let on = true;
@@ -3849,7 +3894,7 @@
       map.on('moveend', showStopsNote);
       // State files arrive later and would draw their lines over the signs: put the signs back on top
       map.on('idle', () => {
-        const mine = ['rest-areas', 'weigh-stations'].filter(id => map.getLayer(id));
+        const mine = ['rest-areas', 'weigh-stations', 'escape-ramps'].filter(id => map.getLayer(id));
         const top = map.getLayersOrder().slice(-mine.length);
         if (mine.length && mine.join() !== top.join()) mine.forEach(id => map.moveLayer(id));
       });

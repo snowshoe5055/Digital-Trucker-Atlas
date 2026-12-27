@@ -1790,16 +1790,16 @@
    "width": "102 in",
    "height": "13' 6\"",
    "trailer": "53 ft",
-   "kpra": "Not set in state law (none in ORC 5577.05 or ODOT's legal size and weight sheet OS-8)",
+   "kpra": "No kingpin limit in Ohio: none in ORC 5577.05, the Ohio Turnpike's rules or ODOT's legal size and weight sheet OS-8 (rechecked Dec 27, 2026)",
    "doubles": "28' 6\" each trailer",
-   "overall": "No limit for a tractor with a 53 ft trailer; 65 ft for other combinations",
+   "overall": "No limit for a tractor with a 53 ft trailer, except 75 ft on the Ohio Turnpike; 65 ft for other combinations",
    "gross": "80,000 lb on all roads",
    "single": "20,000 lb",
    "tandem": "34,000 lb on Interstates. Other roads: 24,000 lb if 4 ft or less apart; over 4 ft apart, 34,000 lb plus 1,000 lb per foot over 4 ft, up to 40,000 lb",
    "notes": [
-    "Ohio Turnpike has its own rules and permits.",
     "Tire load: 650 lb per inch of tire width.",
-    "No APU weight allowance found in Ohio law."
+    "No APU weight allowance found in Ohio law.",
+    "Ohio Turnpike has its own limits; over these you need its permit: tractor-trailer 75 ft long overall, 90,000 lb gross, 21,000 lb per axle, tandem 24,000 lb if 4 ft or less apart or 34,000 lb if over 4 ft and under 8 ft apart."
    ],
    "sources": [
     [
@@ -1817,13 +1817,40 @@
     [
      "ODOT legal size and weight (form OS-8)",
      "https://dam.assets.ohio.gov/image/upload/transportation.ohio.gov/permits/special-hauling/os-8.pdf"
+    ],
+    [
+     "Ohio Adm. Code 5537-3-01 (Turnpike size and weight)",
+     "https://codes.ohio.gov/ohio-administrative-code/rule-5537-3-01"
+    ],
+    [
+     "Ohio Adm. Code 5537-2-09 (Turnpike lanes)",
+     "https://codes.ohio.gov/ohio-administrative-code/rule-5537-2-09"
+    ],
+    [
+     "Ohio Revised Code 4511.21 (speed)",
+     "https://codes.ohio.gov/ohio-revised-code/section-4511.21"
+    ],
+    [
+     "Ohio Revised Code 4511.25 (slow vehicles keep right)",
+     "https://codes.ohio.gov/ohio-revised-code/section-4511.25"
+    ],
+    [
+     "Ohio Turnpike FAQ (speed)",
+     "https://www.ohioturnpike.org/about-us/general-faq"
+    ],
+    [
+     "Cleveland Code 431.44 (idling)",
+     "https://codelibrary.amlegal.com/codes/cleveland/latest/cleveland_oh/0-0-0-22912"
     ]
    ],
    "chain": "None found: Ohio law has no chain requirement for trucks.",
    "frost": "During thaws ODOT may cut weights on state highways by up to 25%, and counties on their roads by up to 50%, with signs up at least a day ahead. No set dates.",
    "credit": [
     "OpenStreetMap contributors"
-   ]
+   ],
+   "speed": "Same as cars: state law sets no lower truck limit. 70 mph on the Ohio Turnpike and on other freeways where posted.",
+   "lanes": "No statewide truck lane law; slower traffic keeps right, and some freeways post their own truck lane signs. Ohio Turnpike: where there are 3 lanes, trucks drive in the right lane and use the center lane only to pass.",
+   "idle": "None found statewide. Some cities have their own, mostly around Cleveland: 5 minutes in an hour in the City of Cleveland, with exceptions."
   },
   "OK": {
    "name": "Oklahoma",
@@ -1924,6 +1951,18 @@
     [
      "PennDOT winter vehicle restrictions",
      "https://www.pa.gov/agencies/penndot/traveling-in-pa/winter/winter-event-vehicle-restrictions.html"
+    ],
+    [
+     "75 Pa.C.S. 3362 (speed)",
+     "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.033.062.000..HTM"
+    ],
+    [
+     "75 Pa.C.S. 3313 (truck lanes)",
+     "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/75/00.033.013.000..HTM"
+    ],
+    [
+     "Act 124 of 2008 (idling)",
+     "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2008/0/0124..HTM"
     ]
    ],
    "apu": {
@@ -1938,7 +1977,10 @@
     "PennDOT",
     "City of Philadelphia",
     "OpenStreetMap contributors"
-   ]
+   ],
+   "speed": "Same as cars: 55 mph unless posted, 65 or 70 mph on freeways where posted. Watch for lower posted truck speeds on steep hills.",
+   "lanes": "Over 10,000 lb: no driving in the left lane of a limited access highway with 3 or more lanes your way, unless signs say otherwise or you are making a left exit or turn.",
+   "idle": "Diesels over 10,000 lb: 5 minutes in any hour; 15 minutes while loading, unloading or waiting to. The sleeper berth exception for hot or cold weather ran out May 1, 2010."
   },
   "PR": {
    "name": "Puerto Rico",
@@ -2230,6 +2272,34 @@
     [
      "Code of Virginia 46.2-1112 (length)",
      "https://law.lis.virginia.gov/vacodefull/title46.2/chapter10/article16/"
+    ],
+    [
+     "Code of Virginia 46.2-870 (speed)",
+     "https://law.lis.virginia.gov/vacode/title46.2/chapter8/section46.2-870/"
+    ],
+    [
+     "Code of Virginia 46.2-803.1 (truck lanes)",
+     "https://law.lis.virginia.gov/vacode/title46.2/chapter8/section46.2-803.1/"
+    ],
+    [
+     "Code of Virginia 46.2-804 (slow trucks keep right)",
+     "https://law.lis.virginia.gov/vacode/title46.2/chapter8/section46.2-804/"
+    ],
+    [
+     "Code of Virginia 46.2-1044 (chains and studs)",
+     "https://law.lis.virginia.gov/vacode/title46.2/chapter10/section46.2-1044/"
+    ],
+    [
+     "Code of Virginia 46.2-1302 (local snow routes)",
+     "https://law.lis.virginia.gov/vacode/title46.2/chapter13/section46.2-1302/"
+    ],
+    [
+     "Code of Virginia 46.2-1104 (posted cuts)",
+     "https://law.lis.virginia.gov/vacode/title46.2/chapter10/section46.2-1104/"
+    ],
+    [
+     "9VAC5-40-5670 (idling)",
+     "https://law.lis.virginia.gov/admincode/title9/agency5/chapter40/section5670/"
     ]
    ],
    "apu": {
@@ -2241,7 +2311,12 @@
    "credit": [
     "VDOT (used with permission)",
     "OpenStreetMap contributors"
-   ]
+   ],
+   "speed": "45 mph for trucks on secondary and other smaller roads where cars may go 55, unless signs say otherwise. Same as cars on Interstates and other divided limited access highways, roads with 4 or more lanes, and state primary routes: 55 mph, or up to 70 where posted.",
+   "lanes": "No trucks in the far left lane of an Interstate with 3 or more lanes each way where the limit is 65 mph or more. On I-81, and on every Interstate in Northern Virginia (Planning District 8), that applies at any speed limit. On Interstates with 2 lanes each way, keep right when running 15 mph or more under the limit. Leaving by a left exit is allowed.",
+   "idle": "3 minutes when parked in commercial or residential urban areas; diesels get 10 minutes to avoid restart problems. Running the engine for heat or air conditioning is not an exception (9VAC5-40-5670).",
+   "chain": "Not required by state law; chains are allowed when needed for snow or ice. Counties, cities and towns can post snow routes where you need snow tires or chains. No studded tires over 10,000 lb.",
+   "frost": "None found: no spring weight season in Virginia law. VDOT and local governments can post lower limits on single roads and bridges, with signs."
   },
   "WA": {
    "name": "Washington",
