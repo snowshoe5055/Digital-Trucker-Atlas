@@ -11,8 +11,8 @@ All from ARDOT's public map server, https://gis.ardot.gov/referenced/rest/servic
    BridgeOperations/PublicBridgeDashboard/FeatureServer/0   the road and creek names for those bridges
 3. TPP_GISMapping/Signs_Public/FeatureServer/3   state highway sign inventory (2019 on): no-truck (R5-2),
    truck route (R14-1) and no-hazmat (R14-3) signs; low clearance signs (W12-2, W12-2A): overhead ones
-   hang on the low bridge. Roadside ones are warnings: two with the same height on the same road mark a low spot
-   between them (the dot goes halfway), a single one is shown where it stands. at = over|between|sign. Weight signs (R12) are skipped:
+   hang on the low bridge. Roadside ones are warnings, shown where
+   the sign stands (halfway between two signs was tried and was wrong). at = over|sign. Weight signs (R12) are skipped:
    they repeat 1 and 2.
 
 ARDOT gives no license on the server. Its metadata for the same highway data (gis.arkansas.gov) lets others
@@ -227,6 +227,10 @@ def feet(text):
     return round(ft + inch / 12, 4)
 
 
+# Roadside warnings with no low bridge near them, checked by the atlas owner on Dec 27, 2026
+NOT_LOW = [((-92.81905, 33.60175), round(12 + 8 / 12, 4)), ((-90.51135, 35.67836), 9.5)]
+
+
 def clearances():
     over, side, unread = [], [], []
     for p, g in rows(SIGNS, "MUTCDCode LIKE 'W12-2%'", 'OBJECTID,MUTCDCode,SignText,AH_Route,SideOfRoad', 'OBJECTID'):
@@ -247,20 +251,9 @@ def clearances():
         near.append(s)
     # a roadside warning for a low spot that has its own overhead sign adds nothing
     side = [s for s in side if not any(abs(o['feet'] - s['feet']) < 0.26 and meters(o['c'], s['c']) < 1200 for o in over)]
-    out, used = [dict(s, at='over') for s in over], set()
-    pairs = sorted((meters(a['c'], b['c']), i, j) for i, a in enumerate(side) for j, b in enumerate(side)
-                   if i < j and a['feet'] == b['feet'] and a['number'] == b['number'] and meters(a['c'], b['c']) < 900)
-    for _, i, j in pairs[::-1]:   # farthest apart first: the two approaches
-        if i in used or j in used:
-            continue
-        a, b = side[i], side[j]
-        middle = rnd([(a['c'][0] + b['c'][0]) / 2, (a['c'][1] + b['c'][1]) / 2])
-        out.append(dict(a, c=middle, at='between'))
-        used.update(k for k, s in enumerate(side) if s['feet'] == a['feet'] and s['number'] == a['number'] and
-                    meters(s['c'], middle) < 900)
-    out += [dict(s, at='sign') for k, s in enumerate(side) if k not in used]
-    print('  overhead %d, between two warning signs %d, single warning sign %d; no readable height: %s' % tuple(
-        [sum(1 for s in out if s['at'] == k) for k in ('over', 'between', 'sign')] + [unread]))
+    side = [s for s in side if not any(s['feet'] == ft and meters(s['c'], c) < 1000 for c, ft in NOT_LOW)]
+    out = [dict(s, at='over') for s in over] + [dict(s, at='sign') for s in side]
+    print('  overhead %d, roadside warning signs %d; no readable height: %s' % (len(over), len(side), unread))
     return [{'type': 'Feature', 'geometry': {'type': 'Point', 'coordinates': s['c']},
              'properties': {'id': s['id'], 'feet': s['feet'], 'route': s['route'], 'at': s['at']}} for s in out]
 
