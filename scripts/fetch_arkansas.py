@@ -12,7 +12,7 @@ All from ARDOT's public map server, https://gis.ardot.gov/referenced/rest/servic
 3. TPP_GISMapping/Signs_Public/FeatureServer/3   state highway sign inventory (2019 on): no-truck (R5-2),
    truck route (R14-1) and no-hazmat (R14-3) signs; low clearance signs (W12-2, W12-2A): overhead ones
    hang on the low bridge. Roadside ones are warnings, shown where
-   the sign stands (halfway between two signs was tried and was wrong). at = over|sign. Weight signs (R12) are skipped:
+   the sign stands (halfway between two signs was tried and was wrong). at = over|sign|seen. Weight signs (R12) are skipped:
    they repeat 1 and 2.
 
 ARDOT gives no license on the server. Its metadata for the same highway data (gis.arkansas.gov) lets others
@@ -227,8 +227,10 @@ def feet(text):
     return round(ft + inch / 12, 4)
 
 
-# Roadside warnings with no low bridge near them, checked by the atlas owner on Dec 27, 2026
-NOT_LOW = [((-92.81905, 33.60175), round(12 + 8 / 12, 4)), ((-90.51135, 35.67836), 9.5)]
+# Low railroad bridges placed from USGS photos and confirmed by the atlas owner on Dec 27, 2026; the height is on
+# ARDOT's warning signs nearby, which these replace (id, place, feet, route)
+BRIDGES_SEEN = [('camden', (-92.82018, 33.60663), round(12 + 8 / 12, 4), 'AR 7'),
+                ('trumann', (-90.5101, 35.67836), 9.5, 'AR 69')]
 
 
 def clearances():
@@ -251,8 +253,9 @@ def clearances():
         near.append(s)
     # a roadside warning for a low spot that has its own overhead sign adds nothing
     side = [s for s in side if not any(abs(o['feet'] - s['feet']) < 0.26 and meters(o['c'], s['c']) < 1200 for o in over)]
-    side = [s for s in side if not any(s['feet'] == ft and meters(s['c'], c) < 1000 for c, ft in NOT_LOW)]
+    side = [s for s in side if not any(s['feet'] == ft and meters(s['c'], c) < 1100 for _, c, ft, _ in BRIDGES_SEEN)]
     out = [dict(s, at='over') for s in over] + [dict(s, at='sign') for s in side]
+    out += [{'c': list(c), 'feet': ft, 'route': route, 'id': i, 'at': 'seen'} for i, c, ft, route in BRIDGES_SEEN]
     print('  overhead %d, roadside warning signs %d; no readable height: %s' % (len(over), len(side), unread))
     return [{'type': 'Feature', 'geometry': {'type': 'Point', 'coordinates': s['c']},
              'properties': {'id': s['id'], 'feet': s['feet'], 'route': s['route'], 'at': s['at']}} for s in out]
