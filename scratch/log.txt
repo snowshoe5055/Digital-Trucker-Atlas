@@ -1,4 +1,0 @@
-spot info: Coordinates you typed. Near Tiffin River, Ohio Turnpike, Franklin Township, Ohio, 43570
-http 302 https://script.google.com/macros/s/AKfycbwSQtEUbwDAPqEjSSygV
-http 200 https://script.googleusercontent.com/macros/echo?user_conten
-result: Sent. Thank you for the report. 5.8 s
