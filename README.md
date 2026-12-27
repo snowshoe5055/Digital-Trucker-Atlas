@@ -37,14 +37,14 @@ The installed atlas opens in its own window with no browser bars, and saves the 
 
 ## <img src="docs/flags/US.png" height="22" alt="United States flag"> USA states on the map
 
-Every state has the federal layers (STAA truck routes, low bridge clearances, weight-posted and closed bridges, hazmat routes) and its size and weight limits in the **Limits** panel. 24 states and DC also have their own data so far:
+Every state has the federal layers (STAA truck routes, low bridge clearances, weight-posted and closed bridges, hazmat routes) and its size and weight limits in the **Limits** panel. XX states and DC also have their own data so far:
 
 | Flag | State | State and city data on the map |
 |:---:|---|---|
 | <img src="docs/flags/AL.png" height="22" alt="Alabama flag"> | Alabama | OpenStreetMap no-truck streets |
 | <img src="docs/flags/AK.png" height="22" alt="Alaska flag"> | Alaska | OpenStreetMap no-truck streets, weigh stations and rest areas (DOT&PF publishes no truck route or restriction map); full Limits panel with spring breakup weights, long-combination routes and the Whittier Tunnel rules |
 | <img src="docs/flags/AZ.png" height="22" alt="Arizona flag"> | Arizona | Coming soon: federal layers and the Limits panel for now |
-| <img src="docs/flags/AR.png" height="22" alt="Arkansas flag"> | Arkansas | Coming soon: federal layers and the Limits panel for now |
+| <img src="docs/flags/AR.png" height="22" alt="Arkansas flag"> | Arkansas | ARDOT weight-restricted highways, posted and closed bridges with the tons by truck type, no-truck, truck route and no-hazmat signs, posted low clearances, Highway Police weigh stations, OpenStreetMap no-truck streets |
 | <img src="docs/flags/CA.png" height="22" alt="California flag"> | California | Caltrans truck network (STAA, California Legal, kingpin advisory routes, special restrictions), San Francisco 3-ton streets and low clearances, Caltrans rest areas, CHP scales and agricultural inspection stations, OpenStreetMap no-truck streets |
 | <img src="docs/flags/CO.png" height="22" alt="Colorado flag"> | Colorado | Coming soon: federal layers and the Limits panel for now |
 | <img src="docs/flags/CT.png" height="22" alt="Connecticut flag"> | Connecticut | CTDOT no thru truck streets and parkway rules (with CTDOT's permission); OpenStreetMap no-truck streets |
@@ -114,6 +114,7 @@ Permission letters from agencies and companies are kept in [docs/permissions](do
 | Louisiana posted bridges | LA | [LA DOTD Posted Bridges](https://gis.dotd.la.gov/portal/apps/experiencebuilder/experience/?id=52d3aef7a8ce4a4ca82065b092db309c) map service, by `scripts/fetch_louisiana.py` | State public information (no license stated; permission asked) | `data/la-truck.geojson` | Monthly (data job) |
 | New Orleans truck routes | LA | [City of New Orleans GIS](https://maps.nola.gov/server/rest/services/Streets/Transportation/MapServer/1) (City Code Sec. 154-1561) | City public data | `data/la-truck.geojson` | Monthly (data job) |
 | Baton Rouge truck signs | LA | [Open Data BR traffic signs](https://data.brla.gov/d/twhu-tihc) (no-truck R5-2, weight R12, low clearance W12) | City-parish open data | `data/la-truck.geojson` | Monthly (data job) |
+| Arkansas truck limits | AR | [ARDOT map server](https://gis.ardot.gov/referenced/rest/services) (weight-restricted highways, posted bridges, sign inventory), by `scripts/fetch_arkansas.py` | State public data, as is; credit to the Arkansas Department of Transportation and U.S. DOT | `data/ar-truck.geojson`, `data/ar-clearances.geojson` | Monthly (data job) |
 | Rules page: UN/NA number lookup | US | [Hazardous Materials Table, 49 CFR 172.101 (eCFR)](https://www.ecfr.gov/current/title-49/section-172.101) | Federal, public domain | `data/hmt.json` | Monthly job (`hmt.yml`) |
 | Rules page: full rule PDFs (FMCSA parts 382-399, hazmat parts 107, 171-177) | US | [GovInfo annual CFR, title 49](https://www.govinfo.gov/app/collection/cfr) | Federal, public domain | `data/rule-pdfs.json` (links only) | Monthly job (`hmt.yml`) moves the links to each new October 1 edition |
 | Rules page: placard and marking pictures | US | [PHMSA DOT Chart 17](https://www.phmsa.dot.gov/training/hazmat/publications) (copy in `data/raw/phmsa-dot-chart-17.pdf`); OSHA symbols from the PHMSA/OSHA bulk labeling poster (`data/raw/phmsa-osha-hazcom-poster.pdf`) | Federal, public domain | `img/placards/`, `img/marks/` | By hand when PHMSA updates the chart |

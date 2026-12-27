@@ -285,6 +285,8 @@ def federal_sites():
         name = re.sub(r'^NHS (Rest Stop \d+: |[^\n]*\n)', '', p.get('n') or '').strip()   # Mississippi: "NHS Welcome Center\nPike County ..."
         if re.match(r'NHS Rest Stop or Truck Facility \d+$|UNKNOWN$', name):
             name = ''   # a survey number is no name
+        if p['s'] == 'AR':   # ARDOT's site codes: "Van Buren (WC) (4-8-A)" is the Van Buren Welcome Center
+            name = re.sub(r'\s*\(\d+-\d+-[A-Z]\)$', ' Rest Area', name).replace(' (WC) Rest Area', ' Welcome Center')
         p['n'] = name
         if not name:
             p.pop('n')

@@ -47,3 +47,6 @@ J. J. Keller, coopsareopen.com), each lot checked on USGS aerial photos; they ar
 Heflin (Cleburne County); the rest of the state is weigh-in-motion and portable scales. Vermont weighs mostly with mobile crews at
 parking areas; Fair Haven and Putney SB are the fixed ones. I-70 WB Wheeling, West Virginia is on
 only one old list; the owner confirmed it on Dec 27, 2026.
+
+Arkansas (Dec 27, 2026): the eight stations on the Arkansas Highway Police page (ardot.gov, command staff), with mile markers from the
+state's permit rules, each placed from USGS aerial photos and cross-checked with Google Maps.

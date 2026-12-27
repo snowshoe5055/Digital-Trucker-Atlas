@@ -168,7 +168,9 @@ def bridges():
         shut = p.get('SNBIPostingStatus') == 'Closed to Traffic'
         limits = {'s1': tons(p, 'a25'), 's6': tons(p, 'a6'), 'tt': tons(p, 'TruckTrailer'), 'dd': tons(p, 'Dual')}
         if not any(limits.values()):
-            limits = {'c3': tons(p, 'Code4'), 'c4': tons(p, 'Code9'), 'c5': tons(p, 'Code5')}
+            # ARDOT's legal weights for these trucks are 45,000, 62,000 and 80,000 lb: a number that high is no limit
+            limits = {k: t if t and t < legal else None for k, t, legal in (
+                ('c3', tons(p, 'Code4'), 22.5), ('c4', tons(p, 'Code9'), 31), ('c5', tons(p, 'Code5'), 40))}
         if not shut and not any(limits.values()) and any(
                 tidy(p.get(k)) for k in ('EV2', 'EV3', 'EVGrossActual', 'EVSingleAxleActual', 'EVTandemActual')):
             ev_only += 1
