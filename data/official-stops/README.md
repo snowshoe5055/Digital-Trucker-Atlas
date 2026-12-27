@@ -12,7 +12,6 @@ Corrections to FHWA's truck parking survey (real plaza names, closed plazas, wei
 `data/federal-stop-fixes.json`, not here.
 
 Weigh stations still to place (looked for on USGS aerial photos Dec 26, 2026, no scale lot found yet):
-- Not looked for yet: Alaska DOT&PF's Potter (Seward Hwy MP 114), Ester (Parks Hwy MP 351) and one Glenn Hwy side
 - Mississippi: MS 35 Sandy Hook (maybe the wide spot at 31.01674, -89.79608) and MS 24/33 Centreville (maybe the paved lot at 31.0771, -91.07215); neither is confirmed
 
 Rhode Island: the State Police scale at Richmond is from news reports and the federal survey, not a published list.
