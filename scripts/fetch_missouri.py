@@ -193,11 +193,6 @@ def zones():
     return feats
 
 
-# Left off at the atlas owner's word (Dec 27, 2026: "no" low bridge there). MoDOT lists Route CC at 9 ft 7 in under the
-# railroad and the USGS photo shows the road passing under it, so ask again before trusting this; to put it back, empty the set.
-LEFT_OFF = {'RB07302'}
-
-
 def clearances():
     fields = 'STRUCTURE_ID,ROUTE_DESIGNATION,ROUTE_CHECK,DIRECTION,COUNTY_NAME,MYDESCRIPTION,QUERY_INCHES,STRUC_DESIGN_NO'
     spots = []
@@ -211,8 +206,6 @@ def clearances():
         name = road(p.get('ROUTE_DESIGNATION'), p.get('ROUTE_CHECK'))
         way = {'N': 'northbound', 'S': 'southbound', 'E': 'eastbound', 'W': 'westbound'}.get(tidy(p.get('DIRECTION')), '')
         number = tidy(p.get('STRUC_DESIGN_NO'))
-        if number in LEFT_OFF:
-            continue
         twin = next((s for s in spots if s['no'] == number and s['inches'] == inches and meters(s['c'], c) < 40), None)
         if twin:   # one overpass, several road names or both directions
             if name not in twin['routes']:
