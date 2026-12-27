@@ -1,4 +1,4 @@
-# NY, FL, OR
+# moved plazas
 import json,urllib.request as r,urllib.parse as u,time,math
 UA={'User-Agent':'DigitalTruckerAtlas/1.0 (github.com/snowshoe5055/Digital-Trucker-Atlas)'}
 P=json.load(open('scratch/pl.json'));H=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter']
