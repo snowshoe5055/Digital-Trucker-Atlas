@@ -164,6 +164,96 @@
     -76.01805,
     39.58301
    ]
+  },
+  {
+   "s": "WV",
+   "n": "Mineral Wells weigh station",
+   "d": "I-77 Southbound, mile 169",
+   "src": "Truck scale lists, checked on USGS aerial photos",
+   "at": [
+    -81.53765,
+    39.17341
+   ]
+  },
+  {
+   "s": "WV",
+   "n": "Mineral Wells weigh station",
+   "d": "I-77 Northbound, mile 168",
+   "src": "Truck scale lists, checked on USGS aerial photos",
+   "at": [
+    -81.53722,
+    39.17171
+   ]
+  },
+  {
+   "s": "WV",
+   "n": "Teays Valley weigh station",
+   "d": "I-64 Westbound, near mile 37",
+   "src": "Truck scale lists, checked on USGS aerial photos",
+   "at": [
+    -81.95756,
+    38.45858
+   ]
+  },
+  {
+   "s": "WV",
+   "n": "Teays Valley weigh station",
+   "d": "I-64 Eastbound, near mile 37",
+   "src": "Truck scale lists, checked on USGS aerial photos",
+   "at": [
+    -81.95457,
+    38.45714
+   ]
+  },
+  {
+   "s": "WV",
+   "n": "Wheeling weigh station",
+   "d": "I-70 Eastbound, near mile 4",
+   "src": "Truck scale lists, checked on USGS aerial photos",
+   "at": [
+    -80.67988,
+    40.05633
+   ]
+  },
+  {
+   "s": "WV",
+   "n": "Fairmont weigh station",
+   "d": "I-79 Southbound, mile 141",
+   "src": "Truck scale lists, checked on USGS aerial photos",
+   "at": [
+    -80.0663,
+    39.51252
+   ]
+  },
+  {
+   "s": "WV",
+   "n": "Fairmont weigh station",
+   "d": "I-79 Northbound, mile 140",
+   "src": "Truck scale lists, checked on USGS aerial photos",
+   "at": [
+    -80.0655,
+    39.51186
+   ]
+  },
+  {
+   "s": "VT",
+   "n": "Fair Haven weigh station",
+   "d": "US 4 Eastbound, at the welcome center",
+   "src": "Truck scale lists, checked on USGS aerial photos",
+   "at": [
+    -73.29002,
+    43.58718
+   ]
+  },
+  {
+   "s": "VT",
+   "n": "Springfield weigh station",
+   "d": "I-91 Southbound, mile 39",
+   "src": "Truck scale lists, checked on USGS aerial photos",
+   "at": [
+    -72.44826,
+    43.23498
+   ]
   }
  ],
  "rest": [

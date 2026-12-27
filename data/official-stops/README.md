@@ -41,3 +41,8 @@ Alaska (Dec 27, 2026): the nine fixed stations and mileposts in Alaska DOT&PF's 
 OpenStreetMap or USGS aerial photos and cross-checked with Google Maps. Mississippi gained Olive Branch (both sides) and
 Crossroads the same day. Left out: US 82 WB Greenville (lot at 33.32246, -91.11618). It is on J. J. Keller's list but not Drivewyze's, and
 the owner said it doesn't look in use.
+
+Alabama, Vermont and West Virginia (Dec 27, 2026): no agency list found, so trucker lists (Drivewyze, Fleetworthy, Trucker Path,
+J. J. Keller, coopsareopen.com), each lot checked on USGS aerial photos; they are in `data/stop-checks.json`. Alabama has one regular station, I-20 WB
+Heflin (Cleburne County); the rest of the state is weigh-in-motion and portable scales. Vermont weighs mostly with mobile crews at
+parking areas; Fair Haven and Putney SB are the fixed ones. Not sure: I-70 WB Wheeling, West Virginia (lot at 40.05546, -80.6776; only one old list has it).
