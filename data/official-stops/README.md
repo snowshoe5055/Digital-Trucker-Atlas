@@ -32,7 +32,7 @@ North Carolina: the Highway Patrol's page (ncshp.gov/ncshp/commercial-vehicles/w
 each side was placed on its lot from USGS aerial photos. Mississippi: no agency list found. Station names come from truck scale lists
 (J. J. Keller, checked against Drivewyze's); only stations whose lot shows on the aerial photo were put in.
 
-Michigan (Dec 27, 2026): all 14 signs for the State Police list's nine stations (michigan.gov/msp, Commercial Vehicle Enforcement
+Michigan (Dec 27, 2026): 13 signs for eight of the nine stations on the State Police list (michigan.gov/msp, Commercial Vehicle Enforcement
 Division). The page gives only route and direction, so mile markers came from trucker lists and each lot from USGS aerial photos.
-Powers has a street address (W3864 US 2/41). Mackinac Bridge has no scale lot of its own on the photo; its sign is at the toll plaza.
+Powers has a street address (W3864 US 2/41). Not placed: Mackinac Bridge (I-75). No scale lot shows on the photo, and the owner said the toll plaza isn't it.
 Grass Lake westbound was first put about 3.5 miles too far west (at mile 147) on Dec 26; corrected Dec 27.
