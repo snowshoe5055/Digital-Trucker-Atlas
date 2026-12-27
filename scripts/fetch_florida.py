@@ -197,6 +197,8 @@ def stops():
         p = spaces(c, pick(a, 'Truck_RV_Parking_Spaces'))
         if p:
             props['p'] = p
+        if kind == 'plaza' and 'Broward' in name and meters(c, [-80.18, 26.23]) < 100:
+            c = [-80.1825, 26.227]   # FDOT's point is on the ramps 500 yards north of Pompano Service Plaza (checked on photos)
         rest.append({'type': 'Feature', 'geometry': {'type': 'Point', 'coordinates': c}, 'properties': props})
     print('  FDOT facility types:', json.dumps(types))
     for a, g in features(PLAZAS):

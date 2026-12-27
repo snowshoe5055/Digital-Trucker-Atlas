@@ -281,7 +281,10 @@ def federal_sites():
         kind = 'weigh' if FEDERAL_WEIGH.search(name) else 'plaza' if FEDERAL_PLAZA.search(name) else 'rest'
         # Fixes: by name, or by name and position when the survey uses one name for several places
         xy = f['geometry']['coordinates']
-        fix = (fixes.get('%s|%s|%s,%s' % (p['s'], name, xy[0], xy[1])) or fixes.get('%s|%s' % (p['s'], name)) or {})
+        # (or by name and road, when both directions share one spot); 'at' moves the point onto the plaza's own lot
+        fix = (fixes.get('%s|%s|%s,%s' % (p['s'], name, xy[0], xy[1])) or
+               fixes.get('%s|%s|%s' % (p['s'], name, p.get('r'))) or
+               fixes.get('%s|%s' % (p['s'], name)) or {})
         kind = fix.get('k', kind)
         if kind == 'closed':
             continue
@@ -304,7 +307,8 @@ def federal_sites():
             p.pop('n')
         if kind != 'weigh':
             p['k'] = kind
-        (weigh if kind == 'weigh' else rest).append({'type': 'Feature', 'properties': p, 'geometry': f['geometry']})
+        (weigh if kind == 'weigh' else rest).append({'type': 'Feature', 'properties': p,
+                                                   'geometry': {'type': 'Point', 'coordinates': fix.get('at', xy)}})
     return weigh, rest
 
 

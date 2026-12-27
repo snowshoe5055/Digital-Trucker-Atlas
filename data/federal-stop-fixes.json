@@ -1,5 +1,5 @@
 {
- "about": "Corrections to FHWA's truck parking survey (data/truck-parking.geojson), used by scripts/build_stops.py. Key: state|survey name, or state|survey name|longitude,latitude when one name is used for several places. k: weigh, plaza, rest, parking or closed (left out). Checked Dec 26, 2026 against the agencies' lists: PA Turnpike, Ohio Turnpike, NJTA, Maine Turnpike, MassDOT, Maryland SHA (TWIS); Illinois oases closed for tollway widening; Rhode Island State Police still use the Richmond scale.",
+ "about": "Corrections to FHWA's truck parking survey (data/truck-parking.geojson), used by scripts/build_stops.py. Key: state|survey name, or state|survey name|longitude,latitude when one name is used for several places, or state|survey name|road when the survey puts both directions on one spot. k: weigh, plaza, rest, parking or closed (left out). Checked Dec 26, 2026 against the agencies' lists: PA Turnpike, Ohio Turnpike, NJTA, Maine Turnpike, MassDOT, Maryland SHA (TWIS); Illinois oases closed for tollway widening; Rhode Island State Police still use the Richmond scale. at: the plaza's own lot, where the survey's point is on the highway, on the wrong side or away from the plaza (checked Dec 27, 2026 on USGS aerial photos and OpenStreetMap).",
  "fixes": {
   "PA|NHS Rest Stop or Truck Facility 64": {
    "k": "plaza",
@@ -184,11 +184,19 @@
   },
   "CT|CT Service Plaza- Fairfield NB": {
    "k": "plaza",
-   "n": "Fairfield Service Plaza"
+   "n": "Fairfield Service Plaza",
+   "at": [
+    -73.2557,
+    41.14658
+   ]
   },
   "CT|CT Service Plaza- Fairfield SB": {
    "k": "plaza",
-   "n": "Fairfield Service Plaza"
+   "n": "Fairfield Service Plaza",
+   "at": [
+    -73.25651,
+    41.14791
+   ]
   },
   "CT|CT Service Plaza- Milford NB": {
    "k": "plaza",
@@ -208,11 +216,19 @@
   },
   "CT|CT Service Plaza- Madison NB": {
    "k": "plaza",
-   "n": "Madison Service Plaza"
+   "n": "Madison Service Plaza",
+   "at": [
+    -72.5804,
+    41.2904
+   ]
   },
   "CT|CT Service Plaza- Madison SB": {
    "k": "plaza",
-   "n": "Madison Service Plaza"
+   "n": "Madison Service Plaza",
+   "at": [
+    -72.58035,
+    41.29174
+   ]
   },
   "CT|CT Service Plaza- Montville SB": {
    "k": "plaza",
@@ -220,11 +236,19 @@
   },
   "CT|CT Service Plaza- Plainfield NB": {
    "k": "plaza",
-   "n": "Plainfield Service Plaza"
+   "n": "Plainfield Service Plaza",
+   "at": [
+    -71.87725,
+    41.75409
+   ]
   },
   "CT|CT Service Plaza- Plainfield SB": {
    "k": "plaza",
-   "n": "Plainfield Service Plaza"
+   "n": "Plainfield Service Plaza",
+   "at": [
+    -71.8783,
+    41.75421
+   ]
   },
   "OH|Ohio Turnpike Glacier Hills Service Plaza": {
    "n": "Glacier Hills Service Plaza",
@@ -240,7 +264,11 @@
   },
   "WV|Bluestone Travel Plaza": {
    "k": "plaza",
-   "n": "Morton Travel Plaza"
+   "n": "Morton Travel Plaza",
+   "at": [
+    -81.38285,
+    38.10211
+   ]
   },
   "WV|Tamarack": {
    "k": "plaza",
@@ -254,11 +282,19 @@
   "NJ|John Fenwick": {
    "k": "plaza",
    "n": "John Fenwick Service Area",
-   "r": "NJ Turnpike NB"
+   "r": "NJ Turnpike NB",
+   "at": [
+    -75.39623,
+    39.69571
+   ]
   },
   "NJ|Walt Whitman": {
    "k": "plaza",
-   "n": "Walt Whitman Service Area"
+   "n": "Walt Whitman Service Area",
+   "at": [
+    -75.0025,
+    39.88558
+   ]
   },
   "NJ|James Fenimore Cooper": {
    "k": "plaza",
@@ -266,11 +302,19 @@
   },
   "NJ|Woodrow Wilson": {
    "k": "plaza",
-   "n": "Woodrow Wilson Service Area"
+   "n": "Woodrow Wilson Service Area",
+   "at": [
+    -74.62897,
+    40.17656
+   ]
   },
   "NJ|Richard Stockton": {
    "k": "plaza",
-   "n": "Richard Stockton Service Area"
+   "n": "Richard Stockton Service Area",
+   "at": [
+    -74.63085,
+    40.178
+   ]
   },
   "NJ|Molly Pitcher": {
    "k": "plaza",
@@ -308,31 +352,66 @@
   },
   "MA|Service Plaza NB|-71.02573,41.95637": {
    "k": "plaza",
-   "n": "Bridgewater Service Plaza"
+   "n": "Bridgewater Service Plaza",
+   "r": "SR 24 NB",
+   "at": [
+    -71.0257,
+    41.9566
+   ]
   },
   "MA|Service Plaza SB|-71.02573,41.95637": {
    "k": "plaza",
-   "n": "Bridgewater Service Plaza"
+   "n": "Bridgewater Service Plaza",
+   "r": "SR 24 SB",
+   "at": [
+    -71.02737,
+    41.95606
+   ]
   },
   "MA|Service Plaza EB|-72.02665,42.13948": {
    "k": "plaza",
-   "n": "Charlton Service Plaza"
+   "n": "Charlton Service Plaza",
+   "r": "I-90 EB",
+   "at": [
+    -72.02518,
+    42.13998
+   ]
   },
   "MA|Service Plaza WB|-71.96257,42.15673": {
    "k": "plaza",
-   "n": "Charlton Service Plaza"
+   "n": "Charlton Service Plaza",
+   "r": "I-90 WB",
+   "at": [
+    -71.96376,
+    42.15642
+   ]
   },
   "MA|Service Plaza WB|-71.59074,42.24619": {
    "k": "plaza",
-   "n": "Westborough Service Plaza"
+   "n": "Westborough Service Plaza",
+   "r": "I-90 WB",
+   "at": [
+    -71.59159,
+    42.24537
+   ]
   },
   "MA|Service Plaza EB|-71.36533,42.31177": {
    "k": "plaza",
-   "n": "Natick Service Plaza"
+   "n": "Natick Service Plaza",
+   "r": "I-90 EB",
+   "at": [
+    -71.36434,
+    42.31167
+   ]
   },
   "MA|Service Plaza WB|-71.42842,42.31266": {
    "k": "plaza",
-   "n": "Framingham Service Plaza"
+   "n": "Framingham Service Plaza",
+   "r": "I-90 WB",
+   "at": [
+    -71.42837,
+    42.31217
+   ]
   },
   "MA|Service Plaza SB|-70.88469,42.87975": {
    "k": "rest",
@@ -366,7 +445,11 @@
   "OH|Ohio Turnpike Plaza|-82.22304,41.37972": {
    "k": "plaza",
    "n": "Vermilion Valley Service Plaza",
-   "m": "139.5"
+   "m": "139.5",
+   "at": [
+    -82.22388,
+    41.3776
+   ]
   },
   "OH|Ohio Turnpike Plaza|-83.87091,41.59931": {
    "k": "closed"
@@ -377,7 +460,11 @@
   "OH|Ohio Turnpike Plaza|-84.40798,41.60437": {
    "k": "plaza",
    "n": "Tiffin River Service Plaza",
-   "m": "20.8"
+   "m": "20.8",
+   "at": [
+    -84.40683,
+    41.60337
+   ]
   },
   "OH|Ohio Turnpike Plaza|-84.40779,41.60578": {
    "k": "plaza",
@@ -403,6 +490,56 @@
   "VT|Colchester North Weight Station": {
    "k": "weigh",
    "n": "Colchester weigh station"
+  },
+  "IL|TW Belvidere Oasis|I-90WB": {
+   "k": "plaza",
+   "n": "Belvidere Oasis",
+   "at": [
+    -88.83462,
+    42.23444
+   ]
+  },
+  "IL|TW Belvidere Oasis|I-90EB": {
+   "k": "plaza",
+   "n": "Belvidere Oasis",
+   "at": [
+    -88.83462,
+    42.23282
+   ]
+  },
+  "IL|TW Chicago Southland Lincoln Oasis|(I-94/I-294/I-80)WB": {
+   "k": "plaza",
+   "n": "Chicago Southland Lincoln Oasis",
+   "at": [
+    -87.5993,
+    41.57997
+   ]
+  },
+  "IL|TW Chicago Southland Lincoln Oasis|(I-94/I-294/I-80)EB": {
+   "k": "plaza",
+   "n": "Chicago Southland Lincoln Oasis",
+   "at": [
+    -87.59917,
+    41.57763
+   ]
+  },
+  "IL|TW Lake Forest Oasis|-87.9019,42.2553": {
+   "k": "plaza",
+   "n": "Lake Forest Oasis",
+   "r": "I-94 SB",
+   "at": [
+    -87.90246,
+    42.25303
+   ]
+  },
+  "IL|TW Lake Forest Oasis|-87.90137,42.25293": {
+   "k": "plaza",
+   "n": "Lake Forest Oasis",
+   "r": "I-94 NB",
+   "at": [
+    -87.90014,
+    42.25293
+   ]
   }
  }
 }

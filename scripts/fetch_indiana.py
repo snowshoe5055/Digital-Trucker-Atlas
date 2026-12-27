@@ -104,6 +104,9 @@ def rest():
         name = (p.get('SITE_NAME') or '').strip()
         if g.get('type') != 'Point' or not name:
             continue
+        if 'travel plaza 8,' in name.lower():   # Fremont, mile 146: INDOT still says open, but the Toll Road shut it for good in 2015
+            closed.append(name + ' (closed since 2015)')
+            continue
         if 'open' != (p.get('STATUS') or '').strip().lower():
             closed.append('%s (%s)' % (name, p.get('STATUS')))
             continue
