@@ -784,7 +784,7 @@
 {"type":"Feature","properties":{"k":"rest","n":"Sault Sainte Marie Welcome Center","d":"I-75 South, mile 394","t":1,"src":"MDOT","p":11,"s":"MI"},"geometry":{"type":"Point","coordinates":[-84.37206,46.4923]}},
 {"type":"Feature","properties":{"k":"rest","n":"Marquette Welcome Center","d":"US-41","t":1,"src":"MDOT","p":6,"s":"MI"},"geometry":{"type":"Point","coordinates":[-87.3628,46.5043]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-93.35271,43.51575]},"properties":{"k":"rest","t":1,"n":"Albert Lea travel information center","p":29,"d":"I-35 Northbound, mile 1","src":"MnDOT","s":"MN"}},
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-95.6521,43.56684]},"properties":{"k":"rest","t":1,"n":"Worthington T.I.C. rest area","p":8,"d":"MN 60 both directions, mile 4","src":"MnDOT","s":"MN"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-95.6521,43.56684]},"properties":{"k":"rest","t":1,"n":"Worthington travel information center","p":8,"d":"MN 60 both directions, mile 4","src":"MnDOT","s":"MN"}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-96.46245,43.60704]},"properties":{"k":"rest","t":1,"n":"Beaver Creek travel information center","p":22,"d":"I-90 Eastbound","src":"MnDOT","s":"MN"}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-95.08333,43.63511]},"properties":{"k":"rest","t":1,"n":"Clear Lake rest area","p":7,"d":"I-90 Eastbound, mile 69","src":"MnDOT","s":"MN"}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-95.98127,43.63705]},"properties":{"k":"rest","t":1,"n":"Adrian rest area","p":6,"d":"I-90 Eastbound, mile 24","src":"MnDOT","s":"MN"}},
