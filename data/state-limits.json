@@ -1261,30 +1261,92 @@
   },
   "MN": {
    "name": "Minnesota",
-   "width": "102 in",
-   "height": "13' 6\"",
-   "trailer": "48 ft; up to 53 ft with kingpin 43 ft or less",
-   "kpra": "43 ft (for trailers over 48 ft)",
-   "doubles": "28' 6\" each trailer; combinations over 75 ft only on four-lane divided and designated highways",
-   "overall": "75 ft statewide, except on designated highways",
-   "gross": "80,000 lb on Interstates",
-   "single": "20,000 lb on Interstates (federal)",
-   "tandem": "34,000 lb on Interstates (federal)",
+   "width": "102 in (8 ft 6 in)",
+   "height": "13 ft 6 in. Go by the sign at each bridge",
+   "trailer": "48 ft semitrailer; up to 53 ft if the kingpin to the center of the rear axles is 43 ft or less",
+   "kpra": "43 ft, kingpin to the center of the rear axle group, for trailers over 48 ft",
+   "doubles": "28 ft 6 in each trailer, only on divided highways with 4 or more lanes and designated routes",
+   "overall": "75 ft. Longer tractor-semitrailers may use divided highways with 4 or more lanes and designated routes (orange and blue lines on the map). Single truck 45 ft; stinger-steered auto transporters 80 ft; saddlemounts 97 ft",
+   "gross": "80,000 lb with 5 or more axles spaced right. In winter state law adds 10% between dates MnDOT sets for each zone (a permit is needed on the Interstate)",
+   "single": "20,000 lb on paved roads, 18,000 lb on unpaved roads, unless a sign gives less",
+   "tandem": "34,000 lb",
+   "speed": "Same as cars: 70 mph on rural Interstates, 65 mph on Interstates in urban areas and on expressways, 55 mph on other roads, unless posted (169.14)",
+   "lanes": "None found for trucks only. Leave the left lane to let others pass (169.18). Outside towns trucks must stay 500 ft behind the vehicle ahead except to pass",
+   "idle": "No state law found. Minneapolis: diesel trucks 5 minutes in any hour",
+   "chain": "None found (chains are never required). Tire chains are allowed when snow or ice calls for them (169.72)",
+   "frost": "Spring thaw, about March to mid May by zone: 5 tons an axle on unpaved roads and 10 tons on paved ones unless signed. Some state highways drop to 7 or 5 tons (brown dashes on the map). MnDOT sets the dates; counties and cities post their own (169.87)",
+   "apu": {
+    "amount": "550 lb",
+    "rule": "Up to 550 lb over the gross and axle limits for idle-reduction or emissions equipment.",
+    "cite": "Minn. Stat. 169.824",
+    "url": "https://www.revisor.mn.gov/statutes/cite/169.824"
+   },
    "notes": [
-    "Single vehicle 45 ft."
+    "I-35E in St. Paul between West 7th Street (MN 5) and I-94: no trucks over 9,000 lb. Use I-94 and I-494 or I-694 instead.",
+    "Weigh stations: nine on the map. When the signs say so, trucks registered for more than 10,000 lb must pull in.",
+    "Low bridges: about 365 spots under 15 ft, most of them railroad bridges on city and township roads. MnDOT gives the height in tenths of a foot, and Minneapolis measures its own; the atlas shows the lower one. The sign can be a few inches lower.",
+    "Posted bridges: about 1,170 bridges with a limit and about 70 closed ones (white and red dots, tap one), with tons for a single truck, a semi, and a truck and trailer.",
+    "Minneapolis and St. Paul: truck routes are the blue lines. Neither city allows vehicles over 26,000 lb to park on the street except to load or unload.",
+    "Permits and questions: MnDOT Commercial Vehicle Operations, 651-296-6000."
    ],
    "sources": [
     [
-     "Minn. Stat. 169.81 (size)",
-     "https://www.revisor.mn.gov/statutes/cite/169.81/version/2024-11-01%2017:15:18+00:00"
+     "Minn. Stat. 169.80 (width)",
+     "https://www.revisor.mn.gov/statutes/cite/169.80"
+    ],
+    [
+     "Minn. Stat. 169.81 (height, length)",
+     "https://www.revisor.mn.gov/statutes/cite/169.81"
+    ],
+    [
+     "Minn. Stat. 169.824 (weight, APU)",
+     "https://www.revisor.mn.gov/statutes/cite/169.824"
+    ],
+    [
+     "Minn. Stat. 169.826 (winter weights)",
+     "https://www.revisor.mn.gov/statutes/cite/169.826"
+    ],
+    [
+     "Minn. Stat. 169.87 (spring limits)",
+     "https://www.revisor.mn.gov/statutes/cite/169.87"
+    ],
+    [
+     "Minn. Stat. 169.14 (speed)",
+     "https://www.revisor.mn.gov/statutes/cite/169.14"
+    ],
+    [
+     "Minn. Stat. 169.18 (lanes, following)",
+     "https://www.revisor.mn.gov/statutes/cite/169.18"
+    ],
+    [
+     "Minn. Stat. 169.72 (chains)",
+     "https://www.revisor.mn.gov/statutes/cite/169.72"
+    ],
+    [
+     "Minn. Stat. 169.85 (weigh stations)",
+     "https://www.revisor.mn.gov/statutes/cite/169.85"
+    ],
+    [
+     "MnDOT Truck Book, weight limits",
+     "https://www.dot.state.mn.us/cvo/mntruckbook/2022/section-04.pdf"
+    ],
+    [
+     "MnDOT weigh stations",
+     "https://www.dot.mn.gov/cvo/weigh-stations.html"
+    ],
+    [
+     "MnDOT Twin Trailer map (I-35E)",
+     "https://www.dot.mn.gov/ofrw/maps/Twin-Trailer-Truck-Network-2019.pdf"
+    ],
+    [
+     "Minneapolis idling rule",
+     "https://www.minneapolismn.gov/government/departments/health/sustainability-homes-environment/environmental-services-inspections"
+    ],
+    [
+     "St. Paul truck parking",
+     "https://stpaul.gov/departments/public-works/traffic-lighting/truck-parking"
     ]
-   ],
-   "apu": {
-    "amount": "550 lb",
-    "rule": "Documentation or a demonstration on request.",
-    "cite": "Minn. Stat. 169.824",
-    "url": "https://afdc.energy.gov/fuels/laws/IR?state=mn"
-   }
+   ]
   },
   "MS": {
    "name": "Mississippi",

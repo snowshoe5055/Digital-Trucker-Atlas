@@ -103,6 +103,11 @@ def words(v):
 def street(v):
     """"CSAH 66(BROADWAY)" -> "Broadway (County Road 66)"; "MUN 327" -> "city street"."""
     text = tidy(v)
+    plain = {'RAILROAD': 'railroad', 'PEDESTRIAN': 'footbridge', 'SKYWAY': 'skyway', 'BUILDING': 'building', 'LRT': 'light rail',
+             'ALLEY': 'alley', 'UTILITIES': 'utility bridge'}
+    if text.upper() in plain:
+        return plain[text.upper()]
+    text = re.sub(r'^ALY (\d+)$', r'ALLEY \1', re.sub(r'^TR (\d+)$', r'TWNS \1', text))
     m = re.match(r'(.*?)\s*\((.+)\)\s*$', text)
     if m:
         a, b = m[1], m[2]
@@ -175,11 +180,20 @@ def limits(layer, kind):
     feats = []
     for p, g in rows(LOADS + layer, extra=LINES):
         start, end = p.get('SPRING_START_DATE') or p.get('START_DATE'), p.get('SPRING_END_DATE') or p.get('END_DATE')
-        if not g or (kind == 'limit' and end and end / 1000 < time.time()):
+        if not g:
             continue
-        feats.append(feature(g, {'k': kind, 'n': tidy(p.get('ROUTE_LABEL')), 'tons': number(p.get('POSTING_TONS')),
+        feats.append(feature(g, {'k': kind if end else 'limit',   # no end date: in force all year 'n': tidy(p.get('ROUTE_LABEL')), 'tons': number(p.get('POSTING_TONS')),
                                  'd': tidy(p.get('RESTRICTED_ROUTE_DESCRIPTION')), 'on': day(start), 'off': day(end)}))
     return feats
+
+
+def loads():
+    """Spring limits; the ones without an end date go to loads.all_year with the Exceptions the first list leaves out."""
+    now = limits('Current_Load_Limits_(hosted)_view/FeatureServer/13', 'season')
+    listed = {f['properties'].get('d') for f in now}
+    more = [f for f in limits('Exceptions_view/FeatureServer/1', 'limit') if f['properties'].get('d') not in listed]
+    loads.all_year = [f for f in now + more if f['properties']['k'] == 'limit']
+    return [f for f in now + more if f['properties']['k'] == 'season']
 
 
 def bridges():
@@ -195,9 +209,9 @@ def bridges():
         other = street(parts[1]) if len(parts) > 1 else ''
         num = tidy(p.get('BRIDGE_NUMBER'))
         tall = min([v for v in (p.get('VERTICAL_CLR_RD1_FEET'), p.get('VERTICAL_CLR_RD2_FEET')) if v and v > 7] or [99])
-        if tall < 15 and not (on and state == 'K') and 'edestrian' not in name:
-            bridges.low.append({'c': c, 'no': num, 'feet': tall, 'route': name, 'over': other, 'deck': 1 if on else None})
-        if on and state in ('P', 'K', 'R', 'D') and 'edestrian' not in name:
+        if tall < 15 and not (on and state == 'K') and name != 'footbridge':
+            bridges.low.append({'c': c, 'no': num, 'feet': round(tall, 1), 'route': name, 'over': other, 'deck': 1 if on else None})
+        if on and state in ('P', 'K', 'R', 'D') and name != 'footbridge':
             props = {'k': 'bridge', 's': state, 'n': name, 'x': other, 'id': num}
             if state != 'K':
                 props.update(one=number(p.get('VEHICLE_POSTED_CAPACITY')), semi=number(p.get('SEMI_POSTED_CAPACITY')),
@@ -256,7 +270,7 @@ def rest():
         if not g:
             continue
         name = re.sub(r'\s*\(.*?\)', '', tidy(p.get('REST_AREA_NAME')))
-        name = re.sub(r' TIC$', ' travel information center', name)
+        name = re.sub(r' (TIC|T\.I\.C\.)$', ' travel information center', name)
         if not re.search(r'center|wayside|rest area', name, re.I):
             name += ' rest area'
         way, mile = tidy(p.get('REST_AREA_DIRECTION_SERVED')), p.get('CARTO_MILE')
@@ -288,10 +302,9 @@ def main():
     for f in load(OUT):
         old.setdefault(f['properties'].get('k'), []).append(f)
     parts, broken = {}, False
-    bridges.low = []
+    bridges.low, loads.all_year = [], []
     for kind, fn in (('route', routes), ('no', bans),
-                     ('season', lambda: limits('Current_Load_Limits_(hosted)_view/FeatureServer/13', 'season')),
-                     ('limit', lambda: limits('Exceptions_view/FeatureServer/1', 'limit')),
+                     ('season', loads), ('limit', lambda: loads.all_year),
                      ('bridge', bridges), ('clear', clearances), ('rest', rest)):
         try:
             got, failed = fn(), False
