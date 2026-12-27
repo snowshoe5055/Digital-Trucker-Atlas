@@ -16,6 +16,9 @@ Weigh stations still to place (looked for on USGS aerial photos Dec 26, 2026, no
 
 Rhode Island: the State Police scale at Richmond is from news reports and the federal survey, not a published list.
 
+`data/stop-moves.json` puts rest areas and truck parking on their own lot where the source's point is on the highway, on the wrong side
+or stacked on another one (checked Dec 27, 2026). If a source later moves its point, the job log lists it as "no longer at the old spot".
+
 `data/stop-checks.json` has the places checked on aerial photos in states without a file here, and the OpenStreetMap "weigh stations"
 that aren't: most were pay scales at truck stops, which `scripts/build_stops.py` now leaves out in every state.
 

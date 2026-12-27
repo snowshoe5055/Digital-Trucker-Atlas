@@ -66,6 +66,7 @@ CHECKS = 'data/stop-checks.json'   # places checked by hand on USGS aerial photo
 TRUCK_STOP_M = 250   # OpenStreetMap "weigh stations" this close to a truck stop are its pay scale (CAT scale)
 NOTES = 'data/rest-area-notes.json'   # extra lines for rest areas, by state and name
 FIXES = 'data/federal-stop-fixes.json'   # names, kinds and closings for FHWA's survey, by state and survey name
+MOVES = 'data/stop-moves.json'   # rest areas put on their own lot
 
 
 def osm_rest_ok(f):
@@ -227,6 +228,7 @@ def main():
         if f['properties'].get('src') == 'osm' and len(name) > 50 and name[0].islower():
             f['properties'].pop('n')
     rest = official(checked(rest, checks.get('rest', [])), 'rest')
+    rest = moved(rest)
     add_notes(rest)
     write(WEIGH_OUT, weigh)
     write(REST_OUT, rest)
@@ -344,6 +346,32 @@ def add_notes(rest):
         for name in state.get('places', {}) if isinstance(state, dict) else ():
             if (st, name) not in used:
                 print('WARNING: %s rest area note matches nothing: %s' % (st, name))
+
+
+def moved(rest):
+    """Put rest areas on their own lot where the source's point is on the highway or the wrong side (data/stop-moves.json)."""
+    if not os.path.exists(MOVES):
+        return rest
+    left = json.load(open(MOVES))['moves']
+    total, spots, gone, missed = len(left), [], set(), []
+    for m in left:
+        for i, f in enumerate(rest):
+            p = f['properties']
+            if (i not in gone and p['s'] == m['s'] and (p.get('n') or '') == m['n'] and (p.get('r') or p.get('d') or '') == m['road']
+                    and p.get('src') != 'osm' and f['geometry']['coordinates'] == m['from']):
+                gone.add(i)
+                if m['to']:
+                    spots.append({'type': 'Feature', 'properties': p, 'geometry': {'type': 'Point', 'coordinates': m['to']}})
+                break
+        else:
+            missed.append('%s %s %s' % (m['s'], m['n'], m['road']))
+    print('Rest areas moved onto their lot: %d of %d' % (total - len(missed), total))
+    if missed:   # the source changed or fixed its point: check these again
+        print('  no longer at the old spot: ' + '; '.join(missed))
+    # OpenStreetMap's point for the same place was kept while the source's was too far away to match
+    return [f for i, f in enumerate(rest) if i not in gone and not (
+        f['properties'].get('src') == 'osm' and
+        any(meters(f['geometry']['coordinates'], s['geometry']['coordinates']) < 250 for s in spots))] + spots
 
 
 def official(feats, layer):
