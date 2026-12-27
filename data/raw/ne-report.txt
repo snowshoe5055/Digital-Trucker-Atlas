@@ -42,6 +42,7 @@ baltimore: 3944 features
   IN OpenStreetMap truck-tagged roads: {"limit": 2512, "time": 1, "destination": 1157, "no": 886, "delivery": 20}
   AK OpenStreetMap truck-tagged roads: {"limit": 5, "destination": 22, "no": 1}
   PR OpenStreetMap truck-tagged roads: {"limit": 9, "no": 2}
+  AR OpenStreetMap truck-tagged roads: {"limit": 39, "no": 101, "destination": 46}
   MS OpenStreetMap truck-tagged roads: {"limit": 231, "no": 781, "destination": 48, "delivery": 1}
   LA OpenStreetMap truck-tagged roads: {"limit": 1061, "time": 12, "no": 454, "destination": 1059}
   NY: no OpenStreetMap no-truck file; posted limits: {"limit": 2099, "time": 46}
@@ -67,10 +68,11 @@ baltimore: 3944 features
   osm-IN: 4576 pieces (map squares)
   osm-AK: 28 pieces (map squares)
   osm-PR: 11 pieces (map squares)
+  osm-AR: 186 pieces (map squares)
   osm-MS: 1061 pieces (map squares)
   osm-LA: 2586 pieces (map squares)
   osm-NY: 2145 pieces (map squares)
   osm-CTPK: left out (CTDOT parkway layer used instead)
   wv511: 41 pieces
-wrote data/osm-truck: 309 squares, 49.6 MB
+wrote data/osm-truck: 321 squares, 49.7 MB
 wrote data/ne-restrictions.geojson: 10173 pieces
