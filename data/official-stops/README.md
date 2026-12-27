@@ -12,9 +12,6 @@ Corrections to FHWA's truck parking survey (real plaza names, closed plazas, wei
 `data/federal-stop-fixes.json`, not here.
 
 Weigh stations still to place (looked for on USGS aerial photos Dec 26, 2026, no scale lot found yet):
-- Connecticut DMV: I-91 NB Middletown, I-95 NB (and SB) Waterford
-- Maine State Police: I-95 NB York, SB Kittery
-- New Jersey State Police: I-80 EB Knowlton (MP 2.3)
 - Not looked for yet: Alaska DOT&PF's Potter (Seward Hwy MP 114), Ester (Parks Hwy MP 351) and one Glenn Hwy side; Maryland's US 40 Hatem Bridge
 - Mississippi: US 82 Greenville, US 78 Olive Branch (looked for, not seen), MS 26 Crossroads, MS 35 Sandy Hook, MS 24/33 Centreville
 
@@ -36,3 +33,7 @@ Michigan (Dec 27, 2026): 13 signs for eight of the nine stations on the State Po
 Division). The page gives only route and direction, so mile markers came from trucker lists and each lot from USGS aerial photos.
 Powers has a street address (W3864 US 2/41). Not placed: Mackinac Bridge (I-75). No scale lot shows on the photo, and the owner said the toll plaza isn't it.
 Grass Lake westbound was first put about 3.5 miles too far west (at mile 147) on Dec 26; corrected Dec 27.
+
+Dec 27, 2026: Connecticut, Maine and New Jersey now have every station on their agencies' lists, and the older signs there were
+checked against mile markers. Not sure yet: PA 100 NB (a trucker list says "at Marchwood Rd"; a dead-end lay-by at 40.04753, -75.63325 is
+the only candidate seen) and US 40 in Cecil County, Maryland (two small truck lots at 39.5834, -76.018; not on SHA's list of stations).

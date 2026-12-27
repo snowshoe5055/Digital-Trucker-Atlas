@@ -118,12 +118,12 @@
    "n": "Perryville Truck Weigh and Inspection Station"
   },
   "MD|NHS Rest Stop or Truck Facility 16": {
-   "k": "weigh",
-   "n": "Hyattstown Truck Weigh and Inspection Station"
+   "k": "closed",
+   "why": "the survey puts both sides on one point in the median; both lots are in stop-checks.json"
   },
   "MD|NHS Rest Stop or Truck Facility 17": {
-   "k": "weigh",
-   "n": "Hyattstown Truck Weigh and Inspection Station"
+   "k": "closed",
+   "why": "the survey puts both sides on one point in the median; both lots are in stop-checks.json"
   },
   "MD|NHS Rest Stop or Truck Facility 18": {
    "k": "weigh",

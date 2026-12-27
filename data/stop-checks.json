@@ -122,6 +122,28 @@
     -85.98845,
     35.38895
    ]
+  },
+  {
+   "s": "MD",
+   "n": "Hyattstown Truck Weigh and Inspection Station",
+   "d": "I-270 Northbound, near mile 21",
+   "p": 12,
+   "src": "Maryland SHA, checked on USGS aerial photos",
+   "at": [
+    -77.30906,
+    39.2635
+   ]
+  },
+  {
+   "s": "MD",
+   "n": "Hyattstown Truck Weigh and Inspection Station",
+   "d": "I-270 Southbound, near mile 21",
+   "p": 12,
+   "src": "Maryland SHA, checked on USGS aerial photos",
+   "at": [
+    -77.31138,
+    39.26174
+   ]
   }
  ],
  "rest": [
