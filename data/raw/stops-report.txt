@@ -8,6 +8,7 @@ DE                  1           1       2           0            0             0
 FL                  4          75      39           0           66             0
 GA                  7          39      62           0           87             2
 IN                 12          27      32           0           76             1
+IA                 15          39      41           0           40             1
 KY                  6          19      29           0           46             4
 LA                  2          13      29           0           38             0
 ME                  0          43      10           0            4             0
@@ -23,14 +24,15 @@ TN                  8          30      54           0           71             5
 VT                  2          23       2           0            1             4
 VA                  8          38      23           0           46            10
 WV                  2          16       3           0            6            11
-Kept from the last run (no file this run): AZ, CO, IA, ID, IL, KS, MA, MD, MN, MT, ND, NE, NJ, NM, NV, OH, OK, OR, PA, SC, SD, TX, UT, WA, WI, WY
-Weigh stations: 62 OpenStreetMap ones left out (truck stop pay scales, private yards)
+Kept from the last run (no file this run): AZ, CO, ID, IL, KS, MA, MD, MN, MT, ND, NE, NJ, NM, NV, OH, OK, OR, PA, SC, SD, TX, UT, WA, WI, WY
+Weigh stations: 72 OpenStreetMap ones left out (truck stop pay scales, private yards)
 Federal weigh stations: 135 sites; 6 OpenStreetMap ones left out as duplicates
 AK weigh: 9 from the state's own data (OpenStreetMap left out)
 AR weigh: 8 from the state's own data (OpenStreetMap left out)
 CA weigh: 69 from the state's own data (OpenStreetMap left out)
 CT weigh: 6 from the state's own data (OpenStreetMap left out)
 FL weigh: 38 from the state's own data (OpenStreetMap left out)
+IA weigh: 11 from the state's own data (OpenStreetMap left out)
 IL weigh: 28 from the state's own data (OpenStreetMap left out)
 IN weigh: 8 from the state's own data (OpenStreetMap left out)
 KY weigh: 14 from the state's own data (OpenStreetMap left out)
@@ -47,11 +49,12 @@ PA weigh: 15 from the state's own data (OpenStreetMap left out)
 RI weigh: 2 from the state's own data (OpenStreetMap left out)
 SC weigh: 8 from the state's own data (OpenStreetMap left out)
 VA weigh: 20 from the state's own data (OpenStreetMap left out)
-Federal rest areas: 1766 sites; 494 OpenStreetMap ones left out as duplicates
+Federal rest areas: 1766 sites; 517 OpenStreetMap ones left out as duplicates
 CA rest: 87 from the state's own data (OpenStreetMap left out)
 FL rest: 83 from the state's own data (OpenStreetMap left out)
+IA rest: 52 from the state's own data (OpenStreetMap left out)
 IN rest: 30 from the state's own data (OpenStreetMap left out)
 KY rest: 27 from the state's own data (OpenStreetMap left out)
 MI rest: 74 from the state's own data (OpenStreetMap left out)
 NY rest: 86 from the state's own data (OpenStreetMap left out)
-Total: 437 weigh stations, 1972 rest areas, plazas and parking, 874 truck stops, 94 escape ramps
+Total: 448 weigh stations, 1989 rest areas, plazas and parking, 914 truck stops, 95 escape ramps
