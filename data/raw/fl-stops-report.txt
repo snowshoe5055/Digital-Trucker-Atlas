@@ -10,4 +10,4 @@ Service_Plaza/FeatureServer/0: 8 features
   fields: ['ContactInf', 'FID', 'FacilityNu', 'FacilityTy', 'Image_URL', 'Inter_Num', 'Interstate_Name', 'MileMrk', 'NightSecur', 'PriorEx_Nu', 'Restrooms', 'URL']
   sample: {"FID": 1, "FacilityNu": "80480 Snapper Creek", "Inter_Num": null, "PriorEx_Nu": "N/A", "MileMrk": 19, "FacilityTy": "SP", "Restrooms": "N", "NightSecur": "Y", "ContactInf": "1-239-479-7700", "URL": "https://www.fdot.gov/maintenance/rest-area-app/service-plazas-turnpike", "Image_URL": "https://fdotwww.blob.core.windows.net/sitefinity/images/default-source/content1/maintenance/restarea_pics/p8048096e2fe5854a34a95a32772ed88bd605a.jpg?sfvrsn=7935267c_4", "Interstate_Name": "Turnpike"}
 wrote data/official-stops/FL-weigh.geojson: 38 points (0 with truck spaces)
-wrote data/official-stops/FL-rest.geojson: 83 points (82 with truck spaces)
+wrote data/official-stops/FL-rest.geojson: 84 points (82 with truck spaces)

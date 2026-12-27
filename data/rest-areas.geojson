@@ -258,6 +258,7 @@
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-80.6269,26.1454]},"properties":{"k":"rest","n":"I-75 Rest Area (Broward County)","d":"I-75 North/South, mile 34","t":1,"src":"FDOT","p":60,"s":"FL"}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-81.0785,26.1674]},"properties":{"k":"rest","n":"I-75 Rest Area (Collier County)","d":"I-75 North/South, mile 63","t":1,"src":"FDOT","p":36,"s":"FL"}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-80.1825,26.227]},"properties":{"k":"plaza","n":"Turnpike Service Plaza (Broward County)","d":"Turnpike North/South, mile 65","t":1,"src":"FDOT","s":"FL"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-80.18,26.23]},"properties":{"k":"plaza","n":"80470 N/S Pompano Beach","d":"Florida's Turnpike, mile 65","t":1,"src":"Florida's Turnpike","s":"FL"}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-81.7922,26.5494]},"properties":{"k":"rest","n":"I-75 Rest Area (Lee County)","d":"I-75 North/South, mile 131","t":1,"src":"FDOT","p":16,"s":"FL"}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-80.1748,26.6342]},"properties":{"k":"plaza","n":"Turnpike Service Plaza (West Palm Beach County)","d":"Turnpike North/South, mile 94","t":1,"src":"FDOT","p":26,"s":"FL"}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-81.9857,26.879]},"properties":{"k":"rest","n":"I-75 Weigh in Motion (Truck Comfort Station) (Charlotte County)","d":"I-75 Southbound, mile 158","t":1,"src":"FDOT","p":33,"s":"FL"}},
