@@ -53,11 +53,11 @@ SC weigh: 8 from the state's own data (OpenStreetMap left out)
 VA weigh: 20 from the state's own data (OpenStreetMap left out)
 Federal rest areas: 1766 sites; 565 OpenStreetMap ones left out as duplicates
 CA rest: 87 from the state's own data (OpenStreetMap left out)
-FL rest: 83 from the state's own data (OpenStreetMap left out)
+FL rest: 84 from the state's own data (OpenStreetMap left out)
 IA rest: 52 from the state's own data (OpenStreetMap left out)
-IN rest: 30 from the state's own data (OpenStreetMap left out)
+IN rest: 28 from the state's own data (OpenStreetMap left out)
 KY rest: 27 from the state's own data (OpenStreetMap left out)
 MI rest: 74 from the state's own data (OpenStreetMap left out)
 MN rest: 60 from the state's own data (OpenStreetMap left out)
 NY rest: 86 from the state's own data (OpenStreetMap left out)
-Total: 458 weigh stations, 1997 rest areas, plazas and parking, 935 truck stops, 96 escape ramps
+Total: 458 weigh stations, 1996 rest areas, plazas and parking, 935 truck stops, 96 escape ramps
