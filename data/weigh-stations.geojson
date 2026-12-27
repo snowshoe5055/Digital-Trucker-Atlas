@@ -279,6 +279,7 @@
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-93.02941,45.23161]},"properties":{"n":"Forest Lake weigh station","d":"I-35 Southbound, Columbus","src":"MnDOT","s":"MN"}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-93.50326,45.2469]},"properties":{"n":"Dayton Port weigh station","d":"US 10, both directions, mile 220","src":"MnDOT","s":"MN"}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-92.4659,46.672]},"properties":{"n":"Carlton weigh station","d":"I-35 Northbound, mile 236","src":"MnDOT","s":"MN"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-92.46703,46.67256]},"properties":{"n":"Carlton weigh station","d":"I-35 Southbound, mile 236","src":"USGS photo, confirmed by the atlas owner","s":"MN"}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-92.46166,46.8441]},"properties":{"n":"Saginaw weigh station","d":"US 2 at MN 33, both directions","src":"MnDOT","s":"MN"}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-96.6764,46.84667]},"properties":{"n":"Red River weigh station","d":"I-94 Eastbound, Moorhead, mile 5","src":"MnDOT","s":"MN"}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-95.96963,47.65625]},"properties":{"n":"Erskine weigh station","d":"US 2 and US 59, east of Erskine","src":"MnDOT","s":"MN"}},
