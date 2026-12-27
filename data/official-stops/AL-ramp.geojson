@@ -1,4 +1,4 @@
 {"type":"FeatureCollection","features":[
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-86.31105,34.31889]},"properties":{"k":"ramp","r":"US 431 northbound","c":"Guntersville, Marshall County","to":"north","src":"OpenStreetMap (mapped by volunteers)"}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-86.31136,34.31975]},"properties":{"k":"ramp","r":"US 431 northbound","c":"Guntersville, Marshall County","to":"north","src":"OpenStreetMap, confirmed by the atlas owner"}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-85.7846,33.65579]},"properties":{"k":"ramp","r":"US 431 southbound","c":"Golden Springs, Anniston","to":"southwest","src":"OpenStreetMap, checked on USGS aerial photos"}}
 ]}

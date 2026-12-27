@@ -92,3 +92,5 @@ Oregon Mountain (CA 299, post mile 47.13) was found on USGS ground-height maps a
 Left out, not truck ramps: Sonoma Raceway run-offs (CA), Epping dragway (NH, `NOT_RAMPS` in build_stops.py), a brake check pull-off on NY 12 near Paris Hill (NY),
 and a second line for the same US 101 ramp (CA).
 The owner confirmed on Dec 27, 2026: Montgomery Creek (CA 299), US 221 North Cove and US 23/441 Cowee Gap (NC), PR-10 Ponce and PR-172 Caguas (18.20580, -66.07256).
+Also confirmed by the owner on Dec 27, 2026: AR 7 near Jasper, US 64 Winding Stair Gap second ramp (NC), US 431 Guntersville (AL, moved to his spot) and US 27 Alt / GA 85 (GA, the bed is in the center of the road; moved to where it starts).
+Checked, no ramp found: I-26 Saluda Grade (NC) and the US 25 grade below the NC line (SC).
