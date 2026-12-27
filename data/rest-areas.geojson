@@ -618,7 +618,6 @@
 {"type":"Feature","properties":{"s":"MD","n":"Maryland House","r":"I-95","m":"81","c":"Aberdeen","p":55,"src":"fhwa","k":"plaza"},"geometry":{"type":"Point","coordinates":[-76.2319,39.49762]}},
 {"type":"Feature","properties":{"s":"MD","r":"I-70 W","m":"39","c":"Frederick","p":23,"src":"fhwa","k":"rest"},"geometry":{"type":"Point","coordinates":[-77.60092,39.52546]}},
 {"type":"Feature","properties":{"s":"MD","r":"I-70 E","m":"39","c":"Frederick","p":26,"src":"fhwa","k":"rest"},"geometry":{"type":"Point","coordinates":[-77.60388,39.52832]}},
-{"type":"Feature","properties":{"s":"MD","r":"US 40","m":"4","c":"North East","p":10,"src":"fhwa","k":"rest"},"geometry":{"type":"Point","coordinates":[-76.01801,39.58339]}},
 {"type":"Feature","properties":{"s":"MD","n":"Chesapeake House","r":"I-95","m":"99","c":"North East","p":73,"src":"fhwa","k":"plaza"},"geometry":{"type":"Point","coordinates":[-76.0096,39.61134]}},
 {"type":"Feature","properties":{"s":"MD","r":"I-68 E","m":"6","c":"Friendsville","p":22,"src":"fhwa","k":"rest"},"geometry":{"type":"Point","coordinates":[-79.3752,39.67726]}},
 {"type":"Feature","properties":{"s":"MD","r":"US 15","m":"37","c":"Emmitsburg","p":15,"src":"fhwa","k":"rest"},"geometry":{"type":"Point","coordinates":[-77.31372,39.70822]}},

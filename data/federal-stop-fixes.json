@@ -387,6 +387,10 @@
   "ME|NHS Rest Stop or Truck Facility 14|-69.75202,44.40324": {
    "k": "closed",
    "why": "same lot as the Sidney weigh station"
+  },
+  "MD|NHS Rest Stop or Truck Facility 23": {
+   "k": "closed",
+   "why": "both lots are in stop-checks.json as weigh stations"
   }
  }
 }

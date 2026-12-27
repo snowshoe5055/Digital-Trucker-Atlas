@@ -144,6 +144,26 @@
     -77.31138,
     39.26174
    ]
+  },
+  {
+   "s": "MD",
+   "n": "Cecil County weigh station",
+   "d": "US 40 Westbound, east of Perryville",
+   "src": "Atlas owner, checked on USGS aerial photos",
+   "at": [
+    -76.018,
+    39.58376
+   ]
+  },
+  {
+   "s": "MD",
+   "n": "Cecil County weigh station",
+   "d": "US 40 Eastbound, east of Perryville",
+   "src": "Atlas owner, checked on USGS aerial photos",
+   "at": [
+    -76.01805,
+    39.58301
+   ]
   }
  ],
  "rest": [

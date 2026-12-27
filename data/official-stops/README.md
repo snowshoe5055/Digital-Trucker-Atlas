@@ -6,13 +6,13 @@ When a file is here, `scripts/build_stops.py` uses it instead of OpenStreetMap f
 Hand-made files (no fetch script; edit by hand):
 - `VA-weigh.geojson`: all 13 of Virginia DMV's Motor Carrier Service Centers, 20 points. DMV's location pages (the FOIA answer of Dec 22, 2026 pointed to them) give one mile marker or address each; on Dec 26, 2026 each lot was placed by hand on USGS aerial photos (public domain), including the opposite side of the seven interstate stations, which DMV's pages don't list (the owner reported the northbound I-81 lot at Stephens City). Hollins (US 11) is the scale house beside the northbound lanes at 352 Lee Hwy, Roanoke; the owner gave the address on Dec 26, 2026.
 - `OH-weigh.geojson`: 11 stations. The Ohio State Highway Patrol says it has 11 fixed scale facilities; its Truck Drivers Guidebook gives county mile points for them. Left out because they look retired (in older lists, not among the 11): I-70 EB Guernsey, I-71 SB Clinton and Ashland, I-75 NB Wood, I-77 SB Tuscarawas. Placed by hand on USGS aerial photos, Dec 26, 2026. The choice of 11 was cross-checked with current public lists; a driver's report beats it.
-- `PA-weigh.geojson`: 14 of the State Police weigh stations on PennDOT's "Planned Additional Truck Parking Locations" list (2026), placed on USGS aerial photos or at FHWA's survey points, Dec 26, 2026. US 222 NB (Berks County) is between the Lancaster County line and the Adamstown/Knauers exit, as PennDOT's 2025 project notice says. Not placed: PA 100 NB (Chester County), no lot that is clearly it between US 202 and Pottstown. Pennsylvania also weighs trucks with portable scales in rest areas, which are not on the map.
+- `PA-weigh.geojson`: 15 of the State Police weigh stations on PennDOT's "Planned Additional Truck Parking Locations" list (2026), placed on USGS aerial photos or at FHWA's survey points, Dec 26, 2026. US 222 NB (Berks County) is between the Lancaster County line and the Adamstown/Knauers exit, as PennDOT's 2025 project notice says. PA 100 NB (Chester County) is the strip at Marchwood Road. Pennsylvania also weighs trucks with portable scales in rest areas, which are not on the map.
 
 Corrections to FHWA's truck parking survey (real plaza names, closed plazas, weigh stations listed as "Truck Facility 14") are in
 `data/federal-stop-fixes.json`, not here.
 
 Weigh stations still to place (looked for on USGS aerial photos Dec 26, 2026, no scale lot found yet):
-- Not looked for yet: Alaska DOT&PF's Potter (Seward Hwy MP 114), Ester (Parks Hwy MP 351) and one Glenn Hwy side; Maryland's US 40 Hatem Bridge
+- Not looked for yet: Alaska DOT&PF's Potter (Seward Hwy MP 114), Ester (Parks Hwy MP 351) and one Glenn Hwy side
 - Mississippi: US 82 Greenville, US 78 Olive Branch (looked for, not seen), MS 26 Crossroads, MS 35 Sandy Hook, MS 24/33 Centreville
 
 Rhode Island: the State Police scale at Richmond is from news reports and the federal survey, not a published list.
@@ -35,5 +35,5 @@ Powers has a street address (W3864 US 2/41). Not placed: Mackinac Bridge (I-75).
 Grass Lake westbound was first put about 3.5 miles too far west (at mile 147) on Dec 26; corrected Dec 27.
 
 Dec 27, 2026: Connecticut, Maine and New Jersey now have every station on their agencies' lists, and the older signs there were
-checked against mile markers. Not sure yet: PA 100 NB (a trucker list says "at Marchwood Rd"; a dead-end lay-by at 40.04753, -75.63325 is
-the only candidate seen) and US 40 in Cecil County, Maryland (two small truck lots at 39.5834, -76.018; not on SHA's list of stations).
+checked against mile markers. The owner confirmed two
+more on Dec 27, 2026: PA 100 NB at Marchwood Road, and US 40 in Cecil County, Maryland (both sides; not on SHA's list of stations).
