@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-27",
  "federal": {
   "title": "Federal rules on Interstates and the National Network",
   "lines": [
@@ -502,6 +502,26 @@
     [
      "2 Del. Admin. Code 2405-2.0",
      "https://www.law.cornell.edu/regulations/delaware/2-Del-Admin-Code-SS-2405-2.0"
+    ],
+    [
+     "21 Del. C. 4169 (speed)",
+     "https://delcode.delaware.gov/title21/c041/sc08/index.html"
+    ],
+    [
+     "21 Del. C. 4114, 4114A (lanes)",
+     "https://delcode.delaware.gov/title21/c041/sc03/index.html"
+    ],
+    [
+     "7 DE Admin. Code 1145 (idling)",
+     "https://archive.regulations.delaware.gov/AdminCode/title7/1000/1100/1145.shtml"
+    ],
+    [
+     "21 Del. C. 4302 (chains)",
+     "https://delcode.delaware.gov/title21/c043/sc01/index.html"
+    ],
+    [
+     "Frost law list (VeriTread)",
+     "https://www.veritread.com/?p=2162"
     ]
    ],
    "apu": {
@@ -512,7 +532,12 @@
    },
    "credit": [
     "OpenStreetMap contributors"
-   ]
+   ],
+   "speed": "Same as cars: 50 mph on two-lane roads and 55 mph on four-lane and divided roads, unless signs say otherwise.",
+   "lanes": "Over 26,000 lb GVWR: right lane only on the freeway parts of DE 1 and I-495, except to pass, enter or exit, get around something, or for traffic or an emergency. Elsewhere, slower traffic keeps right.",
+   "idle": "Over 8,500 lb GVWR: 3 minutes. Up to 15 minutes to heat the cab from 32°F down to -10°F, and no limit below that. Sleeper berth rest is exempt unless truck parking with plug-in power is open within 25 miles. No exception is listed for loading.",
+   "chain": "Not required by state law; chains are allowed when needed for snow or ice.",
+   "frost": "None found: Delaware is not on trucking lists of states with spring weight seasons. Posted road and bridge limits still apply."
   },
   "DC": {
    "name": "District of Columbia",
@@ -1148,6 +1173,26 @@
     [
      "MDOT SHA motor carrier handbook (kingpin: Ch. XII C.3, p. 74)",
      "https://roads.maryland.gov/OOTS/motorcarrierhandbook.pdf"
+    ],
+    [
+     "Md. Transportation 21-1119 (snow emergency routes)",
+     "https://mgaleg.maryland.gov/2026RS/Statute_Web/gtr/21-1119.pdf"
+    ],
+    [
+     "CHART snow emergency plans",
+     "https://chart.maryland.gov/SnowEmergencyPlan/GetSnowEmergencyPlan"
+    ],
+    [
+     "Md. legislature note on lane law, 2024 (HB 298)",
+     "https://mgaleg.maryland.gov/2024RS/fnotes/bil_0008/hb0298.pdf"
+    ],
+    [
+     "Md. Transportation 22-402 (idling)",
+     "https://afdc.energy.gov/laws/5836"
+    ],
+    [
+     "Frost law list (VeriTread)",
+     "https://www.veritread.com/?p=2162"
     ]
    ],
    "apu": {
@@ -1158,7 +1203,12 @@
    },
    "credit": [
     "Baltimore City DOT"
-   ]
+   ],
+   "speed": "No separate truck speed found in state law: follow the posted limit, and any truck speed signs.",
+   "lanes": "No statewide left lane ban for trucks found. Running 10 mph or more under the limit, or slower than traffic, keep in the right lane except to pass or turn left. Follow any truck lane signs.",
+   "idle": "5 minutes in a row when not moving. Exceptions: stuck in traffic, running heating, cooling or other equipment, warming up to the maker's temperature, or when the job needs the engine on.",
+   "chain": "Only in a snow emergency: on signed snow emergency routes you need chains or snow tires on at least one wheel at each end of a driving axle, and no parking there. State Police call it county by county (chart.maryland.gov).",
+   "frost": "None found: Maryland is not on trucking lists of states with spring weight seasons. Posted road and bridge limits still apply."
   },
   "MA": {
    "name": "Massachusetts",
@@ -1609,11 +1659,48 @@
     [
      "N.J.S.A. 39:3-84",
      "https://law.justia.com/codes/new-jersey/2015/title-39/section-39-3-84/"
+    ],
+    [
+     "N.J.S.A. 39:4-98.1 (truck speed)",
+     "https://law.justia.com/codes/new-jersey/2015/title-39/section-39-4-98.1/"
+    ],
+    [
+     "N.J.S.A. 39:4-88 (truck lanes)",
+     "https://law.justia.com/codes/new-jersey/title-39/section-39-4-88/"
+    ],
+    [
+     "NJDEP idling fact sheet",
+     "https://nj.gov/dep/enforcement/idling-fact-sheet-2025-04.pdf"
+    ],
+    [
+     "N.J.A.C. 7:27-14.3 (idling)",
+     "https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-7-27-14-3"
+    ],
+    [
+     "N.J. idling exceptions (AFDC)",
+     "https://afdc.energy.gov/fuels/laws/IR?state=NJ"
+    ],
+    [
+     "N.J.S.A. 39:3-73 (tire chains)",
+     "https://law.justia.com/codes/new-jersey/title-39/section-39-3-73/"
+    ],
+    [
+     "NJDOT winter truck restriction, January 2026",
+     "https://www.nj.gov/governor/news/2026/20260123c.shtml"
+    ],
+    [
+     "Frost laws by state (Hello Gravel)",
+     "https://hellogravel.com/guides/spring-frost-laws-by-state/"
     ]
    ],
    "credit": [
     "NJDOT (used with permission)"
-   ]
+   ],
+   "speed": "Same as cars unless signs say otherwise. The state can post trucks of 10,000 lb and over 5 mph lower on highways with 4 or more lanes and a limit of 50 mph or more.",
+   "lanes": "10,000 lb and over: stay out of the far left lane where there are 3 or more lanes your way. You may use it for up to a mile for a left turn, or a left entrance or exit, and in an emergency. Passing is not listed as a reason.",
+   "idle": "Diesels: 3 minutes. Up to 15 minutes if stopped 3 hours or more and it is under 25°F. Sleeping in the berth is allowed outside residential areas with a 2007 or newer engine or a working particulate filter. No idling in a space where you can plug in.",
+   "chain": "Not required by state law; chains are allowed when roads are slippery. In big winter storms the state can ban tractor-trailers and empty CDL trucks from Interstates like I-78, I-80 and I-287: check 511nj.org.",
+   "frost": "No statewide spring weight season found. Posted road and bridge limits still apply."
   },
   "NM": {
    "name": "New Mexico",
@@ -2363,6 +2450,26 @@
     [
      "WVDOH legal size and weight limits",
      "https://transportation.wv.gov/legal-size-and-weight-limits"
+    ],
+    [
+     "W. Va. Code 17C-6-4 (truck speed)",
+     "https://code.wvlegislature.gov/pdf/17C-6-4/"
+    ],
+    [
+     "W. Va. Code 17C-7 (lanes)",
+     "https://code.wvlegislature.gov/pdf/17C-7/"
+    ],
+    [
+     "W. Va. Code 17C-13A (idling)",
+     "https://code.wvlegislature.gov/17C-13A-3/"
+    ],
+    [
+     "W. Va. Code 17C-15-37 (chains and studs)",
+     "https://code.wvlegislature.gov/17C-15-37/"
+    ],
+    [
+     "W. Va. Code 17C-17-12 (seasonal cuts)",
+     "https://code.wvlegislature.gov/17C-17-12/"
     ]
    ],
    "apu": {
@@ -2374,7 +2481,12 @@
    "credit": [
     "WVDOH (WV511)",
     "OpenStreetMap contributors"
-   ]
+   ],
+   "speed": "By an old state law still on the books, trucks licensed over 8,000 lb are held to 40 mph on open country roads, 25 in residential and 20 in business districts. Follow the signs where a limit is posted, like on Interstates.",
+   "lanes": "No left lane ban for trucks found in state traffic law. If you are well under the speed of traffic, keep in the right lane except to pass or turn left. Signs can send trucks or slow traffic to a set lane.",
+   "idle": "Diesels over 10,000 lb: 15 minutes in any hour, and that includes loading, unloading or waiting to. Sleeper berth: heat or air conditioning is allowed on a rest period when it is under 40°F or over 75°F outside, unless you are parked where you can plug in.",
+   "chain": "Not required by state law; chains are allowed when needed for snow or ice. No studded tires on truck tires (over 40 psi).",
+   "frost": "No set season. The state and towns can cut weights or close a road for up to 90 days a year when rain, snow or thaw would wreck it, with signs up."
   },
   "WI": {
    "name": "Wisconsin",
