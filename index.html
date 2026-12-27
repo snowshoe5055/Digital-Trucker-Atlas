@@ -106,6 +106,10 @@
     .badge.clearance { font-size: 16px; padding: 6px 8px; }
 
     /* Hazmat */
+    .badge.stop { background: #0b4f9e; color: white; border-radius: 6px; font-size: 18px; }
+    .badge.stop.weigh { background: #1c1c1c; color: #ffd400; }
+    #key .stop-sign { flex: 0 0 22px; margin: 0 4px; height: 22px; line-height: 22px; text-align: center; border-radius: 5px; font-weight: bold; background: #0b4f9e; color: white; }
+    #key .stop-sign.weigh { background: #1c1c1c; color: #ffd400; }
     .badge.hazmat { background: #7b1fa2; color: white; border-radius: 6px; font-size: 14px; }
     .badge.bridge-closed { background: #d7191c; color: white; border-radius: 6px; font-size: 13px; }
     /* Weight limit sign: black on white, like the real one */
@@ -176,6 +180,16 @@
       font: bold 14px sans-serif; padding: 8px 10px; min-height: 40px; box-sizing: border-box;
       box-shadow: 0 1px 4px rgba(0,0,0,0.3); text-decoration: none; display: inline-flex; align-items: center;
     }
+    /* Weigh stations and rest areas on or off, bottom left above Rules */
+    #stops-toggle {
+      position: absolute; bottom: 144px; left: 10px; z-index: 1;
+      background: white; color: #0b4f9e; border: 2px solid #0b4f9e; border-radius: 8px;
+      font: bold 14px sans-serif; padding: 8px 10px; min-height: 40px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+    #stops-toggle[aria-pressed="true"] { background: #0b4f9e; color: white; }
+    .stops-popup { max-height: 260px; overflow-y: auto; }
+    .stops-popup .route-popup + .route-popup { margin-top: 8px; padding-top: 8px; border-top: 1px solid #ddd; }
     /* Zoomed-out STAA routes on or off */
     #overview-toggle {
       position: absolute; top: 320px; right: 10px; z-index: 1;
@@ -387,6 +401,7 @@
   <button id="key-toggle" type="button" aria-expanded="false" aria-controls="key">Key</button>
   <button id="limits-toggle" type="button" aria-pressed="false">Limits</button>
   <button id="satellite-toggle" type="button" aria-pressed="false" title="Aerial photos under the map">Satellite</button>
+  <button id="stops-toggle" type="button" aria-pressed="false" title="Weigh stations, rest areas, service plazas and truck parking">Stops</button>
   <a id="rules-link" href="rules.html" title="Hours of service, hazmat and FMCSA rules">Rules</a>
   <button id="overview-toggle" type="button" aria-pressed="false" title="Show STAA routes when zoomed out">Far view</button>
   <div id="state-panel" hidden></div>
@@ -408,6 +423,11 @@
     <div class="row"><span class="dot" style="background:#d7191c"></span>Closed bridge; no-trucks sign (Baton Rouge)</div>
     <div class="row"><span class="clearance sign">12' 8"</span>Low clearance, under 15'</div>
     <div class="row"><span class="clearance danger sign">12' 8"</span>Under 13' 6"</div>
+    <div class="row"><span class="stop-sign weigh">W</span>Weigh or inspection station (Stops button). Not every station is listed, and the map can't tell if one is open</div>
+    <div class="row"><span class="stop-sign">R</span>Rest area or welcome center</div>
+    <div class="row"><span class="stop-sign">S</span>Service plaza or travel center</div>
+    <div class="row"><span class="stop-sign">P</span>Truck parking lot</div>
+    <div class="row"><span class="stop-sign">T</span>Text stop (NY)</div>
     <div class="row"><span class="line" style="border-color:#7b1fa2"></span>Hazmat route (Hazmat button)</div>
     <div class="row"><span class="line" style="border-color:#c2185b"></span>Hazmat restricted</div>
     <div class="row"><span class="line" style="border-color:#3d3d3d"></span>State border</div>
@@ -629,7 +649,7 @@
         let last = '';
         try { last = localStorage.getItem('offlineFilesFrom') || ''; } catch (err) {}
         const files = (nearFiles || nearFileList()).map(f => f.file)
-          .concat('data/hazmat.geojson', 'data/manual-restrictions.geojson',
+          .concat('data/hazmat.geojson', 'data/manual-restrictions.geojson', WEIGH_FILE, REST_FILE,
             ['ky', 'ca', 'va', 'osm'].map(name => 'data/' + name + '-truck/index.json'));   // lists of map squares
         for (const file of files) {
           if (last === updated && await caches.match(file, { ignoreSearch: true })) continue;
@@ -713,6 +733,7 @@
       loadPostedBridges();
       loadManualRestrictions();   // small, and covers several states, so it always loads
       startHazmat();
+      startStops();
       loadNearbyFiles();
       loadIlTruck();
       loadNorthCarolina();
@@ -789,9 +810,15 @@
     map.on('click', (e) => {
       if (limitsOn) return;   // limits mode: a tap picks a state instead (see State size and weight limits)
       const extra = tapLayers.filter(t => map.getLayer(t.id));
-      const layers = extra.map(t => t.id).concat(['staa-tap']);
+      const layers = extra.map(t => t.id).concat(['staa-tap'], STOP_LAYERS.filter(id => map.getLayer(id)));
       const hits = map.queryRenderedFeatures(e.point, { layers: layers });
       if (!hits.length) return;
+      // Weigh stations and rest areas are drawn on top of every line, so they come first
+      const stops = hits.filter(h => STOP_LAYERS.includes(h.layer.id));
+      if (stops.length) {
+        openPopup(stops[0].geometry.coordinates.slice(), stopsContent(stops));
+        return;
+      }
       for (const t of extra) {
         const hit = hits.find(h => h.layer.id === t.id);
         if (!hit) continue;
@@ -3174,6 +3201,184 @@
       setHazmatVisible(document.getElementById('hazmat-toggle').getAttribute('aria-pressed') === 'true');
     }
 
+    // ---------- Weigh stations, rest areas, service plazas, text stops, truck parking ----------
+    // Both files are made by scripts/build_stops.py: the state's own data first, then FHWA's truck parking
+    // survey (rest areas), then OpenStreetMap. Location only: whether a scale is open is not public data.
+    const WEIGH_FILE = 'data/weigh-stations.geojson';
+    const REST_FILE = 'data/rest-areas.geojson';
+    const STOP_LAYERS = ['weigh-stations', 'rest-areas'];
+    const WEIGH_ZOOM = 5.5;
+    const REST_ZOOM = 6.5;
+    const STOP_KINDS = {
+      weigh: { letter: 'W', word: 'Weigh station' },
+      rest: { letter: 'R', word: 'Rest area' },
+      plaza: { letter: 'S', word: 'Service plaza or travel center' },
+      parking: { letter: 'P', word: 'Truck parking' },
+      text: { letter: 'T', word: 'Text stop' }
+    };
+    let stopsOn = false;
+    let stopsAsked = false;
+    let weighStates = null;   // states with at least one weigh station in the file
+
+    // Square sign with a letter, drawn here so it needs no download. The clear edge makes it easier to tap.
+    function stopSign(letter, back, front) {
+      const size = 64;
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = size;
+      const c = canvas.getContext('2d');
+      const box = (inset, radius, color) => {
+        const a = inset, b = size - inset;
+        c.beginPath();
+        c.moveTo(a + radius, a);
+        c.arcTo(b, a, b, b, radius); c.arcTo(b, b, a, b, radius);
+        c.arcTo(a, b, a, a, radius); c.arcTo(a, a, b, a, radius);
+        c.fillStyle = color;
+        c.fill();
+      };
+      box(7, 11, 'white');
+      box(10, 9, back);
+      c.fillStyle = front;
+      c.font = 'bold 34px sans-serif';
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText(letter, size / 2, size / 2 + 2);
+      return c.getImageData(0, 0, size, size);
+    }
+
+    // Where along the road, from whatever the source gives (a ready-made text, or FHWA's road and mile marker)
+    function stopPlace(p) {
+      if (p.d) {
+        return String(p.d)
+          .replace(/mile Mile Marker/i, 'mile')
+          .replace(/\bMm (?=\d)/, 'mile ')
+          .replace(/ mile (\d+ \d{6,}|\d+[A-Z]\d{6,})$/, '')   // NYSDOT's inventory code, not a mile marker
+          .replace(/\bmile (\d+\.\d)\d+/, 'mile $1');
+      }
+      const road = p.r && p.r !== 'NA' ? p.r : '';
+      const mile = String(p.m || '').replace(/^MP ?/, '');
+      return [road, /^\d+(\.\d+)?$/.test(mile) ? 'mile ' + Number(Number(mile).toFixed(1)) : '', p.c ? 'near ' + p.c : '']
+        .filter(x => x).join(', ');
+    }
+
+    function stopInfo(p, isWeigh) {
+      const kind = STOP_KINDS[isWeigh ? 'weigh' : p.k] || STOP_KINDS.rest;
+      const lines = [];
+      if (Number(p.p) > 0) lines.push('Truck spaces: ' + p.p + (p.src === 'fhwa' ? ' (federal survey, may have changed)' : ''));
+      if (Number(p.t)) lines.push('Restrooms');
+      if (isWeigh) lines.push("The map can't tell if it's open. Follow the signs.");
+      else lines.push('May be closed. Check the signs.');
+      const source = p.src === 'osm' ? 'OpenStreetMap (mapped by volunteers)'
+        : p.src === 'fhwa' ? 'FHWA truck parking survey' : p.src;
+      return {
+        kind: 'stop' + (isWeigh ? ' weigh' : ''),
+        badge: kind.letter,
+        title: p.n || kind.word,
+        name: [p.n && !p.n.toLowerCase().includes(kind.word.toLowerCase()) ? kind.word : '', stopPlace(p)].filter(x => x).join(': '),
+        desc: lines.join('\n'),
+        note: 'Source: ' + source
+      };
+    }
+
+    // The two sides of a highway can sit on the same spot, so list every stop under the finger
+    function stopsContent(hits) {
+      const box = make('div', 'stops-popup', '');
+      const seen = new Set();
+      hits.forEach(h => {
+        const id = h.layer.id + JSON.stringify(h.properties);
+        if (seen.has(id) || seen.size >= 6) return;
+        seen.add(id);
+        box.append(popupContent(stopInfo(h.properties, h.layer.id === 'weigh-stations')));
+      });
+      return box;
+    }
+
+    function addStopLayer(id, data, minzoom, attribution) {
+      map.addSource(id, { type: 'geojson', data: data, attribution: attribution });
+      map.addLayer({
+        id: id,
+        type: 'symbol',
+        source: id,
+        minzoom: minzoom,
+        layout: {
+          'icon-image': id === 'weigh-stations' ? 'stop-weigh'
+            : ['match', ['get', 'k'], 'plaza', 'stop-plaza', 'parking', 'stop-parking', 'text', 'stop-text', 'stop-rest'],
+          'icon-size': ['interpolate', ['linear'], ['zoom'], 6, 0.55, 9, 0.8, 12, 1],
+          'icon-allow-overlap': true,      // never hide a stop because another sign is close
+          'icon-ignore-placement': true,
+          visibility: stopsOn ? 'visible' : 'none'
+        }
+      });
+    }
+
+    async function loadWeighStations() {
+      let data;
+      try {
+        data = await loadFile(WEIGH_FILE, 'weigh stations', loadWeighStations);
+      } catch (err) {
+        console.log('No weigh stations:', err);
+        return;
+      }
+      weighStates = new Set(data.features.map(f => f.properties.s));
+      addStopLayer('weigh-stations', data, WEIGH_ZOOM, 'Weigh stations and rest areas: state agencies, FHWA, © OpenStreetMap contributors');
+      showStopsNote();
+    }
+
+    async function loadRestAreas() {
+      let data;
+      try {
+        data = await loadFile(REST_FILE, 'rest areas', loadRestAreas);
+      } catch (err) {
+        console.log('No rest areas:', err);
+        return;
+      }
+      addStopLayer('rest-areas', data, REST_ZOOM, '');
+    }
+
+    // Says so when the state in the middle of the screen has no weigh stations in our data,
+    // so a map without any W signs isn't read as a state without scales.
+    function showStopsNote() {
+      let text = '';
+      if (stopsOn && weighStates && stateShapes && map.getZoom() >= WEIGH_ZOOM) {
+        const at = map.getCenter();
+        const code = stateAt(at.lng, at.lat);
+        const state = code && stateShapes.features.find(f => f.properties.STUSPS === code);
+        if (state && !weighStates.has(code)) text = 'No weigh station data yet for ' + state.properties.NAME;
+      }
+      showStatus('stops', text);
+    }
+
+    function setStops(on) {
+      stopsOn = on;
+      document.getElementById('stops-toggle').setAttribute('aria-pressed', on ? 'true' : 'false');
+      STOP_LAYERS.forEach(id => {
+        if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
+      });
+      try { localStorage.setItem('stopsOn', on ? '1' : '0'); } catch (err) {}
+      if (on && !stopsAsked) {
+        stopsAsked = true;
+        loadWeighStations();
+        loadRestAreas();
+      }
+      showStopsNote();
+    }
+
+    function startStops() {
+      map.addImage('stop-weigh', stopSign('W', '#1c1c1c', '#ffd400'), { pixelRatio: 2 });
+      ['rest', 'plaza', 'parking', 'text'].forEach(k =>
+        map.addImage('stop-' + k, stopSign(STOP_KINDS[k].letter, '#0b4f9e', 'white'), { pixelRatio: 2 }));
+      let on = true;
+      try { on = localStorage.getItem('stopsOn') !== '0'; } catch (err) {}
+      document.getElementById('stops-toggle').addEventListener('click', () => setStops(!stopsOn));
+      setStops(on);
+      map.on('moveend', showStopsNote);
+      // State files arrive later and would draw their lines over the signs: put the signs back on top
+      map.on('idle', () => {
+        const mine = ['rest-areas', 'weigh-stations'].filter(id => map.getLayer(id));
+        const top = map.getLayersOrder().slice(-mine.length);
+        if (mine.length && mine.join() !== top.join()) mine.forEach(id => map.moveLayer(id));
+      });
+    }
+
     // Older versions of the app kept a copy of VDOT's layer under the name 'virginia'; delete it.
     // Virginia now loads from data/va-truck (used with VDOT's permission, Dec 15 2026).
     try {
@@ -3529,6 +3734,7 @@
         const response = await fetch('data/states.geojson');
         if (!response.ok) return;
         stateShapes = stateShapes || await response.json();
+        showStopsNote();
         if (!map.getSource('state-shapes')) map.addSource('state-shapes', { type: 'geojson', data: stateShapes });
         const layer = { id: 'state-borders-far', type: 'line', source: 'state-shapes', paint: BORDER_PAINT };
         if (tilesFrom) layer.maxzoom = tilesFrom;
