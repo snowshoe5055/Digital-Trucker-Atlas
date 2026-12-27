@@ -222,6 +222,10 @@ def main():
     weigh = real_scales(weigh + kept_w, stops + kept_t, checks.get('not_weigh_stations', []))
     weigh = official(checked(federal(weigh, fed_weigh, 'weigh stations'), checks.get('weigh', [])), 'weigh')
     rest = federal([f for f in rest + kept_r if osm_rest_ok(f)], fed_rest, 'rest areas')
+    for f in rest:   # a mapper's description is no name ("short term/... parking bathroom during ... hours")
+        name = f['properties'].get('n') or ''
+        if f['properties'].get('src') == 'osm' and len(name) > 50 and name[0].islower():
+            f['properties'].pop('n')
     rest = official(checked(rest, checks.get('rest', [])), 'rest')
     add_notes(rest)
     write(WEIGH_OUT, weigh)
