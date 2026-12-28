@@ -76,10 +76,16 @@ def ogr_json(*args):
 
 
 def field(names, *wanted):
-    low = {n.lower(): n for n in names}
+    low = {n.lower().replace('_', ''): n for n in names}
     for w in wanted:
+        w = w.replace('_', '')
         if w in low:
             return low[w]
+    for w in wanted:                       # a cut-off name, e.g. toll_charg
+        w = w.replace('_', '')
+        hits = [n for k, n in low.items() if len(k) >= 7 and w.startswith(k)]
+        if len(hits) == 1:
+            return hits[0]
     return None
 
 
@@ -146,7 +152,7 @@ def main():
         fields = [f['name'] for f in info.get('fields', [])]
         charged = field(fields, 'toll_charged')
         if not charged:
-            print('  %s: no toll field, skipped' % layer)
+            print('  %s: no toll field, skipped. Fields: %s' % (layer, ', '.join(fields)))
             continue
         ttype = field(fields, 'toll_type')
         tid = field(fields, 'toll_id')
