@@ -3634,7 +3634,9 @@
         desc: (p.ml ? 'This section has express or HOT toll lanes. The regular lanes may be free: check the signs, ' +
                       'and some express lanes ban larger trucks.\n' : '') +
               (p.r && p.n ? 'Route: ' + p.r + '\n' : '') + 'State: ' + (p.st || ''),
-        note: 'Source: FHWA Highway Performance Monitoring System. Truck rates go by axles: check the toll ' +
+        note: (p.src === 'osm' ? 'Source: OpenStreetMap (FHWA lists no toll roads for this state). '
+                               : 'Source: FHWA Highway Performance Monitoring System. ') +
+              'Truck rates go by axles: check the toll ' +
               'authority. Many toll roads are cashless; without a tag the bill comes by mail to the plate owner.'
       };
     }
@@ -3666,7 +3668,16 @@
         return;
       }
       if (!data.features || !data.features.length) return;
-      map.addSource('tolls', { type: 'geojson', data: data, attribution: 'Toll roads: FHWA HPMS' });
+      // OpenStreetMap fills in states where HPMS lists no toll roads (scripts/osm_tolls.py); optional
+      try {
+        const response = await fetch('data/toll-roads-osm.geojson');
+        if (response.ok) {
+          const extra = await response.json();
+          data = { type: 'FeatureCollection', features: data.features.concat(extra.features || []) };
+        }
+      } catch (err) {}
+      map.addSource('tolls', { type: 'geojson', data: data,
+                               attribution: 'Toll roads: FHWA HPMS, \u00a9 OpenStreetMap contributors' });
       const under = map.getLayer('staa-lines') ? 'selected-glow' : undefined;   // below the truck route lines
       const width = ['interpolate', ['linear'], ['zoom'], 5, 5, 10, 10, 14, 18];
       map.addLayer({

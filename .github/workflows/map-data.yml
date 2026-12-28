@@ -126,6 +126,12 @@ jobs:
             osmium export --overwrite -f geojsonseq -x print_record_separator=false \
               /tmp/osm/stops-$2.osm.pbf -o osm-results/stops-$2.geojsonseq
           }
+          # Toll roads, for states where FHWA's HPMS lists none (scripts/osm_tolls.py)
+          tolls() {
+            osmium tags-filter --overwrite "$1" 'w/toll=yes' 'w/toll:hgv=yes' -o /tmp/osm/tolls-$2.osm.pbf
+            osmium export --overwrite -f geojsonseq -x print_record_separator=false --geometry-types=linestring \
+              /tmp/osm/tolls-$2.osm.pbf -o osm-results/tolls-$2.geojsonseq
+          }
           for st in new-york new-hampshire vermont maine delaware rhode-island connecticut virginia west-virginia north-carolina south-carolina ohio pennsylvania kentucky michigan georgia tennessee florida alabama california indiana alaska puerto-rico mississippi louisiana arkansas missouri iowa minnesota; do
             # Mississippi's numbered highways (ms-roads) were added after its first run: fetch it again once to cut them
             if [ -e osm-results/$st.done ] && ! { [ "$st" = mississippi ] && [ ! -e osm-results/ms-roads.geojsonseq ]; }; then
@@ -166,6 +172,7 @@ jobs:
             fi
             stops "$pbf" $st || echo "$st: weigh stations and rest areas could not be picked out"
             limits "$pbf" $st || echo "$st: posted limits could not be picked out"
+            tolls "$pbf" $st || echo "$st: toll roads could not be picked out"
             touch osm-results/$st.done
             [ "$pbf" = /tmp/osm/$st.osm.pbf ] && rm -f "$pbf"   # free disk space as we go
             new=1
@@ -271,6 +278,12 @@ jobs:
         id: tennessee
         continue-on-error: true
         run: python scripts/fetch_tennessee.py | tee data/raw/tn-report.txt
+      - name: Toll roads from OpenStreetMap, for states FHWA's HPMS leaves out
+        id: osm_tolls
+        continue-on-error: true
+        run: |
+          pip install -q shapely
+          python scripts/osm_tolls.py
       - name: Louisiana posted bridges (DOTD), New Orleans truck routes, Baton Rouge truck signs
         id: louisiana
         continue-on-error: true

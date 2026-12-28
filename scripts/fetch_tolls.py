@@ -16,6 +16,7 @@ Writes data/toll-roads.geojson: lines with n (facility name), st (state), r (rou
 toll lanes on this section).
 """
 import glob
+import re
 import json
 import os
 import subprocess
@@ -91,6 +92,27 @@ def field(names, *wanted):
     return None
 
 
+NOTE_START = re.compile(r'^(Expected|Opened|Opens|Located|Built|Under|Scheduled|Will)\b')
+
+
+def clean_name(name):
+    """FHWA's list sometimes adds notes to a name: '35Express. Expected to open summer 2017...',
+    'SH 183 TEXpress Lanes 13.7 miles from ...', '360 Tollway (SH 360) 9.7-mile'. Keep the name only.
+    Initials and short abbreviations ('F. E. Everett Turnpike', 'Gov. Thomas E. Dewey', 'U.S. Route 58',
+    'Sault Ste. Marie') stay as they are."""
+    for m in re.finditer(r'(\S*)\s*\.\s+(?=\S)', name):
+        before, rest = m.group(1), name[m.end():]
+        words = rest.split()[:4]
+        sentence = NOTE_START.match(rest) or any(w.islower() and len(w) >= 2 for w in words)
+        if sentence and (len(before) >= 4 or name[m.start(1) + len(before):m.end()].startswith(' ')):
+            name = name[:m.start(1) + len(before)]
+            break
+    name = re.sub(r'\s+\d+(\.\d+)?[- ]miles?\b.*$', '', name, flags=re.I)
+    name = re.sub(r'\s*-\s*Tol+ing started.*$', '', name, flags=re.I)
+    name = re.sub(r'(TEXpress Lanes)\s+\S.*$', r'\1', name)
+    return name.strip(' .,;-')
+
+
 def simplify_parts(geom):
     merged = linemerge(geom) if geom.geom_type == 'MultiLineString' else geom
     merged = merged.simplify(TOLERANCE, preserve_topology=False)
@@ -128,7 +150,7 @@ def main():
     names = {}
     try:
         for row in get_json(NAMES_URL, {'$limit': 5000}):
-            names[str(row.get('hpms_toll_id', '')).strip()] = ' '.join(str(row.get('name_of_toll_facility', '')).split())
+            names[str(row.get('hpms_toll_id', '')).strip()] = clean_name(' '.join(str(row.get('name_of_toll_facility', '')).split()))
         print('Toll facility names: %d' % len(names))
     except Exception as err:
         print('Toll names not loaded (%s); lines will show no names' % err)
