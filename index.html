@@ -567,6 +567,7 @@
       const id = layer.id, kind = layer['source-layer'] || '', paint = layer.paint || {};
       if (layer.type === 'background') return { 'background-color': NIGHT_LAND };
       if (layer.type === 'raster') return { 'raster-brightness-max': 0.2, 'raster-saturation': -0.6 };
+      if (/shield/.test(id)) return { 'icon-opacity': 0.85 };   // route number signs keep their own dark numbers
       if (layer.type === 'symbol') {
         const water = kind.startsWith('water'), road = kind.startsWith('transportation'), poi = kind === 'poi';
         return { 'text-color': water ? '#6f9cc9' : road ? '#a7b1bc' : poi ? '#8e99a5' : '#d5dbe1',
