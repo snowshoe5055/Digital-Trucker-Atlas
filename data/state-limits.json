@@ -786,6 +786,34 @@
     [
      "625 ILCS 5/15-107 (length)",
      "https://www.ilga.gov/Documents/legislation/ilcs/documents/062500050K15-107.htm"
+    ],
+    [
+     "Speed limits by state (IIHS)",
+     "https://www.iihs.org/iihs/topics/speed/speed-limit-laws"
+    ],
+    [
+     "625 ILCS 5/11-601 (speed)",
+     "https://ilga.gov/Documents/legislation/ilcs/documents/062500050K11-601.htm"
+    ],
+    [
+     "625 ILCS 5/11-701 (left lane)",
+     "https://ilga.gov/legislation/ilcs/documents/062500050K11-701.htm"
+    ],
+    [
+     "625 ILCS 5/11-709 (truck lanes by sign)",
+     "https://ilga.gov/legislation/ilcs/documents/062500050K11-709.htm"
+    ],
+    [
+     "625 ILCS 5/11-1429 (idling)",
+     "https://ilga.gov/ftp/ILCS/Ch%200625/Act%200005/062500050K11-1429.html"
+    ],
+    [
+     "625 ILCS 5/12-401 (chains)",
+     "https://www.ilga.gov/Documents/legislation/ilcs/documents/062500050K12-401.htm"
+    ],
+    [
+     "625 ILCS 5/15-316 (90-day cuts)",
+     "https://www.ilga.gov/legislation/ilcs/documents/062500050K15-316.htm"
     ]
    ],
    "apu": {
@@ -797,7 +825,12 @@
    "credit": [
     "IDOT",
     "Chicago DOT"
-   ]
+   ],
+   "speed": "Over 8,000 lb in Cook, DuPage, Kane, Lake, McHenry and Will counties: 60 mph on Interstates and 55 on other roads. Elsewhere same as cars: up to 70 mph on rural Interstates and 55 on most other roads, as posted.",
+   "lanes": "On Interstates and freeways the left lane is for passing only, for every vehicle, with a few exceptions like heavy traffic, bad weather or a blocked right lane. The state can also sign lanes for trucks: follow the signs.",
+   "idle": "Diesels of 8,000 lb and over, around Chicago (Cook, DuPage, Lake, Kane, McHenry and Will counties, and parts of Grundy and Kendall) and St. Louis (Madison, St. Clair and Monroe): 10 minutes in any hour, or 30 while waiting to load, unload or weigh. No limit under 32°F or over 80°F, or for sleeper berth heat or air conditioning on a rest period. Some paid truck lots near homes in Cook County, outside Chicago, allow 10 minutes only.",
+   "chain": "Not required by state law; chains are allowed when needed for snow or ice.",
+   "frost": "No statewide dates. The state, counties and townships can cut weights or close roads for up to 90 days a year, often January 15 to April 15, with signs up."
   },
   "IN": {
    "name": "Indiana",
@@ -1947,12 +1980,41 @@
     [
      "N.C.G.S. 20-118 (weight)",
      "https://ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-118.html"
+    ],
+    [
+     "Speed limits by state (IIHS)",
+     "https://www.iihs.org/iihs/topics/speed/speed-limit-laws"
+    ],
+    [
+     "G.S. 20-146(f) (truck lanes)",
+     "https://ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-146.html"
+    ],
+    [
+     "Passing exception removed, December 2026 (FOX Carolina)",
+     "https://www.foxcarolina.com/2026/12/01/new-nc-laws-take-effect-what-know-about-telemarketing-calls-batteries-road-speeds/"
+    ],
+    [
+     "15A NCAC 02D .1010 (idling, repealed)",
+     "https://deq.nc.gov/about/divisions/air-quality/air-quality-rules/rules/motor-vehicle-emission-control-standards"
+    ],
+    [
+     "G.S. 20-122 (chains)",
+     "https://ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-122.html"
+    ],
+    [
+     "G.S. 20-121 (weather cuts)",
+     "https://ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-121.html"
     ]
    ],
    "credit": [
     "NCDOT",
     "OpenStreetMap contributors"
-   ]
+   ],
+   "speed": "Same as cars: up to 70 mph on Interstates and freeways and 55 on other roads, as posted.",
+   "lanes": "26,001 lb GVWR and over: stay out of the far left lane on freeways with 6 or more lanes (3 or more your way), except to enter, exit or avoid a hazard. Since December 1, 2026, you can't use it to pass either.",
+   "idle": "No state idling limit: the 5 minute rule was repealed in 2016. Follow posted signs at truck stops and docks.",
+   "chain": "Not required by state law; chains are allowed when needed for snow or ice.",
+   "frost": "No set season. The state and local governments can cut weights or close a road for up to 90 days a year when rain, snow or other weather would damage it, with signs up."
   },
   "ND": {
    "name": "North Dakota",
@@ -2305,6 +2367,26 @@
     [
      "S.C. Code 56-5-4060 (height)",
      "https://law.justia.com/codes/south-carolina/title-56/chapter-5/section-56-5-4060/"
+    ],
+    [
+     "Speed limits by state (IIHS)",
+     "https://www.iihs.org/iihs/topics/speed/speed-limit-laws"
+    ],
+    [
+     "S.C. Code 56-5-1885 (left lane)",
+     "https://scdps.sc.gov/node/2302"
+    ],
+    [
+     "S.C. Code 56-35 (idling)",
+     "https://www.scstatehouse.gov/code/t56c035.php"
+    ],
+    [
+     "S.C. Code 56-5-5040 (chains)",
+     "https://law.justia.com/codes/south-carolina/title-56/chapter-5/section-56-5-5040/"
+    ],
+    [
+     "S.C. Code 56-5-4210 (posted cuts)",
+     "https://law.justia.com/codes/south-carolina/2022/title-56/chapter-5/section-56-5-4210"
     ]
    ],
    "apu": {
@@ -2315,7 +2397,12 @@
    },
    "credit": [
     "OpenStreetMap contributors"
-   ]
+   ],
+   "speed": "Same as cars: up to 70 mph on Interstates, 60 on other freeways and 55 on other roads, as posted.",
+   "lanes": "On freeways the far left lane is for passing only, for every vehicle, with a few exceptions like heavy traffic, bad weather or a blocked right lane. Follow any truck lane signs on wider Interstates.",
+   "idle": "Diesels over 10,000 lb: 10 minutes in any hour. Sleeper berth heat or air conditioning is allowed on a rest period, and so is waiting in line to load or unload.",
+   "chain": "Not required by state law; chains are allowed when needed for snow or ice.",
+   "frost": "No set season. The state and local governments can post lower weights when rain or other weather weakens a road."
   },
   "SD": {
    "name": "South Dakota",
