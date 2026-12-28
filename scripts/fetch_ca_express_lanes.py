@@ -33,6 +33,9 @@ def get(params):
     raise RuntimeError('no answer from MTC')
 
 
+DIRS = {'NB': 'Northbound', 'SB': 'Southbound', 'EB': 'Eastbound', 'WB': 'Westbound'}
+
+
 def tidy(v):
     return ' '.join(str(v).split()) if v not in (None, '') else ''
 
@@ -66,9 +69,13 @@ def main():
         def rnd(c):
             return [round(c[0], 5), round(c[1], 5)] if isinstance(c[0], (int, float)) else [rnd(x) for x in c]
         corridor = corridor_name(p.get('corridor'))
+        direction = DIRS.get(tidy(p.get('direction')).upper(), tidy(p.get('direction')))
+        hov = tidy(p.get('hov_policy'))
+        if hov and hov[0].isdigit():
+            hov = hov + ' people ride free or at a discount with a FasTrak Flex or CAV toll tag'
         props = {'st': 'CA', 'ml': 1, 'src': 'mtc', 'n': (corridor + ' Express Lanes').strip(),
-                 'op': tidy(p.get('xln_oper')), 'dir': tidy(p.get('direction')), 'from': tidy(p.get('start_desc')),
-                 'to': tidy(p.get('end_desc')), 'hrs': tidy(p.get('oper_hours')), 'hov': tidy(p.get('hov_policy'))}
+                 'op': tidy(p.get('xln_oper')), 'dir': direction, 'from': tidy(p.get('start_desc')),
+                 'to': tidy(p.get('end_desc')), 'hrs': tidy(p.get('oper_hours')), 'hov': hov}
         out.append({'type': 'Feature', 'geometry': {'type': g['type'], 'coordinates': rnd(g['coordinates'])},
                     'properties': {k: v for k, v in props.items() if v not in ('', None)}})
     print('Open express lane sections kept: %d' % len(out))
