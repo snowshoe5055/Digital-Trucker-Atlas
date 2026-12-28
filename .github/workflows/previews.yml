@@ -8,7 +8,7 @@ on:
       spots:
         description: 'One spot per line: name|lat|lon|zoom'
         required: true
-      on:
+      buttons:
         description: 'Buttons to turn on, as localStorage keys (e.g. tollsOn,hazmatOn)'
         required: false
         default: ''
@@ -35,7 +35,7 @@ jobs:
       - name: Screenshots
         env:
           SPOTS: ${{ github.event.inputs.spots }}
-          ON: ${{ github.event.inputs.on }}
+          ON: ${{ github.event.inputs.buttons }}
         run: python -u scripts/previews.py
       - name: Save to the previews branch
         run: |
