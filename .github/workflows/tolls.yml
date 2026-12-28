@@ -1,0 +1,59 @@
+name: Toll roads
+
+# US toll roads from FHWA's Highway Performance Monitoring System (HPMS 2024, BTS National Transportation
+# Atlas Database), public domain. The source is a 2.6 GB file, so the script checks once a month whether
+# BTS posted a new copy and downloads it only then (HPMS updates about once a year). Run by hand with
+# "force" to rebuild anyway.
+on:
+  schedule:
+    - cron: '41 7 9 * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Rebuild even if BTS has no new copy (yes/no)'
+        required: false
+        default: 'no'
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/tolls.yml
+      - scripts/fetch_tolls.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}
+
+jobs:
+  tolls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Tools
+        run: |
+          which ogr2ogr || (sudo apt-get update -qq > /dev/null && sudo apt-get install -y -qq gdal-bin > /dev/null)
+          pip install -q shapely
+          df -h / | tail -1
+      - name: Toll roads from HPMS
+        run: |
+          FORCE=""
+          if [ "${{ github.event.inputs.force }}" = "yes" ] || [ "${{ github.event_name }}" = "push" ]; then FORCE="--force"; fi
+          python -u scripts/fetch_tolls.py $FORCE
+      - name: Save to the repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in data/toll-roads.geojson data/raw/hpms-toll-source.json; do [ -f "$f" ] && git add "$f"; done
+          git diff --cached --quiet && exit 0
+          git commit -m "Toll roads: FHWA HPMS"
+          for try in 1 2 3 4 5; do
+            if git pull --rebase origin main && git push; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((try * 15))
+          done
+          echo "Could not save after 5 tries"; exit 1

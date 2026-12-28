@@ -1,0 +1,223 @@
+"""US toll roads from FHWA's Highway Performance Monitoring System (HPMS), every state at once.
+
+Source: HPMS 2024 (National Transportation Atlas Database, BTS/FHWA), a file geodatabase on BTS's geodata hub:
+  https://geodata.bts.gov/datasets/5e6a977c2d7c4ec1bdc82e684d3384f2/about  (item 5e6a977c2d7c4ec1bdc82e684d3384f2)
+  U.S. government work, public domain. About 2.6 GB zipped, so it is only downloaded when BTS posts a new copy
+  (the item's "modified" time is kept in data/raw/hpms-toll-source.json).
+Toll names: FHWA "Toll ID Elements" (https://data.transportation.gov/d/8fiq-4cn6), usa.gov government works.
+
+HPMS fields used (HPMS Field Manual, https://doi.org/10.21949/1519108):
+  TOLL_CHARGED  1 = toll in one direction only, 2 = both directions, 3 = no toll  -> keep 1 and 2
+  TOLL_TYPE     1 = no special tolls, 2 = HOT lanes (special tolls on managed lanes), 3 = other special tolls
+  TOLL_ID       FHWA's id for the toll facility (joins to the name list)
+
+Writes data/toll-roads.geojson: lines with n (facility name), st (state), r (route), dir (1 or 2), t (toll type).
+"""
+import glob
+import json
+import os
+import subprocess
+import sys
+import time
+import urllib.parse
+import urllib.request
+import zipfile
+
+from shapely.geometry import LineString, MultiLineString, mapping, shape
+from shapely.ops import linemerge
+
+ITEM = '5e6a977c2d7c4ec1bdc82e684d3384f2'
+ITEM_URL = 'https://www.arcgis.com/sharing/rest/content/items/%s' % ITEM
+NAMES_URL = 'https://data.transportation.gov/resource/8fiq-4cn6.json'
+OUT = 'data/toll-roads.geojson'
+STAMP = 'data/raw/hpms-toll-source.json'
+WORK = '/tmp/hpms'
+MIN_FEATURES = 300          # fewer means a broken read: keep the old file
+TOLERANCE = 0.0001          # about 10 m: simplify lines this much
+UA = {'User-Agent': 'Digital-Trucker-Atlas data job (+https://github.com/snowshoe5055/Digital-Trucker-Atlas)'}
+STATES = {1: 'AL', 2: 'AK', 4: 'AZ', 5: 'AR', 6: 'CA', 8: 'CO', 9: 'CT', 10: 'DE', 11: 'DC', 12: 'FL', 13: 'GA',
+          15: 'HI', 16: 'ID', 17: 'IL', 18: 'IN', 19: 'IA', 20: 'KS', 21: 'KY', 22: 'LA', 23: 'ME', 24: 'MD',
+          25: 'MA', 26: 'MI', 27: 'MN', 28: 'MS', 29: 'MO', 30: 'MT', 31: 'NE', 32: 'NV', 33: 'NH', 34: 'NJ',
+          35: 'NM', 36: 'NY', 37: 'NC', 38: 'ND', 39: 'OH', 40: 'OK', 41: 'OR', 42: 'PA', 44: 'RI', 45: 'SC',
+          46: 'SD', 47: 'TN', 48: 'TX', 49: 'UT', 50: 'VT', 51: 'VA', 53: 'WA', 54: 'WV', 55: 'WI', 56: 'WY',
+          72: 'PR'}
+
+
+def get_json(url, params=None):
+    if params:
+        url += '?' + urllib.parse.urlencode(params)
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
+                return json.load(r)
+        except Exception as err:
+            print('  try %d failed: %s' % (attempt + 1, err))
+            time.sleep(20)
+    raise RuntimeError('no answer from ' + url)
+
+
+def download(url, path):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=600) as r, open(path, 'wb') as f:
+        got = 0
+        while True:
+            block = r.read(8 << 20)
+            if not block:
+                break
+            f.write(block)
+            got += len(block)
+            if got % (256 << 20) < (8 << 20):
+                print('  %d MB' % (got >> 20), flush=True)
+    print('  downloaded %d MB' % (os.path.getsize(path) >> 20))
+
+
+def ogr_json(*args):
+    return json.loads(subprocess.run(['ogrinfo', '-json', '-ro', '-so'] + list(args),
+                                     check=True, capture_output=True, text=True).stdout)
+
+
+def field(names, *wanted):
+    low = {n.lower(): n for n in names}
+    for w in wanted:
+        if w in low:
+            return low[w]
+    return None
+
+
+def simplify_parts(geom):
+    merged = linemerge(geom) if geom.geom_type == 'MultiLineString' else geom
+    merged = merged.simplify(TOLERANCE, preserve_topology=False)
+    parts = list(merged.geoms) if merged.geom_type == 'MultiLineString' else [merged]
+    out = []
+    for p in parts:
+        coords, last = [], None
+        for x, y in p.coords:
+            c = (round(x, 5), round(y, 5))
+            if c != last:
+                coords.append(c)
+                last = c
+        if len(coords) >= 2:
+            out.append(coords)
+    if not out:
+        return None
+    return {'type': 'LineString', 'coordinates': out[0]} if len(out) == 1 else \
+           {'type': 'MultiLineString', 'coordinates': out}
+
+
+def main():
+    force = '--force' in sys.argv
+    meta = get_json(ITEM_URL, {'f': 'json'})
+    print('BTS item: %s, modified %s, %d MB' % (meta.get('title'), meta.get('modified'), (meta.get('size') or 0) >> 20))
+    old = {}
+    try:
+        with open(STAMP) as f:
+            old = json.load(f)
+    except (OSError, ValueError):
+        pass
+    if not force and old.get('modified') == meta.get('modified') and os.path.exists(OUT):
+        print('No new HPMS copy since the last run; keeping', OUT)
+        return
+
+    names = {}
+    try:
+        for row in get_json(NAMES_URL, {'$limit': 5000}):
+            names[str(row.get('hpms_toll_id', '')).strip()] = ' '.join(str(row.get('name_of_toll_facility', '')).split())
+        print('Toll facility names: %d' % len(names))
+    except Exception as err:
+        print('Toll names not loaded (%s); lines will show no names' % err)
+
+    os.makedirs(WORK, exist_ok=True)
+    zpath = os.path.join(WORK, 'hpms.zip')
+    print('Downloading HPMS (big file, once per new BTS copy)')
+    download(ITEM_URL + '/data', zpath)
+    with zipfile.ZipFile(zpath) as z:
+        z.extractall(WORK)
+    os.remove(zpath)
+    gdbs = glob.glob(os.path.join(WORK, '**', '*.gdb'), recursive=True)
+    if not gdbs:
+        sys.exit('No file geodatabase in the download')
+    gdb = gdbs[0]
+    layers = [l['name'] for l in ogr_json(gdb).get('layers', [])]
+    print('Layers: %d (%s ...)' % (len(layers), ', '.join(layers[:5])))
+
+    groups = {}
+    types_seen = {}
+    for layer in layers:
+        info = ogr_json(gdb, layer)['layers'][0]
+        fields = [f['name'] for f in info.get('fields', [])]
+        charged = field(fields, 'toll_charged')
+        if not charged:
+            print('  %s: no toll field, skipped' % layer)
+            continue
+        ttype = field(fields, 'toll_type')
+        tid = field(fields, 'toll_id')
+        state = field(fields, 'state_code', 'statefp', 'state')
+        route = field(fields, 'route_number', 'route_numb', 'routenumber')
+        rname = field(fields, 'route_name', 'routename')
+        keep = [x for x in (charged, ttype, tid, state, route, rname) if x]
+        cmd = ['ogr2ogr', '-f', 'GeoJSONSeq', '/vsistdout/', gdb, layer, '-t_srs', 'EPSG:4326',
+               '-where', '%s IN (1, 2)' % charged, '-select', ','.join(keep), '-dim', 'XY', '-nlt', 'MULTILINESTRING']
+        proc = subprocess.run(cmd, capture_output=True, text=True)
+        if proc.returncode != 0:
+            print('  %s: ogr2ogr failed: %s' % (layer, proc.stderr[:300]))
+            continue
+        n = 0
+        for line in proc.stdout.splitlines():
+            line = line.strip().lstrip('\x1e')
+            if not line:
+                continue
+            feat = json.loads(line)
+            g = feat.get('geometry')
+            if not g:
+                continue
+            p = feat.get('properties') or {}
+            st = p.get(state) if state else None
+            try:
+                st = STATES.get(int(st), str(st))
+            except (TypeError, ValueError):
+                st = str(st or '')
+            if not st:
+                st = layer[-2:].upper() if len(layer) >= 2 else ''
+            idv = str(p.get(tid) or '').strip().split('.')[0] if tid else ''
+            t = p.get(ttype) if ttype else None
+            try:
+                t = int(t)
+            except (TypeError, ValueError):
+                t = 1
+            types_seen[t] = types_seen.get(t, 0) + 1
+            r = ' '.join(str(p.get(rname) or p.get(route) or '').split()) if (rname or route) else ''
+            key = (st, idv, int(p.get(charged) or 2), t, r)
+            groups.setdefault(key, []).append(shape(g))
+            n += 1
+        print('  %s: %d toll pieces' % (layer, n))
+
+    print('Toll types seen:', types_seen)
+    features = []
+    for (st, idv, direction, t, r), geoms in groups.items():
+        lines = []
+        for g in geoms:
+            lines.extend(list(g.geoms) if g.geom_type == 'MultiLineString' else [g])
+        geom = simplify_parts(MultiLineString(lines))
+        if not geom:
+            continue
+        props = {'st': st, 'dir': direction}
+        if names.get(idv):
+            props['n'] = names[idv]
+        if r:
+            props['r'] = r[:60]
+        if t in (2, 3):
+            props['t'] = t
+        features.append({'type': 'Feature', 'geometry': geom, 'properties': props})
+    print('Toll road features: %d' % len(features))
+    if len(features) < MIN_FEATURES:
+        sys.exit('Too few toll roads (%d); keeping the old file' % len(features))
+    features.sort(key=lambda f: (f['properties']['st'], f['properties'].get('n', '')))
+    with open(OUT, 'w') as f:
+        json.dump({'type': 'FeatureCollection', 'features': features}, f, separators=(',', ':'))
+    print('Wrote %s (%d KB)' % (OUT, os.path.getsize(OUT) >> 10))
+    os.makedirs(os.path.dirname(STAMP), exist_ok=True)
+    with open(STAMP, 'w') as f:
+        json.dump({'item': ITEM, 'title': meta.get('title'), 'modified': meta.get('modified')}, f)
+
+
+if __name__ == '__main__':
+    main()
