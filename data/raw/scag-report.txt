@@ -1,5 +1,5 @@
 layer: Truck Route, last edited unknown
-disclaimer: Southern California Association of Governments
+disclaimer: The information is provided with no warranty of any kind, expressed or implied, including but not limited to the implied warranties of merchantability and fitness for a particular purpose. SCAG terms of use: https://scag.ca.gov/terms-use
 SCAG regional truck routes: 81939 segments
   TR_Type: {"TR": 81933, "PR(Trucks over 3 tons not permitted)": 6}
   Gross_Wt: {"0": 79966, "6000": 1169, "10000": 747, "8000": 38, "14000": 17, "26000": 1, "18000": 1}
@@ -13,4 +13,4 @@ SCAG regional truck routes: 81939 segments
   notes (0 different):
   sample: {"OBJECTID": 1, "COUNTY": "Los Angeles", "COUNTY_ID": "037", "CITY": "Los Angeles", "CITY_ID": "44000", "TR_Type": "TR", "Street_Nam": " ", "Gross_Wt": 0, "Net_Wt": 0, "Unladen_Wt": 0, "Gross_Empty_Wt": 0, "Start_time": null, "End_time": null, "Axles": 0, "NOTES": " ", "YEAR": 2024, "Shape.STLength()": 1799.3694551880155}
 after joining: 5319 lines (485 streets)
-wrote data/scag-truck: 5319 lines in 58 squares, 1.7 MB; biggest: -473_135 184 KB, -472_135 131 KB, -474_135 123 KB, -472_134 104 KB, -472_136 101 KB
+wrote data/scag-truck: 5319 lines in 58 squares, 1.8 MB; biggest: -473_135 207 KB, -472_135 148 KB, -474_135 137 KB, -472_134 115 KB, -472_136 114 KB
