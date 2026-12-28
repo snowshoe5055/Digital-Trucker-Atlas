@@ -1,0 +1,10 @@
+{
+ "source": "Southern California Association of Governments (SCAG), Regional Truck Route Shapefile (RTRS)",
+ "url": "https://maps.scag.ca.gov/scaggis/rest/services/OpenData/TRN_TruckRoute_LN_SCAG/MapServer/0",
+ "version": "not given by SCAG",
+ "refreshed": "2026-12-28",
+ "status": "Preliminary: under review by local cities and counties. SCAG expects an updated draft in spring/summer 2027.",
+ "disclaimer": "Southern California Association of Governments",
+ "permission": "Used with SCAG's permission (Dec 28 2026). SCAG does not endorse or sponsor this atlas.",
+ "segments": 81939
+}

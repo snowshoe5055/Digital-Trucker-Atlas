@@ -1,0 +1,16 @@
+layer: Truck Route, last edited unknown
+disclaimer: Southern California Association of Governments
+SCAG regional truck routes: 81939 segments
+  TR_Type: {"TR": 81933, "PR(Trucks over 3 tons not permitted)": 6}
+  Gross_Wt: {"0": 79966, "6000": 1169, "10000": 747, "8000": 38, "14000": 17, "26000": 1, "18000": 1}
+  Net_Wt: {"0": 81864, "6000": 75}
+  Unladen_Wt: {"0": 81739, "6000": 200}
+  Gross_Empty_Wt: {"0": 81935, "8000": 3, "7000": 1}
+  Axles: {"0": 81936, "3": 3}
+  YEAR: {"2024": 81939}
+  COUNTY: {"Los Angeles": 46639, "San Bernardino": 12987, "Riverside": 12405, "Ventura": 6096, "Orange": 3243, "Imperial": 569}
+  hours: {"-": 81939}
+  notes (0 different):
+  sample: {"OBJECTID": 1, "COUNTY": "Los Angeles", "COUNTY_ID": "037", "CITY": "Los Angeles", "CITY_ID": "44000", "TR_Type": "TR", "Street_Nam": " ", "Gross_Wt": 0, "Net_Wt": 0, "Unladen_Wt": 0, "Gross_Empty_Wt": 0, "Start_time": null, "End_time": null, "Axles": 0, "NOTES": " ", "YEAR": 2024, "Shape.STLength()": 1799.3694551880155}
+after joining: 5319 lines (485 streets)
+wrote data/scag-truck: 5319 lines in 58 squares, 1.7 MB; biggest: -473_135 184 KB, -472_135 131 KB, -474_135 123 KB, -472_134 104 KB, -472_136 101 KB
