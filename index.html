@@ -190,6 +190,15 @@
       box-shadow: 0 1px 4px rgba(0,0,0,0.3);
     }
     #stops-toggle[aria-pressed="true"] { background: #0b4f9e; color: white; }
+    /* Toll roads on or off, bottom left above Stops */
+    #tolls-toggle {
+      position: absolute; bottom: 196px; left: 10px; z-index: 1;
+      background: white; color: #8a6d00; border: 2px solid #b8860b; border-radius: 8px;
+      font: bold 14px sans-serif; padding: 8px 10px; min-height: 40px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+    #tolls-toggle[aria-pressed="true"] { background: #b8860b; color: white; }
+    .badge.toll { background: #f2c230; color: #3b2a00; border-radius: 6px; font-size: 16px; }
     .stops-popup { max-height: 260px; overflow-y: auto; }
     .stops-popup .route-popup + .route-popup { margin-top: 8px; padding-top: 8px; border-top: 1px solid #ddd; }
     /* Zoomed-out STAA routes on or off */
@@ -403,6 +412,7 @@
   <button id="key-toggle" type="button" aria-expanded="false" aria-controls="key">Key</button>
   <button id="limits-toggle" type="button" aria-pressed="false">Limits</button>
   <button id="satellite-toggle" type="button" aria-pressed="false" title="Aerial photos under the map">Satellite</button>
+  <button id="tolls-toggle" type="button" aria-pressed="false" title="Toll roads (FHWA)">Tolls</button>
   <button id="stops-toggle" type="button" aria-pressed="false" title="Weigh stations, rest areas, service plazas, truck parking and runaway truck ramps">Stops</button>
   <a id="rules-link" href="rules.html" title="Hours of service, hazmat and FMCSA rules">Rules</a>
   <button id="overview-toggle" type="button" aria-pressed="false" title="Show STAA routes when zoomed out">Far view</button>
@@ -432,6 +442,7 @@
     <div class="row"><span class="stop-sign">P</span>Truck parking lot</div>
     <div class="row"><span class="stop-sign">T</span>Text stop (NY)</div>
     <div class="row"><span class="stop-sign ramp">RUNAWAY<br>RAMP</span>Runaway truck ramp (Stops button). Not every ramp is mapped</div>
+    <div class="row"><span class="line" style="border-color:#e0b000;border-top-width:9px;opacity:0.6"></span>Toll road (Tolls button): gold band under the road; dashed = toll express or HOT lanes only</div>
     <div class="row"><span class="line" style="border-color:#7b1fa2"></span>Hazmat route (Hazmat button)</div>
     <div class="row"><span class="line" style="border-color:#c2185b"></span>Hazmat restricted</div>
     <div class="row"><span class="line" style="border-color:#3d3d3d"></span>State border</div>
@@ -741,6 +752,7 @@
       loadPostedBridges();
       loadManualRestrictions();   // small, and covers several states, so it always loads
       startHazmat();
+      startTolls();
       startStops();
       loadNearbyFiles();
       loadIlTruck();
@@ -3607,6 +3619,81 @@
         desc: [codes].concat(lines).filter(x => x).join('\n').slice(0, 800),
         note: 'Source: FMCSA hazmat route registry (' + (p.state || '') + '). Check current rules before you go.'
       };
+    }
+
+    // ---------- Toll roads (FHWA HPMS, every state; scripts/fetch_tolls.py -> data/toll-roads.geojson) ----------
+    // A gold band under the roads (so truck route colors stay on top), dashed where only express or HOT lanes
+    // are tolled, with the facility name along the line when zoomed in. Loads the first time the button is on.
+    const TOLL_LAYERS = ['toll-band', 'toll-band-lanes', 'toll-labels', 'toll-tap'];
+    let tollsAsked = false;
+
+    function tollInfo(p) {
+      const where = p.dir === 1 ? 'Toll in one direction only.' : 'Toll in both directions.';
+      const lanes = p.t === 2 ? '\nOnly the express or HOT lanes are tolled; the regular lanes are free.'
+                  : p.t === 3 ? '\nSpecial tolls on part of this road (for example by time of day or vehicle).' : '';
+      return {
+        kind: 'toll', badge: '$', title: 'Toll road',
+        name: p.n || p.r || '',
+        desc: where + lanes + (p.r && p.n ? '\nRoute: ' + p.r : '') + '\nState: ' + (p.st || ''),
+        note: 'Source: FHWA Highway Performance Monitoring System. Truck rates go by axles: check the toll ' +
+              'authority. Many toll roads are cashless; without a tag the bill comes by mail to the plate owner.'
+      };
+    }
+
+    function setTollsVisible(on) {
+      const button = document.getElementById('tolls-toggle');
+      button.setAttribute('aria-pressed', on ? 'true' : 'false');
+      TOLL_LAYERS.forEach(id => {
+        if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', on ? 'visible' : 'none');
+      });
+      try { localStorage.setItem('tollsOn', on ? '1' : '0'); } catch (err) {}
+      if (on && !tollsAsked) { tollsAsked = true; loadTolls(); }
+    }
+
+    function startTolls() {
+      const button = document.getElementById('tolls-toggle');
+      button.addEventListener('click', () => setTollsVisible(button.getAttribute('aria-pressed') !== 'true'));
+      let on = false;
+      try { on = localStorage.getItem('tollsOn') === '1'; } catch (err) {}
+      setTollsVisible(on);
+    }
+
+    async function loadTolls() {
+      let data;
+      try {
+        data = await loadFile('data/toll-roads.geojson', 'toll roads', loadTolls);
+      } catch (err) {
+        console.log('No toll road data yet:', err);
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      map.addSource('tolls', { type: 'geojson', data: data, attribution: 'Toll roads: FHWA HPMS' });
+      const under = map.getLayer('staa-lines') ? 'selected-glow' : undefined;   // below the truck route lines
+      const width = ['interpolate', ['linear'], ['zoom'], 5, 5, 10, 10, 14, 18];
+      map.addLayer({
+        id: 'toll-band', type: 'line', source: 'tolls',
+        filter: ['!=', ['get', 't'], 2],
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': '#e0b000', 'line-width': width, 'line-opacity': 0.55 }
+      }, under);
+      map.addLayer({
+        id: 'toll-band-lanes', type: 'line', source: 'tolls',
+        filter: ['==', ['get', 't'], 2],
+        layout: { 'line-join': 'round' },
+        paint: { 'line-color': '#e0b000', 'line-width': width, 'line-opacity': 0.55, 'line-dasharray': [1.2, 0.8] }
+      }, under);
+      map.addLayer({
+        id: 'toll-labels', type: 'symbol', source: 'tolls', minzoom: 10,
+        layout: {
+          'symbol-placement': 'line', 'symbol-spacing': 400,
+          'text-field': ['concat', '$ ', ['coalesce', ['get', 'n'], 'Toll']],
+          'text-size': 12, 'text-max-angle': 30
+        },
+        paint: { 'text-color': '#6b4e00', 'text-halo-color': '#fff6cc', 'text-halo-width': 2 }
+      });
+      map.addLayer({ id: 'toll-tap', type: 'line', source: 'tolls', paint: { 'line-width': 20, 'line-opacity': 0 } }, under);
+      tapLayers.push({ id: 'toll-tap', info: tollInfo });
+      setTollsVisible(document.getElementById('tolls-toggle').getAttribute('aria-pressed') === 'true');
     }
 
     function setHazmatVisible(on) {
