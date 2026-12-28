@@ -1,0 +1,211 @@
+{
+ "about": "Corrections to weigh stations whose source has the wrong side, road or spot, each checked on USGS aerial photos Dec 27, 2026. scripts/build_stops.py uses one only while the source still has the same name, spot ('from', within 30 m) and, if given, words ('was'), so a source that fixes itself is left alone. to: the lot itself. set: corrected words.",
+ "fixes": [
+  {
+   "s": "GA",
+   "n": "Georgia Weigh Station Region 4 East (Columbia)",
+   "from": [
+    -82.233,
+    33.487
+   ],
+   "to": [
+    -82.2369,
+    33.4865
+   ],
+   "why": "survey has the two sides swapped"
+  },
+  {
+   "s": "GA",
+   "n": "Georgia Weigh Station Region 4 West (Columbia)",
+   "from": [
+    -82.237,
+    33.487
+   ],
+   "to": [
+    -82.2329,
+    33.4882
+   ],
+   "why": "survey has the two sides swapped"
+  },
+  {
+   "s": "GA",
+   "n": "Georgia Weigh Station Region 7 (Chatham )",
+   "from": [
+    -81.174,
+    32.216
+   ],
+   "to": [
+    -81.1723,
+    32.2198
+   ],
+   "why": "point was on the road by the welcome center"
+  },
+  {
+   "s": "GA",
+   "n": "Georgia Weigh Station Region 3 West (Carroll)",
+   "from": [
+    -85.085,
+    33.696
+   ],
+   "to": [
+    -85.0858,
+    33.6969
+   ],
+   "why": "point was in the median"
+  },
+  {
+   "s": "GA",
+   "n": "Georgia Weigh Station Region 3 East(Douglas)",
+   "from": [
+    -84.63,
+    33.772
+   ],
+   "to": [
+    -84.6296,
+    33.7728
+   ],
+   "why": "point was beside the lot"
+  },
+  {
+   "s": "GA",
+   "n": "Georgia Weigh Station Region 2 South(Franklin)",
+   "from": [
+    -83.178,
+    34.415
+   ],
+   "to": [
+    -83.1795,
+    34.4156
+   ],
+   "why": "point was on the road"
+  },
+  {
+   "s": "MA",
+   "n": "Seekonk weigh station",
+   "from": [
+    -71.30187,
+    41.78788
+   ],
+   "set": {
+    "d": "I-195 EB"
+   },
+   "was": "I-195 WB",
+   "why": "state layer has the two sides swapped"
+  },
+  {
+   "s": "MA",
+   "n": "Seekonk weigh station",
+   "from": [
+    -71.30121,
+    41.78884
+   ],
+   "set": {
+    "d": "I-195 WB"
+   },
+   "was": "I-195 EB",
+   "why": "state layer has the two sides swapped"
+  },
+  {
+   "s": "MA",
+   "n": "Attleboro weigh station",
+   "from": [
+    -71.33472,
+    41.91651
+   ],
+   "set": {
+    "d": "I-95 SB"
+   },
+   "was": "I-95 NB",
+   "why": "both sides are labeled NB; this lot is on the southbound side"
+  },
+  {
+   "s": "MA",
+   "n": "Raynham weigh station",
+   "from": [
+    -71.00619,
+    41.93206
+   ],
+   "set": {
+    "d": "I-495 NB"
+   },
+   "was": "I-95 NB",
+   "why": "the road here is I-495"
+  },
+  {
+   "s": "MA",
+   "n": "Raynham weigh station",
+   "from": [
+    -71.00704,
+    41.93178
+   ],
+   "set": {
+    "d": "I-495 SB"
+   },
+   "was": "I-95 SB",
+   "why": "the road here is I-495"
+  },
+  {
+   "s": "IN",
+   "n": "I-94 Weigh Station WB",
+   "from": [
+    -86.99674,
+    41.64078
+   ],
+   "set": {
+    "n": "I-94 Weigh Station EB"
+   },
+   "why": "state layer has the two sides swapped"
+  },
+  {
+   "s": "IN",
+   "n": "I-94 Weigh Station EB",
+   "from": [
+    -86.99841,
+    41.64124
+   ],
+   "set": {
+    "n": "I-94 Weigh Station WB"
+   },
+   "why": "state layer has the two sides swapped"
+  },
+  {
+   "s": "CA",
+   "n": "Nimitz (CHP commercial vehicle enforcement facility)",
+   "from": [
+    -121.95873,
+    37.49976
+   ],
+   "set": {
+    "d": "I-880 Southbound, 1.7 miles North of Junction of Hwy 238 (Mission Blvd)"
+   },
+   "was": "I-880 Northbound, 1.7 miles North of Junction of Hwy 238 (Mission Blvd)",
+   "why": "state list has the two sides swapped"
+  },
+  {
+   "s": "CA",
+   "n": "Nimitz (CHP commercial vehicle enforcement facility)",
+   "from": [
+    -121.95717,
+    37.50001
+   ],
+   "set": {
+    "d": "I-880 Northbound, 1.7 miles North of Junction of Hwy 238 (Mission Blvd)"
+   },
+   "was": "I-880 Southbound, 1.7 miles North of Junction of Hwy 238 (Mission Blvd)",
+   "why": "state list has the two sides swapped"
+  },
+  {
+   "s": "IL",
+   "n": "Marion Weigh Station SB",
+   "from": [
+    -88.978,
+    37.64184
+   ],
+   "to": [
+    -88.9789,
+    37.6418
+   ],
+   "why": "point was on the road"
+  }
+ ]
+}
