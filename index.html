@@ -3635,11 +3635,13 @@
       if (p.from || p.to) lines.push('From ' + (p.from || '?') + ' to ' + (p.to || '?'));
       if (p.hrs) lines.push('Hours: ' + p.hrs);
       if (p.hov) lines.push('Carpools: ' + p.hov);
+      if (p.note) lines.push(p.note);
       if (p.op) lines.push('Operator: ' + p.op);
       if (p.r && p.n) lines.push('Route: ' + p.r);
       lines.push('State: ' + (p.st || ''));
       const source = p.src === 'osm' ? 'Source: OpenStreetMap (no government toll data for this state yet). '
                    : p.src === 'mtc' ? 'Source: MTC (Bay Area Express Lanes). '
+                   : p.src === 'nyc' ? 'Source: NYC street centerline (NYC Open Data). Tap the river crossing dot for its truck and hazmat rules. '
                    : 'Source: FHWA Highway Performance Monitoring System. ';
       return {
         kind: 'toll', badge: '$', title: p.ml ? 'Toll express or HOT lanes' : 'Toll road',
@@ -3679,7 +3681,7 @@
       if (!data.features || !data.features.length) return;
       // State and regional agencies' toll data (scripts/fetch_ca_express_lanes.py), and OpenStreetMap for states
       // where HPMS lists no toll roads (scripts/osm_tolls.py); both optional
-      for (const file of ['data/toll-roads-state.geojson', 'data/toll-roads-osm.geojson']) {
+      for (const file of ['data/toll-roads-state.geojson', 'data/toll-roads-nyc.geojson', 'data/toll-roads-osm.geojson']) {
         try {
           const response = await fetch(file);
           if (response.ok) {
@@ -3689,7 +3691,7 @@
         } catch (err) {}
       }
       map.addSource('tolls', { type: 'geojson', data: data,
-                               attribution: 'Toll roads: FHWA HPMS, MTC, \u00a9 OpenStreetMap contributors' });
+                               attribution: 'Toll roads: FHWA HPMS, MTC, NYC Open Data, \u00a9 OpenStreetMap contributors' });
       const under = map.getLayer('staa-lines') ? 'selected-glow' : undefined;   // below the truck route lines
       const width = ['interpolate', ['linear'], ['zoom'], 5, 6, 10, 16, 14, 26];
       map.addLayer({

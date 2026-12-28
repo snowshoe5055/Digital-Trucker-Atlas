@@ -52,6 +52,9 @@ jobs:
       - name: State and regional toll data (Bay Area express lanes, MTC)
         continue-on-error: true
         run: python -u scripts/fetch_ca_express_lanes.py
+      - name: NYC MTA toll bridges and tunnels (NYC street centerline)
+        continue-on-error: true
+        run: python -u scripts/fetch_nyc_mta_tolls.py
       - name: OpenStreetMap toll roads for states HPMS leaves out (by hand only)
         if: github.event.inputs.osm != ''
         run: |
@@ -69,7 +72,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in data/toll-roads.geojson data/toll-roads-osm.geojson data/toll-roads-state.geojson data/raw/hpms-toll-source.json; do [ -f "$f" ] && git add "$f"; done
+          for f in data/toll-roads.geojson data/toll-roads-osm.geojson data/toll-roads-state.geojson data/toll-roads-nyc.geojson data/raw/hpms-toll-source.json; do [ -f "$f" ] && git add "$f"; done
           git diff --cached --quiet && exit 0
           git commit -m "Toll roads: FHWA HPMS"
           for try in 1 2 3 4 5; do
