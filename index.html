@@ -3628,16 +3628,25 @@
     let tollsAsked = false;
 
     function tollInfo(p) {
+      const lines = [];
+      if (p.ml) lines.push('Express or HOT toll lanes. The regular lanes may be free: check the signs, and some ' +
+                           'express lanes ban larger trucks.');
+      if (p.dir) lines.push('Direction: ' + p.dir);
+      if (p.from || p.to) lines.push('From ' + (p.from || '?') + ' to ' + (p.to || '?'));
+      if (p.hrs) lines.push('Hours: ' + p.hrs);
+      if (p.hov) lines.push('Carpools: ' + p.hov);
+      if (p.op) lines.push('Operator: ' + p.op);
+      if (p.r && p.n) lines.push('Route: ' + p.r);
+      lines.push('State: ' + (p.st || ''));
+      const source = p.src === 'osm' ? 'Source: OpenStreetMap (no government toll data for this state yet). '
+                   : p.src === 'mtc' ? 'Source: MTC (Bay Area Express Lanes). '
+                   : 'Source: FHWA Highway Performance Monitoring System. ';
       return {
         kind: 'toll', badge: '$', title: p.ml ? 'Toll express or HOT lanes' : 'Toll road',
         name: p.n || p.r || '',
-        desc: (p.ml ? 'This section has express or HOT toll lanes. The regular lanes may be free: check the signs, ' +
-                      'and some express lanes ban larger trucks.\n' : '') +
-              (p.r && p.n ? 'Route: ' + p.r + '\n' : '') + 'State: ' + (p.st || ''),
-        note: (p.src === 'osm' ? 'Source: OpenStreetMap (FHWA lists no toll roads for this state). '
-                               : 'Source: FHWA Highway Performance Monitoring System. ') +
-              'Truck rates go by axles: check the toll ' +
-              'authority. Many toll roads are cashless; without a tag the bill comes by mail to the plate owner.'
+        desc: lines.join('\n'),
+        note: source + 'Truck rates go by axles: check the toll authority. Many toll roads are cashless; without a ' +
+              'tag the bill comes by mail to the plate owner.'
       };
     }
 
@@ -3668,16 +3677,19 @@
         return;
       }
       if (!data.features || !data.features.length) return;
-      // OpenStreetMap fills in states where HPMS lists no toll roads (scripts/osm_tolls.py); optional
-      try {
-        const response = await fetch('data/toll-roads-osm.geojson');
-        if (response.ok) {
-          const extra = await response.json();
-          data = { type: 'FeatureCollection', features: data.features.concat(extra.features || []) };
-        }
-      } catch (err) {}
+      // State and regional agencies' toll data (scripts/fetch_ca_express_lanes.py), and OpenStreetMap for states
+      // where HPMS lists no toll roads (scripts/osm_tolls.py); both optional
+      for (const file of ['data/toll-roads-state.geojson', 'data/toll-roads-osm.geojson']) {
+        try {
+          const response = await fetch(file);
+          if (response.ok) {
+            const extra = await response.json();
+            data = { type: 'FeatureCollection', features: data.features.concat(extra.features || []) };
+          }
+        } catch (err) {}
+      }
       map.addSource('tolls', { type: 'geojson', data: data,
-                               attribution: 'Toll roads: FHWA HPMS, \u00a9 OpenStreetMap contributors' });
+                               attribution: 'Toll roads: FHWA HPMS, MTC, \u00a9 OpenStreetMap contributors' });
       const under = map.getLayer('staa-lines') ? 'selected-glow' : undefined;   // below the truck route lines
       const width = ['interpolate', ['linear'], ['zoom'], 5, 6, 10, 16, 14, 26];
       map.addLayer({
