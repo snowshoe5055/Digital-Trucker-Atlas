@@ -65,6 +65,10 @@
    "Seasonal (frost law) weight cuts during spring thaw: lower axle or gross limits on posted roads for a few weeks."
   ],
   [
+   "Weigh station parking",
+   "Whether trucks may park at a weigh station, mostly while it is closed. Shown only where a source was found. Signs and officers come first."
+  ],
+  [
    "APU",
    "Extra weight allowed for a working APU or other idle reduction equipment. Federal law allows up to 550 lb; each state sets its own amount and paperwork. Shown only where confirmed."
   ]
@@ -651,6 +655,10 @@
     [
      "FAC 62-285.420 (idling rule, repealed 2012)",
      "https://flrules.org/gateway/RuleNo.asp?id=62-285.420"
+    ],
+    [
+     "FDOT truck parking plan (2024)",
+     "https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/traffic/cvotim/cvo/website-materials/truck-parking-implementation-study_final_3-8-24.pdf"
     ]
    ],
    "apu": {
@@ -668,7 +676,8 @@
     "FDOT",
     "City of Tampa",
     "OpenStreetMap contributors"
-   ]
+   ],
+   "weighpark": "Florida DOT counts its 20 main weigh stations as truck parking, including for hours-of-service breaks."
   },
   "GA": {
    "name": "Georgia",
@@ -735,6 +744,10 @@
     [
      "EPA compilation of idling rules (Atlanta Code 150-97)",
      "https://19january2021snapshot.epa.gov/sites/static/files/documents/CompilationofStateIdlingRegulations.pdf"
+    ],
+    [
+     "GDOT truck parking update",
+     "https://www.senate.ga.gov/committees/Documents/GDOTTruckParkingPresentation.pdf"
     ]
    ],
    "apu": {
@@ -750,7 +763,8 @@
    "frost": "None found: no seasonal or spring weight cuts in Georgia law.",
    "credit": [
     "OpenStreetMap contributors"
-   ]
+   ],
+   "weighpark": "Georgia DOT says it lifted the restrictions on trucks parking at weigh stations (2023). No station list found: check the signs."
   },
   "ID": {
    "name": "Idaho",
@@ -834,7 +848,8 @@
    "lanes": "On Interstates and freeways the left lane is for passing only, for every vehicle, with a few exceptions like heavy traffic, bad weather or a blocked right lane. The state can also sign lanes for trucks: follow the signs.",
    "idle": "Diesels of 8,000 lb and over, around Chicago (Cook, DuPage, Lake, Kane, McHenry and Will counties, and parts of Grundy and Kendall) and St. Louis (Madison, St. Clair and Monroe): 10 minutes in any hour, or 30 while waiting to load, unload or weigh. No limit under 32°F or over 80°F, or for sleeper berth heat or air conditioning on a rest period. Some paid truck lots near homes in Cook County, outside Chicago, allow 10 minutes only.",
    "chain": "Not required by state law; chains are allowed when needed for snow or ice.",
-   "frost": "No statewide dates. The state, counties and townships can cut weights or close roads for up to 90 days a year, often January 15 to April 15, with signs up."
+   "frost": "No statewide dates. The state, counties and townships can cut weights or close roads for up to 90 days a year, often January 15 to April 15, with signs up.",
+   "weighpark": "Not confirmed. A federal survey counts truck spaces at 16 stations, but no state rule was found: check the signs."
   },
   "IN": {
    "name": "Indiana",
@@ -1075,6 +1090,10 @@
     [
      "KRS 177.9771 (coal haul extended weight)",
      "https://law.justia.com/codes/kentucky/2014/chapter-177/section-177.9771/"
+    ],
+    [
+     "FHWA truck parking at weigh stations",
+     "https://ops.fhwa.dot.gov/Freight/infrastructure/truck_parking/coalition/parking_capacity/product/row.htm"
     ]
    ],
    "speed": "None found: no lower truck limit. 65 mph on Interstates and parkways (70 mph on posted stretches), 55 mph on other highways.",
@@ -1091,7 +1110,8 @@
    "credit": [
     "KYTC",
     "OpenStreetMap contributors"
-   ]
+   ],
+   "weighpark": "Long-term parking at Lyon (I-24), Simpson (I-65), Boone (I-71), Kenton (I-75) and Laurel (I-75). Other stations: check the signs."
   },
   "LA": {
    "name": "Louisiana",
@@ -1284,6 +1304,10 @@
     [
      "Frost laws by state (Hello Gravel)",
      "https://hellogravel.com/guides/spring-frost-laws-by-state/"
+    ],
+    [
+     "MDOT SHA truck parking",
+     "https://www.roads.maryland.gov/mdotsha/pages/Index.aspx?PageId=545"
     ]
    ],
    "apu": {
@@ -1299,7 +1323,8 @@
    "lanes": "No statewide left lane ban for trucks found, but watch for truck lane signs, mostly on I-95. Running 10 mph or more under the limit, or slower than traffic, keep in the right lane except to pass or turn left.",
    "idle": "5 minutes in a row when not moving. Exceptions: stuck in traffic, running heating, cooling or other equipment, warming up to the maker's temperature, or when the job needs the engine on.",
    "chain": "Only in a snow emergency: on signed snow emergency routes you need chains or snow tires on at least one wheel at each end of a driving axle, and no parking there. State Police call it county by county (chart.maryland.gov).",
-   "frost": "No statewide spring weight season found. Posted road and bridge limits still apply."
+   "frost": "No statewide spring weight season found. Posted road and bridge limits still apply.",
+   "weighpark": "Allowed when the station is closed. No time limit given."
   },
   "MA": {
    "name": "Massachusetts",
@@ -1564,6 +1589,10 @@
     [
      "Hattiesburg truck route ordinance (proposed)",
      "https://www.hattiesburgms.com/truckroute"
+    ],
+    [
+     "MDOT truck parking study",
+     "https://mdot.ms.gov/documents/Planning/Studies/MDOT%20Truck%20Parking%20Study.pdf"
     ]
    ],
    "speed": "Same as cars: up to 70 mph on Interstates and four-lane controlled-access highways, 65 mph on other state highways where posted",
@@ -1574,7 +1603,8 @@
    "credit": [
     "MDOT (Legal Truck Weights map)",
     "OpenStreetMap contributors"
-   ]
+   ],
+   "weighpark": "Not allowed, per the state's 2024 truck parking study."
   },
   "MO": {
    "name": "Missouri",
@@ -2229,6 +2259,10 @@
     [
      "Act 124 of 2008 (idling)",
      "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2008/0/0124..HTM"
+    ],
+    [
+     "PennDOT new truck parking (winter 2026)",
+     "https://www.pa.gov/content/dam/copapwp-pagov/en/penndot/documents/documents/dotcom/winter-dot-com-2026.pdf"
     ]
    ],
    "apu": {
@@ -2246,7 +2280,8 @@
    ],
    "speed": "Same as cars: 55 mph unless posted, 65 or 70 mph on freeways where posted. Watch for lower posted truck speeds on steep hills.",
    "lanes": "Over 10,000 lb: no driving in the left lane of a limited access highway with 3 or more lanes your way, unless signs say otherwise or you are making a left exit or turn.",
-   "idle": "Diesels over 10,000 lb: 5 minutes in any hour; 15 minutes while loading, unloading or waiting to. The sleeper berth exception for hot or cold weather ran out May 1, 2010."
+   "idle": "Diesels over 10,000 lb: 5 minutes in any hour; 15 minutes while loading, unloading or waiting to. The sleeper berth exception for hot or cold weather ran out May 1, 2010.",
+   "weighpark": "Only at stations PennDOT has opened and signed for truck parking: I-79 (Butler, Washington), I-81 (Franklin, Schuylkill), I-83 (York), I-380 (Lackawanna), PA 100 (Chester)."
   },
   "PR": {
    "name": "Puerto Rico",
@@ -2396,6 +2431,10 @@
     [
      "S.C. Code 56-5-4210 (posted cuts)",
      "https://law.justia.com/codes/south-carolina/2022/title-56/chapter-5/section-56-5-4210"
+    ],
+    [
+     "SC Transport Police truck parking",
+     "https://scdps.sc.gov/stp/truck-parking"
     ]
    ],
    "apu": {
@@ -2411,7 +2450,8 @@
    "lanes": "On freeways the far left lane is for passing only, for every vehicle, with a few exceptions like heavy traffic, bad weather or a blocked right lane. Watch for truck lane signs on wider Interstates that keep trucks out of the left lane.",
    "idle": "Diesels over 10,000 lb: 10 minutes in any hour. Sleeper berth heat or air conditioning is allowed on a rest period, and so is waiting in line to load or unload.",
    "chain": "Not required by state law; chains are allowed when needed for snow or ice.",
-   "frost": "No set season. The state and local governments can post lower weights when rain or other weather weakens a road."
+   "frost": "No set season. The state and local governments can post lower weights when rain or other weather weakens a road.",
+   "weighpark": "Allowed when the station is closed, at all nine listed stations on I-20, I-26, I-77, I-85 and I-95. Many have no restroom when closed."
   },
   "SD": {
    "name": "South Dakota",
@@ -2518,6 +2558,10 @@
     [
      "TxDMV Texas size and weight limits",
      "https://www.txdmv.gov/motor-carriers/oversize-overweight-permits/texas-size-weight-limits"
+    ],
+    [
+     "Texas truck parking study",
+     "https://ftp.dot.state.tx.us/pub/txdot/move-texas-freight/studies/truck-parking/technical-memos/6.pdf"
     ]
    ],
    "apu": {
@@ -2525,7 +2569,8 @@
     "rule": "Prove it works and that the extra weight is only the idle reduction equipment.",
     "cite": "Tex. Transp. Code 622.955",
     "url": "https://afdc.energy.gov/fuels/laws/IR?state=tx"
-   }
+   },
+   "weighpark": "Not allowed unless enforcement makes you stop (Texas truck parking study, undated)."
   },
   "UT": {
    "name": "Utah",
@@ -2645,6 +2690,10 @@
     [
      "9VAC5-40-5670 (idling)",
      "https://law.lis.virginia.gov/admincode/title9/agency5/chapter40/section5670/"
+    ],
+    [
+     "WDBJ on Virginia DMV's rule",
+     "https://www.wdbj7.com/2023/01/24/virginia-dmv-wont-allow-truck-drivers-park-overnight-troutville-weigh-station-after-increasing-incidents-vandalism/"
     ]
    ],
    "apu": {
@@ -2661,7 +2710,8 @@
    "lanes": "No trucks in the far left lane of an Interstate with 3 or more lanes each way where the limit is 65 mph or more. On I-81, and on every Interstate in Northern Virginia (Planning District 8), that applies at any speed limit. On Interstates with 2 lanes each way, keep right when running 15 mph or more under the limit. Leaving by a left exit is allowed.",
    "idle": "3 minutes when parked in commercial or residential urban areas; diesels get 10 minutes to avoid restart problems. Running the engine for heat or air conditioning is not an exception (9VAC5-40-5670).",
    "chain": "Not required by state law; chains are allowed when needed for snow or ice. Counties, cities and towns can post snow routes where you need snow tires or chains. No studded tires over 10,000 lb.",
-   "frost": "None found: no spring weight season in Virginia law. VDOT and local governments can post lower limits on single roads and bridges, with signs."
+   "frost": "None found: no spring weight season in Virginia law. VDOT and local governments can post lower limits on single roads and bridges, with signs.",
+   "weighpark": "No overnight parking at Troutville and Stephens City (I-81), per Virginia DMV in 2023. No rule found for the other stations: check the signs."
   },
   "WA": {
    "name": "Washington",

@@ -1,0 +1,83 @@
+{
+ "about": "Truck parking at weigh stations, by state. scripts/build_stops.py puts the first rule whose 'match' fits the station's name on its popup. k: closed = OK when closed, yes, signed, no, check = not confirmed. Sources are in state-limits.json (weighpark). Checked 2026-12-27.",
+ "rules": [
+  {
+   "s": "MD",
+   "match": "Vienna|Hyattstown|West Friendship|New Market|Cecilton|Perryville Truck|Conowingo|Finzel",
+   "k": "closed",
+   "t": "Truck parking: allowed when the station is closed (Maryland SHA)"
+  },
+  {
+   "s": "MD",
+   "match": "",
+   "k": "check",
+   "t": "Truck parking: Maryland allows it at closed weigh stations, but this one isn't on the station list we found. Check the signs"
+  },
+  {
+   "s": "SC",
+   "match": "^(174-mile|74-mile|9-mile)",
+   "k": "closed",
+   "t": "Truck parking: allowed when the station is closed, and some while it is open (SC Transport Police)"
+  },
+  {
+   "s": "SC",
+   "match": "",
+   "k": "closed",
+   "t": "Truck parking: allowed when the station is closed (SC Transport Police)"
+  },
+  {
+   "s": "PA",
+   "match": "^(Butler|Chester|Franklin|Lackawanna|Schuylkill|Washington|York) County",
+   "k": "signed",
+   "t": "Truck parking: opened by PennDOT. Park where the truck parking signs are"
+  },
+  {
+   "s": "PA",
+   "match": "",
+   "k": "check",
+   "t": "Truck parking: not on PennDOT's list of weigh stations opened for it (winter 2026)"
+  },
+  {
+   "s": "KY",
+   "match": "^(Lyon I-24|Simpson I-65|Boone I-71|Kenton I-75|Laurel I-75)",
+   "k": "yes",
+   "t": "Truck parking: long-term parking offered here (FHWA, from Kentucky)"
+  },
+  {
+   "s": "KY",
+   "match": "",
+   "k": "check",
+   "t": "Truck parking: Kentucky counts truck spaces here but doesn't say if overnight is OK. Check the signs"
+  },
+  {
+   "s": "GA",
+   "match": "",
+   "k": "yes",
+   "t": "Truck parking: Georgia DOT says it lifted the restrictions on parking at weigh stations (2023). Check the signs"
+  },
+  {
+   "s": "FL",
+   "match": "\\(WIM\\)|Weigh in Motion$",
+   "k": "yes",
+   "t": "Truck parking: Florida DOT counts its Interstate weigh stations as truck parking, hours-of-service breaks included"
+  },
+  {
+   "s": "MS",
+   "match": "",
+   "k": "no",
+   "t": "Truck parking: not allowed (MDOT truck parking study, 2024)"
+  },
+  {
+   "s": "VA",
+   "match": "^(Troutville|Stephens City)",
+   "k": "no",
+   "t": "Truck parking: no overnight parking (Virginia DMV, 2023)"
+  },
+  {
+   "s": "IL",
+   "match": "^(Marion|O.Fallon|Brownstown|Marshall|Williamsville|Peotone|Moline|Frankfort|Bolingbrook|Wadsworth|Rosecrans) Weigh",
+   "k": "check",
+   "t": "Truck parking: not confirmed. The federal survey counts truck spaces here, but no state rule was found. Check the signs"
+  }
+ ]
+}
