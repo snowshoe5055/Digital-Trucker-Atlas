@@ -3709,7 +3709,7 @@
         layout: {
           'symbol-placement': 'line', 'symbol-spacing': 400,
           'text-font': ['Noto Sans Bold'],
-          'text-field': ['concat', '$ ', ['coalesce', ['get', 'n'], 'Toll']],
+          'text-field': ['concat', '$ ', ['coalesce', ['get', 'n'], ['get', 'r'], 'Toll']],
           'text-size': 12, 'text-max-angle': 30
         },
         paint: { 'text-color': '#6b4e00', 'text-halo-color': '#fff6cc', 'text-halo-width': 2 }
