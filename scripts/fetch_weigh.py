@@ -42,6 +42,8 @@ SOURCES = [
      'name': lambda a: ' '.join(x for x in (a.get('City_Town'), 'weigh station') if x),
      'where_text': lambda a: ' '.join(str(x) for x in (a.get('Route'), a.get('Direction')) if x)},
     {'st': 'SC', 'src': 'SCDOT', 'min': 5, 'where': '1=1',
+     # SC gives both I-77 stations the northbound one's spot; the southbound lot is from USGS aerial photos
+     'spots': {'84-mile marker Southbound I-77': [-80.97, 35.01538]},
      'urls': ['https://gis.scdot.org/hosting/rest/services/Hosted/Weight_Stations/FeatureServer/0'],
      'name': lambda a: ' '.join(x for x in (a.get('location'), 'weigh station') if x),
      'where_text': lambda a: ' '.join(str(x) for x in (a.get('routetype'), a.get('routenumber'), a.get('routedirection'),
@@ -92,7 +94,8 @@ def one(source):
         if g.get('x') is None or g.get('y') is None:
             continue
         c = [round(g['x'], 5), round(g['y'], 5)]
-        if tuple(c) in seen:   # the same point twice (SC lists I-77 NB at the SB spot): keep one
+        c = next((xy for start, xy in source.get('spots', {}).items() if str(source['name'](a)).startswith(start)), c)
+        if tuple(c) in seen:   # the same point twice in the list: keep one
             continue
         seen.add(tuple(c))
         props = {'n': tidy(source['name'](a)) or 'Weigh station', 'src': source['src']}

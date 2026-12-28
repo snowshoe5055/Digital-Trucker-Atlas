@@ -3792,6 +3792,7 @@
       if (Number(p.p) > 0) lines.push('Truck spaces: ' + p.p + (p.src === 'fhwa' ? ' (federal survey, may have changed)' : ''));
       if (Number(p.t)) lines.push('Restrooms');
       if (p.x) lines.push(p.x);
+      if (isWeigh && p.w) lines.push(p.w);
       if (isWeigh) lines.push("The map can't tell if it's open. Follow the signs.");
       else lines.push('May be closed. Check the signs.');
       const source = p.src === 'osm' ? 'OpenStreetMap (mapped by volunteers)'
@@ -4345,6 +4346,7 @@
       if (st.idle) rows.push(['Idling', st.idle]);
       if (st.chain) rows.push(['Chains', st.chain]);
       if (st.frost) rows.push(['Spring weight', st.frost]);
+      if (st.weighpark) rows.push(['Weigh station parking', st.weighpark]);
       if (st.apu) rows.push(['APU', st.apu.amount + (st.apu.rule ? '. ' + st.apu.rule : '') + ' (' + st.apu.cite + ')']);
       const table = el('table');
       rows.forEach(([k, v]) => { const tr = el('tr'); tr.append(el('th', k), el('td', v || '')); table.append(tr); });

@@ -67,6 +67,7 @@ CHECKS = 'data/stop-checks.json'   # places checked by hand on USGS aerial photo
 TRUCK_STOP_M = 250   # OpenStreetMap "weigh stations" this close to a truck stop are its pay scale (CAT scale)
 NOTES = 'data/rest-area-notes.json'   # extra lines for rest areas, by state and name
 FIXES = 'data/federal-stop-fixes.json'   # names, kinds and closings for FHWA's survey, by state and survey name
+WEIGH_PARKING = 'data/weigh-parking.json'   # whether trucks may park at a state's weigh stations
 MOVES = 'data/stop-moves.json'   # rest areas put on their own lot
 
 
@@ -231,6 +232,7 @@ def main():
     rest = official(checked(rest, checks.get('rest', [])), 'rest')
     rest = moved(rest)
     add_notes(rest)
+    weigh_parking(weigh)
     write(WEIGH_OUT, weigh)
     write(REST_OUT, rest)
     stops = official(stops + kept_t, 'stop')
@@ -348,6 +350,20 @@ def add_notes(rest):
         for name in state.get('places', {}) if isinstance(state, dict) else ():
             if (st, name) not in used:
                 print('WARNING: %s rest area note matches nothing: %s' % (st, name))
+
+
+def weigh_parking(weigh):
+    """Add the state's truck parking rule ('w') to its weigh stations: the first rule that fits the name."""
+    rules = json.load(open(WEIGH_PARKING))['rules'] if os.path.exists(WEIGH_PARKING) else []
+    count = 0
+    for f in weigh:
+        p = f['properties']
+        p.pop('w', None)
+        rule = next((r for r in rules if r['s'] == p['s'] and re.search(r['match'], p.get('n') or '')), None)
+        if rule:
+            p['w'] = rule['t']
+            count += 1
+    print('Weigh stations with a truck parking rule: %d' % count)
 
 
 def moved(rest):
