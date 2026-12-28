@@ -9,6 +9,7 @@ in the same form (st, n, r) plus src=osm. © OpenStreetMap contributors, ODbL.
 import glob
 import json
 import os
+import re
 
 from shapely.geometry import LineString, MultiLineString
 from shapely.ops import linemerge
@@ -22,8 +23,18 @@ SLUGS = {'new-york': 'NY', 'new-hampshire': 'NH', 'vermont': 'VT', 'maine': 'ME'
          'michigan': 'MI', 'georgia': 'GA', 'tennessee': 'TN', 'florida': 'FL', 'alabama': 'AL',
          'california': 'CA', 'indiana': 'IN', 'alaska': 'AK', 'puerto-rico': 'PR', 'mississippi': 'MS',
          'louisiana': 'LA', 'arkansas': 'AR', 'missouri': 'MO', 'iowa': 'IA', 'minnesota': 'MN'}
-ROADS = {'motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'motorway_link', 'trunk_link',
-         'primary_link', 'secondary_link', 'unclassified'}
+ROADS = {'motorway', 'trunk', 'primary', 'secondary', 'motorway_link', 'trunk_link', 'primary_link'}
+# Keep numbered routes and named toll facilities. Drops what OpenStreetMap also tags toll=yes but a truck
+# atlas shouldn't show as a toll road: park entrance roads (Tioga Road, Lassen Park Road), private scenic
+# drives (17-Mile Drive's Spanish Bay Road), and Mexican highways at the edge of the state download.
+FACILITY = re.compile(r'Bridge|Tunnel|Toll|Turnpike|Express ?way|Express ?Lanes|Corridor|Causeway|Parkway', re.I)
+LANES = re.compile(r'\bExpress ?Lanes\b|\bEXPR\b|\bHOV\b|\bHOT\b', re.I)
+
+
+def keep(name, ref):
+    if re.match(r'MEX\b', ref) or re.match(r'MEX\b', name):
+        return False
+    return bool(ref) or bool(FACILITY.search(name))
 
 
 def main():
@@ -53,7 +64,9 @@ def main():
                     continue
                 name = ' '.join(str(p.get('name') or '').split())
                 ref = ' '.join(str(p.get('ref') or '').split())
-                groups.setdefault((st, name or ref, ref if name else ''), []).append(LineString(g['coordinates']))
+                if not keep(name, ref):
+                    continue
+                groups.setdefault((st, name, ref), []).append(LineString(g['coordinates']))
                 n += 1
         print('%s: %d toll ways from OpenStreetMap' % (st, n))
     features = []
@@ -67,10 +80,12 @@ def main():
         geom = {'type': 'LineString', 'coordinates': coords[0]} if len(coords) == 1 else \
                {'type': 'MultiLineString', 'coordinates': coords}
         props = {'st': st, 'src': 'osm'}
+        if LANES.search(name) or LANES.search(ref):
+            props['ml'] = 1
         if name:
             props['n'] = name[:80]
         if ref:
-            props['r'] = ref[:40]
+            props['r'] = ref.replace(';', ' / ')[:40]
         features.append({'type': 'Feature', 'geometry': geom, 'properties': props})
     if not features and os.path.exists(OUT):
         print('No OpenStreetMap toll roads this run; keeping', OUT)
