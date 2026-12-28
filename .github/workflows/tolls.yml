@@ -13,6 +13,10 @@ on:
         description: 'Rebuild even if BTS has no new copy (yes/no)'
         required: false
         default: 'no'
+      osm:
+        description: 'Also cut OpenStreetMap toll roads now for states HPMS leaves out, space-separated Geofabrik names (e.g. california alabama). The monthly data job does this anyway.'
+        required: false
+        default: ''
   push:
     branches: [main]
     paths:
@@ -44,11 +48,24 @@ jobs:
           FORCE=""
           if [ "${{ github.event.inputs.force }}" = "yes" ] || [ "${{ github.event_name }}" = "push" ]; then FORCE="--force"; fi
           python -u scripts/fetch_tolls.py $FORCE
+      - name: OpenStreetMap toll roads for states HPMS leaves out (by hand only)
+        if: github.event.inputs.osm != ''
+        run: |
+          which osmium || (sudo apt-get update -qq > /dev/null && sudo apt-get install -y -qq osmium-tool > /dev/null)
+          mkdir -p /tmp/osm
+          for st in ${{ github.event.inputs.osm }}; do
+            scripts/osm/get-osm.sh north-america/us/$st /tmp/osm/$st.osm.pbf
+            osmium tags-filter --overwrite /tmp/osm/$st.osm.pbf 'w/toll=yes' 'w/toll:hgv=yes' -o /tmp/osm/tolls-$st.osm.pbf
+            osmium export --overwrite -f geojsonseq -x print_record_separator=false --geometry-types=linestring \
+              /tmp/osm/tolls-$st.osm.pbf -o /tmp/tolls-$st.geojsonseq
+            rm -f /tmp/osm/$st.osm.pbf
+          done
+          python -u scripts/osm_tolls.py
       - name: Save to the repo
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in data/toll-roads.geojson data/raw/hpms-toll-source.json; do [ -f "$f" ] && git add "$f"; done
+          for f in data/toll-roads.geojson data/toll-roads-osm.geojson data/raw/hpms-toll-source.json; do [ -f "$f" ] && git add "$f"; done
           git diff --cached --quiet && exit 0
           git commit -m "Toll roads: FHWA HPMS"
           for try in 1 2 3 4 5; do
