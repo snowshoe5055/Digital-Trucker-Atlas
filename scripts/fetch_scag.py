@@ -14,7 +14,7 @@ SCAG says the dataset is preliminary and under review by the cities; an updated 
 spring/summer 2027. The monthly job picks it up when it appears at the same address.
 
 Writes 1/4-degree map squares data/scag-truck/X_Y.json (index.json lists them), rows
-[street name, coords, rule], plus data/scag-truck/meta.json.
+[street name, coords, rule, kind] (kind route = truck route, no = trucks not permitted), plus data/scag-truck/meta.json.
 """
 import datetime
 import json
@@ -86,21 +86,36 @@ def weight(v):
     return '{:,.0f} lbs'.format(v)
 
 
+TYPES = {'TR': 'route'}     # TR = designated truck route; PR... = prohibited route (e.g. "PR(Trucks over 3 tons not permitted)")
+FALLBACK_DISCLAIMER = ('The information is provided with no warranty of any kind, expressed or implied, including but not '
+                       'limited to the implied warranties of merchantability and fitness for a particular purpose. '
+                       'SCAG terms of use: https://scag.ca.gov/terms-use')
+
+
+def kind_of(p):
+    t = tidy(p.get('TR_Type')).upper()
+    return 'no' if t.startswith('PR') else 'route'
+
+
 def rule_text(p):
-    city = tidy(p.get('CITY')).title()
-    kind = tidy(p.get('TR_Type'))
-    parts = ['%s truck route%s.' % (city or 'City', ' (%s)' % kind if kind else '')]
+    city = tidy(p.get('CITY')).title() or 'the city'
+    t = tidy(p.get('TR_Type'))
+    if kind_of(p) == 'no':
+        inside = re.search(r'\((.*)\)', t)
+        parts = ['%s on this street (%s).' % (inside.group(1).rstrip('.') if inside else 'Trucks not permitted', city)]
+    else:
+        parts = ['Designated truck route in %s.' % city]
     limits = []
-    for key, words in (('Gross_Wt', 'gross weight'), ('Net_Wt', 'net weight'), ('Unladen_Wt', 'unladen weight'),
-                       ('Gross_Empty_Wt', 'gross empty weight')):
+    for key, words in (('Gross_Wt', 'gross'), ('Net_Wt', 'net'), ('Unladen_Wt', 'unladen'),
+                       ('Gross_Empty_Wt', 'gross empty')):
         w = weight(p.get(key))
         if w:
-            limits.append('%s %s' % (words, w))
-    if limits:
-        parts.append('Weight used to set the route: ' + ', '.join(limits) + '.')
+            limits.append('over %s %s' % (w, words))
+    if limits and kind_of(p) == 'route':
+        parts.append("City's weight threshold for truck routes: trucks %s." % ' / '.join(limits))
     axles = p.get('Axles')
     if axles:
-        parts.append('Axles: %s or more.' % axles)
+        parts.append('Applies to trucks with %s or more axles.' % axles)
     start, end = clock(p.get('Start_time')), clock(p.get('End_time'))
     if start and end and start != end:
         parts.append('Hours: %s to %s.' % (start, end))
@@ -109,7 +124,7 @@ def rule_text(p):
         parts.append(note.rstrip('.') + '.')
     year = p.get('YEAR')
     if year:
-        parts.append('Per the city\'s plan or code as of %s.' % year)
+        parts.append("From the city's general plan or code (SCAG %s)." % year)
     return ' '.join(parts)
 
 
@@ -194,14 +209,23 @@ def main():
         item = get(SERVICE + '/info/iteminfo', {'f': 'json'})
     except Exception as err:
         print('item info failed: %s' % err)
+    years = {}
     edited = day((info.get('editingInfo') or {}).get('lastEditDate') or (info.get('editingInfo') or {}).get('dataLastEditDate'))
-    disclaimer = plain(item.get('licenseInfo')) or plain(info.get('copyrightText'))
+    disclaimer = plain(item.get('licenseInfo'))
+    if not disclaimer or len(disclaimer) < 60:
+        words = plain(item.get('description') or info.get('description'))
+        found = [x.strip() for x in re.split(r'(?<=\.)\s+', words) if 'warrant' in x.lower() or 'liab' in x.lower()]
+        disclaimer = ' '.join(found) + (' SCAG terms of use: https://scag.ca.gov/terms-use' if found else '') if found else FALLBACK_DISCLAIMER
     print('layer: %s, last edited %s' % (info.get('name'), edited or 'unknown'))
     print('disclaimer: %s' % disclaimer[:600])
 
     feats = download()
     print('SCAG regional truck routes: %d segments' % len(feats))
     report(feats)
+    for f in feats:
+        y = (f.get('properties') or {}).get('YEAR')
+        if y:
+            years[y] = years.get(y, 0) + 1
 
     groups = {}
     for f in feats:
@@ -211,7 +235,7 @@ def main():
         street = tidy(p.get('Street_Nam')).title()
         city = tidy(p.get('CITY')).title()
         name = ', '.join(x for x in (street, city) if x)
-        key = (name, rule_text(p))
+        key = (name or city or 'City street', rule_text(p), kind_of(p))
         for coords in parts:
             pts = [[round(c[0], 5), round(c[1], 5)] for c in coords]
             pts = [q for i, q in enumerate(pts) if i == 0 or q != pts[i - 1]]
@@ -219,11 +243,11 @@ def main():
                 groups.setdefault(key, []).append(pts)
 
     rows = []
-    for (name, rule), segs in groups.items():
+    for (name, rule, kind), segs in groups.items():
         for pts in chain(segs):
             pts = simplify(pts)
             if len(pts) >= 2:
-                rows.append([name, pts, rule])
+                rows.append([name, pts, rule, kind])
     print('after joining: %d lines (%d streets)' % (len(rows), len(groups)))
     if len(rows) < MIN_ROWS:
         print('only %d lines: keeping the old files' % len(rows))
@@ -246,7 +270,7 @@ def main():
     meta = {
         'source': 'Southern California Association of Governments (SCAG), Regional Truck Route Shapefile (RTRS)',
         'url': LAYER,
-        'version': edited or 'not given by SCAG',
+        'version': 'RTRS %s' % max(years, key=years.get) + (' (edited %s)' % edited if edited else '') if years else (edited or 'not given by SCAG'),
         'refreshed': datetime.date.today().isoformat(),
         'status': 'Preliminary: under review by local cities and counties. SCAG expects an updated draft in '
                   'spring/summer 2027.',
