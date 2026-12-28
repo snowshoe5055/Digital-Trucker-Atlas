@@ -190,9 +190,9 @@
       box-shadow: 0 1px 4px rgba(0,0,0,0.3);
     }
     #stops-toggle[aria-pressed="true"] { background: #0b4f9e; color: white; }
-    /* Toll roads on or off, bottom left above Stops */
+    /* Toll roads on or off, bottom left above Report (report.js) */
     #tolls-toggle {
-      position: absolute; bottom: 196px; left: 10px; z-index: 1;
+      position: absolute; bottom: 248px; left: 10px; z-index: 1;
       background: white; color: #8a6d00; border: 2px solid #b8860b; border-radius: 8px;
       font: bold 14px sans-serif; padding: 8px 10px; min-height: 40px;
       box-shadow: 0 1px 4px rgba(0,0,0,0.3);
@@ -442,7 +442,7 @@
     <div class="row"><span class="stop-sign">P</span>Truck parking lot</div>
     <div class="row"><span class="stop-sign">T</span>Text stop (NY)</div>
     <div class="row"><span class="stop-sign ramp">RUNAWAY<br>RAMP</span>Runaway truck ramp (Stops button). Not every ramp is mapped</div>
-    <div class="row"><span class="line" style="border-color:#e0b000;border-top-width:9px;opacity:0.6"></span>Toll road (Tolls button): gold band under the road; dashed = toll express or HOT lanes</div>
+    <div class="row"><span class="line" style="border-color:#f2c230;border-top-width:10px;opacity:0.8"></span>Toll road (Tolls button): gold band under the road; dashed = toll express or HOT lanes</div>
     <div class="row"><span class="line" style="border-color:#7b1fa2"></span>Hazmat route (Hazmat button)</div>
     <div class="row"><span class="line" style="border-color:#c2185b"></span>Hazmat restricted</div>
     <div class="row"><span class="line" style="border-color:#3d3d3d"></span>State border</div>
@@ -2208,7 +2208,7 @@
         source: 'la',
         minzoom: 11,
         filter: ['all', ['==', ['get', 'k'], 'bridge'], ['!=', ['get', 'post'], 'Closed']],
-        layout: { 'text-field': ['concat', ['slice', ['get', 'post'], 0, ['-', ['length', ['get', 'post']], 5]], ' T'],
+        layout: { 'text-font': ['Noto Sans Bold'], 'text-field': ['concat', ['slice', ['get', 'post'], 0, ['-', ['length', ['get', 'post']], 5]], ' T'],
                   'text-size': 11, 'text-offset': [0, 1.3], 'text-anchor': 'top', 'text-allow-overlap': false },
         paint: { 'text-color': '#3e2723', 'text-halo-color': 'white', 'text-halo-width': 1.5 }
       });
@@ -2326,7 +2326,7 @@
         source: 'ar',
         minzoom: 11,
         filter: ['all', ['==', ['get', 'k'], 'bridge'], ['!', shut], ['>', ['get', 't'], 0]],
-        layout: { 'text-field': ['concat', ['to-string', ['get', 't']], ' T'],
+        layout: { 'text-font': ['Noto Sans Bold'], 'text-field': ['concat', ['to-string', ['get', 't']], ' T'],
                   'text-size': 11, 'text-offset': [0, 1.3], 'text-anchor': 'top', 'text-allow-overlap': false },
         paint: { 'text-color': '#3e2723', 'text-halo-color': 'white', 'text-halo-width': 1.5 }
       });
@@ -2434,7 +2434,7 @@
         source: 'mo',
         minzoom: 11,
         filter: ['all', ['==', ['get', 'k'], 'bridge'], ['!', shut], ['!=', ['get', 't'], '']],
-        layout: { 'text-field': ['get', 't'], 'text-size': 11, 'text-offset': [0, 1.3], 'text-anchor': 'top',
+        layout: { 'text-font': ['Noto Sans Bold'], 'text-field': ['get', 't'], 'text-size': 11, 'text-offset': [0, 1.3], 'text-anchor': 'top',
                   'text-allow-overlap': false },
         paint: { 'text-color': '#3e2723', 'text-halo-color': 'white', 'text-halo-width': 1.5 }
       });
@@ -2548,7 +2548,7 @@
         source: 'ia',
         minzoom: 11,
         filter: ['all', kind('bridge'), ['>', ['get', 'm'], 0]],
-        layout: { 'text-field': ['concat', ['to-string', ['get', 'm']], ' T'], 'text-size': 11, 'text-offset': [0, 1.3],
+        layout: { 'text-font': ['Noto Sans Bold'], 'text-field': ['concat', ['to-string', ['get', 'm']], ' T'], 'text-size': 11, 'text-offset': [0, 1.3],
                   'text-anchor': 'top', 'text-allow-overlap': false },
         paint: { 'text-color': '#3e2723', 'text-halo-color': 'white', 'text-halo-width': 1.5 }
       });
@@ -2653,7 +2653,7 @@
         source: 'mn',
         minzoom: 11,
         filter: ['all', kind('bridge'), ['>', ['get', 'm'], 0]],
-        layout: { 'text-field': ['concat', ['to-string', ['get', 'm']], ' T'], 'text-size': 11, 'text-offset': [0, 1.3],
+        layout: { 'text-font': ['Noto Sans Bold'], 'text-field': ['concat', ['to-string', ['get', 'm']], ' T'], 'text-size': 11, 'text-offset': [0, 1.3],
                   'text-anchor': 'top', 'text-allow-overlap': false },
         paint: { 'text-color': '#3e2723', 'text-halo-color': 'white', 'text-halo-width': 1.5 }
       });
@@ -3679,23 +3679,24 @@
       map.addSource('tolls', { type: 'geojson', data: data,
                                attribution: 'Toll roads: FHWA HPMS, \u00a9 OpenStreetMap contributors' });
       const under = map.getLayer('staa-lines') ? 'selected-glow' : undefined;   // below the truck route lines
-      const width = ['interpolate', ['linear'], ['zoom'], 5, 5, 10, 10, 14, 18];
+      const width = ['interpolate', ['linear'], ['zoom'], 5, 6, 10, 16, 14, 26];
       map.addLayer({
         id: 'toll-band', type: 'line', source: 'tolls',
         filter: ['!=', ['get', 'ml'], 1],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: { 'line-color': '#e0b000', 'line-width': width, 'line-opacity': 0.55 }
+        paint: { 'line-color': '#f2c230', 'line-width': width, 'line-opacity': 0.7 }
       }, under);
       map.addLayer({
         id: 'toll-band-lanes', type: 'line', source: 'tolls',
         filter: ['==', ['get', 'ml'], 1],
         layout: { 'line-join': 'round' },
-        paint: { 'line-color': '#e0b000', 'line-width': width, 'line-opacity': 0.55, 'line-dasharray': [1.2, 0.8] }
+        paint: { 'line-color': '#f2c230', 'line-width': width, 'line-opacity': 0.7, 'line-dasharray': [1.2, 0.8] }
       }, under);
       map.addLayer({
         id: 'toll-labels', type: 'symbol', source: 'tolls', minzoom: 10,
         layout: {
           'symbol-placement': 'line', 'symbol-spacing': 400,
+          'text-font': ['Noto Sans Bold'],
           'text-field': ['concat', '$ ', ['coalesce', ['get', 'n'], 'Toll']],
           'text-size': 12, 'text-max-angle': 30
         },
