@@ -206,6 +206,35 @@
     37.6418
    ],
    "why": "point was on the road"
+  },
+  {
+   "s": "WI",
+   "n": "Safety & Weight Enforcement Facility #54",
+   "from": [
+    -91.10653,
+    43.88614
+   ],
+   "to": [
+    -90.8667,
+    43.9111
+   ],
+   "set": {
+    "m": "22"
+   },
+   "why": "survey point was a field 12 miles west; Wisconsin State Patrol's page says I-90 MP 22, Sparta, eastbound"
+  },
+  {
+   "s": "MA",
+   "n": "Cheshire weigh station",
+   "from": [
+    -73.1655,
+    42.55242
+   ],
+   "set": {
+    "d": "Route 8 SB"
+   },
+   "was": "Sr8 NB",
+   "why": "the pull-off is on the southbound side; the owner says it is for southbound trucks"
   }
  ]
 }
