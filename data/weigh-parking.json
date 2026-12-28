@@ -1,5 +1,5 @@
 {
- "about": "Truck parking at weigh stations, by state. scripts/build_stops.py puts the first rule whose 'match' fits the station's name on its popup. k: closed = OK when closed, yes, signed, no, check = not confirmed. Sources are in state-limits.json (weighpark). Checked 2026-12-27.",
+ "about": "Truck parking at weigh stations, by state. scripts/build_stops.py puts the first rule whose 'match' fits the station's name on its popup. k: closed = OK when closed, yes, signed, no, tip = from online lists the owner found, not official, check = not confirmed. Sources are in state-limits.json (weighpark). Checked 2026-12-27.",
  "rules": [
   {
    "s": "MD",
@@ -72,6 +72,12 @@
    "match": "^(Troutville|Stephens City)",
    "k": "no",
    "t": "Truck parking: no overnight parking (Virginia DMV, 2023)"
+  },
+  {
+   "s": "IL",
+   "match": "^(Williamsville|Litchfield|Brownstown|Marshall|Carlock|Moline) Weigh|^East Moline Weigh Station EB",
+   "k": "tip",
+   "t": "Truck parking: may be OK overnight, going by online lists. Not guaranteed to be accurate: no state rule was found, so check the signs"
   },
   {
    "s": "IL",
