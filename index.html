@@ -442,7 +442,7 @@
     <div class="row"><span class="stop-sign">P</span>Truck parking lot</div>
     <div class="row"><span class="stop-sign">T</span>Text stop (NY)</div>
     <div class="row"><span class="stop-sign ramp">RUNAWAY<br>RAMP</span>Runaway truck ramp (Stops button). Not every ramp is mapped</div>
-    <div class="row"><span class="line" style="border-color:#e0b000;border-top-width:9px;opacity:0.6"></span>Toll road (Tolls button): gold band under the road; dashed = toll express or HOT lanes only</div>
+    <div class="row"><span class="line" style="border-color:#e0b000;border-top-width:9px;opacity:0.6"></span>Toll road (Tolls button): gold band under the road; dashed = toll express or HOT lanes</div>
     <div class="row"><span class="line" style="border-color:#7b1fa2"></span>Hazmat route (Hazmat button)</div>
     <div class="row"><span class="line" style="border-color:#c2185b"></span>Hazmat restricted</div>
     <div class="row"><span class="line" style="border-color:#3d3d3d"></span>State border</div>
@@ -3628,13 +3628,12 @@
     let tollsAsked = false;
 
     function tollInfo(p) {
-      const where = p.dir === 1 ? 'Toll in one direction only.' : 'Toll in both directions.';
-      const lanes = p.t === 2 ? '\nOnly the express or HOT lanes are tolled; the regular lanes are free.'
-                  : p.t === 3 ? '\nSpecial tolls on part of this road (for example by time of day or vehicle).' : '';
       return {
-        kind: 'toll', badge: '$', title: 'Toll road',
+        kind: 'toll', badge: '$', title: p.ml ? 'Toll express or HOT lanes' : 'Toll road',
         name: p.n || p.r || '',
-        desc: where + lanes + (p.r && p.n ? '\nRoute: ' + p.r : '') + '\nState: ' + (p.st || ''),
+        desc: (p.ml ? 'This section has express or HOT toll lanes. The regular lanes may be free: check the signs, ' +
+                      'and some express lanes ban larger trucks.\n' : '') +
+              (p.r && p.n ? 'Route: ' + p.r + '\n' : '') + 'State: ' + (p.st || ''),
         note: 'Source: FHWA Highway Performance Monitoring System. Truck rates go by axles: check the toll ' +
               'authority. Many toll roads are cashless; without a tag the bill comes by mail to the plate owner.'
       };
@@ -3672,13 +3671,13 @@
       const width = ['interpolate', ['linear'], ['zoom'], 5, 5, 10, 10, 14, 18];
       map.addLayer({
         id: 'toll-band', type: 'line', source: 'tolls',
-        filter: ['!=', ['get', 't'], 2],
+        filter: ['!=', ['get', 'ml'], 1],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
         paint: { 'line-color': '#e0b000', 'line-width': width, 'line-opacity': 0.55 }
       }, under);
       map.addLayer({
         id: 'toll-band-lanes', type: 'line', source: 'tolls',
-        filter: ['==', ['get', 't'], 2],
+        filter: ['==', ['get', 'ml'], 1],
         layout: { 'line-join': 'round' },
         paint: { 'line-color': '#e0b000', 'line-width': width, 'line-opacity': 0.55, 'line-dasharray': [1.2, 0.8] }
       }, under);

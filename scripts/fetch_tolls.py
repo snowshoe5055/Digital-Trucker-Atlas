@@ -6,12 +6,14 @@ Source: HPMS 2024 (National Transportation Atlas Database, BTS/FHWA), a file geo
   (the item's "modified" time is kept in data/raw/hpms-toll-source.json).
 Toll names: FHWA "Toll ID Elements" (https://data.transportation.gov/d/8fiq-4cn6), usa.gov government works.
 
-HPMS fields used (HPMS Field Manual, https://doi.org/10.21949/1519108):
-  TOLL_CHARGED  1 = toll in one direction only, 2 = both directions, 3 = no toll  -> keep 1 and 2
-  TOLL_TYPE     1 = no special tolls, 2 = HOT lanes (special tolls on managed lanes), 3 = other special tolls
-  TOLL_ID       FHWA's id for the toll facility (joins to the name list)
+HPMS fields used (HPMS Field Manual, https://doi.org/10.21949/1519108). HPMS 2024 has no Toll_Charged or
+Toll_Type: a section with a Toll_ID is part of a toll facility.
+  toll_id             FHWA's id for the toll facility (joins to the name list)
+  managed_lanes_type  2 = HOT lanes, 3 = exclusive or special-use toll lanes -> the toll is on express lanes
+  routesigning        2 = Interstate, 3 = US, 4 = state; with routenumber gives "I-45", "US 59", "SR 99"
 
-Writes data/toll-roads.geojson: lines with n (facility name), st (state), r (route), dir (1 or 2), t (toll type).
+Writes data/toll-roads.geojson: lines with n (facility name), st (state), r (route), ml (1 = express or HOT
+toll lanes on this section).
 """
 import glob
 import json
@@ -150,18 +152,18 @@ def main():
     for layer in layers:
         info = ogr_json(gdb, layer)['layers'][0]
         fields = [f['name'] for f in info.get('fields', [])]
-        charged = field(fields, 'toll_charged')
-        if not charged:
-            print('  %s: no toll field, skipped. Fields: %s' % (layer, ', '.join(fields)))
-            continue
-        ttype = field(fields, 'toll_type')
         tid = field(fields, 'toll_id')
-        state = field(fields, 'state_code', 'statefp', 'state')
-        route = field(fields, 'route_number', 'route_numb', 'routenumber')
-        rname = field(fields, 'route_name', 'routename')
-        keep = [x for x in (charged, ttype, tid, state, route, rname) if x]
+        if not tid:
+            print('  %s: no toll_id field, skipped. Fields: %s' % (layer, ', '.join(fields)))
+            continue
+        ml = field(fields, 'managed_lanes_type')
+        state = field(fields, 'state_id', 'state_code')
+        number = field(fields, 'routenumber', 'route_number')
+        rname = field(fields, 'routename', 'route_name')
+        signing = field(fields, 'routesigning', 'route_signing')
+        keep = [x for x in (tid, ml, state, number, rname, signing) if x]
         cmd = ['ogr2ogr', '-f', 'GeoJSONSeq', '/vsistdout/', gdb, layer, '-t_srs', 'EPSG:4326',
-               '-where', '%s IN (1, 2)' % charged, '-select', ','.join(keep), '-dim', 'XY', '-nlt', 'MULTILINESTRING']
+               '-where', '%s IS NOT NULL' % tid, '-select', ','.join(keep), '-dim', 'XY', '-nlt', 'MULTILINESTRING']
         proc = subprocess.run(cmd, capture_output=True, text=True)
         if proc.returncode != 0:
             print('  %s: ogr2ogr failed: %s' % (layer, proc.stderr[:300]))
@@ -176,42 +178,56 @@ def main():
             if not g:
                 continue
             p = feat.get('properties') or {}
+            idv = str(p.get(tid) if p.get(tid) is not None else '').strip()
+            if idv.endswith('.0'):
+                idv = idv[:-2]
+            if idv in ('', '0', 'None'):
+                continue
             st = p.get(state) if state else None
             try:
                 st = STATES.get(int(st), str(st))
             except (TypeError, ValueError):
                 st = str(st or '')
-            if not st:
-                st = layer[-2:].upper() if len(layer) >= 2 else ''
-            idv = str(p.get(tid) or '').strip().split('.')[0] if tid else ''
-            t = p.get(ttype) if ttype else None
+            if not st or st == 'None':
+                st = layer.split('_')[2] if layer.count('_') >= 3 else ''
+            lanes = p.get(ml) if ml else None
             try:
-                t = int(t)
+                lanes = 1 if int(lanes) in (2, 3) else 0
             except (TypeError, ValueError):
-                t = 1
-            types_seen[t] = types_seen.get(t, 0) + 1
-            r = ' '.join(str(p.get(rname) or p.get(route) or '').split()) if (rname or route) else ''
-            key = (st, idv, int(p.get(charged) or 2), t, r)
+                lanes = 0
+            types_seen[lanes] = types_seen.get(lanes, 0) + 1
+            num = ' '.join(str(p.get(number) or '').split()) if number else ''
+            if num.endswith('.0'):
+                num = num[:-2]
+            try:
+                sign = int(p.get(signing)) if signing else 0
+            except (TypeError, ValueError):
+                sign = 0
+            if num and num != '0' and sign in (2, 3, 4):
+                r = {2: 'I-', 3: 'US ', 4: 'State Route '}[sign] + num
+            else:
+                r = ' '.join(str(p.get(rname) or '').split()) if rname else ''
+            key = (st, idv, lanes, r)
             groups.setdefault(key, []).append(shape(g))
             n += 1
         print('  %s: %d toll pieces' % (layer, n))
 
-    print('Toll types seen:', types_seen)
+    print('Pieces without / with express or HOT toll lanes:', types_seen)
     features = []
-    for (st, idv, direction, t, r), geoms in groups.items():
+    for (st, idv, lanes, r), geoms in groups.items():
         lines = []
         for g in geoms:
             lines.extend(list(g.geoms) if g.geom_type == 'MultiLineString' else [g])
         geom = simplify_parts(MultiLineString(lines))
         if not geom:
             continue
-        props = {'st': st, 'dir': direction}
+        props = {'st': st}
         if names.get(idv):
             props['n'] = names[idv]
         if r:
             props['r'] = r[:60]
-        if t in (2, 3):
-            props['t'] = t
+        if lanes:
+            props['ml'] = 1
         features.append({'type': 'Feature', 'geometry': geom, 'properties': props})
     print('Toll road features: %d' % len(features))
     if len(features) < MIN_FEATURES:
