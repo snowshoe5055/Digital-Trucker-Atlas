@@ -67,6 +67,7 @@ CHECKS = 'data/stop-checks.json'   # places checked by hand on USGS aerial photo
 TRUCK_STOP_M = 250   # OpenStreetMap "weigh stations" this close to a truck stop are its pay scale (CAT scale)
 NOTES = 'data/rest-area-notes.json'   # extra lines for rest areas, by state and name
 FIXES = 'data/federal-stop-fixes.json'   # names, kinds and closings for FHWA's survey, by state and survey name
+WEIGH_FIXES = 'data/weigh-fixes.json'   # weigh stations on the wrong side of the road in their source
 WEIGH_PARKING = 'data/weigh-parking.json'   # whether trucks may park at a state's weigh stations
 MOVES = 'data/stop-moves.json'   # rest areas put on their own lot
 
@@ -232,6 +233,7 @@ def main():
     rest = official(checked(rest, checks.get('rest', [])), 'rest')
     rest = moved(rest)
     add_notes(rest)
+    weigh_fixes(weigh)
     weigh_parking(weigh)
     write(WEIGH_OUT, weigh)
     write(REST_OUT, rest)
@@ -350,6 +352,25 @@ def add_notes(rest):
         for name in state.get('places', {}) if isinstance(state, dict) else ():
             if (st, name) not in used:
                 print('WARNING: %s rest area note matches nothing: %s' % (st, name))
+
+
+def weigh_fixes(weigh):
+    """Put right the stations whose source has the wrong side, road or spot (data/weigh-fixes.json)."""
+    fixes = json.load(open(WEIGH_FIXES))['fixes'] if os.path.exists(WEIGH_FIXES) else []
+    todo = []
+    for x in fixes:   # find them all first, so a swapped pair isn't swapped back
+        hit = next((f for f in weigh if f['properties']['s'] == x['s'] and f['properties'].get('n') == x['n']
+                    and meters(f['geometry']['coordinates'], x['from']) < 30
+                    and x.get('was') in (None, f['properties'].get('d'))), None)
+        if hit:
+            todo.append((hit, x))
+        else:
+            print('Weigh station fix not needed any more? %s %s' % (x['s'], x['n']))
+    for f, x in todo:
+        f['properties'].update(x.get('set', {}))
+        if 'to' in x:
+            f['geometry']['coordinates'] = x['to']
+    print('Weigh stations put right: %d' % len(todo))
 
 
 def weigh_parking(weigh):
