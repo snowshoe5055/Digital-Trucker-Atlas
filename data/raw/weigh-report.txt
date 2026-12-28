@@ -12,4 +12,4 @@ MA (MassDOT): 19 features
   wrote data/official-stops/MA-weigh.geojson: 19 weigh stations
 SC (SCDOT): 9 features
   fields: ['latitude', 'location', 'longitude', 'milemarker', 'notes', 'objectid', 'routedirection', 'routenumber', 'routetype']
-  wrote data/official-stops/SC-weigh.geojson: 8 weigh stations
+  wrote data/official-stops/SC-weigh.geojson: 9 weigh stations
