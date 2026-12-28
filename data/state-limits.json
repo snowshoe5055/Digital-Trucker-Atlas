@@ -514,7 +514,7 @@
    "width": "102 in",
    "height": "13' 6\"",
    "trailer": "53 ft on Interstate and US routes",
-   "kpra": "Not stated in the regulation",
+   "kpra": "No kingpin limit in state law",
    "doubles": "29 ft each trailer on Interstate and US routes",
    "overall": "60 ft for combinations on other highways",
    "gross": "80,000 lb on Interstates (federal)",
@@ -527,6 +527,10 @@
     [
      "2 Del. Admin. Code 2405-2.0",
      "https://www.law.cornell.edu/regulations/delaware/2-Del-Admin-Code-SS-2405-2.0"
+    ],
+    [
+     "21 Del. C. ch. 45 (size)",
+     "https://delcode.delaware.gov/title21/c045/"
     ],
     [
      "21 Del. C. 4169 (speed)",
@@ -1302,7 +1306,7 @@
    "width": "102 in",
    "height": "13' 6\"",
    "trailer": "53 ft",
-   "kpra": "Not set in state law",
+   "kpra": "No kingpin limit in state law",
    "doubles": "28 ft each trailer",
    "overall": "60 ft for a vehicle with a trailer (tractor-semitrailer units are set by the 53 ft trailer limit)",
    "gross": "80,000 lb on Interstates (federal)",
@@ -1962,7 +1966,7 @@
    "width": "102 in",
    "height": "14 ft (the state does not guarantee clearance above 12' 6\")",
    "trailer": "53 ft",
-   "kpra": "Not set in state law",
+   "kpra": "41 ft for trailers over 48 ft, to the rearmost axle or the middle of the tandem (46 ft for motorsports trailers)",
    "doubles": "Allowed on the National Network (federal 28 ft minimum); state law limits other combinations to 2 units and 60 ft",
    "overall": "60 ft for combinations, except a tractor with one semitrailer up to 53 ft",
    "gross": "80,000 lb",
@@ -1970,12 +1974,17 @@
    "tandem": "38,000 lb (state law)",
    "notes": [
     "10% tolerance on axle groups, not on Interstates or single/tandem axles.",
-    "Many through-truck bans and length limits on state routes (see the map)."
+    "Many through-truck bans and length limits on state routes (see the map).",
+    "Trailers over 48 ft need a rear underride guard."
    ],
    "sources": [
     [
      "N.C.G.S. 20-116 (size)",
      "https://ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-116.html"
+    ],
+    [
+     "N.C.G.S. 20-115.1 (53 ft trailers, kingpin)",
+     "https://ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-115.1.html"
     ],
     [
      "N.C.G.S. 20-118 (weight)",
@@ -2399,7 +2408,7 @@
     "OpenStreetMap contributors"
    ],
    "speed": "Same as cars: up to 70 mph on Interstates, 60 on other freeways and 55 on other roads, as posted.",
-   "lanes": "On freeways the far left lane is for passing only, for every vehicle, with a few exceptions like heavy traffic, bad weather or a blocked right lane. Follow any truck lane signs on wider Interstates.",
+   "lanes": "On freeways the far left lane is for passing only, for every vehicle, with a few exceptions like heavy traffic, bad weather or a blocked right lane. Watch for truck lane signs on wider Interstates that keep trucks out of the left lane.",
    "idle": "Diesels over 10,000 lb: 10 minutes in any hour. Sleeper berth heat or air conditioning is allowed on a rest period, and so is waiting in line to load or unload.",
    "chain": "Not required by state law; chains are allowed when needed for snow or ice.",
    "frost": "No set season. The state and local governments can post lower weights when rain or other weather weakens a road."
@@ -2684,8 +2693,8 @@
    "name": "West Virginia",
    "width": "102 in on Interstate, US and WV routes (and local roads with 10 ft lanes); 96 in on narrower local roads",
    "height": "13' 6\"",
-   "trailer": "53 ft; tractor rear axle to trailer first axle no more than 37 ft",
-   "kpra": "Not set; tractor rear axle to trailer front axle 37 ft max",
+   "trailer": "48 ft; up to 53 ft if the tractor's rear axle to the trailer's front axle is 37 ft or less",
+   "kpra": "No kingpin limit. For trailers over 48 ft, no more than 37 ft from the tractor's rear axle to the trailer's front axle",
    "doubles": "28 ft each trailer; no triples",
    "overall": "No limit on Interstates and the National Network; 70 ft on US and WV routes; 55 ft on county routes",
    "gross": "80,000 lb (Interstate, no tolerance); 80,000 lb +10% tolerance on US/WV routes; 65,000 lb on local service routes",
@@ -2699,6 +2708,10 @@
     [
      "WVDOH legal size and weight limits",
      "https://transportation.wv.gov/legal-size-and-weight-limits"
+    ],
+    [
+     "W. Va. Code 17C-17-4 (length)",
+     "https://code.wvlegislature.gov/17C-17-4/"
     ],
     [
      "W. Va. Code 17C-6-4 (truck speed)",
