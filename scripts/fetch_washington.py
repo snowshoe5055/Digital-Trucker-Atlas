@@ -41,6 +41,9 @@ MIN = {'bridge': 500, 'street': 500, 'sign': 60, 'clear': 100, 'rest': 40, 'weig
 BOX = (-124.9, 45.5, -116.85, 49.05)
 UA = {'User-Agent': 'Digital-Trucker-Atlas data job (+https://github.com/snowshoe5055/Digital-Trucker-Atlas)'}
 SHOW = 180      # inches: 15 ft
+# Limits WSDOT gives for posted state bridges on its truck restriction page (wsdot.com/travel/real-time/truck-restrictions,
+# read December 29, 2026). Everything else on that page is for permit loads or is dated.
+KNOWN = {'0000965A': {'n': 'SR 529 NB', 'd': 'Semi 36 tons. Truck and trailer 40 tons. Single truck 25 tons (2 to 5 axles), 29 tons (6 or more).', 'm': 36}}
 NO_TRUCKS = (('123', 7.5, 16.34, 'SR 123'), ('410', 57.67, 70.0, 'SR 410'))
 
 
@@ -107,10 +110,22 @@ NOT_ROAD = re.compile(r'\b(CREEK|CR|RIVER|RIV|SLOUGH|CANAL|LAKE|LK|WASH|TRAIL|PE
 RAIL = re.compile(r'\b(RR|BNSF|BNRR|BN|UPRR|RAILROAD|RAILWAY|RY|RAIL|TMBL|TRACKS?)\b', re.I)
 
 
+FREEWAY = re.compile(r'^(I-\d+|SR 16|SR 167|SR 520)\b')
+
+
+def rough(lat, lon):
+    """Old records are rounded to a whole minute, which can be a few hundred yards off"""
+    return 1 if any(abs(v * 60 - round(v * 60)) < 0.0005 for v in (lat, lon)) else 0
+
+
 def road_under(a):
     """The public road under a bridge, or '' when only water, a trail, a track or a private lane is named there."""
     if a.get('OnUnderCode') == '2':          # the record itself is the route under the structure
         name = a.get('FeatureName') or a.get('CrossingDescription') or ''
+        if name == 'HEWITT BN':              # Hewitt Ave in Everett, under BNSF
+            return 'Hewitt Ave'
+        if RAIL.search(name) or name == 'Terrain':
+            return name if ROAD.search(RAIL.sub('', name)) else ''
         return name if ROAD.search(name) or not NOT_ROAD.search(name) else ''
     m = re.match(r'BURKE GILMAN TR/(.+)', a.get('CrossingDescription') or '')
     if m:                                    # the trail's old railroad bridges over Seattle streets
@@ -145,7 +160,10 @@ def bridges():
                 else 'advised' if len(s) == 2 and s[1] in 'AMD' else '')
         if kind and a.get('OnUnderCode') != '2' and not ped:
             posted.append(point(lon, lat, {'k': 'bridge', 'n': neat(a.get('FeatureName')), 'x': neat(a.get('CrossingDescription') or a.get('StructureName')),
-                                           's': kind, 'id': a.get('StructureId'), 'o': a.get('Owner')}))
+                                           's': kind, 'id': a.get('StructureId'), 'o': a.get('Owner'),
+                                           **KNOWN.get(a.get('StructureId'), {})}))
+        if re.search(r'HARRISON|SR 823|SR 504', ' '.join([a.get('StructureName') or '', a.get('FeatureName') or '']), re.I) and kind:
+            print('   check:', a.get('StructureId'), a.get('StructureName'), a.get('FeatureName'), a.get('StructureLocation'), s, lat, lon)
         deck, under = ffii(a.get('MinVertClrncOverDeck')), ffii(a.get('MinVertClrncUnderBridge'))
         rr = 1 if a.get('Owner') == 'Railroad' or re.search(r'\bUNDER\b.*\b(RR|BNSF|BNRR|UPRR|RAIL)', a.get('CrossingDescription') or '', re.I) else 0
         if 84 <= deck < SHOW and not ped and a.get('OnUnderCode') != '2':
@@ -153,8 +171,10 @@ def bridges():
                                           'over': neat(a.get('StructureName'))}))
         if 84 <= under < SHOW:
             road = road_under(a)
-            if road:
-                clear.append(point(lon, lat, {'id': a['StructureId'], 'inches': under, 'road': neat(road), 'rr': rr,
+            if road and FREEWAY.search(neat(road)) and under < 168 and not re.search('RAMP', road, re.I):
+                skipped.append('FREEWAY %s | %s | %d' % (a.get('CrossingDescription'), a.get('HwyMinVertClrnc'), under))   # a slope or shoulder, not the lanes
+            elif road:
+                clear.append(point(lon, lat, {'id': a['StructureId'], 'inches': under, 'road': neat(road), 'rr': rr, 'rough': rough(lat, lon),
                                               'over': neat(a.get('CrossingDescription') or a.get('StructureName'))}))
             else:
                 skipped.append('%s | %s | %d' % (a.get('CrossingDescription') or a.get('StructureName'), a.get('OnUnderCode'), under))
@@ -172,7 +192,8 @@ def bridges():
         # tenths of a foot, rounded down so the sign is never too tall
         inches = math.floor(round(feet, 2) * 12 + 1e-6)
         n += 1
-        if a['StructureId'] in have:
+        print('   under:', feet, a.get('FeatureName'), '|', a.get('CrossingDescription'), '|', a.get('MinVertClrncUnderBridge'))
+        if a['StructureId'] in have or (FREEWAY.search(neat(a.get('FeatureName'))) and inches < 168):
             continue
         clear.append(point(g['x'], g['y'], {'id': a['StructureId'] + 'u%d' % n, 'inches': inches, 'road': neat(a.get('FeatureName')),
                                             'over': neat(a.get('CrossingDescription') or a.get('StructureName'))}))
@@ -207,6 +228,15 @@ def no_trucks():
     return out
 
 
+def tidy(s):
+    """Sign text in plain case: "WEIGHT LIMIT SINGLE UNIT VEHICLES 2-3 AXLES 19T" -> one limit after another"""
+    s = re.sub(r'\s+', ' ', s.replace('/', '. ')).strip().lower()
+    s = s.replace('10,000gvwr', '10,000 lb').replace('10000', '10,000').replace(' gvw', ' lb gross').replace('vehs ', 'vehicles ').replace(' columbia st ', ' Columbia St ')
+    s = re.sub(r'((?:\d+|\d-\d|\d\+) axles|truck|vehicles) (\d+) tons', r'\1: \2 tons', s)
+    s = re.sub(r'(\d tons) (?=\d|truck|combination)', r'\1, ', s)
+    return re.sub(r'(^|\. )(\w)', lambda m: m[1] + m[2].upper(), s)
+
+
 def seattle():
     streets, signs, clear = [], [], []
     for a, g in rows(SEATTLE + 'Freight/FeatureServer/0', where="MJTRK_STR_FLAG='Y'"):
@@ -233,7 +263,16 @@ def seattle():
                 clear.append(point(lon, lat, {'id': a['UNITID'], 'inches': inches, 'sign': 1, 'road': (a.get('UNITDESC') or '').split(' (')[0].strip().title(), 'over': ''}))
                 kinds['clearance'] += 1
             continue
-        if re.search(r'PARK|LOAD ONLY|LOAD/UNLOAD|LOAD AND|\bCLZ\b|TRUCK ROUTE|TURN ?AROUND|LANE|STOPS|TAZ|OVERLEGAL|CURB', up):
+        turn = re.search(r'NO (RIGHT|LEFT|135-DEGREE RIGHT) TURN|CIRCLE OVER (LEFT|LT|RT|135 RT) ARROW|NO TURNS ONTO (\w+)', up)
+        if turn and re.search(r'TRUCK|10,?000', up):
+            way = 'onto ' + turn[3].title() if turn[3] else 'left' if (turn[1] or turn[2]) in ('LEFT', 'LT') else 'right'
+            who = ('trucks over 40 ft' if '40 FT' in up else 'combination trucks' if 'COMBINATION' in up
+                   else 'vehicles over 10,000 lb' if re.search('10,?000', up) else 'trucks')
+            kinds['turn'] += 1
+            signs.append(point(lon, lat, {'k': 'sign', 'kind': 'turn', 'n': (a.get('UNITDESC') or '').split(' (')[0].strip().title(),
+                                          'text': 'No turn %s for %s' % (way, who) if turn[3] else 'No %s turn for %s' % (way, who)}))
+            continue
+        if re.search(r'PARK|EMERGENCY VEH|LOAD ONLY|LOAD/UNLOAD|LOAD AND|\bCLZ\b|TRUCK ROUTE|TURN ?AROUND|LANE|STOPS|TAZ|OVERLEGAL|CURB', up):
             kinds['left out'] += 1
             continue
         no = re.search(r'NO VEHICLES OVER|\[NO TRUCKS\]|SLASHED RED CIRCLE OVER TRUCK|LOCAL ACCESS ONLY|NO TRUCKS|VEHS? OVER 10,?000.*EXCEPT', up)
@@ -243,8 +282,11 @@ def seattle():
             print('   sign not used:', text[:110])
             continue
         kinds['no' if no else 'weight'] += 1
+        text = re.sub(r'\d+"X\d+"|BLACK ON WHITE|"|\bLINE\b', ' ', text)
+        text = re.sub(r'OVER (\d+) ?T\b', r'over \1 tons', text.replace('RED SLASHED CIRCLE OVER TRUCK', 'NO TRUCKS').replace('OVER3T', 'OVER 3T'))
+        text = re.sub(r'(\d+) ?T\b', r'\1 tons', text)
         text = text.replace('[NO TRUCKS]', 'No trucks').replace('[SLASHED RED CIRCLE OVER TRUCK]', 'No trucks').replace('[TRUCK]', 'truck').replace('[COMBINATION TRUCK]', 'combination truck')
-        signs.append(point(lon, lat, {'k': 'sign', 'kind': 'no' if no else 'weight', 'text': re.sub(r'\[|\]', '', text),
+        signs.append(point(lon, lat, {'k': 'sign', 'kind': 'no' if no else 'weight', 'text': tidy(re.sub(r'\[|\]', '', text)),
                                       'n': (a.get('UNITDESC') or '').split(' (')[0].strip().title()}))
     print('Seattle signs:', dict(kinds))
     # The same sign faces both ways and repeats along a block: one dot per 60 m and text
@@ -266,13 +308,18 @@ def stops():
         if 'x' not in g:
             continue
         m = re.match(r'(.*?)\s+SRA\b\s*(NB|SB|EB|WB)?', a['SiteName'])
-        name = neat(m[1] if m else a['SiteName'])
+        if re.search('SEWAGE|DODGE JCT', a['SiteName']):     # not stops
+            continue
+        name = {'MADER/DUSTY': 'Dusty', 'TRAVELERS REST': "Traveler's Rest (Snoqualmie Summit)", 'CHAMBERLAIN LK': 'Chamberlain Lake'}.get(
+            m[1] if m else '', neat(m[1] if m else a['SiteName'].replace(' SMF/SRA', '')))
         side = (m[2] or '') if m else ''
         loc = re.match(r'(I|US|SR)[ -]*(\d+)\D+MP ([\d.]+)', a.get('SiteLocation') or '')
         road = ('I-%s' if loc and loc[1] == 'I' else (loc[1] if loc else '') + ' %s') % loc[2] if loc else ''
+        road = re.sub(r'^SR (2|12|97|101|195|197|395|730)$', r'US \1', road)
+        road = 'I-82' if road == 'SR 82' else 'US 195' if a['SiteName'].startswith('HORN SCHOOL') else road
         near = min(spaces, key=lambda s: math.hypot((s['Longitude'] - g['x']) * 0.68, s['Latitude'] - g['y']))
         far = math.hypot((near['Longitude'] - g['x']) * 0.68, near['Latitude'] - g['y']) * 69
-        rest.append(point(g['x'], g['y'], {'k': 'rest', 'n': name + ' Rest Area', 'd': ' '.join(x for x in (road, side) if x) +
+        rest.append(point(g['x'], g['y'], {'k': 'rest', 'n': name + ' Rest Area', 'd': ' '.join(x for x in (road, {'NB': 'Northbound', 'SB': 'Southbound', 'EB': 'Eastbound', 'WB': 'Westbound'}.get(side, '')) if x) +
                                            (', mile %d' % round(float(loc[3])) if loc else ''),
                                            'p': near.get('FINAL_SPAC') if far < 0.4 and near.get('Public___P') == 'Public' and 'eigh' not in (near.get('Type') or '') else None,
                                            'src': 'WSDOT'}))
@@ -281,8 +328,11 @@ def stops():
     for a, g in rows(SCALES):
         road = re.sub(r'^SR (2|12|97|101|195|197|395|730)$', r'US \1', (a.get('corridor') or '').replace('US-', 'US '))
         side = re.search(r'\b([NSEW])/?B\b', ' '.join([a.get('mp_display') or '', a.get('name') or '', a.get('city') or '']))
-        weigh.append(point(g['x'], g['y'], {'n': (a.get('name') or '').strip() + (' Weigh Station' if 'eigh' not in (a.get('name') or '') else ''),
-                                            'd': ' '.join(x for x in (road, side[1] + 'B' if side else '') if x) + (', mile %s' % a['mile_post'] if a.get('mile_post') else ''),
+        name = {'Northbend': 'North Bend', 'Rearden': 'Reardan', '': 'State line'}.get((a.get('name') or '').strip(), (a.get('name') or '').strip())
+        name = re.sub(r' [NSEW]/B$', '', name)
+        name = '%s (portable scales)' % a['city'] if name.startswith('Portable') else name + ' Weigh Station'
+        weigh.append(point(g['x'], g['y'], {'n': name,
+                                            'd': ' '.join(x for x in (road, {'N': 'Northbound', 'S': 'Southbound', 'E': 'Eastbound', 'W': 'Westbound'}[side[1]] if side else '') if x) + (', mile %s' % a['mile_post'] if a.get('mile_post') else ''),
                                             'p': a.get('parking_stall'), 'src': 'Washington State Patrol scale houses'}))
         print('   scale:', a.get('scale_house'), a.get('name'), '|', road, a.get('mp_display'), '|', a.get('city'), round(g['y'], 5), round(g['x'], 5), a.get('parking_stall'))
     return rest, weigh
