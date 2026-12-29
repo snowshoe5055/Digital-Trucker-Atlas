@@ -92,6 +92,8 @@ Every state has the federal layers (STAA truck routes, low bridge clearances, we
 | <img src="docs/flags/WI.png" height="22" alt="Wisconsin flag"> | Wisconsin | Coming soon: federal layers and the Limits panel for now |
 | <img src="docs/flags/WY.png" height="22" alt="Wyoming flag"> | Wyoming | Coming soon: federal layers and the Limits panel for now |
 
+The fun map themes (Themes, at the bottom of the Key) have their own art and font credits in [themes/README.md](themes/README.md). The Saint Christopher picture is from the [Wellcome Collection](https://wellcomecollection.org/works/cqs9g5tq), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), cropped and brightened.
+
 State flags are public-domain state symbols; the flag pictures are from the [us-state-flags](https://www.npmjs.com/package/us-state-flags) package (ISC license, see [docs/flags](docs/flags/README.md)).
 
 ## US territories on the map
