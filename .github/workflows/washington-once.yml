@@ -1,0 +1,15 @@
+name: Washington first download (branch only)
+on:
+  push:
+    branches: [washington]
+    paths: [.github/workflows/washington-once.yml, scripts/look.py]
+permissions:
+  contents: read
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: washington }
+      - run: python3 -u scripts/look.py
