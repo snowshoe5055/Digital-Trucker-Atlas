@@ -1,5 +1,5 @@
 Bridge posting codes: {'PO': 9139, 'PP': 726, '': 921, 'C': 23, 'PR': 40, 'TP': 5, 'PD': 1, 'N': 47, 'TD': 1, 'PM': 4, 'SO': 11, 'TO': 3, 'SP': 2, 'PA': 3, 'TR': 2}
-Low spots left out, no public road named underneath: 91
+Low spots left out, no public road named underneath: 95
    - CHAMBER WAY | 1 | 168
    - SR 4 EB OVER COWLITZ RIVER @ P CRAWFORD BRIDGE | 1 | 161
    - I-5 NB OVER OWL CREEK | 1 | 139
@@ -12,9 +12,11 @@ Low spots left out, no public road named underneath: 91
    - I-5 SB OVER COWLITZ RIVER | 1 | 167
    - I-5 NB OVER LAKE WASHINGTON SHIP CANAL | 1 | 168
    - I-5 EXP N-42ND RAMP | 1 | 169
+   - FREEWAY PARK & RIDE RAMP (46TH AVE W) OVER I-5 SB | 99.9 | 160
    - I-5 SB OVER STILLAGUAMISH RIVER | 1 | 137
    - I-5 NB OVER SAMISH RIVER | 1 | 162
    - I-5 SB OVER SAMISH RIVER | 1 | 166
+   - FREEWAY ALABAMA ST OVER I-5 | 99.9 | 143
    - DAKOTA CREEK | 1 | 160
    - I-5 SB OVER DAKOTA CREEK | 1 | 162
    - COWEEMAN RIVER BRIDGE | 1 | 147
@@ -78,6 +80,7 @@ Low spots left out, no public road named underneath: 91
    - STETATTLE CREEK | 1 | 96
    - OLSON CREEK | 1 | 144
    - Longfellow Creek | 1 | 84
+   - DURGIN ROAD SE | 2 | 168
    - SE 62nd St over Pedestrian path | 1 | 144
    - L WILDERNESS OX | 1 | 141
    - GRAVEL PIT OX | 1 | 149
@@ -89,8 +92,52 @@ Low spots left out, no public road named underneath: 91
    - SOUTH 43RD STREET BRIDGE OVER PRIVATE ROADWAY | 1 | 140
    - Ped bridge over Coal Creek Trail | 0 | 160
    - SULLIVAN RD OVER PEDESTRIAN PATH | 1 | 131
+   - BAIRD SPRINGS TUNNEL | 2 | 138
    - DAY ISLAND BRIDGE RD OVER DAY ISLAND | 1 | 149
    - 18TH ST UNDERPASS 1311 | 1 | 177
+   under: 14.0 US 2 | US 2 THROUGH TUNNEL | None
+   under: 14.7 US 2 EB | US 2 EB UNDER BNSF RR | 1409
+   under: 14.1 US 2 | US 2 UNDER BNSF RAILROAD | 1408
+   under: 14.0 US 2 | BROWNE ST | US 2 / BROWNE ST UNDER BNSF RR | 1402
+   under: 13.0 US 2 | DIVISION ST | US 2 / DIVISION ST UNDER BNSF RR | 1305
+   under: 14.0 SR 3 | SR 3 UNDER PSAP RR | 1407
+   under: 7.5 I-5 NB | I-5 NB UNDER PED BRIDGE | 1706
+   under: 14.8 I-5 EXPRESS LANES - 5TH & CHERRY STREET | I-5 EXPRESS LANES - 5TH & CHERRY STREET | None
+   under: 14.8 I-5 EXPRESS LANES TUNNEL | I-5 EXPRESS LANES TUNNEL | None
+   under: 14.9 FROM I-5 SB TO SR 520 EB | I-5 S-E RAMP TUNNEL | None
+   under: 14.7 I-5 E-S RAMP TUNNEL | I-5 E-S RAMP TUNNEL | None
+   under: 14.8 SR 6 | SR 6 UNDER STATE PARKS / WILLAPA HILLS TRAIL | 1410
+   under: 14.1 US 12 | RIMROCK TUNNEL | US 12 THROUGH RIMROCK TUNNEL | None
+   under: 13.9 SR 14 | SR 14 THROUGH TUNNEL NO 1 | None
+   under: 13.1 SR 14 | SR 14 THROUGH TUNNEL NO 2 | None
+   under: 13.7 SR 14 | SR 14 THROUGH TUNNEL NO 3 | None
+   under: 14.4 SR 14 | SR 14 THROUGH TUNNEL NO 4 | None
+   under: 13.1 SR 14 | SR 14 THROUGH TUNNEL NO 5 | None
+   under: 13.2 LYLE TUNNEL | SR 14 THROUGH LYLE TUNNEL | None
+   under: 14.6 SR 23 | SR 23 UNDER OLD BNSF CONVERTED TO PED PATH | 1407
+   under: 14.5 SR 25 | SR 25 UNDER STPP RAILROAD | 1407
+   under: 14.9 SR 27 | SR 27 UNDER RAILROAD | 1411
+   under: 14.3 SR 27 | SR 27 UNDER UP RAILROAD | 1404
+   under: 14.5 SR 28 | SR 28 UNDER BNSF RAILROAD | 1406
+   under: 14.5 SR 28 | SR 28 UNDER BNSF RAILROAD | 1407
+   under: 14.5 SE 35TH ST | SE 35TH ST TUNNEL UNDER I-90 | None
+   under: 14.6 I-90 EB | I-90 EB UNDER PEDESTRIAN BRIDGE | 1409
+   under: 13.3 US 97 ALTERNATE ROUTE | US 97 ALT THROUGH KNAPPS HILL TUNNEL | None
+   under: 14.5 US 97 | US 97 UNDER CSCD RAILROAD | 1407
+   under: 13.2 SR 123 | SR 123 WITHIN TUNNEL | None
+   under: 14.1 SR 125 | PINE ST | SR 125 / PINE ST UNDER RR | 1401
+   under: 14.5 SR 125 | SR 125 UNDER CWW RAILROAD | 1407
+   under: 14.5 US 195 NB | US 195 NB UNDER RAILROAD | 1407
+   under: 14.6 SR 290 EB | SR 290 EB UNDER BNSF RAILROAD | 1404
+   under: 14.8 SR 292 | SR 292 UNDER BNSF RR (LOON LAKE) | 1404
+   under: 14.5 US 395 | US 395 UNDER RAILROAD | 1407
+   under: 14.2 US 395 | THOMAS S 'TOM' FOLEY MEMORIAL HIGHWAY | US 395 UNDER RAILROAD | 1403
+   under: 10.1 SR 16 EB | SR 16 EB UNDER SKYLINE DR PED | 1904
+   under: 14.5 SR 507 | SR 507 UNDER BNSF RAILROAD | 1406
+   under: 14.5 SR 519 | SEATTLE SLIP 1 - PEDESTRIAN | SR 519 / SEATTLE SLIP 1 - PEDESTRIAN | 1406
+   under: 14.9 SR 522 EB | ROOSEVELT WAY TUNNEL | SR 522 EB (ROOSEVELT WAY TUNNEL) | 1411
+   under: 12.5 SR 513 | SR 513 UNDER UW STADIUM PED | 1206
+   under: 14.5 ORTING PED OVER SR 162 | SR-162 UNDER FOOTHILLS TRAIL | 1406
 Routes under state bridges, under 15 ft: 43
 SR 123: 2 pieces, from [-121.55341282732067, 46.78252276697238] to [-121.53994700884677, 46.86689717060985]
 SR 410: 6 pieces, from [-121.53994700884677, 46.86689717060985] to [-121.53653332015995, 46.977121564594356]
@@ -152,8 +199,6 @@ SR 410: 6 pieces, from [-121.53994700884677, 46.86689717060985] to [-121.5365333
    sign not used: THRU TRUCKS [UP ARROW]
    sign not used: THRU TRUCKS [RT-LT ARROW]
    sign not used: TRUCK CROSSING
-   sign not used: [NO 135-DEGREE RIGHT TURN] TRUCK COMBINATION
-   sign not used: [NO RIGHT TURN] FOR TRUCK COMBINATIONS
    sign not used: [TRUCK GOING DOWNHILL]
    sign not used: [Truck Being Loaded] TRUCK ONLY 30M 7A-6P EXC SUN-HOL [Rt Arrow] [Circle P] [Rt Arrow] ALL OTHER TIMES
    sign not used: [Truck Being Loaded] TRUCK ONLY 30M 7A-6P EXC SUN-HOL [Rt Arrow] [Circle P] [Rt Arrow] ALL OTHER TIMES
@@ -169,39 +214,23 @@ SR 410: 6 pieces, from [-121.53994700884677, 46.86689717060985] to [-121.5365333
    sign not used: [Truck Being Loaded] TRUCK ONLY 30M 7A-6P EXC SUN-HOL [Lt Arrow] [Circle P] [Lt Arrow] ALL OTHER TIMES
    sign not used: [Truck being loaded] TRUCK ONLY 30 M LIMIT EVERYDAY [Lt Arrow]
    sign not used: [Truck being loaded] TRUCK ONLY 30 M LIMIT EVERYDAY [Rt Arrow]
-   sign not used: [NO 135-DEGREE RIGHT TURN] TRUCK COMBINATION
    sign not used: LOW CLEARANCE height
    sign not used: LOW CLEARANCE height
-   sign not used: [NO RIGHT TURN] TRUCK COMBINATIONS
-   sign not used: [NO RIGHT TURN] VEHICLES OVER 10,000 GVW
-   sign not used: [NO RIGHT TURN] VEHICLES OVER 10,000 GVW
-   sign not used: [NO RIGHT TURN] VEHICLES OVER 10,000 GVW
-   sign not used: [NO RIGHT TURN] VEHICLES OVER 10,000 GVW
-   sign not used: [NO RIGHT TURN] VEHICLES OVER 10,000 GVW
    sign not used: [TRUCK GOING UPHILL] [PERCENT GRADE]
-   sign not used: [RED SLASHED CIRCLE OVER LEFT ARROW] VEHICLES OVER 10,000 GVW
-   sign not used: [RED SLASHED CIRCLE OVER LEFT ARROW] VEHICLES OVER 10,000 GVW
-   sign not used: [RED SLASHED CIRCLE OVER 135 RT ARROW] TRUCKS
-   sign not used: [RED SLASHED CIRCLE OVER RT ARROW] TRUCKS OVER 40 FT
-   sign not used: [RED SLASHED CIRCLE OVER LT ARROW] TRUCKS OVER 40 FT
-   sign not used: [RED SLASHED CIRCLE OVER 135 RT ARROW] TRUCKS
    sign not used: TRUCKS 15
    sign not used: VEHICLES OVER 10,000 GVW MUST TURN
    sign not used: [UP ARROW] Clearance Height [DW ARROW]
    sign not used: TRUCKS 40
    sign not used: TRUCKS 15
-   sign not used: [RED SLASHED CIRCLE OVER RT ARROW] TRUCKS OVER 40 FT
    sign not used: TRUCKS 15
    sign not used: TRUCKS 15
    sign not used: TRUCKS 15
    sign not used: TRUCKS 40
    sign not used: [UP ARROW] Clearance Height [DW ARROW]
    sign not used: TRUCKS OK
-   sign not used: TRUCKS OVER 10,000 GVW NO TURNS ONTO JACKSON
    sign not used: LOW CLEARANCE height
    sign not used: [TRUCK GOING DOWNHILL]
    sign not used: SUSPENDED= (TOW TRUCK WITH CAR) NO EXCEPTIONS
-   sign not used: [NO RIGHT TURN LOGO] FOR TRUCK COMBINATIONS
    sign not used: [ALL TRUCKS MUST TURN RT]
    sign not used: . TRUCKS . . OVER CARS WITH TRAILERS . 30 FT [LT ARROW] 7AM TO 7PM
    sign not used: [TRUCK GOING DOWNHILL]
@@ -211,16 +240,12 @@ SR 410: 6 pieces, from [-121.53994700884677, 46.86689717060985] to [-121.5365333
    sign not used: TRUCKS 40
    sign not used: 30"X30" TRUCKS ENTERING ROADWAY
    sign not used: [TRUCK GOING DOWNHILL]
-   sign not used: [RED SLASHED CIRCLE OVER 135 RT ARROW] TRUCKS
-   sign not used: [RED SLASHED CIRCLE OVER LT ARROW] TRUCKS OVER 40 FT
    sign not used: SUSPENDED= (TOW TRUCK WITH CAR) NO EXCEPTIONS
    sign not used: PIERS 86-91 TRUCKS BUSES TAXIS AMGEN CT W [45L UP ARROW]
    sign not used: TRUCK CROSSING
-   sign not used: [NO RIGHT TURN] VEHICLES OVER 10,000 GVW
    sign not used: [Truck Being Loaded] TRUCK ONLY 30M 7A-6P EXC SUN-HOL [Lt Arrow] [Circle P] [Lt Arrow] ALL OTHER TIMES
    sign not used: VIADUCT TUNNEL CLEARANCE
    sign not used: TRUCKS 30
-   sign not used: TRUCKS OVER 10,000 GVW NO TURNS ONTO JACKSON
    sign not used: SUSPENDED= (TOW TRUCK WITH CAR) NO EXCEPTIONS
    sign not used: 180° RIGHT CURVE [TRUCK ROLLOVER SYMBOL]
    sign not used: TRUCKS 15
@@ -228,22 +253,18 @@ SR 410: 6 pieces, from [-121.53994700884677, 46.86689717060985] to [-121.5365333
    sign not used: ALL VEHICLES OVER 10000 GVW MUST EXIT
    sign not used: [TRUCK GOING DOWNHILL]
    sign not used: [45L CRV ARROW] TRUCKS OVER 30' CARS WITH TRAILERS BUSES
-   sign not used: [NO RIGHT TURN] FOR TRUCK COMBINATIONS
    sign not used: [Truck Being Loaded] TRUCK ONLY 30M 7A-6P EXC SUN-HOL [Lt Arrow] [Circle P] [Lt Arrow] ALL OTHER TIMES
    sign not used: [TRUCK GOING DOWNHILL]
    sign not used: [Truck being loaded] TRUCK ONLY 30 M LIMIT EVERYDAY [Lt Arrow]
-   sign not used: [NO RIGHT TURN] TRUCK COMBINATIONS
    sign not used: [Truck being loaded] TRUCK ONLY 30 M LIMIT EVERYDAY [Rt Arrow]
    sign not used: [TRUCK GOING DOWNHILL]
    sign not used: THRU TRUCKS [UP ARROW]
-   sign not used: [NO RIGHT TURN] VEHICLES OVER 10,000 GVW
    sign not used: TRUCKS 15
    sign not used: [Truck being loaded] TRUCK ONLY 30 M LIMIT EVERYDAY [Rt Arrow]
    sign not used: TRUCKS 40
    sign not used: THRU TRUCKS [LT-UP ARROW]
    sign not used: [TRUCK GOING DOWNHILL]
    sign not used: [Truck being loaded] TRUCK ONLY 30 M LIMIT EVERYDAY [Rt Arrow]
-   sign not used: TRUCK [NO RIGHT TURN]
    sign not used: 3'X4' "TRUCKS VANS-CAMPERS OVER 9'-0" MUST TURN NEXT LEFT
    sign not used: [Truck being loaded] TRUCK ONLY 30 M LIMIT EVERYDAY [Lt Arrow]
    sign not used: [Truck Being Loaded] TRUCK ONLY 30M 7A-6P EXC SUN-HOL [Rt Arrow] [Circle P] [Rt Arrow] ALL OTHER TIMES
@@ -263,11 +284,9 @@ SR 410: 6 pieces, from [-121.53994700884677, 46.86689717060985] to [-121.5365333
    sign not used: [TRUCK GOING DOWNHILL]
    sign not used: SUSPENDED= (TOW TRUCK WITH CAR) NO EXCEPTIONS
    sign not used: TRUCKS 15
-   sign not used: [NO LEFT TURN]FOR TRUCK COMBINATIONS
    sign not used: [TRUCK GOING DOWNHILL]
    sign not used: TRUCKS OK
    sign not used: TRUCKS OVER 10000 GVW OBEY TRUCK SIGNS
-   sign not used: [NO 135-DEGREE RIGHT TURN] TRUCK COMBINATION
    sign not used: THRU TRUCKS [UP ARROW]
    sign not used: [TRUCK GOING DOWNHILL]
    sign not used: [Truck being loaded] TRUCK ONLY 30 M LIMIT EVERYDAY [Lt Arrow]
@@ -277,8 +296,7 @@ SR 410: 6 pieces, from [-121.53994700884677, 46.86689717060985] to [-121.5365333
    sign not used: [TRUCK GOING DOWNHILL]
    sign not used: TRUCK CROSSING
    sign not used: THRU TRUCKS [UP ARROW]
-   sign not used: [RED SLASHED CIRCLE OVER RT ARROW] TRUCKS OVER 40 FT
-Seattle signs: {'left out': 543, 'other': 184, 'no': 232, 'weight': 63, 'clearance': 5}
+Seattle signs: {'left out': 554, 'other': 155, 'no': 232, 'weight': 52, 'clearance': 5, 'turn': 29}
 WSDOT truck parking list: Counter({('Private', 'Truck Stop'): 74, ('Public', 'Safety Rest Area'): 38, ('Public', 'Weigh Station'): 13})
    rest: BOW HILL SRA NB | I 5, MP 235.14, East side | Bow Hill NB 0.0 11
    rest: BOW HILL SRA SB | I 5, MP 235.14, West side | Bow Hill SB 0.0 13
@@ -293,7 +311,6 @@ WSDOT truck parking list: Counter({('Private', 'Truck Stop'): 74, ('Public', 'Sa
    rest: WINCHESTER WASTEWAY SRA WB | I 90, MP 161.75 | Winchester WB 0.0 9
    rest: WINCHESTER WASTEWAY SRA EB | I 90, MP 161.25 | Winchester EB 0.0 8
    rest: QUINCY VALLEY SRA MD | SR 28, MP 25.05 | Qunicy Valley MD 0.0 6
-   rest: WINCHESTER SRA EB/WB - SEWAGE LAGOON | I-90, MP 161.7, SOUTHSIDE | Winchester WB 0.14 9
    rest: BLUE LAKE SRA MD | SR 17, MP 89.55 | Whitley Fuel Exxon 30.14 3
    rest: ELBE SRA MD | SOUTH ON SR 7 TOWARDS MT RAINEER. MILE POST 17; NORTH EAST SIDE OF SR 7 | Bevin Lake MD 26.05 6
    rest: MAYTOWN SRA SB | I-5, MP 93.43 (SB) | Maytown SB 0.0 21
@@ -316,7 +333,6 @@ WSDOT truck parking list: Counter({('Private', 'Truck Stop'): 74, ('Public', 'Sa
    rest: SELAH CREEK SRA WB | I-82, MP 24.32, EAST SIDE | Selah Creek EB 0.0 11
    rest: SELAH CREEK SRA EB | I-82, MP 24.26 | Selah Creek WB 0.0 11
    rest: PROSSER SRA MD | SR 82, EXT 80, GAP RD INTERCHANGE, SE QUADRANT | Prosser MD 0.0 7
-   rest: DODGE JCT. STOCKPILE SITE | SR 12; MP 390.7; NORTH SIDE OF RD | Alpowa Summit WB 19.64 4
    rest: ALPOWA SUMMIT SRA EB | US 12, MP 413.25, SOUTH SIDE | Alpowa Summit WB 0.0 4
    rest: ALPOWA SUMMIT SRA WB | US 12, MP 413.45, NORTH SIDE | Alpowa Summit WB 0.0 4
    rest: MADER/DUSTY SRA/STOCKPILE SITE | SR26, MP 117.6, TURN NORTH ON YOUNG ST.  REST AREA IS IMMEDIATELY ON WEST, STOCKPILE IS WEST OF REST AREA | Alpowa Summit WB 27.8 4
@@ -389,8 +405,8 @@ WSDOT truck parking list: Counter({('Private', 'Truck Stop'): 74, ('Public', 'Sa
    scale: None Portable WS | SR 283 MP 2 | I-90 Vicinity 47.12737 -119.79343 0
    scale: None  | SR 290 MP 18 | Idaho/WA Border 47.73508 -117.04405 0
    scale: None Portable WS | SR 28 MP 9 | South of Rock Island 47.36838 -120.12774 0
-{'bridge': 787, 'street': 1267, 'sign': 176, 'clear': 289, 'rest': 48, 'weigh': 61} Counter({'posted': 718, 'other': 38, 'closed': 23, 'advised': 8})
-wrote data/wa-truck.geojson: 2232
-wrote data/wa-clearances.geojson: 289
-wrote data/official-stops/WA-rest.geojson: 48
+{'bridge': 787, 'street': 1267, 'sign': 189, 'clear': 283, 'rest': 46, 'weigh': 61} Counter({'posted': 718, 'other': 38, 'closed': 23, 'advised': 8})
+wrote data/wa-truck.geojson: 2245
+wrote data/wa-clearances.geojson: 283
+wrote data/official-stops/WA-rest.geojson: 46
 wrote data/official-stops/WA-weigh.geojson: 61
