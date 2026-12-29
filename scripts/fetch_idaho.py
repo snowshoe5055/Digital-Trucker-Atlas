@@ -27,6 +27,9 @@ ITD = 'https://gisp.itd.idaho.gov/server/rest/services/'
 MIN = {'len48': 40, 'heavy': 100, 'bridge': 200, 'clear': 50, 'rest': 20, 'weigh': 12}    # fewer = broken download
 UA = {'User-Agent': 'Digital-Trucker-Atlas data job (+https://github.com/snowshoe5055/Digital-Trucker-Atlas)'}
 SHOW = 180      # inches: 15 ft
+# Heights read off the sign itself (inches), by bridge number. Atlas Road under I-90, Coeur d'Alene: 13 ft 10 in, owner's
+# Street View picture from September 2024
+SIGNS = {'16810': 166, '16805': 166}
 
 
 def get(url, params, tries=4):
@@ -174,6 +177,9 @@ def bridges():
             inches = math.floor(round(feet, 2) * 12 + 1e-6)
             if sign and sign * 12 + 11 < inches:
                 inches = sign * 12
+            seen = SIGNS.get(bid)
+            if seen:
+                inches = seen
             if not 84 <= inches < SHOW:
                 continue
             under_road = '' if on_deck else road_under(a.get('Features'))
@@ -181,7 +187,7 @@ def bridges():
                 print('   left out, no road named under it: %s | %s | %s' % (a.get('Features'), a.get('CommonRoadName'), feet))
                 continue
             clear.append(point(lon, lat, {'id': '%s%s' % (bid, 'd' if on_deck else ''), 'inches': inches, 'road': name if on_deck else under_road,
-                                          'over': over if on_deck else name, 'deck': on_deck, 'posted': sign, 'feet': round(feet, 2),
+                                          'over': over if on_deck else name, 'deck': on_deck, 'posted': sign, 'sign': seen, 'feet': round(feet, 2),
                                           'where': neat((a.get('Location') or '').split(';')[0]), 'w': weight if on_deck else ''}))
     return limits, clear
 
