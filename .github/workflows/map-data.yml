@@ -28,6 +28,7 @@ on:
       - scripts/fetch_iowa.py
       - scripts/fetch_minnesota.py
       - scripts/fetch_washington.py
+      - scripts/fetch_idaho.py
       - scripts/fetch_florida.py
       - scripts/fetch_california.py
       - scripts/fetch_weigh.py
@@ -133,7 +134,7 @@ jobs:
             osmium export --overwrite -f geojsonseq -x print_record_separator=false --geometry-types=linestring \
               /tmp/osm/tolls-$2.osm.pbf -o osm-results/tolls-$2.geojsonseq
           }
-          for st in new-york new-hampshire vermont maine delaware rhode-island connecticut virginia west-virginia north-carolina south-carolina ohio pennsylvania kentucky michigan georgia tennessee florida alabama california indiana alaska puerto-rico mississippi louisiana arkansas missouri iowa minnesota washington; do
+          for st in new-york new-hampshire vermont maine delaware rhode-island connecticut virginia west-virginia north-carolina south-carolina ohio pennsylvania kentucky michigan georgia tennessee florida alabama california indiana alaska puerto-rico mississippi louisiana arkansas missouri iowa minnesota washington idaho; do
             # Mississippi's numbered highways (ms-roads) were added after its first run: fetch it again once to cut them
             if [ -e osm-results/$st.done ] && ! { [ "$st" = mississippi ] && [ ! -e osm-results/ms-roads.geojsonseq ]; }; then
               # Saved before weigh stations were added: pick them out of an old saved copy if there is one,
@@ -309,6 +310,10 @@ jobs:
         id: washington
         continue-on-error: true
         run: python scripts/fetch_washington.py | tee data/raw/wa-report.txt
+      - name: Idaho trailer length routes, bridges, low clearances, rest areas and ports of entry (ITD)
+        id: idaho
+        continue-on-error: true
+        run: python scripts/fetch_idaho.py | tee data/raw/id-report.txt
       - name: Northeast truck restrictions (MA, CT, Baltimore) and OpenStreetMap no-truck streets
         id: northeast
         continue-on-error: true
