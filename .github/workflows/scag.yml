@@ -1,0 +1,45 @@
+name: SoCal city truck routes (SCAG)
+
+# SCAG's Regional Truck Route Shapefile (Los Angeles, Long Beach and the rest of Southern California),
+# used with SCAG's permission (docs/permissions/SCAG-regional-truck-routes-2026-12-28.pdf).
+# About 82 small requests, a second and a half apart, once a month.
+on:
+  schedule:
+    - cron: '17 8 11 * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/scag.yml
+      - scripts/fetch_scag.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}
+
+jobs:
+  scag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: SCAG regional truck routes
+        run: python -u scripts/fetch_scag.py | tee data/raw/scag-report.txt
+      - name: Save to the repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/scag-truck data/raw/scag-report.txt
+          git diff --cached --quiet && exit 0
+          git commit -m "SoCal city truck routes: SCAG"
+          for try in 1 2 3 4 5; do
+            if git pull --rebase origin main && git push; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((try * 15))
+          done
+          echo "Could not save after 5 tries"; exit 1

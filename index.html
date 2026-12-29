@@ -926,6 +926,7 @@
       loadNorthCarolina();
       loadKentucky();
       loadCalifornia();
+      loadScag();
       loadVirginia();
       loadOsmSquares();
       setTimeout(saveFilesForOffline, 8000);   // after what's on screen has had its turn
@@ -942,6 +943,7 @@
     map.on('moveend', () => loadNorthCarolina());
     map.on('moveend', () => loadKentucky());
     map.on('moveend', () => loadCalifornia());
+    map.on('moveend', () => loadScag());
     map.on('moveend', () => loadVirginia());
     map.on('moveend', () => loadOsmSquares());
 
@@ -3109,6 +3111,100 @@
         caData.set(c.key, await loadSquare('ca-truck', c.key, 'California truck routes'));
       })));
       drawCa(cellsInView(CA_CELL).filter(inBox));
+    }
+
+    // ---------- Southern California city truck routes (SCAG Regional Truck Route Shapefile) ----------
+    // Used with SCAG's permission (docs/permissions/SCAG-regional-truck-routes-2026-12-28.pdf): name SCAG,
+    // keep its data disclaimer reachable, show the dataset version and refresh date, no hint of endorsement.
+    // In 1/4-degree squares (data/scag-truck/X_Y.json; index.json lists them), loaded as you pan from zoom 10:
+    // rows [street, coords, rule]. data/scag-truck/meta.json holds the version, refresh date and disclaimer.
+    const SCAG_CELL = 0.25;     // must match CELL in scripts/fetch_scag.py
+    const SCAG_ZOOM = 10;
+    let scagIndex = null;
+    let scagMeta = null;
+    const scagLoads = new Map();
+    const scagData = new Map();
+    let scagReady = false;
+
+    function scagInfo(p) {
+      const m = scagMeta || {};
+      const lines = ['Source: Southern California Association of Governments (SCAG), Regional Truck Route Shapefile.'];
+      lines.push('Dataset version ' + (m.version || 'not given') + ', last refreshed ' + (m.refreshed || 'unknown') +
+                 '. ' + (m.status || 'Preliminary: under review by local cities and counties.'));
+      lines.push('Used with SCAG\'s permission. SCAG does not endorse or sponsor this atlas.');
+      if (m.disclaimer) lines.push('SCAG data disclaimer: ' + m.disclaimer);
+      lines.push('Each city decides its own truck routes; trucks may still use other streets to make a delivery. Obey posted signs.');
+      const no = p.k === 'no';
+      return {
+        kind: no ? 'restrict' : 'va',
+        badge: no ? 'NO' : 'CITY',
+        title: no ? 'City truck restriction (Southern California)' : 'City truck route (Southern California)',
+        name: p.n || '',
+        desc: p.r || '',
+        note: lines.join(' ')
+      };
+    }
+
+    function drawScag(cells) {
+      const features = [];
+      cells.forEach(c => (scagData.get(c.key) || []).forEach(r => features.push({
+        type: 'Feature', geometry: { type: 'LineString', coordinates: r[1] }, properties: { n: r[0], r: r[2], k: r[3] || 'route' }
+      })));
+      map.getSource('scag').setData({ type: 'FeatureCollection', features: features });
+    }
+
+    async function loadScag() {
+      if (!map.getSource('staa')) return;
+      if (!scagReady) {
+        map.addSource('scag', { type: 'geojson', data: EMPTY, attribution: 'SCAG Regional Truck Routes (preliminary)' });
+        map.addLayer({
+          id: 'scag-routes',
+          type: 'line',
+          source: 'scag',
+          minzoom: SCAG_ZOOM,
+          filter: ['!=', ['get', 'k'], 'no'],
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: { 'line-color': '#1f6fd1', 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 1.5, 14, 4],
+                   'line-opacity': 0.85 }
+        }, 'staa-lines');
+        map.addLayer({
+          id: 'scag-no',
+          type: 'line',
+          source: 'scag',
+          minzoom: SCAG_ZOOM,
+          filter: ['==', ['get', 'k'], 'no'],
+          paint: { 'line-color': '#d7191c', 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 2, 14, 5],
+                   'line-dasharray': [2, 1.5] }
+        });
+        map.addLayer({
+          id: 'scag-tap',
+          type: 'line',
+          source: 'scag',
+          minzoom: SCAG_ZOOM,
+          paint: { 'line-width': 20, 'line-opacity': 0 }
+        });
+        tapLayers.push({ id: 'scag-tap', info: scagInfo });
+        scagReady = true;
+      }
+      if (map.getZoom() < SCAG_ZOOM) { drawScag([]); return; }
+      if (!onScreen([-119.7, 32.5, -114.1, 35.9])) { drawScag([]); return; }
+      if (!scagIndex) {
+        try {
+          scagIndex = new Set(await loadSquare('scag-truck', 'index', 'SoCal city truck routes'));
+          scagMeta = await loadSquare('scag-truck', 'meta', 'SoCal city truck routes');
+        } catch (err) {
+          return;   // no signal and no saved copy: try again on the next move
+        }
+      }
+      const inBox = c => scagIndex.has(c.key.replace(',', '_'));
+      const cells = cellsInView(SCAG_CELL).filter(inBox);
+      if (!cells.length || cells.length > 16) { drawScag([]); return; }
+      trim(scagData, new Set(cells.map(c => c.key)), 24, scagLoads);
+      drawScag(cells);
+      await Promise.allSettled(cells.map(c => loadOnce(scagLoads, c.key, async () => {
+        scagData.set(c.key, await loadSquare('scag-truck', c.key, 'SoCal city truck routes'));
+      })));
+      drawScag(cellsInView(SCAG_CELL).filter(inBox));
     }
 
     // ---------- Virginia (VDOT Designated Truck Routes and Restrictions, used with VDOT's permission) ----------
