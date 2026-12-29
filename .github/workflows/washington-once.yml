@@ -2,14 +2,42 @@ name: Washington first download (branch only)
 on:
   push:
     branches: [washington]
-    paths: [.github/workflows/washington-once.yml, scripts/look.py]
+    paths: [.github/workflows/washington-once.yml, scripts/fetch_washington.py, scripts/fetch_northeast.py]
 permissions:
-  contents: read
+  contents: write
 jobs:
-  look:
+  get:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
         with: { ref: washington }
-      - run: python3 -u scripts/look.py
+      - name: WSDOT
+        continue-on-error: true
+        shell: bash
+        run: python3 scripts/fetch_washington.py 2>&1 | tee data/raw/wa-report.txt
+      - name: OpenStreetMap, Washington only
+        continue-on-error: true
+        shell: bash
+        run: |
+          [ -n "$(ls data/osm-truck/ | xargs -I{} grep -l '"WA"' data/osm-truck/{} 2>/dev/null)" ] && exit 0
+          python3 - <<'P'
+          import re, yaml
+          steps = yaml.safe_load(open('.github/workflows/map-data.yml'))['jobs']
+          run = next(s['run'] for j in steps.values() for s in j['steps'] if s.get('id') == 'osm')
+          open('/tmp/osm.sh', 'w').write(re.sub(r'for st in [a-z \-]+; do', 'for st in washington; do', run))
+          P
+          bash -e /tmp/osm.sh
+          python3 scripts/fetch_northeast.py | tee /tmp/ne.txt
+          python3 scripts/build_stops.py | tee /tmp/stops.txt
+          git checkout -- data/ne-restrictions.geojson data/raw/northeast 2>/dev/null || true
+      - name: Save to the branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/wa-truck.geojson data/wa-clearances.geojson data/raw/wa-report.txt data/osm-truck data/*.geojson data/official-stops || true
+          git diff --cached --quiet && exit 0
+          git commit -qm "Washington data (first download)"
+          git stash -q -u || true
+          git pull -q --rebase origin washington
+          git push -q origin HEAD:washington
