@@ -24,7 +24,7 @@ import urllib.parse
 import urllib.request
 
 ITD = 'https://gisp.itd.idaho.gov/server/rest/services/'
-MIN = {'len48': 100, 'heavy': 100, 'bridge': 200, 'clear': 50, 'rest': 20, 'weigh': 12}    # fewer = broken download
+MIN = {'len48': 40, 'heavy': 100, 'bridge': 200, 'clear': 50, 'rest': 20, 'weigh': 12}    # fewer = broken download
 UA = {'User-Agent': 'Digital-Trucker-Atlas data job (+https://github.com/snowshoe5055/Digital-Trucker-Atlas)'}
 SHOW = 180      # inches: 15 ft
 
@@ -90,6 +90,7 @@ SMALL = {'Ic', 'Gs', 'Op', 'Up', 'Uprr', 'Bnsf', 'Sh', 'Us', 'Stc', 'Stp', 'Sma'
 def neat(s):
     s = re.sub(r'\s+', ' ', s or '').strip(' ;')
     s = re.sub(r"[A-Za-z']+", lambda m: m[0].capitalize(), s)
+    s = re.sub(r'(\d)(St|Nd|Rd|Th)\b', lambda m: m[1] + m[2].lower(), re.sub(r'\b([NSEW])\.(?=\d)', r'\1. ', s))
     s = re.sub(r'\b[A-Z][a-z]+\b', lambda m: m[0].upper() if m[0] in SMALL else m[0], s)
     return re.sub(r'\bSH (\d+)', r'ID \1', re.sub(r'\bI (\d+)', r'I-\1', s))
 
@@ -111,7 +112,7 @@ WATER = re.compile(r'\b(RIVER|R|CR|CREEK|CANAL|DITCH|DRAIN|SLOUGH|LATERAL|LAKE|C
 def road_under(s):
     """'I 90 EB-WB;THIRD ST.GS' -> 'I-90', '15 WEST ROAD' -> '15 West Road'; '' when only water or rails are named"""
     parts = [re.sub(r'[ .;]*\b(GS|IC|OP|SEP)\b[ .]*(NO\.? ?)?\d*$', '', p.strip()).strip() for p in (s or '').split(';')]
-    parts = [p for p in parts if p and not WATER.search(p)]
+    parts = [p for p in parts if p and (not WATER.search(p) or re.search(r'\b(RD|ROAD|ST|AVE|LANE|HWY)$', p, re.I))]
     return re.sub(r' (EB-WB|NB-SB|EB|WB|NB|SB)$', '', neat(' / '.join(parts[:1])), flags=re.I)
 
 
@@ -121,7 +122,8 @@ def routes():
     for a, g in rows('GDWarehouse/PlanningFreightRail/MapServer/2'):
         kinds['length code %s' % a['ExtraLengthComboCode']] += 1
         if a['ExtraLengthComboCode'] in (3, 5, 10):
-            out.append(('len48', road(a['RouteSystemCode'], a['RouteSystemNumber']), g))
+            n = road(a['RouteSystemCode'], a['RouteSystemNumber'])
+            out.append(('len48', n + ' business loop' if n.startswith('I-') else n, g))
     for a, g in rows('GDWarehouse/PlanningFreightRail/MapServer/1'):
         kinds['129k code %s' % a['RouteCode']] += 1
         if a['RouteCode'] in (1, 2, 5, 6) and a.get('RoadType') != 'RAMP':
@@ -180,11 +182,15 @@ def bridges():
 
 
 def stops():
+    with open('data/truck-parking.geojson') as f:
+        federal = [x for x in json.load(f)['features'] if x['properties'].get('s') == 'ID' and x['properties'].get('p')]
     rest = []
     for a, g in rows('GDWarehouse/Assets/MapServer/5'):
         m = re.match(r'(.*?)\s*-\s*(\w+bound)$', a['FacilityName'])
         name, side = (m[1], ' ' + m[2]) if m else (a['FacilityName'], '')
-        rest.append(point(g['x'], g['y'], {'k': 'rest', 'n': name.replace('Cotterel', 'Cotterell') + ' Rest Area', 'd': a['CommonRoadName'].replace('SH ', 'ID ') + side, 'src': 'ITD'}))
+        near = min((math.hypot((x['geometry']['coordinates'][0] - g['x']) * 81000, (x['geometry']['coordinates'][1] - g['y']) * 111320),
+                    x['properties']['p']) for x in federal)
+        rest.append(point(g['x'], g['y'], {'p': near[1] if near[0] < 500 else None, 'k': 'rest', 'n': name.replace('Cotterel', 'Cotterell') + ' Rest Area', 'd': a['CommonRoadName'].replace('SH ', 'ID ') + side, 'src': 'ITD'}))
     weigh = []
     for a, g in rows('GDWarehouse/Assets/MapServer/4'):
         side = re.search(r' \((..)\)$', a['Name'])
