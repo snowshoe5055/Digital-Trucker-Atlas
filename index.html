@@ -16,7 +16,8 @@
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <script src="night.js"></script>
-  <script>document.documentElement.classList.toggle('night', Night.isOn());   // before anything is drawn, so no white flash</script>
+  <script src="themes/themes.js"></script>
+  <script>document.documentElement.classList.toggle('night', Themes.now ? Themes.now.dark : Night.isOn());   // before anything is drawn, so no white flash</script>
   <style>
     html, body { margin: 0; height: 100%; }
     #map { height: 100%; }
@@ -299,6 +300,11 @@
     }
     #install-button[hidden] { display: none; }
 
+    #theme-list { padding-top: 8px; }
+    #theme-list label { display: flex; gap: 8px; align-items: center; min-height: 40px; }
+    #theme-list input { flex: none; width: 22px; height: 22px; margin: 0; }
+    #theme-list button { font: bold 14px sans-serif; min-height: 40px; padding: 0 12px; margin: 0 6px 6px 0; background: transparent; color: inherit; border: 2px solid currentColor; border-radius: 8px; }
+    #theme-list button[aria-pressed="true"] { background: #1f6fd1; border-color: #1f6fd1; color: white; }
     /* Night mode: button bottom left above Tolls; html.night is set by setNight */
     #night-toggle {
       position: absolute; bottom: 300px; left: 10px; z-index: 1;
@@ -524,7 +530,8 @@
     <div class="row"><span class="sign" style="color:#263238;font-size:20px;line-height:1">&#9679;</span>NYC river crossing: tap for height, width, truck and hazmat rules (red = no trucks)</div>
     <div class="row"><span class="sign" style="color:#2e5d1f;font-weight:bold">Limits</span>Tap the button, then a state, for its size and weight limits</div>
     <div class="when" id="data-date">Saved map data: date unknown</div>
-    <div class="when">Not for navigation. Always obey posted signs. <button type="button" class="terms-link" onclick="showTerms()">Terms of Use</button></div>
+    <div class="when">Not for navigation. Always obey posted signs. <button type="button" class="terms-link" onclick="showTerms()">Terms of Use</button> &middot; <button type="button" class="terms-link" id="theme-open" aria-expanded="false" aria-controls="theme-list">Themes</button></div>
+    <div id="theme-list" hidden></div>
     <div id="install-box" hidden>
       <button type="button" id="install-button" hidden>Install Truck Atlas on this device</button>
       <div id="install-help"></div>
@@ -559,7 +566,8 @@
       container: 'map',
       style: MAP_STYLE,
       center: [-98.5, 39.5],
-      zoom: 3.5
+      zoom: 3.5,
+      transformRequest: Themes.request   // lettering for the fun themes
     });
 
     // ---------- Night mode (the setting and sunset times are in night.js) ----------
@@ -575,7 +583,8 @@
     const NIGHT_LAND = '#171c23', NIGHT_HALO = '#0f1318';
     let nightOn = false;
     let baseLayers = null;          // ids of the background map's own layers
-    const dayPaint = new Map();     // layer id -> its daytime colors, while it is dark
+    const dayPaint = new Map();     // layer id -> its normal look, while night mode or a theme has changed it
+    const isDark = () => Themes.now ? Themes.now.dark : Night.isOn();   // a theme decides for itself
 
     // Night colors for one layer of the background map, by what it shows
     function nightBase(layer) {
@@ -615,13 +624,19 @@
       return out;
     }
 
+    // Give one layer its night or theme look, and remember what it was
     function darken(layer) {
       if (dayPaint.has(layer.id)) return;
-      const colors = baseLayers.has(layer.id) ? nightBase(layer) : nightTruck(layer);
-      const day = {};
-      for (const name of Object.keys(colors)) {
-        day[name] = map.getPaintProperty(layer.id, name);
-        map.setPaintProperty(layer.id, name, colors[name]);
+      const ours = !baseLayers.has(layer.id);
+      const look = Themes.now && !ours ? Themes.base(layer) : { paint: ours ? (nightOn ? nightTruck(layer) : {}) : nightBase(layer), layout: {} };
+      const day = { paint: {}, layout: {} };
+      for (const name of Object.keys(look.paint)) {
+        day.paint[name] = map.getPaintProperty(layer.id, name);
+        map.setPaintProperty(layer.id, name, look.paint[name]);
+      }
+      for (const name of Object.keys(look.layout)) {
+        day.layout[name] = map.getLayoutProperty(layer.id, name);
+        map.setLayoutProperty(layer.id, name, look.layout[name]);
       }
       dayPaint.set(layer.id, day);
     }
@@ -635,26 +650,26 @@
     };
 
     function setNight() {
-      nightOn = Night.isOn();
+      nightOn = isDark();
       const button = document.getElementById('night-toggle');
       button.textContent = 'Night: ' + Night.mode;
       button.setAttribute('aria-pressed', nightOn ? 'true' : 'false');
       button.title = Night.mode === 'auto' ? 'Dark from sunset to sunrise. Tap to switch now' : 'Tap to go back to auto (dark from sunset to sunrise)';
       document.documentElement.classList.toggle('night', nightOn);
-      document.querySelector('meta[name="theme-color"]').content = nightOn ? '#12161c' : '#12304f';
+      document.querySelector('meta[name="theme-color"]').content = Themes.now ? Themes.now.bar : nightOn ? '#12161c' : '#12304f';
       document.querySelectorAll('#key [style]').forEach(el => {
         el.dayStyle = el.dayStyle || el.getAttribute('style');
         el.setAttribute('style', nightOn ? el.dayStyle.replace(/#[0-9a-f]{6}/gi, c => NIGHT_COLORS[c.toLowerCase()] || c) : el.dayStyle);
       });
       if (!baseLayers) return;   // the map's style isn't here yet; style.load below runs this again
-      if (nightOn) {
-        map.getStyle().layers.forEach(darken);
-      } else {
-        dayPaint.forEach((day, id) => {
-          if (map.getLayer(id)) Object.keys(day).forEach(name => map.setPaintProperty(id, name, day[name]));
-        });
-        dayPaint.clear();
-      }
+      dayPaint.forEach((day, id) => {
+        if (!map.getLayer(id)) return;
+        Object.keys(day.paint).forEach(name => map.setPaintProperty(id, name, day.paint[name]));
+        Object.keys(day.layout).forEach(name => map.setLayoutProperty(id, name, day.layout[name]));
+      });
+      dayPaint.clear();
+      Themes.addChurches();
+      if (nightOn || Themes.now) map.getStyle().layers.forEach(darken);
     }
 
     map.on('style.load', () => {
@@ -663,12 +678,13 @@
       setNight();
     });
     document.getElementById('night-toggle').addEventListener('click', () => { Night.tap(); setNight(); });
-    const checkSun = () => { if (Night.isOn() !== nightOn) setNight(); };
+    const checkSun = () => { if (isDark() !== nightOn) setNight(); };
     setInterval(checkSun, 60000);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) checkSun(); });
     setNight();
 
     map.addControl(new maplibregl.NavigationControl());
+    Themes.start(map, setNight);   // the fun looks, picked at the bottom of the Key
     // Blue "you are here" dot; tap the button to follow along as you drive
     const locate = new maplibregl.GeolocateControl({
       positionOptions: { enableHighAccuracy: true },

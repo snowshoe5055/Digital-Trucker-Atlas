@@ -1,0 +1,83 @@
+/* Looks for the themes in themes.js. Safety signs, popups' text and the Not for navigation line keep plain lettering. */
+@font-face { font-family: 'Atlas Medieval'; src: url(fonts/medieval.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Atlas Pixel'; src: url(fonts/pixel.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Atlas Terminal'; src: url(fonts/terminal.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Atlas Neon'; src: url(fonts/neon.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+
+html[data-theme=neon] { --t-font: bold 11px 'Atlas Neon', sans-serif; --t-box: rgba(2,12,20,0.94); --t-ink: #7df3ff; --t-edge: #00e5ff; --t-on: #00e5ff; --t-on-ink: #02131c; --t-round: 4px; --t-shadow: 0 0 9px rgba(0,229,255,0.55); }
+html[data-theme=terminal] { --t-font: 17px 'Atlas Terminal', monospace; --t-box: #031006; --t-ink: #7dffa0; --t-edge: #38c763; --t-on: #38c763; --t-on-ink: #021005; --t-round: 0; --t-shadow: 0 0 8px rgba(80,255,130,0.35); }
+html[data-theme=pixel] { --t-font: 9px 'Atlas Pixel', monospace; --t-box: #fff8e0; --t-ink: #1b1b3a; --t-edge: #1b1b3a; --t-on: #d1301f; --t-on-ink: #fff; --t-round: 0; --t-shadow: 3px 3px 0 #1b1b3a; }
+html[data-theme=city] { --t-font: bold 11px 'Atlas Neon', sans-serif; --t-box: rgba(20,10,36,0.95); --t-ink: #f7ee3b; --t-edge: #ff2fa8; --t-on: #f7ee3b; --t-on-ink: #140a24; --t-round: 0; --t-shadow: 3px 3px 0 #38d8ff; }
+html[data-theme=medieval] { --t-font: 14px 'Atlas Medieval', serif; --t-box: #f6e8c6; --t-ink: #4a1a10; --t-edge: #b8860b; --t-on: #1f3f7a; --t-on-ink: #ffe9a8; --t-round: 5px; --t-shadow: 0 1px 4px rgba(74,26,16,0.4); }
+
+html[data-theme] body :is(#hazmat-toggle, #key-toggle, #limits-toggle, #overview-toggle, #satellite-toggle, #rules-link,
+  #stops-toggle, #report-toggle, #tolls-toggle, #buttons-toggle):is([aria-pressed], [aria-expanded], a, button) {
+  font: var(--t-font); background: var(--t-box); color: var(--t-ink); border: 2px solid var(--t-edge);
+  border-radius: var(--t-round); box-shadow: var(--t-shadow);
+}
+html[data-theme] body :is(#hazmat-toggle, #limits-toggle, #overview-toggle, #satellite-toggle, #stops-toggle, #tolls-toggle)[aria-pressed=true],
+html[data-theme] body #key-toggle[aria-expanded=true] { background: var(--t-on); color: var(--t-on-ink); }
+html[data-theme] #night-toggle { display: none; }   /* each theme has its own light or dark look */
+html[data-theme] body #search form { background: var(--t-box); border: 2px solid var(--t-edge); border-radius: var(--t-round); box-shadow: var(--t-shadow); }
+html[data-theme] body #search input { color: var(--t-ink); }
+html[data-theme] body #search input::placeholder { color: var(--t-ink); opacity: 0.8; }
+html[data-theme] body :is(#key, #state-panel) h3 { font-family: 'Atlas Medieval', serif; }
+html:is([data-theme=neon], [data-theme=city]) body :is(#key, #state-panel) h3 { font-family: 'Atlas Neon', sans-serif; }
+html[data-theme=terminal] body :is(#key, #state-panel) h3 { font: 24px 'Atlas Terminal', monospace; }
+html[data-theme=pixel] body :is(#key, #state-panel) h3 { font: 14px/1.5 'Atlas Pixel', monospace; }
+
+/* Panels: the dark looks reuse night mode's panel rules with these colors */
+html.night[data-theme=neon] { --box: #04121c; --ink: #e3f7fb; --soft: #9dbcc6; --rule: #17485a; --link: #7df3ff; }
+html.night[data-theme=terminal] { --box: #04140a; --ink: #d6f7de; --soft: #93bd9e; --rule: #1b5a30; --link: #7dffa0; }
+html.night[data-theme=city] { --box: #1c1032; --ink: #f0e8fa; --soft: #b7a9cd; --rule: #4a2f74; --link: #7fe6ff; }
+html[data-theme=medieval] :is(#key, #state-panel, #status, #search-results, .maplibregl-popup-content) { background: #fbf1d8; }
+html[data-theme=pixel] :is(#key, #state-panel, #status, #search-results, .maplibregl-popup-content) { background: #fffdf0; }
+
+.theme-over { position: absolute; inset: 0; pointer-events: none; }
+#map .maplibregl-canvas-container { height: 100%; }
+html[data-theme=neon] .theme-over { background: linear-gradient(rgba(0,229,255,0.12) 1px, transparent 1px) 0 0/32px 32px, linear-gradient(90deg, rgba(0,229,255,0.12) 1px, transparent 1px) 0 0/32px 32px; }
+html[data-theme=terminal] .theme-over { background: repeating-linear-gradient(0deg, rgba(0,0,0,0.22) 0 1px, transparent 1px 3px), radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,0.45) 100%); }
+html[data-theme=city] .theme-over { background: linear-gradient(180deg, rgba(255,47,168,0.12), transparent 40%, rgba(56,216,255,0.1)); }
+html[data-theme=medieval] .theme-over { background: url(art/parchment.png) 0 0/520px 520px; }
+html[data-theme=pixel] .maplibregl-canvas { image-rendering: pixelated; }
+
+/* Medieval: painted frame around the screen, with everything else moved inside it. Skipped on small or sideways screens. */
+.theme-frame { display: none; }
+.theme-ship { width: 50px; height: 44px; background: url(art/ship.svg) center/contain no-repeat; pointer-events: none; z-index: 0; }
+html[data-theme=medieval] .maplibregl-ctrl-compass .maplibregl-ctrl-icon { background: url(art/compass.svg) center/27px no-repeat; }
+@media (min-width: 350px) and (min-height: 640px) {
+  html[data-theme=medieval] body { position: absolute; inset: 17px; height: auto; }
+  html[data-theme=medieval] .theme-frame { display: block; position: fixed; inset: 0; z-index: 2; pointer-events: none; }
+  html[data-theme=medieval] body #buttons-toggle { bottom: 178px; }   /* the frame makes the map credits a line taller */
+  .theme-frame i { position: absolute; }
+  .theme-frame i:nth-of-type(1), .theme-frame i:nth-of-type(2) { left: 0; right: 0; height: 17px; background: url(art/vine-across.svg) round; }
+  .theme-frame i:nth-of-type(1) { top: 0; } .theme-frame i:nth-of-type(2) { bottom: 0; transform: scaleY(-1); }
+  .theme-frame i:nth-of-type(3), .theme-frame i:nth-of-type(4) { top: 0; bottom: 0; width: 17px; background: url(art/vine-down.svg) round; }
+  .theme-frame i:nth-of-type(3) { left: 0; } .theme-frame i:nth-of-type(4) { right: 0; transform: scaleX(-1); }
+}
+.theme-frame b, #theme-opening b { position: absolute; width: 30px; height: 30px; background: center/contain no-repeat; }
+:is(.theme-frame, #theme-opening) b:nth-of-type(1) { top: 0; left: 0; background-image: url(art/corner-chirho.svg); }
+:is(.theme-frame, #theme-opening) b:nth-of-type(2) { top: 0; right: 0; background-image: url(art/corner-ao.svg); }
+:is(.theme-frame, #theme-opening) b:nth-of-type(3) { bottom: 0; left: 0; background-image: url(art/corner-dove.svg); }
+:is(.theme-frame, #theme-opening) b:nth-of-type(4) { bottom: 0; right: 0; background-image: url(art/corner-ihs.svg); }
+
+/* Medieval opening page, under the Terms screen */
+#theme-opening {
+  position: fixed; inset: 0; z-index: 900; box-sizing: border-box; display: flex; flex-direction: column;
+  border: 12px solid #c9971c; background: #f0dfb6 url(art/parchment.png); color: #3a2413; color-scheme: light;
+}
+#theme-opening .picture { flex: 1 1 0; min-height: 0; background: #22301f url(art/saint-christopher.jpg) 50% 12%/cover; box-shadow: inset 0 90px 70px -40px rgba(10,20,10,0.75); text-align: center; border-bottom: 4px solid #c9971c; }
+#theme-opening h2 { margin: 24px 30px 0; font: 32px 'Atlas Medieval', serif; color: #f7d763; text-shadow: 0 0 4px #0d160d, 0 2px 3px #0d160d; }
+#theme-opening .words { padding: 8px 24px 12px; text-align: center; }
+#theme-opening p { margin: 0 0 8px; font: 16px/1.4 'Atlas Medieval', serif; }
+#theme-opening em { font-style: normal; color: #9c1c1c; }
+#theme-opening button { font: 19px 'Atlas Medieval', serif; min-height: 48px; padding: 0 28px; margin: 0 0 10px; background: #9c1c1c; color: #fff3cf; border: 3px solid #c9971c; border-radius: 4px; }
+#theme-opening .plain { font: bold 13px/1.4 sans-serif; margin: 0 0 4px; }
+#theme-opening .warn { color: #8a1010; }
+#theme-opening .credit { font-weight: normal; font-size: 11px; }
+#theme-opening .credit a { color: #1f3f7a; }
+@media (orientation: landscape) {
+  #theme-opening { flex-direction: row; }
+  #theme-opening .picture { flex: 1 1 50%; border-bottom: 0; border-right: 4px solid #c9971c; background-position: 50% 18%; }
+  #theme-opening .words { flex: 0 1 380px; align-self: center; }
+}
