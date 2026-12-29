@@ -570,7 +570,7 @@
       if (/shield/.test(id)) return { 'icon-opacity': 0.85 };   // route number signs keep their own dark numbers
       if (layer.type === 'symbol') {
         const water = kind.startsWith('water'), road = kind.startsWith('transportation'), poi = kind === 'poi';
-        return { 'text-color': water ? '#6f9cc9' : road ? '#a7b1bc' : poi ? '#8e99a5' : '#d5dbe1',
+        return { 'text-color': water ? '#9cc6f0' : road ? '#dde4eb' : poi ? '#b9c3cd' : '#ffffff',
                  'text-halo-color': NIGHT_HALO, 'icon-opacity': poi ? 0.6 : 0.85 };
       }
       if (layer.type === 'fill-extrusion') return { 'fill-extrusion-color': '#242b34' };
@@ -583,7 +583,7 @@
       if (layer.type === 'line') {
         return { 'line-color': kind.startsWith('water') ? '#13293f' : kind === 'park' ? '#22332a' : kind === 'boundary' ? '#56616d' :
           kind === 'aeroway' ? '#2b323b' : /casing/.test(id) ? '#0f1318' : /rail/.test(id) ? '#3a424c' : /path/.test(id) ? '#2b323b' :
-          /motorway/.test(id) ? '#75654f' : /trunk|primary/.test(id) ? '#5a626d' : /secondary|tertiary|link/.test(id) ? '#4a525d' : '#363e48' };
+          /motorway/.test(id) ? '#c29a5e' : /trunk|primary/.test(id) ? '#939eab' : /secondary|tertiary|link/.test(id) ? '#76818e' : '#535e6b' };
       }
       return {};
     }
