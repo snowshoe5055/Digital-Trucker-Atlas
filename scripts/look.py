@@ -15,11 +15,18 @@ def svc(u,want=None):
         print('  LAYER',l['id'],l['name'],m.get('geometryType'),n,[f['name'] for f in m.get('fields') or []][:60])
         f=get(v+'/query',where='1=1',outFields='*',resultRecordCount=2,returnGeometry='false').get('features') or []
         for x in f: print('     eg',json.dumps(tidy(x['attributes']))[:900],flush=True)
-for q in ('ITD freight Idaho clearance','Idaho Transportation Department bridges','Idaho truck routes 129000','Idaho port of entry weigh','Idaho rest areas ITD','Boise truck route','ACHD truck route','ACHD posted bridges','Idaho runaway truck ramp','UDOT truck','UDOT bridge clearance','UDOT vertical clearance','UDOT rest areas','UDOT port of entry','UDOT restricted bridge','Utah runaway truck ramp','Salt Lake City truck route','UDOT freight network'):
-    d=get('https://www.arcgis.com/sharing/rest/search',q=q+' (type:"Feature Service" OR type:"Map Service")',num=12)
-    print('SEARCH',q); [print('   ',r['title'],'|',r['owner'],'|',r.get('url')) for r in d.get('results',[])]
-for root in('https://gis.itd.idaho.gov/arcgisprod/rest/services','https://gis.itd.idaho.gov/arcgis/rest/services','https://maps.udot.utah.gov/randh/rest/services','https://maps.udot.utah.gov/arcgis/rest/services'):
-    d=get(root); print('ROOT',root,d.get('error'),d.get('folders'),[s['name'] for s in d.get('services',[])])
-    for f in d.get('folders') or []:
-        e=get(root+'/'+f); print('   ',f,[s['name']+':'+s['type'] for s in e.get('services',[])][:60],flush=True)
-svc('https://gis.itd.idaho.gov/arcgisprod/rest/services/GDWarehouse/Freight_And_Rail/MapServer')
+G='https://gisp.itd.idaho.gov/server/rest/services'
+d=get(G);print('ROOT',d.get('error'),d.get('folders'),[x['name'] for x in d.get('services',[])])
+for f in d.get('folders') or []:
+    e=get(G+'/'+f);print('   ',f,[x['name']+':'+x['type'] for x in e.get('services',[])][:80],flush=True)
+svc(G+'/GDWarehouse/Freight_And_Rail/MapServer',[''])
+svc(G+'/GDWarehouse/Assets/MapServer',['bridge','rest','sign','ramp','entry','weigh','tunnel'])
+P='https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/'
+for n in('Trucks_Restricted_Signs','Runaway_Truck_Ramps_2023','TruckParkingSupply','WinterChainsRequiredRoutes','Freight_Network_High_Clearance_Routes','Freight_Networks_Utah'): svc(P+n+'/FeatureServer',[''])
+svc('https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/PortsOfEntry/FeatureServer',[''])
+svc('https://services6.arcgis.com/KaHXE9OkiB9e63uE/arcgis/rest/services/UDOT_Structures_Open_Data_Copy/FeatureServer',[''])
+svc('https://central.udot.utah.gov/central/rest/services/Maintenance/Facility_Inventory_OMS/MapServer',['rest','port','weigh','brake','chain','facil','ramp'])
+svc('https://roads.udot.utah.gov/server/rest/services/Public/Highway_Feature_Inventory/MapServer',['rest','port','weigh','brake','chain','ramp'])
+R='https://roads.udot.utah.gov/server/rest/services';d=get(R);print('ROOT',d.get('error'),d.get('folders'))
+for f in d.get('folders') or []:
+    e=get(R+'/'+f);print('   ',f,[x['name']+':'+x['type'] for x in e.get('services',[])][:80],flush=True)
