@@ -135,12 +135,15 @@ def highways():
 def city():
     out = []
     for name, w, s, e, n in CITY:
-        paths = []
+        paths, other = [], set()
         for a, g in rows(ROADS, "FULLNAME LIKE '%%%s%%'" % name, 'OBJECTID,FULLNAME', 'true', geometry='%s,%s,%s,%s' % (w, s, e, n),
                          geometryType='esriGeometryEnvelope', inSR=4326, spatialRel='esriSpatialRelIntersects'):
+            if not re.fullmatch(r'([NSEW] )?%s( [NSEW]| ST| WAY)?' % re.escape(name), a['FULLNAME']):     # ramps, other streets
+                other.add(a['FULLNAME'])
+                continue
             paths += [[[round(x, 5), round(y, 5)] for x, y in p] for p in g.get('paths', [])
                       if w <= p[len(p) // 2][0] <= e and s <= p[len(p) // 2][1] <= n or (len(p) == 2 and w <= (p[0][0] + p[1][0]) / 2 <= e and s <= (p[0][1] + p[1][1]) / 2 <= n)]
-        print('   Salt Lake City %s: %d pieces' % (name, len(paths)))
+        print('   Salt Lake City %s: %d pieces, not used: %s' % (name, len(paths), sorted(other)))
         if paths:
             out.append({'type': 'Feature', 'properties': {'k': 'route', 'n': name.title()},
                         'geometry': {'type': 'MultiLineString', 'coordinates': paths}})

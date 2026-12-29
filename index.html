@@ -3130,7 +3130,7 @@
         map.addLayer({ id: id, type: 'line', source: 'ut', minzoom: zoom, filter: kind(k), layout: { 'line-cap': dash ? 'butt' : 'round' },
           paint: Object.assign({ 'line-color': color, 'line-width': ['interpolate', ['linear'], ['zoom'], zoom, 1.5, 14, width] }, dash ? { 'line-dasharray': dash } : {}) });
         map.addLayer({ id: id + '-tap', type: 'line', source: 'ut', minzoom: zoom, filter: kind(k), paint: { 'line-width': 20, 'line-opacity': 0 } });
-        tapLayers.push({ id: id + '-tap', info: utInfo });
+        tapLayers.push({ id: id + '-tap', info: utInfo, before: k === 'ban' ? 'osmsq-tap' : null });
       };
       line('ut-route', 10, 'route', '#1f6fd1', 4);
       line('ut-pilot', 7, 'pilot', '#5d4037', 5, [2, 1.5]);
