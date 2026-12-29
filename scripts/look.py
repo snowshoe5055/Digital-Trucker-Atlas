@@ -16,11 +16,14 @@ def svc(u,want=None):
         f=get(v+'/query',where='1=1',outFields='*',resultRecordCount=2,returnGeometry='false').get('features') or []
         for x in f: print('     eg',json.dumps(tidy(x['attributes']))[:900],flush=True)
 G='https://gisp.itd.idaho.gov/server/rest/services'
-svc(G+'/GDWarehouse/PlanningFreightRail/MapServer',[''])
-svc(G+'/Operations/ITD_Bridge_PT/MapServer',[''])
-svc(G+'/Operations/WinterOperationsLayers_2026/MapServer',['chain','truck','pass','turn'])
-for n in('GDWarehouse/Planning','GDWarehouse/RoadNetwork_Other','GDWarehouse/LocalRoadInventory','GDWarehouse/IntelligentTransportationSystems','Reference/ITD_FacilityPoint'): svc(G+'/'+n+'/MapServer',['truck','freight','weight','restrict','clear','post','ramp','129'])
-def all(u,f='*',w='1=1'):
-    for x in get(u+'/query',where=w,outFields=f,outSR=4326,resultRecordCount=300).get('features',[]): print('  R',json.dumps(tidy(x['attributes'])),x.get('geometry') if not (x.get('geometry') or {}).get('paths') else 'line')
-all(G+'/GDWarehouse/Assets/MapServer/4','Name,Location,Type'); all(G+'/GDWarehouse/Assets/MapServer/5','FacilityName,CommonRoadName')
-all('https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/Trucks_Restricted_Signs/FeatureServer/0','ROUTE,TRAVEL_DIR,LEGEND,MILE_POST,MUTCD_DESC,COLL_DATE')
+b=G+'/Operations/ITD_Bridge_PT/MapServer/0'; m=get(b); fs=[f['name'] for f in m['fields']]; print('FIELDS',fs[48:])
+x=get(b+'/query',where='1=1',outFields='*',resultRecordCount=1,returnGeometry='false')['features'][0]['attributes']; print('EG',json.dumps({k:x[k] for k in fs[48:]}))
+import re
+def cnt(u,f,w='1=1'):
+    r=get(u+'/query',where=w,groupByFieldsForStatistics=f,outStatistics=json.dumps([{'statisticType':'count','onStatisticField':'OBJECTID','outStatisticFieldName':'n'}]));print('CNT',f,[tuple(y['attributes'].values()) for y in r.get('features',[])][:70] or str(r)[:200],flush=True)
+for f in fs[48:]:
+    if re.search('post|load|clear|vert|open|closed|restrict|status|tons',f,re.I): cnt(b,f)
+P=G+'/GDWarehouse/PlanningFreightRail/MapServer/'
+for l,f in((1,'RouteCode'),(1,'RoadType'),(2,'ExtraLengthComboCode'),(5,'CodeColor'),(5,'RouteWeightCapacityCode')):
+    cnt(P+str(l),f); print('   dom',[ (q['name'],(q.get('domain') or {}).get('codedValues')) for q in get(P+str(l)).get('fields',[]) if q['name']==f]); 
+for l in(1,2,5): print('DESC',l,(get(P+str(l)).get('description') or '')[:1500]); print('REND',json.dumps((get(P+str(l)).get('drawingInfo') or {}).get('renderer',{}).get('uniqueValueInfos') and [(u['value'],u['label']) for u in get(P+str(l))['drawingInfo']['renderer']['uniqueValueInfos']]))
