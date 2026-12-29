@@ -161,6 +161,8 @@
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-92.03365,42.34164]},"properties":{"n":"Brandon weigh station","d":"I-380 Southbound, mile 53","src":"Iowa DOT","s":"IA"}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-95.15087,42.47816]},"properties":{"n":"Early weigh station","d":"US 71 Southbound, mile 154","src":"Iowa DOT","s":"IA"}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-93.35046,43.40331]},"properties":{"n":"Worth County weigh station","d":"I-35 Southbound, mile 212","src":"Iowa DOT","s":"IA"}},
+{"type":"Feature","properties":{"s":"ID","src":"osm"},"geometry":{"type":"Point","coordinates":[-117.2219,44.29069]}},
+{"type":"Feature","properties":{"s":"ID","src":"osm","n":"DOT Scale","o":"Department of Transport"},"geometry":{"type":"Point","coordinates":[-116.29667,48.73239]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-88.97856,37.6382]},"properties":{"n":"Marion Weigh Station NB","src":"IDOT","d":"I-57 NB @ Mp 47","s":"IL","w":"Truck parking: not confirmed. The federal survey counts truck spaces here, but no state rule was found. Check the signs"}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-88.9789,37.6418]},"properties":{"n":"Marion Weigh Station SB","src":"IDOT","d":"I-57 SB @ Mp 47","s":"IL","w":"Truck parking: not confirmed. The federal survey counts truck spaces here, but no state rule was found. Check the signs"}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-89.89996,38.5749]},"properties":{"n":"O'Fallon Weigh Station EB","src":"IDOT","d":"I-64 EB, West of IL158 @ MP 18","s":"IL","w":"Truck parking: not confirmed. The federal survey counts truck spaces here, but no state rule was found. Check the signs"}},

@@ -1,0 +1,17 @@
+[
+["limit","North 4400 East",[[-111.82445,43.66174],[-111.82446,43.66186]],"ID","Weight limit 20 tons. Axle limit 7 tons."],
+["limit","North 2100 East",[[-111.73785,43.97401],[-111.73785,43.97409]],"ID","Weight limit 25 tons. Axle limit 8.5 tons."],
+["limit","East 800 North",[[-111.54228,43.9986],[-111.54229,43.99863],[-111.54238,43.99868]],"ID","Weight limit 26 tons. Axle limit 9 tons."],
+["limit","North 3950 East",[[-111.91357,43.70326],[-111.91356,43.70328],[-111.91355,43.70347]],"ID","Weight limit 22 tons. Axle limit 7.5 tons."],
+["limit","North 2400 East",[[-111.67806,43.89433],[-111.67805,43.89479]],"ID","Weight limit 19 tons. Axle limit 7 tons."],
+["limit","East 200 North",[[-111.77137,43.91273],[-111.77156,43.91274]],"ID","Weight limit 26 tons. Axle limit 9 tons."],
+["limit","East 500 North",[[-111.74917,43.95566],[-111.74943,43.95566]],"ID","Weight limit 26 tons. Axle limit 9 tons."],
+["limit","North 2000 East",[[-111.75791,43.95332],[-111.75791,43.95343]],"ID","Weight limit 26 tons. Axle limit 9 tons."],
+["limit","North 2000 East",[[-111.75794,43.9453],[-111.75794,43.94539]],"ID","Weight limit 26 tons. Axle limit 9 tons."],
+["limit","East 400 North",[[-111.78636,43.94143],[-111.78649,43.94143]],"ID","Weight limit 27 tons. Axle limit 9 tons."],
+["limit","North 2400 East",[[-111.67793,43.95085],[-111.67793,43.95101]],"ID","Weight limit 25 tons."],
+["limit","North 2000 East",[[-111.75789,43.97391],[-111.75787,43.97424]],"ID","Weight limit 25 tons. Axle limit 8 tons."],
+["limit","West 1st North",[[-111.79518,43.82819],[-111.79559,43.82819]],"ID","Weight limit 21 tons. Axle limit 7 tons."],
+["limit","North 3950 East",[[-111.91386,43.68811],[-111.91385,43.68929],[-111.91385,43.68945]],"ID","Weight limit 24 tons. Axle limit 8 tons."],
+["limit","East 145th North;East County Line Road",[[-111.92395,43.62659],[-111.92375,43.6266],[-111.92298,43.62661]],"ID","Weight limit 26 tons. Axle limit 9 tons."]
+]

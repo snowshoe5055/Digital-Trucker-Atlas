@@ -1,0 +1,7 @@
+[
+["limit","North 3800 East",[[-114.30599,42.54944],[-114.30599,42.54956]],"ID","Weight limit 24 tons. Axle limit 9 tons."],
+["limit","South 1050 East",[[-114.87636,42.8239],[-114.87619,42.82406]],"ID","Weight limit 15 tons."],
+["limit","South 2100 East",[[-114.67326,42.93329],[-114.67325,42.93445]],"ID","Weight limit 12 tons. Axle limit 4.5 tons."],
+["limit","South 2100 East",[[-114.67326,42.93318],[-114.67326,42.93329]],"ID","Weight limit 12 tons. Axle limit 4.5 tons."],
+["no","South Apple Street",[[-114.40805,42.93587],[-114.40791,42.93608],[-114.40787,42.93613],[-114.40771,42.93638]],"ID","No trucks (signed)."]
+]
