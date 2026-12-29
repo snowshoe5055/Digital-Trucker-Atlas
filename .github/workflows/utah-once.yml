@@ -1,0 +1,15 @@
+name: Utah first download (branch only)
+on:
+  push:
+    branches: [utah]
+    paths: [.github/workflows/utah-once.yml, scripts/look.py]
+permissions:
+  contents: read
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: utah }
+      - run: python3 -u scripts/look.py
