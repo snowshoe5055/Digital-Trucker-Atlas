@@ -24,16 +24,16 @@ def cnt(u,f,w='1=1'):
     r=get(u+'/query',where=w,groupByFieldsForStatistics=f,outStatistics=json.dumps([{'statisticType':'count','onStatisticField':'OBJECTID','outStatisticFieldName':'n'}]));print('CNT',f,[tuple(y['attributes'].values()) for y in r.get('features',[])][:80] or str(r)[:200],flush=True)
 P='https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/'
 
-for n in('Signs','Sign_Faces'):
-    svc(P+n+'/FeatureServer')
-    l=(get(P+n+'/FeatureServer').get('layers') or [{'id':0}])[0]['id'];u=P+n+'/FeatureServer/%d'%l;m=get(u);fs=[f['name'] for f in m.get('fields',[])];print('F',fs,m.get('copyrightText'))
-    x=get(u+'/query',where='1=1',outFields='*',resultRecordCount=2).get('features');print('EG',json.dumps([y['attributes'] for y in x or []])[:3000])
-    L=[f for f in fs if re.search('LEGEND|TEXT|DESC|MUTCD',f,re.I)]
-    for f in L:
-        if re.search('MUTCD',f,re.I): cnt(u,f,"%s LIKE 'R12%%' OR %s LIKE 'W12%%' OR %s LIKE 'R5%%' OR %s LIKE 'W7%%'"%(f,f,f,f))
-        for w in('TRUCK','WEIGHT','CLEARANCE','GVW','SEMI','COMMERCIAL VEH'): cnt(u,f,"UPPER(%s) LIKE '%%%s%%'"%(f,w))
-u=P+'UDOT_Structures__Open_Data_/FeatureServer/0';svc(P+'UDOT_Structures__Open_Data_/FeatureServer')
-for v in(u,'https://central.udot.utah.gov/central/rest/services/UDOT/UDOTBridgesOpenData/MapServer/0'):
-    m=get(v);print('F',v,[f['name'] for f in m.get('fields',[])],(m.get('description') or '')[:400]);print('N',get(v+'/query',where='1=1',returnCountOnly='true'))
-    x=get(v+'/query',where='1=1',outFields='*',resultRecordCount=2).get('features');print('EG',json.dumps(x)[:3500])
-v='https://central.udot.utah.gov/central/rest/services/UDOT/UDOTBridgesPublicByShed/MapServer/0';m=get(v);print('F',[f['name'] for f in m.get('fields',[])])
+u=P+'Signs/FeatureServer/0'
+q="MUTCD LIKE 'W12-%' OR MUTCD LIKE 'R12-%' OR MUTCD LIKE 'R5-2%' OR MUTCD LIKE 'R5-4%' OR MUTCD LIKE 'W12%'"
+r=get(u+'/query',where=q,groupByFieldsForStatistics='MUTCD,MUTCD_DESC,LEGEND',outStatistics=json.dumps([{'statisticType':'count','onStatisticField':'OBJECTID','outStatisticFieldName':'n'}]))
+for y in r.get('features',[]) or [{'attributes':r}]: print('S',list(y['attributes'].values()))
+q2=("UPPER(LEGEND) LIKE '%PROHIBITED%' OR UPPER(LEGEND) LIKE '%NO TRUCK%' OR UPPER(LEGEND) LIKE '%NOT RECOMMENDED%' OR UPPER(LEGEND) LIKE '%WEIGHT%LIMIT%' OR UPPER(LEGEND) LIKE '%CLOSED TO%' OR UPPER(LEGEND) LIKE '%NO SEMI%'"
+ " OR UPPER(LEGEND) LIKE '%GVW%' OR UPPER(LEGEND) LIKE '%FT LONG%' OR UPPER(LEGEND) LIKE '%NO THRU%' OR UPPER(LEGEND) LIKE '%NO THROUGH%'")
+x=get(u+'/query',where=q2,outFields='ROUTE,UDOT_BMP,TRAVEL_DIR,MUTCD,LEGEND,BEG_LAT,BEG_LONG,COLL_DATE',returnGeometry='false',resultRecordCount=2000).get('features',[])
+for y in x:
+    a=y['attributes'];t=re.sub(r'\s+',' ',a['LEGEND'])
+    if re.search('LEFT LANE|LEFT 2|SPEED|MUST STOP|MUST ENTER|PEDEST|BICYC|NO TRUCK PARK|SNOW|^50|^END|DOG|HUNT|FIREWORK|ALCOHOL|LITTER',t,re.I): continue
+    print('Q',a['ROUTE'],a['UDOT_BMP'],a['TRAVEL_DIR'],a['MUTCD'],'|',t,'|',a['BEG_LAT'],a['BEG_LONG'])
+R='https://roads.udot.utah.gov/server/rest/services/Public/'
+svc(R+'Mile_Point_Tenth_Measures_Open_Data/MapServer');svc(R+'UDOT_Routes/MapServer')
