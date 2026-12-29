@@ -6,31 +6,38 @@ def get(u,**p):
         with urllib.request.urlopen(urllib.request.Request(u+'?'+urllib.parse.urlencode(p),headers=UA),timeout=90) as r: return json.load(r)
     except Exception as e: return {'error':str(e)}
 def show(t,x,n=2500): print('##',t,json.dumps(x)[:n],flush=True)
+
 W='https://data.wsdot.wa.gov/arcgis/rest/services/'
-for s in('MapServer','FeatureServer'):
-    r=W+'TravelInformation/TravelInfoTruckRestrictions/'+s
-    show(s,get(r),1200)
-    for l in(0,1):
-        d=get(r+'/%d'%l); show('%s %d'%(s,l),{'n':d.get('name'),'g':d.get('geometryType'),'f':[f['name'] for f in d.get('fields') or []],'e':d.get('error')},1500)
-        show('rows',get(r+'/%d/query'%l,where='1=1',outFields='*',outSR=4326,resultRecordCount=3),3500); show('count',get(r+'/%d/query'%l,where='1=1',returnCountOnly='true'))
-for v in('Scratch/Vertical_Clearance','Scratch/Vertical_Clearance_QA','Shared/VerticalClearance'):
-    r=W+v+'/FeatureServer'; d=get(r); show(v,{k:d.get(k) for k in('layers','tables','error','copyrightText')},900)
-    if d.get('layers'):
-        for l in d['layers']+d.get('tables',[]):
-            q=get(r+'/%d/query'%l['id'],where='1=1',outFields='*',outSR=4326,resultRecordCount=2,returnGeometry='true'); show(l['name'],q.get('features') or q,2200); show('count',get(r+'/%d/query'%l['id'],where='1=1',returnCountOnly='true'))
-b=W+'Shared/BridgeData/MapServer/2/query'
-def stat(field,where='1=1'):
-    d=get(b,where=where,groupByFieldsForStatistics=field,outStatistics=json.dumps([{'statisticType':'count','onStatisticField':'ObjectID','outStatisticFieldName':'n'}])); return [tuple(f['attributes'].values()) for f in d.get('features',[])] or d
-for f in('LoadPostingStatus','Owner','MainListingCode','OnUnderCode','RoutinePermitLoads'): show(f,stat(f))
-print('COUNT',get(b,where='1=1',returnCountOnly='true'))
-for w in('MinVertClrncUnderBridge>0 AND MinVertClrncUnderBridge<1500','MinVertClrncOverDeck>0 AND MinVertClrncOverDeck<1500','HwyMinVertClrnc>0 AND HwyMinVertClrnc<15',"LoadPostingStatus LIKE '%ost%'"):
-    show(w,get(b,where=w,returnCountOnly='true')); show('eg',[{k:v for k,v in x['attributes'].items() if v not in(None,'',' ')} for x in get(b,where=w,outFields='*',resultRecordCount=2).get('features',[])],4500)
-r=W+'Shared/FacilitiesData/MapServer/8/query'; show('rest',[x for x in get(r,where='1=1',outFields='*',outSR=4326,resultRecordCount=3).get('features',[])],2500)
+def q(u,where='1=1',**p):
+    p.setdefault('outFields','*'); d=get(u+'/query',where=where,outSR=4326,**p); return d.get('features') or d
+def tidy(x): return {k:(v.strip() if isinstance(v,str) else v) for k,v in x.items() if v not in(None,'',' ',0)}
+P='https://services.arcgis.com/IYrj3otxNjPsrTRD/arcgis/rest/services/'
+for n in('WA_TruckParkingLocations_2024','HighwayRedundancy_gdb'):
+    d=get(P+n+'/FeatureServer')
+    for l in d.get('layers',[])+d.get('tables',[]):
+        u=P+n+'/FeatureServer/%d'%l['id']; m=get(u); show(n+' '+l['name'],{'f':[f['name'] for f in m.get('fields',[])],'g':m.get('geometryType'),'n':get(u+'/query',where='1=1',returnCountOnly='true').get('count'),'c':m.get('copyrightText')},1500)
+        f=q(u,resultRecordCount=3); show('eg',[tidy(x['attributes']) for x in f] if isinstance(f,list) else f,2500)
+u=P+'HighwayRedundancy_gdb/FeatureServer'
+u='https://services6.arcgis.com/GWxg6t7KXELn1thE/arcgis/rest/services/Weigh_Stations/FeatureServer/0'; f=q(u); show('psrc weigh',[(tidy(x['attributes']),x.get('geometry')) for x in f] if isinstance(f,list) else f,4000)
 S='https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/'
-d=get(S+'Freight/FeatureServer'); show('seattle',d.get('layers'))
-for l in d.get('layers',[]):
-    show(l['name'],[x['attributes'] for x in get(S+'Freight/FeatureServer/%d/query'%l['id'],where='1=1',outFields='*',resultRecordCount=2).get('features',[])],1500)
-d=get(S.rstrip('/')); show('seattle names',[x['name'] for x in d.get('services',[]) if any(k in x['name'].lower() for k in('bridge','clear','truck','freight','height','weight','restrict','sign'))],3000)
+for n in('SDOT_Street_Signs','Bridges_(Active)','Seattle_Transportation_Plan_Freight_Network'):
+    d=get(S+n+'/FeatureServer')
+    for l in d.get('layers',[])[:3]:
+        u=S+n+'/FeatureServer/%d'%l['id']; m=get(u); show(n+' '+l['name'],{'f':[f['name'] for f in m.get('fields',[])],'n':get(u+'/query',where='1=1',returnCountOnly='true').get('count')},2500)
+        f=q(u,resultRecordCount=2); show('eg',[tidy(x['attributes']) for x in f] if isinstance(f,list) else f,3000)
+        flds=[f['name'] for f in m.get('fields',[])]
+        for fld in flds:
+            if fld.upper() in('TEXT','SIGNTEXT','DESCRIPTION','CUSTOMTEXT','UNITDESC','SIGNTYPE','CATEGORY','STANDARD_TEXT','CUSTOM_TEXT','STANDARDTEXT') and 'Sign' in n:
+                for w in("LIKE '%TRUCK%'","LIKE '%CLEARANCE%'","LIKE '%TON%'","LIKE '%GVW%'"):
+                    r=get(u+'/query',where='UPPER(%s) %s'%(fld,w),groupByFieldsForStatistics=fld,outStatistics=json.dumps([{'statisticType':'count','onStatisticField':flds[0],'outStatisticFieldName':'n'}])); show(fld+w,[tuple(x['attributes'].values()) for x in r.get('features',[])][:60] or r,3500)
+b=W+'Shared/BridgeData/MapServer/2'
+m=get(b)
+for f in m.get('fields',[]):
+    if f['name'] in('LoadPostingStatus','MainListingCode','OnUnderCode','RouteServiceType','RailroadServiceType'): show(f['name'],f,2500)
+print('DESC',str(m.get('description'))[:4000])
+for st in('C','PP','PR','N','PM','PA','PD','TR','TO','TP','SO','SP'):
+    f=q(b,"LoadPostingStatus='%s'"%st,outFields='StructureId,StructureName,StructureLocation,CityName,CrossingDescription,FeatureName,Latitude,Longitude',resultRecordCount=4,returnGeometry='false'); show('status '+st,[tuple(tidy(x['attributes']).values()) for x in f] if isinstance(f,list) else f,900)
+f=q(b,"MinVertClrncUnderBridge>0 AND MinVertClrncUnderBridge<1400",outFields='StructureId,StructureName,StructureLocation,CityName,Owner,OnUnderCode,CrossingDescription,FeatureName,FeatureType,RouteNumber,MinVertClrncUnderBridge,HwyMinVertClrnc,RailroadMinVertClrnc,RouteServiceType,SNBIReportFlag,Latitude,Longitude',returnGeometry='false',resultRecordCount=70); [print('U',json.dumps(tidy(x['attributes']))) for x in f]
 A='https://www.arcgis.com/sharing/rest/search'
-for q in('truck route tacoma washington','truck routes spokane','truck route everett washington','truck route kent washington','truck route vancouver washington','truck routes bellevue','low clearance spokane viaduct','bridge clearance spokane','WSDOT truck parking','WSDOT rest areas','WSDOT weigh station','WSDOT chain up area','WSDOT vertical clearance','WSDOT load restricted bridges','WSDOT runaway truck ramp','WSDOT commercial vehicle restrictions','WSDOT seasonal weight restriction','53 foot trailer length restriction WSDOT'):
-    d=get(A,q='(%s) AND (type:"Feature Service" OR type:"Map Service")'%q,num=12); print('SEARCH',q); [print('   ',x['title'],'|',x['owner'],'|',x.get('url'),'|',str(x.get('licenseInfo'))[:140]) for x in d.get('results',[])]
+for s in('owner:*spokane* truck','"designated truck routes" washington','truck routes owner:COSGIS','truck route vancouver wa clark county','truck routes everett snohomish','truck routes yakima','truck routes tri-cities kennewick pasco','truck routes bellingham','truck routes renton','truck routes auburn wa','city of tacoma truck restricted','port of tacoma heavy haul','weight restricted roads county washington bridge posted'):
+    d=get(A,q='(%s) AND (type:"Feature Service" OR type:"Map Service")'%s,num=10,bbox='-124.9,45.5,-116.9,49.05'); print('SEARCH',s); [print('   ',x['title'],'|',x['owner'],'|',x.get('url'),'|',str(x.get('licenseInfo'))[:90].replace('\n',' ')) for x in d.get('results',[])]
