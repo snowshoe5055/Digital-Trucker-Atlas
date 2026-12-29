@@ -244,7 +244,6 @@ SR 410: 6 pieces, from [-121.53994700884677, 46.86689717060985] to [-121.5365333
    sign not used: PIERS 86-91 TRUCKS BUSES TAXIS AMGEN CT W [45L UP ARROW]
    sign not used: TRUCK CROSSING
    sign not used: [Truck Being Loaded] TRUCK ONLY 30M 7A-6P EXC SUN-HOL [Lt Arrow] [Circle P] [Lt Arrow] ALL OTHER TIMES
-   sign not used: VIADUCT TUNNEL CLEARANCE
    sign not used: TRUCKS 30
    sign not used: SUSPENDED= (TOW TRUCK WITH CAR) NO EXCEPTIONS
    sign not used: 180° RIGHT CURVE [TRUCK ROLLOVER SYMBOL]
@@ -296,7 +295,7 @@ SR 410: 6 pieces, from [-121.53994700884677, 46.86689717060985] to [-121.5365333
    sign not used: [TRUCK GOING DOWNHILL]
    sign not used: TRUCK CROSSING
    sign not used: THRU TRUCKS [UP ARROW]
-Seattle signs: {'left out': 554, 'other': 155, 'no': 232, 'weight': 52, 'clearance': 5, 'turn': 29}
+Seattle signs: {'left out': 554, 'other': 154, 'no': 258, 'weight': 21, 'clearance': 5, 'turn': 29}
 WSDOT truck parking list: Counter({('Private', 'Truck Stop'): 74, ('Public', 'Safety Rest Area'): 38, ('Public', 'Weigh Station'): 13})
    rest: BOW HILL SRA NB | I 5, MP 235.14, East side | Bow Hill NB 0.0 11
    rest: BOW HILL SRA SB | I 5, MP 235.14, West side | Bow Hill SB 0.0 13
@@ -405,8 +404,9 @@ WSDOT truck parking list: Counter({('Private', 'Truck Stop'): 74, ('Public', 'Sa
    scale: None Portable WS | SR 283 MP 2 | I-90 Vicinity 47.12737 -119.79343 0
    scale: None  | SR 290 MP 18 | Idaho/WA Border 47.73508 -117.04405 0
    scale: None Portable WS | SR 28 MP 9 | South of Rock Island 47.36838 -120.12774 0
-{'bridge': 787, 'street': 1267, 'sign': 189, 'clear': 283, 'rest': 46, 'weigh': 61} Counter({'posted': 718, 'other': 38, 'closed': 23, 'advised': 8})
-wrote data/wa-truck.geojson: 2245
+{'bridge': 787, 'street': 1267, 'sign': 184, 'clear': 283, 'rest': 46, 'weigh': 61} Counter({'posted': 718, 'other': 38, 'closed': 23, 'advised': 8})
+Low bridges that also have a weight limit: 14
+wrote data/wa-truck.geojson: 2240
 wrote data/wa-clearances.geojson: 283
 wrote data/official-stops/WA-rest.geojson: 46
 wrote data/official-stops/WA-weigh.geojson: 61

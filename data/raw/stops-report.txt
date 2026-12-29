@@ -51,7 +51,8 @@ PA weigh: 15 from the state's own data (OpenStreetMap left out)
 RI weigh: 2 from the state's own data (OpenStreetMap left out)
 SC weigh: 9 from the state's own data (OpenStreetMap left out)
 VA weigh: 20 from the state's own data (OpenStreetMap left out)
-Federal rest areas: 1766 sites; 565 OpenStreetMap ones left out as duplicates
+WA weigh: 61 from the state's own data (OpenStreetMap left out)
+Federal rest areas: 1765 sites; 565 OpenStreetMap ones left out as duplicates
 CA rest: 87 from the state's own data (OpenStreetMap left out)
 FL rest: 84 from the state's own data (OpenStreetMap left out)
 IA rest: 52 from the state's own data (OpenStreetMap left out)
@@ -60,7 +61,10 @@ KY rest: 27 from the state's own data (OpenStreetMap left out)
 MI rest: 74 from the state's own data (OpenStreetMap left out)
 MN rest: 60 from the state's own data (OpenStreetMap left out)
 NY rest: 86 from the state's own data (OpenStreetMap left out)
-Rest areas moved onto their lot: 337 of 337
+WA rest: 46 from the state's own data (OpenStreetMap left out)
+Listed under two states, kept once: 2
+Rest areas moved onto their lot: 342 of 342
+Weigh stations put right: 18
 Weigh stations with a truck parking rule: 142
 AL ramp: 2 from the state's own data (OpenStreetMap left out)
 AR ramp: 2 from the state's own data (OpenStreetMap left out)
@@ -94,4 +98,4 @@ VT ramp: 4 from the state's own data (OpenStreetMap left out)
 WA ramp: 6 from the state's own data (OpenStreetMap left out)
 WV ramp: 11 from the state's own data (OpenStreetMap left out)
 WY ramp: 10 from the state's own data (OpenStreetMap left out)
-Total: 459 weigh stations, 1980 rest areas, plazas and parking, 935 truck stops, 222 escape ramps
+Total: 507 weigh stations, 1985 rest areas, plazas and parking, 965 truck stops, 222 escape ramps

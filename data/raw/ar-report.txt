@@ -1,6 +1,6 @@
 hwy: 145
   bridge names: 12894
-  posted only for emergency vehicles, left out: 101
+  posted only for emergency vehicles, left out: 100
 bridge: 1312
 sign: 840
   overhead 88, roadside warning signs 5; no readable height: ['18 4', '4\'-7"', 'LOW CLEARANCE', 'LOW CLEARANCE']
