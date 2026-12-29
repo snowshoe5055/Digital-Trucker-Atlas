@@ -204,8 +204,15 @@ SKIP = re.compile(r'\bPED|TRAIL|PARKING|GARAGE|WALKING|SUP\b|WILDLIFE|DEER CROSS
 def nice(s):
     s = re.sub(r'\s+', ' ', s or '').strip(' .,')
     s = re.sub(r'\b(I|US|SR)[- ](\d+)[A-Z]*\s*\(SR-\2\)', r'\1-\2', re.sub(r'\s+\(', ' (', s))
+    s = s.replace('Sr-', 'SR-').replace(',west', ', west').replace(', so.of', ', south of')
     s = re.sub(r'\bSR-?(6|40|50|89|91|163|189|191|491)\b', r'US \1', re.sub(r'\b(SR-?|SR )(\d+)', r'SR-\2', s))
     return re.sub(r'\bUS-', 'US ', re.sub(r'\bSR-(\d+)', r'UT \1', s))
+
+
+def low_road_name(s):
+    s = re.sub(r'^County R(oa)?d\b.*', 'a county road', nice(s), flags=re.I)
+    return {'Private Access Rd': 'a private access road', 'Frontage Rd': 'the frontage road', 'Bureau of Land Management 191': 'BLM road 191',
+            'UT 140, 14600 South Street': 'UT 140 (14600 South)'}.get(s, s)
 
 
 def carried(s):
@@ -215,6 +222,8 @@ def carried(s):
     if n and not re.search('RAMP|RP\\.|BYPASS', s, re.I):
         sides = {x for x in ('NB', 'SB', 'EB', 'WB') if x in s}
         return n + {'NB': ' northbound', 'SB': ' southbound', 'EB': ' eastbound', 'WB': ' westbound'}[sides.pop()] if len(sides) == 1 else n
+    if re.search(r'RAMP|RP\.', s, re.I):
+        return 'a ramp'
     s = re.sub(r"[A-Z]{3,}", lambda m: m[0].capitalize(), s.replace('UTA,LIGHT RAIL LN', 'Trax light rail'))
     return nice(re.sub(r'\bRR\b', 'railroad', s))
 
@@ -246,7 +255,7 @@ def low():
             tunnel = a['STRUCTURE_NUMBER'] in ('0V  55', '0V  56')      # Red Canyon: 13 ft 6 in on the signs at both ends
             if tunnel and not deck and a['STRUCTURE_NUMBER'] == '0V  55':
                 continue
-            top, below = route_in(a['FACILITY'] or a['ROADWAY_NAME']), nice(a['UNDER_ROADWAY_NAME'])
+            top, below = route_in(a['FACILITY'] or a['ROADWAY_NAME']), low_road_name(a['UNDER_ROADWAY_NAME'])
             if not deck and top and route_in(below) == top:     # the list repeats the road on top
                 below = ''
             if 'Flagstaff Skier' in name:
@@ -254,7 +263,7 @@ def low():
             if tunnel:
                 feet, deck, below = min(feet, 13.5), 1, 'UT 12'
             out.append(point(*a['at'], {'id': re.sub(r'\W+', '', a['STRUCTURE_NUMBER']) + ('d' if deck else ''), 'inches': math.floor(feet * 12 + 1e-6), 'feet': round(feet, 2),
-                                        'over': nice(name), 'road': below if tunnel or not deck else nice(a['ROADWAY_NAME']), 'deck': deck,
+                                        'over': nice(name), 'road': below if tunnel or not deck else low_road_name(a['ROADWAY_NAME']), 'deck': deck,
                                         'top': carried(a['FACILITY'] or a['ROADWAY_NAME']) if not deck else '', 'sign': 162 if tunnel else None,
                                         'note': 'UDOT: over 13 ft high, use the bypass road at mile 4.6. Call 435-893-4799 first.' if tunnel else ''}))
     groups = []
@@ -282,7 +291,7 @@ def low():
         d = meters(near['at'], at)
         spot = near if d < 250 else {}
         own = route_in(spot.get('FACILITY')) == route_in(q[0]['n']) and (spot.get('MIN_VERT_CLEARANCE_UNDER') or 99) < 90
-        below = nice(spot.get('UNDER_ROADWAY_NAME'))
+        below = low_road_name(spot.get('UNDER_ROADWAY_NAME'))
         low_road = q[0]['n'] if not own else '' if route_in(below) == route_in(q[0]['n']) else below
         if far < (250 if hung else 900):
             h = hit['properties']
