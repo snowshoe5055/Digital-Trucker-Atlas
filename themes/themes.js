@@ -1,7 +1,8 @@
 // Fun looks for the map, picked under Themes at the bottom of the Key. Only the background map, buttons and
 // panels change. Truck routes, bans, clearances and stop signs keep their normal colors (or their night colors on
 // the dark looks), so background roads stay pale or grey and never use a truck line's color.
-// The choice is saved on the phone as 'mapTheme'. Art, fonts and credits: themes/README.md
+// The choice is saved on the phone as 'mapTheme'. The Saint Christopher page shows when Medieval is picked, or every
+// time the atlas opens if the driver ticks that box (any look), saved as 'saintOnOpen'. Art, fonts and credits: themes/README.md
 const Themes = (function () {
   const LIST = {
     neon: {
@@ -37,16 +38,24 @@ const Themes = (function () {
   };
   const here = document.currentScript.src.replace(/[^/]*$/, '');
   const root = document.documentElement;
-  let id = null, map = null, onChange = null, ships = [];
+  let id = null, map = null, onChange = null, ships = [], saint = false, styles = null;
   try { id = localStorage.getItem('mapTheme'); } catch (err) {}
+  try { saint = localStorage.getItem('saintOnOpen') === '1'; } catch (err) {}
   if (!Object.prototype.hasOwnProperty.call(LIST, id)) id = null;
+
+  // The fonts, frames and art in this file are only fetched once they are needed
+  function loadStyles() {
+    styles = styles || new Promise(done => {
+      const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: here + 'themes.css', onload: () => done(true) });
+      link.onerror = () => { link.remove(); styles = null; done(false); };   // no signal: try again next time
+      document.head.append(link);
+    });
+    return styles;
+  }
 
   function mark() {
     if (id) root.dataset.theme = id; else delete root.dataset.theme;
-    // The fonts, frames and art in this file are only fetched once a theme is picked
-    if (id && !document.getElementById('theme-css')) {
-      document.head.append(Object.assign(document.createElement('link'), { id: 'theme-css', rel: 'stylesheet', href: here + 'themes.css' }));
-    }
+    if (id || saint) loadStyles();
   }
   mark();
 
@@ -145,9 +154,9 @@ const Themes = (function () {
     map.resize();
   }
 
-  // The painting that opens the Medieval look
-  function opening() {
-    if (id !== 'medieval' || document.getElementById('theme-opening')) return;
+  // The Saint Christopher painting
+  async function opening() {
+    if (!(await loadStyles()) || document.getElementById('theme-opening')) return;
     const page = document.createElement('div');
     page.id = 'theme-opening';
     page.setAttribute('role', 'dialog');
@@ -176,7 +185,7 @@ const Themes = (function () {
     if (onChange) onChange();
     if (map) decorate();
     showChoice();
-    opening();
+    if (id === 'medieval') opening();
   }
 
   function showChoice() {
@@ -208,6 +217,15 @@ const Themes = (function () {
         });
         list.append(b);
       });
+      const box = Object.assign(document.createElement('input'), { type: 'checkbox', id: 'theme-saint', checked: saint });
+      box.addEventListener('change', () => {
+        saint = box.checked;
+        try { if (saint) localStorage.setItem('saintOnOpen', '1'); else localStorage.removeItem('saintOnOpen'); } catch (err) {}
+        if (saint) loadStyles();
+      });
+      const label = document.createElement('label');
+      label.append(box, ' Show Saint Christopher every time the atlas opens (works with any look)');
+      list.append(label);
       open.addEventListener('click', () => {
         list.hidden = !list.hidden;
         open.setAttribute('aria-expanded', list.hidden ? 'false' : 'true');
@@ -215,7 +233,7 @@ const Themes = (function () {
       });
       showChoice();
       if (id) decorate();
-      opening();
+      if (saint) opening();
     }
   };
 })();

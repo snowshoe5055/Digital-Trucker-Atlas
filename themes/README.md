@@ -1,7 +1,7 @@
 # Map themes
 
-Fun looks for the background map, picked under **Themes** at the bottom of the Key. `themes.js` holds the colors and
-the hookup, `themes.css` the buttons and frames. Nothing but `themes.js` loads until someone picks a theme.
+Fun looks for the background map, picked under **Themes** at the bottom of the Key. A checkbox there shows the Saint Christopher page every time the atlas opens, with any look. `themes.js` holds the colors and
+the hookup, `themes.css` the buttons and frames. Nothing but `themes.js` loads until someone picks a theme or ticks that box.
 
 Rule: truck routes, bans, clearances and stop signs never change with a theme. They use their normal colors, or their
 night mode colors on the dark themes. Background roads stay pale or grey so they can't be mistaken for a truck line.
