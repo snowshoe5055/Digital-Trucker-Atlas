@@ -16,17 +16,11 @@ def svc(u,want=None):
         f=get(v+'/query',where='1=1',outFields='*',resultRecordCount=2,returnGeometry='false').get('features') or []
         for x in f: print('     eg',json.dumps(tidy(x['attributes']))[:900],flush=True)
 G='https://gisp.itd.idaho.gov/server/rest/services'
-d=get(G);print('ROOT',d.get('error'),d.get('folders'),[x['name'] for x in d.get('services',[])])
-for f in d.get('folders') or []:
-    e=get(G+'/'+f);print('   ',f,[x['name']+':'+x['type'] for x in e.get('services',[])][:80],flush=True)
-svc(G+'/GDWarehouse/Freight_And_Rail/MapServer',[''])
-svc(G+'/GDWarehouse/Assets/MapServer',['bridge','rest','sign','ramp','entry','weigh','tunnel'])
-P='https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/'
-for n in('Trucks_Restricted_Signs','Runaway_Truck_Ramps_2023','TruckParkingSupply','WinterChainsRequiredRoutes','Freight_Network_High_Clearance_Routes','Freight_Networks_Utah'): svc(P+n+'/FeatureServer',[''])
-svc('https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/PortsOfEntry/FeatureServer',[''])
-svc('https://services6.arcgis.com/KaHXE9OkiB9e63uE/arcgis/rest/services/UDOT_Structures_Open_Data_Copy/FeatureServer',[''])
-svc('https://central.udot.utah.gov/central/rest/services/Maintenance/Facility_Inventory_OMS/MapServer',['rest','port','weigh','brake','chain','facil','ramp'])
-svc('https://roads.udot.utah.gov/server/rest/services/Public/Highway_Feature_Inventory/MapServer',['rest','port','weigh','brake','chain','ramp'])
-R='https://roads.udot.utah.gov/server/rest/services';d=get(R);print('ROOT',d.get('error'),d.get('folders'))
-for f in d.get('folders') or []:
-    e=get(R+'/'+f);print('   ',f,[x['name']+':'+x['type'] for x in e.get('services',[])][:80],flush=True)
+svc(G+'/GDWarehouse/PlanningFreightRail/MapServer',[''])
+svc(G+'/Operations/ITD_Bridge_PT/MapServer',[''])
+svc(G+'/Operations/WinterOperationsLayers_2026/MapServer',['chain','truck','pass','turn'])
+for n in('GDWarehouse/Planning','GDWarehouse/RoadNetwork_Other','GDWarehouse/LocalRoadInventory','GDWarehouse/IntelligentTransportationSystems','Reference/ITD_FacilityPoint'): svc(G+'/'+n+'/MapServer',['truck','freight','weight','restrict','clear','post','ramp','129'])
+def all(u,f='*',w='1=1'):
+    for x in get(u+'/query',where=w,outFields=f,outSR=4326,resultRecordCount=300).get('features',[]): print('  R',json.dumps(tidy(x['attributes'])),x.get('geometry') if not (x.get('geometry') or {}).get('paths') else 'line')
+all(G+'/GDWarehouse/Assets/MapServer/4','Name,Location,Type'); all(G+'/GDWarehouse/Assets/MapServer/5','FacilityName,CommonRoadName')
+all('https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/Trucks_Restricted_Signs/FeatureServer/0','ROUTE,TRAVEL_DIR,LEGEND,MILE_POST,MUTCD_DESC,COLL_DATE')
