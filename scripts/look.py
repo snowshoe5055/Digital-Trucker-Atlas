@@ -5,15 +5,23 @@ def get(u,**p):
     try:
         with urllib.request.urlopen(urllib.request.Request(u+'?'+urllib.parse.urlencode(p),headers=UA),timeout=60) as r: return json.load(r)
     except Exception as e: return {'error':str(e)[:150]}
-seen=set()
-for q in ('WisDOT truck route','WisDOT long truck','Wisconsin truck operators map','WisDOT weight restricted bridges','Wisconsin posted bridge weight','WisDOT vertical clearance','WisDOT bridge','WisDOT structures','Wisconsin frozen road spring thaw','WisDOT weigh station','WisDOT rest area','WisDOT OSOW','Milwaukee truck route','Milwaukee heavy traffic route','Milwaukee weight limit','Madison Wisconsin truck route','Madison Wisconsin weight limit','Green Bay truck route','Racine Kenosha truck route','Dane County truck'):
-    for typ in ('Feature Service','Map Service'):
-        r=get('https://www.arcgis.com/sharing/rest/search',q=q+' type:"%s"'%typ,num=15)
-        for x in r.get('results',[]):
-            if x['id'] in seen: continue
-            seen.add(x['id'])
-            if re.search('wis|milw|madison|dane|green ?bay|racine|kenosha|dot',(x['title']+x['owner']+(x.get('url')or'')+(x.get('snippet')or'')).lower()): print('S',q,'|',x['title'],'|',x['owner'],'|',x.get('url'),'|',(x.get('snippet')or'')[:90].replace('\n',' '))
-for u in ('https://dotgisportal.wi.gov/arcgis/rest/services','https://gis.dot.wi.gov/arcgis/rest/services','https://data-wisdot.opendata.arcgis.com/api/search/v1/collections','https://milwaukeemaps.milwaukee.gov/arcgis/rest/services','https://maps.cityofmadison.com/arcgis/rest/services','https://services5.arcgis.com/0pWcI7pU7hQhQhQh/arcgis/rest/services'):
-    d=get(u);print('ROOT',u,d.get('error'),d.get('folders'),[s['name'] for s in d.get('services',[])][:80])
-    for f in d.get('folders') or []:
-        if re.search('trans|dot|public|dpw|road|truck|bridge|open|street|traffic',f,re.I): e=get(u+'/'+f);print('  FOLDER',f,e.get('error'),[s['name'] for s in e.get('services',[])][:80])
+
+A='https://dotmaps.wi.gov/arcgis/rest/services'
+d=get(A);print('ROOT',d.get('error'),d.get('folders'))
+for f in d.get('folders',[]):
+    e=get(A+'/'+f);print('FOLDER',f,[x['name'].split('/')[-1] for x in e.get('services',[])])
+def show(u,n=3,w='1=1'):
+    m=get(u);print('##',u,m.get('error') or m.get('name'),m.get('geometryType'),get(u+'/query',where=w,returnCountOnly='true').get('count'),'max',m.get('maxRecordCount'))
+    print('  about',re.sub('<[^>]+>',' ',(m.get('description')or''))[:900],'|',m.get('copyrightText'))
+    print('  F',[(x['name'],x.get('alias'),(x.get('domain')or{}).get('codedValues') and [(c['code'],c['name']) for c in x['domain']['codedValues']][:20]) for x in m.get('fields')or[]])
+    for x in get(u+'/query',where=w,outFields='*',outSR=4326,resultRecordCount=n,returnGeometry='false').get('features',[]): print('  R',json.dumps({k:v for k,v in x['attributes'].items() if v not in(None,'',' ')})[:2200])
+def cnt(u,f,w='1=1'):
+    r=get(u+'/query',where=w,groupByFieldsForStatistics=f,outStatistics=json.dumps([{'statisticType':'count','onStatisticField':'OBJECTID','outStatisticFieldName':'n'}]));print('CNT',f,[tuple(y['attributes'].values()) for y in r.get('features',[])][:60] or str(r)[:200])
+show(A+'/agohub/WEIGHT_RESTRICTED_BRIDGES/MapServer/0',5)
+show(A+'/agohub/STRUCTURES_INVENTORY/MapServer/0',4)
+show(A+'/agohub/SAFETY_REST_AREAS/MapServer/0',4)
+show(A+'/agohub/MILE_MARKERS/MapServer/0',2)
+M='https://maps.cityofmadison.com/arcgis/rest/services/'
+show(M+'Public/OPEN_DATA_TE/MapServer/27',4)
+e=get(M+'Traffic/Truck_Routes/MapServer');print(e.get('error'),[(l['id'],l['name']) for l in e.get('layers',[])])
+for l in e.get('layers',[])[:6]: show(M+'Traffic/Truck_Routes/MapServer/%d'%l['id'],2)
