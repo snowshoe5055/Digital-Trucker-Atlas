@@ -48,6 +48,7 @@ html[data-theme=medieval] .maplibregl-ctrl-compass .maplibregl-ctrl-icon { backg
 @media (min-width: 350px) and (min-height: 640px) {
   html[data-theme=medieval] body { position: absolute; inset: 17px; height: auto; }
   html[data-theme=medieval] .theme-frame { display: block; position: fixed; inset: 0; z-index: 2; pointer-events: none; }
+  html[data-theme=medieval] body #buttons-toggle { bottom: 172px; }   /* the frame makes the map credits a line taller */
   .theme-frame i { position: absolute; }
   .theme-frame i:nth-of-type(1), .theme-frame i:nth-of-type(2) { left: 0; right: 0; height: 17px; background: url(art/vine-across.svg) round; }
   .theme-frame i:nth-of-type(1) { top: 0; } .theme-frame i:nth-of-type(2) { bottom: 0; transform: scaleY(-1); }
