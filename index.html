@@ -115,12 +115,13 @@
     #key .stop-sign.weigh { background: #1c1c1c; color: #ffd400; }
     .badge.stop.ramp { box-sizing: border-box; flex: 0 0 62px; width: 62px; padding: 7px 2px; background: #ffcc00; color: #1c1c1c; font-size: 11px; line-height: 1.15; text-align: center; }
     #key .stop-sign.ramp { flex: 0 0 52px; height: 24px; font-size: 9px; line-height: 10px; padding-top: 2px; box-sizing: border-box; background: #ffcc00; color: #1c1c1c; }
-    .badge.hump { background: #ffcc00; color: #1c1c1c; border: 2px solid #1c1c1c; border-radius: 4px; font-size: 12px; }
-    .badge.hump.unsure { background: #fff6cc; color: #555; border-color: #6b6b6b; }
+    .badge.hump { flex: 0 0 64px; padding: 0; }
+    .badge.hump svg { display: block; width: 64px; height: 64px; }
     .badge.stop.tunnel { font-size: 11px; }
     .stops-popup.points .route-desc { max-height: none; }
     .stops-popup.points .badge { align-self: flex-start; }
     #key .tunnel-key { flex: 0 0 30px; height: 30px; }
+    #key .hump-key, #key .hump-key-unsure { flex: 0 0 40px; height: 40px; margin: 0 -5px; }
     .badge.hazmat { background: #7b1fa2; color: white; border-radius: 6px; font-size: 14px; }
     .badge.bridge-closed { background: #d7191c; color: white; border-radius: 6px; font-size: 13px; }
     /* Weight limit sign: black on white, like the real one */
@@ -521,8 +522,9 @@
     <div class="row"><span class="clearance danger sign">12' 8"</span>Under 13' 6"</div>
     <div class="row"><svg class="tunnel-key" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="5" fill="#1c1c1c" stroke="white"/><path d="M7 25V15a8 8 0 0 1 16 0v10z" fill="white"/><path d="M10 25V15a5 5 0 0 1 10 0v10z" fill="#1c1c1c"/></svg>Tunnel (zoom in). A yellow or red height under it is the posted limit, or a measured height under 13' 6"</div>
     <div class="row"><svg class="tunnel-key" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="5" fill="#c2185b" stroke="white"/><rect x="4" y="4" width="22" height="22" rx="3" fill="white"/><path d="M7 25V15a8 8 0 0 1 16 0v10z" fill="#1c1c1c"/><path d="M10 25V15a5 5 0 0 1 10 0v10z" fill="white"/></svg>Tunnel with hazmat limits (tap for the rules). No pink ring doesn't mean hazmat is allowed: check the signs</div>
-    <div class="row"><svg class="tunnel-key" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 2.5 41.5 22 22 41.5 2.5 22z" fill="#ffcc00" stroke="#1c1c1c" stroke-width="2.5"/><path d="M11 30Q22 14 33 30z" fill="#1c1c1c"/><path d="M10 20h24" stroke="#1c1c1c" stroke-width="3"/><circle cx="11.5" cy="23.5" r="2.6" fill="#1c1c1c"/><circle cx="32.5" cy="23.5" r="2.6" fill="#1c1c1c"/></svg>Humped railroad crossing, signed for low ground clearance (zoom in). Humps with no sign are not here</div>
-    <div class="row"><svg class="tunnel-key" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 2.5 41.5 22 22 41.5 2.5 22z" fill="#fff6cc" stroke="#6b6b6b" stroke-width="2.5"/><path d="M11 30Q22 14 33 30z" fill="#6b6b6b"/><path d="M10 20h24" stroke="#6b6b6b" stroke-width="3"/><circle cx="11.5" cy="23.5" r="2.6" fill="#6b6b6b"/><circle cx="32.5" cy="23.5" r="2.6" fill="#6b6b6b"/></svg>Maybe humped: the federal record for this railroad is less sure</div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="hump-art" d="M41 180 165 160 200 160 200 166 165 166 41 184zM195 160 314 178 314 184 195 167zM83 163 83 135 91 131 96 120 112 119 114 117 127 117 129 142 148 146 152 156 110 160zM85 160a11 11 0 1 0 22 0a11 11 0 1 0 -22 0zM137 155a9 9 0 1 0 18 0a9 9 0 1 0 -18 0zM136 132 159 131 176 152 279 154 279 163 170 162 153 139 135 139zM276 160a10 10 0 1 0 20 0a10 10 0 1 0 -20 0zM290 157 309 157 312 165 290 163zM164 162 172 162 158 271 146 271zM198 162 206 162 225 271 213 271zM162.5 169 209.5 169 211 174 161 174zM158.5 179 212.5 179 214 185 157 185zM153.5 191 217.5 191 219 198 152 198zM147.5 205 222.5 205 224 213 146 213zM141.5 219 228.5 219 230 229 140 229zM131.5 239 240.5 239 242 255 130 255zM157 110 180 126 177 130 193 138 191 132 194 147 180 139 184 137 169 129 172 126zM247 100 250 121 243 120 247 130 219 156 234 133 228 131zM213 167 240 180 236 184 247 188 254 205 231 190 236 187 224 181 227 178z"/></defs></svg>
+    <div class="row"><svg class="tunnel-key hump-key" viewBox="0 0 360 360" aria-hidden="true"><rect x="55" y="55" width="250" height="250" rx="16" transform="rotate(45 180 180)" fill="#fcd116" stroke="black" stroke-width="9"/><use href="#hump-art" fill="black"/></svg>Humped railroad crossing, signed for low ground clearance (zoom in). Humps with no sign are not here</div>
+    <div class="row"><svg class="tunnel-key hump-key-unsure" viewBox="0 0 360 360" aria-hidden="true"><rect x="55" y="55" width="250" height="250" rx="16" transform="rotate(45 180 180)" fill="#fff6cc" stroke="#6b6b6b" stroke-width="9"/><use href="#hump-art" fill="#6b6b6b"/></svg>Maybe humped: the federal record for this railroad is less sure</div>
     <div class="row"><span class="stop-sign weigh">W</span>Weigh or inspection station (Stops button). Not every station is listed, and the map can't tell if one is open</div>
     <div class="row"><span class="stop-sign">R</span>Rest area or welcome center</div>
     <div class="row"><span class="stop-sign">S</span>Service plaza (toll roads)</div>
@@ -1034,7 +1036,9 @@
       if (info.name) words.append(make('div', 'route-name', info.name));
       if (info.desc) words.append(make('div', 'route-desc', info.desc));
       words.append(make('div', 'route-note', info.note || 'STAA truck route'));
-      box.append(make('div', 'badge ' + info.kind, info.badge), words);
+      const badge = make('div', 'badge ' + info.kind, info.badge);
+      if (info.picture) badge.replaceChildren(document.querySelector(info.picture).cloneNode(true));   // same art as the Key
+      box.append(badge, words);
       return box;
     }
 
@@ -3599,23 +3603,28 @@
 
     // ---------- Humped railroad crossings (FRA inventory: Low Ground Clearance signs) ----------
     // data/humped-signs.geojson, made by scripts/build_humped.py, which also explains why some are less sure.
+    // The picture on the real sign (MUTCD W10-5, public domain): a trailer hung up on the tracks. Traced into the
+    // #hump-art path in the page, so the map, the Key and the popup all use the same one.
     function humpSign(sure) {
-      const size = 44, k = 3;
+      const size = 56, k = 3;
       const canvas = document.createElement('canvas');
       canvas.width = canvas.height = size * k;
       const c = canvas.getContext('2d');
-      c.scale(k, k);
-      const diamond = (r, color) => {
-        c.beginPath(); c.moveTo(22, 22 - r); c.lineTo(22 + r, 22); c.lineTo(22, 22 + r); c.lineTo(22 - r, 22); c.closePath();
+      c.scale(size * k / 360, size * k / 360);
+      c.translate(180, 180); c.rotate(Math.PI / 4);
+      const square = (half, corner, color) => {
+        c.beginPath();
+        c.moveTo(0, -half);
+        c.arcTo(half, -half, half, half, corner); c.arcTo(half, half, -half, half, corner);
+        c.arcTo(-half, half, -half, -half, corner); c.arcTo(-half, -half, half, -half, corner);
+        c.closePath();
         c.fillStyle = color; c.fill();
       };
-      const ink = sure ? '#1c1c1c' : '#6b6b6b';
-      diamond(22, 'white'); diamond(19.5, ink); diamond(17, sure ? '#ffcc00' : '#fff6cc');
-      // A trailer resting on the hump between its wheels
-      c.fillStyle = c.strokeStyle = ink;
-      c.beginPath(); c.moveTo(11, 30); c.quadraticCurveTo(22, 14, 33, 30); c.closePath(); c.fill();
-      c.lineWidth = 3; c.beginPath(); c.moveTo(10, 20); c.lineTo(34, 20); c.stroke();
-      [11.5, 32.5].forEach(x => { c.beginPath(); c.arc(x, 23.5, 2.6, 0, 7); c.fill(); });
+      const ink = sure ? 'black' : '#6b6b6b', face = sure ? '#fcd116' : '#fff6cc';
+      square(131, 20, face); square(126, 16, ink); square(118, 10, face);
+      c.rotate(-Math.PI / 4); c.translate(-180, -180);
+      c.fillStyle = ink;
+      c.fill(new Path2D(document.getElementById('hump-art').getAttribute('d')));
       return c.getImageData(0, 0, size * k, size * k);
     }
 
@@ -3624,8 +3633,9 @@
         : p.d ? 'LESS SURE: marked as having low ground clearance signs, but this railroad marked a large share of its crossings. It may be flat.'
         : 'Marked as having low ground clearance signs.';
       return {
-        kind: 'hump' + (p.d ? ' unsure' : ''),
-        badge: 'HUMP',
+        kind: 'hump',
+        badge: '',
+        picture: p.d ? '#key .hump-key-unsure' : '#key .hump-key',
         title: p.d ? 'Railroad crossing, maybe humped' : 'Humped railroad crossing',
         name: [p.n || (p.v ? 'Private road' : ''), p.h, [p.c, p.s].filter(x => x).join(', ')].filter(x => x).join(' \u00b7 '),
         desc: [
@@ -3655,7 +3665,7 @@
         filter: ['any', ['!', ['has', 'd']], ['>=', ['zoom'], 12]],     // the less sure ones only close in
         layout: {
           'icon-image': ['case', ['has', 'd'], 'hump-unsure', 'hump'],
-          'icon-size': ['interpolate', ['linear'], ['zoom'], 10, 0.5, 12, 0.75, 14, 1],
+          'icon-size': ['interpolate', ['linear'], ['zoom'], 10, 0.5, 12, 0.7, 14, 1],
           'symbol-sort-key': ['case', ['has', 'd'], 0, 1],
           'icon-allow-overlap': true, 'icon-ignore-placement': true
         }
