@@ -1,9 +1,10 @@
 {'length code 2': 543, 'length code 5': 43, 'length code 6': 120, 'length code 1': 20, 'length code 3': 9, 'length code 8': 11, 'length code 10': 2, '129k code 4': 821, '129k code 1': 317, '129k code 5': 96, '129k code 6': 36, '129k code 3': 15, '129k code 2': 6}
-48 ft routes: Counter({'US 95': 9, 'ID 3': 4, 'I-90': 4, 'ID 6': 3, 'ID 54': 2, 'ID 8': 2, 'ID 99': 2, 'ID 162': 2, 'ID 13': 2, 'ID 55': 2, 'ID 52': 2, 'ID 77': 2, 'I-84': 2, 'ID 58': 1, 'ID 5': 1, 'ID 9': 1, 'US 12': 1, 'ID 7': 1, 'ID 11': 1, 'ID 14': 1, 'ID 71': 1, 'ID 21': 1, 'US 93': 1, 'ID 75': 1, 'ID 34': 1, 'ID 31': 1, 'ID 47': 1, 'ID 29': 1, 'local road': 1})
+48 ft routes: Counter({'US 95': 9, 'ID 3': 4, 'I-90 business loop': 4, 'ID 6': 3, 'ID 54': 2, 'ID 8': 2, 'ID 99': 2, 'ID 162': 2, 'ID 13': 2, 'ID 55': 2, 'ID 52': 2, 'ID 77': 2, 'I-84 business loop': 2, 'ID 58': 1, 'ID 5': 1, 'ID 9': 1, 'US 12': 1, 'ID 7': 1, 'ID 11': 1, 'ID 14': 1, 'ID 71': 1, 'ID 21': 1, 'US 93': 1, 'ID 75': 1, 'ID 34': 1, 'ID 31': 1, 'ID 47': 1, 'ID 29': 1, 'local road': 1})
    left out, no road named under it: KOOTENAI R.;COPELAND BR. | STC 5804;COPELAND | 14.5
    left out, no road named under it: SOUTHSIDE CANAL | I 84  EBL | 14.0
-   left out, no road named under it: FOUR MILE CREEK RD GS | I 15  NBL & SBL | 13.7
-   left out, no road named under it: BEAVER CREEK ROAD | I 15 | 14.2
    left out, no road named under it: SOUTHSIDE CANAL | I 84  WBL | 13.8
-{'len48': 54, 'heavy': 278, 'bridge': 359, 'clear': 88, 'rest': 28, 'weigh': 18} Counter({'P': 348, 'R': 6, 'K': 5})
-Too few, keeping the saved files: {'len48': 54}
+{'len48': 54, 'heavy': 278, 'bridge': 359, 'clear': 90, 'rest': 28, 'weigh': 18} Counter({'P': 348, 'R': 6, 'K': 5})
+wrote data/id-truck.geojson: 691
+wrote data/id-clearances.geojson: 90
+wrote data/official-stops/ID-rest.geojson: 28
+wrote data/official-stops/ID-weigh.geojson: 18
