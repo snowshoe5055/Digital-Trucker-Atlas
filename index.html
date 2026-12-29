@@ -1598,7 +1598,9 @@
           id: 'ut' + p.id,
           inches: Number(p.inches),   // the sign or the measured height, whichever is lower
           where: 'On ' + (p.road || 'the road') + (p.deck ? '' : p.top ? ', under ' + p.top : ''),
-          detail: ['Bridge: ' + p.over, p.sign ? 'On the sign: ' + feetLabel(Number(p.sign)) : 'UDOT lists no height sign here.',
+          detail: ['Bridge: ' + p.over, p.list ? 'UDOT\'s 2023 list has a ' + feetLabel(Number(p.sign)) + ' sign on the road before the tunnel. We have not seen it ourselves.'
+                     : p.part ? 'There is a height sign here. UDOT\'s list reads only ' + p.part + ' ft, and maybe some inches.'
+                     : p.sign ? 'On the sign: ' + feetLabel(Number(p.sign)) : 'UDOT lists no height sign here.',
                    p.feet && !(p.deck && p.sign === p.inches) ? 'Measured: ' + feetLabel(Math.floor(p.feet * 12 + 0.001)) : '', p.note || ''].filter(x => x).join('\n'),
           source: 'UDOT bridge and sign lists'
         }) },

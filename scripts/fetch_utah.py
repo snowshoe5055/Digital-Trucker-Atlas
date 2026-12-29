@@ -267,7 +267,8 @@ def low():
                 feet, deck, below = min(feet, 13.5), 1, 'UT 12'
             out.append(point(*a['at'], {'id': re.sub(r'\W+', '', a['STRUCTURE_NUMBER']) + ('d' if deck else ''), 'inches': math.floor(feet * 12 + 1e-6), 'feet': round(feet, 2),
                                         'over': nice(name), 'road': below if tunnel or not deck else low_road_name(a['ROADWAY_NAME']), 'deck': deck,
-                                        'top': carried(a['FACILITY'] or a['ROADWAY_NAME']) if not deck else '', 'sign': 162 if tunnel else None,
+                                        'top': carried(a['FACILITY'] or a['ROADWAY_NAME']) if not deck else '', 'sign': 162 if tunnel else None, 'list': 1 if tunnel else None,
+                                        'part': 12 if a['STRUCTURE_NUMBER'] == '0C 779' else None,     # Draper: the owner saw the sign (Dec 2026); UDOT's list reads only '12'
                                         'note': 'UDOT: over 13 ft high, use the bypass road at mile 4.6. Call 435-893-4799 first.' if tunnel else ''}))
     groups = []
     for a, g in rows(SIGNS, "MUTCD LIKE 'W12-2%'", FIELDS):
