@@ -115,9 +115,11 @@
     #key .stop-sign.weigh { background: #1c1c1c; color: #ffd400; }
     .badge.stop.ramp { box-sizing: border-box; flex: 0 0 62px; width: 62px; padding: 7px 2px; background: #ffcc00; color: #1c1c1c; font-size: 11px; line-height: 1.15; text-align: center; }
     #key .stop-sign.ramp { flex: 0 0 52px; height: 24px; font-size: 9px; line-height: 10px; padding-top: 2px; box-sizing: border-box; background: #ffcc00; color: #1c1c1c; }
+    .badge.hump { background: #ffcc00; color: #1c1c1c; border: 2px solid #1c1c1c; border-radius: 4px; font-size: 12px; }
+    .badge.hump.unsure { background: #fff6cc; color: #555; border-color: #6b6b6b; }
     .badge.stop.tunnel { font-size: 11px; }
-    .stops-popup.tunnels .route-desc { max-height: none; }
-    .stops-popup.tunnels .badge { align-self: flex-start; }
+    .stops-popup.points .route-desc { max-height: none; }
+    .stops-popup.points .badge { align-self: flex-start; }
     #key .tunnel-key { flex: 0 0 30px; height: 30px; }
     .badge.hazmat { background: #7b1fa2; color: white; border-radius: 6px; font-size: 14px; }
     .badge.bridge-closed { background: #d7191c; color: white; border-radius: 6px; font-size: 13px; }
@@ -519,6 +521,8 @@
     <div class="row"><span class="clearance danger sign">12' 8"</span>Under 13' 6"</div>
     <div class="row"><svg class="tunnel-key" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="5" fill="#1c1c1c" stroke="white"/><path d="M7 25V15a8 8 0 0 1 16 0v10z" fill="white"/><path d="M10 25V15a5 5 0 0 1 10 0v10z" fill="#1c1c1c"/></svg>Tunnel (zoom in). A yellow or red height under it is the posted limit, or a measured height under 13' 6"</div>
     <div class="row"><svg class="tunnel-key" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="5" fill="#c2185b" stroke="white"/><rect x="4" y="4" width="22" height="22" rx="3" fill="white"/><path d="M7 25V15a8 8 0 0 1 16 0v10z" fill="#1c1c1c"/><path d="M10 25V15a5 5 0 0 1 10 0v10z" fill="white"/></svg>Tunnel with hazmat limits (tap for the rules). No pink ring doesn't mean hazmat is allowed: check the signs</div>
+    <div class="row"><svg class="tunnel-key" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 2.5 41.5 22 22 41.5 2.5 22z" fill="#ffcc00" stroke="#1c1c1c" stroke-width="2.5"/><path d="M11 30Q22 14 33 30z" fill="#1c1c1c"/><path d="M10 20h24" stroke="#1c1c1c" stroke-width="3"/><circle cx="11.5" cy="23.5" r="2.6" fill="#1c1c1c"/><circle cx="32.5" cy="23.5" r="2.6" fill="#1c1c1c"/></svg>Humped railroad crossing, signed for low ground clearance (zoom in). Humps with no sign are not here</div>
+    <div class="row"><svg class="tunnel-key" viewBox="0 0 44 44" aria-hidden="true"><path d="M22 2.5 41.5 22 22 41.5 2.5 22z" fill="#fff6cc" stroke="#6b6b6b" stroke-width="2.5"/><path d="M11 30Q22 14 33 30z" fill="#6b6b6b"/><path d="M10 20h24" stroke="#6b6b6b" stroke-width="3"/><circle cx="11.5" cy="23.5" r="2.6" fill="#6b6b6b"/><circle cx="32.5" cy="23.5" r="2.6" fill="#6b6b6b"/></svg>Maybe humped: the federal record for this railroad is less sure</div>
     <div class="row"><span class="stop-sign weigh">W</span>Weigh or inspection station (Stops button). Not every station is listed, and the map can't tell if one is open</div>
     <div class="row"><span class="stop-sign">R</span>Rest area or welcome center</div>
     <div class="row"><span class="stop-sign">S</span>Service plaza (toll roads)</div>
@@ -848,7 +852,8 @@
         { file: 'data/ar-truck.geojson', zoom: 6, box: [-94.7, 32.9, -89.6, 36.6], load: loadArkansas },
         { file: 'data/nc-restrictions.geojson', zoom: 6, box: [-84.5, 33.7, -75.3, 36.8], load: loadNcRestrictions },
         { file: 'data/nyc-crossings.json', zoom: 7, box: [-74.4, 40.4, -73.6, 41.0], load: loadNycCrossings },
-        { file: 'data/tunnel-signs.geojson', zoom: 7, box: [-180, 17, -65, 72], load: loadTunnels }
+        { file: 'data/tunnel-signs.geojson', zoom: 7, box: [-180, 17, -65, 72], load: loadTunnels },
+        { file: 'data/humped-signs.geojson', zoom: 9, box: [-180, 17, -65, 72], load: loadHumped }
       ].concat(STATE_CLEARANCE_FILES.map(source => (
         { file: source.file, zoom: CLEARANCE_ZOOM - 1, box: source.box, load: () => loadStateClearances(source) })));
     }
@@ -1056,8 +1061,10 @@
         const to = extra.findIndex(o => o.id === t.before), from = extra.indexOf(t);
         if (to >= 0 && to < from) extra.splice(to, 0, extra.splice(from, 1)[0]);
       });
-      const tunnel = extra.findIndex(t => t.id === 'tunnels');   // a tunnel sign beats every road under it
-      if (tunnel > 0) extra.unshift(extra.splice(tunnel, 1)[0]);
+      ['humped', 'tunnels'].forEach(id => {      // these signs beat every road under them
+        const at = extra.findIndex(t => t.id === id);
+        if (at > 0) extra.unshift(extra.splice(at, 1)[0]);
+      });
       const layers = extra.map(t => t.id).concat(['staa-tap'], STOP_LAYERS.filter(id => map.getLayer(id)));
       const hits = map.queryRenderedFeatures(e.point, { layers: layers });
       if (!hits.length) return;
@@ -3529,20 +3536,23 @@
       };
     }
 
-    // Side by side tubes often sit under one finger, so list them all
-    function tunnelsContent(hits) {
-      const box = make('div', 'stops-popup tunnels', '');
+    // Side by side tubes and tracks often sit under one finger, so list them all
+    function pointsContent(hits, info) {
+      const box = make('div', 'stops-popup points', '');
       const seen = new Set();
-      hits.sort((a, b) => b.properties.top - a.properties.top);   // the lowest first
       hits.forEach(h => {
-        const p = h.properties;
-        if (seen.has(p.k) || seen.size >= 4) return;
-        seen.add(p.k);
-        const words = popupContent(tunnelInfo(p));
-        words.querySelector('.route-words').append(coordsLine({ id: 'tunnel', lon: h.geometry.coordinates[0], lat: h.geometry.coordinates[1] }));
+        const id = JSON.stringify(h.properties);
+        if (seen.has(id) || seen.size >= 4) return;
+        seen.add(id);
+        const words = popupContent(info(h.properties));
+        words.querySelector('.route-words').append(coordsLine({ id: h.layer.id, lon: h.geometry.coordinates[0], lat: h.geometry.coordinates[1] }));
         box.append(words);
       });
       return box;
+    }
+
+    function tunnelsContent(hits) {
+      return pointsContent(hits.sort((a, b) => b.properties.top - a.properties.top), tunnelInfo);   // the lowest first
     }
 
     // True where the tunnel's own sign already shows an official posted height
@@ -3585,6 +3595,72 @@
       });
       tapLayers.unshift({ id: 'tunnels', info: tunnelInfo, all: tunnelsContent });
       loadClearances();     // takes away OpenStreetMap signs these replace
+    }
+
+    // ---------- Humped railroad crossings (FRA inventory: Low Ground Clearance signs) ----------
+    // data/humped-signs.geojson, made by scripts/build_humped.py, which also explains why some are less sure.
+    function humpSign(sure) {
+      const size = 44, k = 3;
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = size * k;
+      const c = canvas.getContext('2d');
+      c.scale(k, k);
+      const diamond = (r, color) => {
+        c.beginPath(); c.moveTo(22, 22 - r); c.lineTo(22 + r, 22); c.lineTo(22, 22 + r); c.lineTo(22 - r, 22); c.closePath();
+        c.fillStyle = color; c.fill();
+      };
+      const ink = sure ? '#1c1c1c' : '#6b6b6b';
+      diamond(22, 'white'); diamond(19.5, ink); diamond(17, sure ? '#ffcc00' : '#fff6cc');
+      // A trailer resting on the hump between its wheels
+      c.fillStyle = c.strokeStyle = ink;
+      c.beginPath(); c.moveTo(11, 30); c.quadraticCurveTo(22, 14, 33, 30); c.closePath(); c.fill();
+      c.lineWidth = 3; c.beginPath(); c.moveTo(10, 20); c.lineTo(34, 20); c.stroke();
+      [11.5, 32.5].forEach(x => { c.beginPath(); c.arc(x, 23.5, 2.6, 0, 7); c.fill(); });
+      return c.getImageData(0, 0, size * k, size * k);
+    }
+
+    function humpedInfo(p) {
+      const signs = p.x ? p.x + (p.x > 1 ? ' low ground clearance signs' : ' low ground clearance sign') + ' on record here.'
+        : p.d ? 'LESS SURE: marked as having low ground clearance signs, but this railroad marked a large share of its crossings. It may be flat.'
+        : 'Marked as having low ground clearance signs.';
+      return {
+        kind: 'hump' + (p.d ? ' unsure' : ''),
+        badge: 'HUMP',
+        title: p.d ? 'Railroad crossing, maybe humped' : 'Humped railroad crossing',
+        name: [p.n || (p.v ? 'Private road' : ''), p.h, [p.c, p.s].filter(x => x).join(', ')].filter(x => x).join(' \u00b7 '),
+        desc: [
+          signs,
+          'STUCK? Get out and away from the tracks, even with no train in sight. Call the number on the blue and white sign there and give crossing number ' + p.i + '. No sign: call 911.',
+          p.v ? 'Private crossing.' : '',
+          'Lowboys, car haulers and long trailers that sit low can hang up on the tracks.',
+          p.r ? 'Railroad: ' + p.r : ''
+        ].filter(x => x).join('\n'),
+        note: 'Source: Federal Railroad Administration crossing inventory. A hump with no sign is not on this map.'
+      };
+    }
+
+    async function loadHumped() {
+      let data;
+      try {
+        data = await loadFile('data/humped-signs.geojson', 'humped railroad crossings', loadHumped);
+      } catch (err) {
+        console.log('No humped crossings:', err);
+        return;
+      }
+      map.addImage('hump', humpSign(true), { pixelRatio: 3 });
+      map.addImage('hump-unsure', humpSign(false), { pixelRatio: 3 });
+      map.addSource('humped', { type: 'geojson', data: data, attribution: 'Humped crossings: FRA' });
+      map.addLayer({
+        id: 'humped', type: 'symbol', source: 'humped', minzoom: 10,
+        filter: ['any', ['!', ['has', 'd']], ['>=', ['zoom'], 12]],     // the less sure ones only close in
+        layout: {
+          'icon-image': ['case', ['has', 'd'], 'hump-unsure', 'hump'],
+          'icon-size': ['interpolate', ['linear'], ['zoom'], 10, 0.5, 12, 0.75, 14, 1],
+          'symbol-sort-key': ['case', ['has', 'd'], 0, 1],
+          'icon-allow-overlap': true, 'icon-ignore-placement': true
+        }
+      }, map.getLayer('tunnels') ? 'tunnels' : undefined);
+      tapLayers.unshift({ id: 'humped', info: humpedInfo, all: hits => pointsContent(hits, humpedInfo) });
     }
 
     async function loadNycCrossings() {
