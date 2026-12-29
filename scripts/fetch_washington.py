@@ -42,8 +42,8 @@ BOX = (-124.9, 45.5, -116.85, 49.05)
 UA = {'User-Agent': 'Digital-Trucker-Atlas data job (+https://github.com/snowshoe5055/Digital-Trucker-Atlas)'}
 SHOW = 180      # inches: 15 ft
 # Limits WSDOT gives for posted state bridges on its truck restriction page (wsdot.com/travel/real-time/truck-restrictions,
-# read December 29, 2026). Everything else on that page is for permit loads or is dated.
-KNOWN = {'0000965A': {'n': 'SR 529 NB', 'd': 'Semi 36 tons. Truck and trailer 40 tons. Single truck 25 tons (2 to 5 axles), 29 tons (6 or more).', 'm': 36}}
+# read December 29, 2026). The owner's Street View photo (June 2025) shows a lower sign, so the lower number is used. Everything else on that page is for permit loads or is dated.
+KNOWN = {'0000965A': {'n': 'SR 529 NB', 'd': 'Sign in June 2025: single truck 25 tons, semi 29 tons, truck and trailer 29 tons. WSDOT lists 36 tons for a semi and 40 for a truck and trailer (April 2026). Go by the sign.', 'm': 29}}
 NO_TRUCKS = (('123', 7.5, 16.34, 'SR 123'), ('410', 57.67, 70.0, 'SR 410'))
 
 
