@@ -582,6 +582,15 @@
       transformRequest: Themes.request   // lettering for the fun themes
     });
 
+    // On a phone the map credits open over the buttons. Show them for 5 seconds, then fold them into the (i) button.
+    map.once('load', () => {
+      let touched = false;
+      const credits = document.querySelector('.maplibregl-ctrl-attrib');
+      if (!credits) return;
+      credits.addEventListener('click', () => { touched = true; });      // someone is reading them: leave them open
+      setTimeout(() => { if (!touched) credits.classList.remove('maplibregl-compact-show'); }, 5000);
+    });
+
     // ---------- Night mode (the setting and sunset times are in night.js) ----------
     // The loaded map is recolored in place, so the truck layers stay put and saved offline areas work as they are.
     // Truck layer colors too dim on a dark map, and what they turn into. The map key uses the same list.
