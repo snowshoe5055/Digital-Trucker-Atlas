@@ -25,15 +25,21 @@ def cnt(u,f,w='1=1'):
 P='https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/'
 
 u=P+'Signs/FeatureServer/0'
-q="MUTCD LIKE 'W12-%' OR MUTCD LIKE 'R12-%' OR MUTCD LIKE 'R5-2%' OR MUTCD LIKE 'R5-4%' OR MUTCD LIKE 'W12%'"
-r=get(u+'/query',where=q,groupByFieldsForStatistics='MUTCD,MUTCD_DESC,LEGEND',outStatistics=json.dumps([{'statisticType':'count','onStatisticField':'OBJECTID','outStatisticFieldName':'n'}]))
-for y in r.get('features',[]) or [{'attributes':r}]: print('S',list(y['attributes'].values()))
-q2=("UPPER(LEGEND) LIKE '%PROHIBITED%' OR UPPER(LEGEND) LIKE '%NO TRUCK%' OR UPPER(LEGEND) LIKE '%NOT RECOMMENDED%' OR UPPER(LEGEND) LIKE '%WEIGHT%LIMIT%' OR UPPER(LEGEND) LIKE '%CLOSED TO%' OR UPPER(LEGEND) LIKE '%NO SEMI%'"
- " OR UPPER(LEGEND) LIKE '%GVW%' OR UPPER(LEGEND) LIKE '%FT LONG%' OR UPPER(LEGEND) LIKE '%NO THRU%' OR UPPER(LEGEND) LIKE '%NO THROUGH%'")
-x=get(u+'/query',where=q2,outFields='ROUTE,UDOT_BMP,TRAVEL_DIR,MUTCD,LEGEND,BEG_LAT,BEG_LONG,COLL_DATE',returnGeometry='false',resultRecordCount=2000).get('features',[])
+q="MUTCD LIKE 'W12-2%' OR MUTCD LIKE 'W12-3%' OR MUTCD LIKE 'R12-%' OR MUTCD LIKE 'R5-2%' OR MUTCD LIKE 'R5-4%' OR UPPER(LEGEND) LIKE '%28000 GVW%'"
+x=get(u+'/query',where=q,outFields='ROUTE,UDOT_BMP,TRAVEL_DIR,FACING_DIR,UTPOSITION,MUTCD,LEGEND,COMMENTS,BEG_LAT,BEG_LONG,COLL_DATE',returnGeometry='false',resultRecordCount=2000).get('features',[])
+import time
 for y in x:
-    a=y['attributes'];t=re.sub(r'\s+',' ',a['LEGEND'])
-    if re.search('LEFT LANE|LEFT 2|SPEED|MUST STOP|MUST ENTER|PEDEST|BICYC|NO TRUCK PARK|SNOW|^50|^END|DOG|HUNT|FIREWORK|ALCOHOL|LITTER',t,re.I): continue
-    print('Q',a['ROUTE'],a['UDOT_BMP'],a['TRAVEL_DIR'],a['MUTCD'],'|',t,'|',a['BEG_LAT'],a['BEG_LONG'])
-R='https://roads.udot.utah.gov/server/rest/services/Public/'
-svc(R+'Mile_Point_Tenth_Measures_Open_Data/MapServer');svc(R+'UDOT_Routes/MapServer')
+    a=y['attributes'];t=re.sub(r'\s+',' ',a['LEGEND'] or '')
+    if a['MUTCD'].upper().startswith('W12') and re.match(r'1[5-8]',t): continue
+    print('Q',a['ROUTE'],a['UDOT_BMP'],a['TRAVEL_DIR'],a['FACING_DIR'],a['UTPOSITION'],a['MUTCD'],'|',t,'|',a['COMMENTS'],'|',a['BEG_LAT'],a['BEG_LONG'],time.strftime('%Y-%m',time.gmtime((a['COLL_DATE'] or 0)/1000)))
+v='https://central.udot.utah.gov/central/rest/services/UDOT/UDOTBridgesOpenData/MapServer/0'
+O='STRUCTURE_NUMBER,STRUCT_NAME,ROADWAY_NAME,LOCATION,FACILITY,OWNER_NAME,MIN_VERT_CLEARANCE_OVER,MIN_VERT_CLEARANCE_UNDER,UNDER_ROUTENUM,UNDER_ROADWAY_NAME,UNDER_MILEPOST,LATITUDE,LONGITUDE,INSPECTION_DATE'
+r=get(v+'/query',where='(MIN_VERT_CLEARANCE_OVER>4 AND MIN_VERT_CLEARANCE_OVER<14.6) OR (MIN_VERT_CLEARANCE_UNDER>4 AND MIN_VERT_CLEARANCE_UNDER<14.6)',outFields=O,returnGeometry='false')
+print(str(r)[:200] if not r.get('features') else len(r['features']))
+for y in r.get('features',[]):
+    a=y['attributes'];a['INSPECTION_DATE']=time.strftime('%Y-%m',time.gmtime((a['INSPECTION_DATE'] or 0)/1000));print('B',list(a.values()))
+import subprocess,urllib.request
+q=urllib.request.Request('https://connect.udot.utah.gov/wp-content/uploads/2026/04/Secondary-Highways-with-Additional-Restrictions-Sept-2025.pdf',headers={'User-Agent':'Mozilla/5.0'})
+try:
+    open('/tmp/a.pdf','wb').write(urllib.request.urlopen(q,timeout=60).read());print(subprocess.run('sudo apt-get install -y -qq poppler-utils >/dev/null 2>&1; pdftotext -layout /tmp/a.pdf -',shell=True,capture_output=True,text=True).stdout)
+except Exception as e: print('PDF',e)
