@@ -115,6 +115,10 @@
     #key .stop-sign.weigh { background: #1c1c1c; color: #ffd400; }
     .badge.stop.ramp { box-sizing: border-box; flex: 0 0 62px; width: 62px; padding: 7px 2px; background: #ffcc00; color: #1c1c1c; font-size: 11px; line-height: 1.15; text-align: center; }
     #key .stop-sign.ramp { flex: 0 0 52px; height: 24px; font-size: 9px; line-height: 10px; padding-top: 2px; box-sizing: border-box; background: #ffcc00; color: #1c1c1c; }
+    .badge.stop.tunnel { font-size: 11px; }
+    .stops-popup.tunnels .route-desc { max-height: none; }
+    .stops-popup.tunnels .badge { align-self: flex-start; }
+    #key .tunnel-key { flex: 0 0 30px; height: 30px; }
     .badge.hazmat { background: #7b1fa2; color: white; border-radius: 6px; font-size: 14px; }
     .badge.bridge-closed { background: #d7191c; color: white; border-radius: 6px; font-size: 13px; }
     /* Weight limit sign: black on white, like the real one */
@@ -513,6 +517,8 @@
     <div class="row"><span class="dot" style="background:#d7191c"></span>Closed bridge; no-trucks sign (Baton Rouge, Arkansas)</div>
     <div class="row"><span class="clearance sign">12' 8"</span>Low clearance, under 15'</div>
     <div class="row"><span class="clearance danger sign">12' 8"</span>Under 13' 6"</div>
+    <div class="row"><svg class="tunnel-key" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="5" fill="#1c1c1c" stroke="white"/><path d="M7 25V15a8 8 0 0 1 16 0v10z" fill="white"/><path d="M10 25V15a5 5 0 0 1 10 0v10z" fill="#1c1c1c"/></svg>Tunnel (zoom in). A yellow or red height under it is the posted limit, or a measured height under 13' 6"</div>
+    <div class="row"><svg class="tunnel-key" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="1" width="28" height="28" rx="5" fill="#c2185b" stroke="white"/><rect x="4" y="4" width="22" height="22" rx="3" fill="white"/><path d="M7 25V15a8 8 0 0 1 16 0v10z" fill="#1c1c1c"/><path d="M10 25V15a5 5 0 0 1 10 0v10z" fill="white"/></svg>Tunnel with hazmat limits (tap for the rules). No pink ring doesn't mean hazmat is allowed: check the signs</div>
     <div class="row"><span class="stop-sign weigh">W</span>Weigh or inspection station (Stops button). Not every station is listed, and the map can't tell if one is open</div>
     <div class="row"><span class="stop-sign">R</span>Rest area or welcome center</div>
     <div class="row"><span class="stop-sign">S</span>Service plaza (toll roads)</div>
@@ -841,7 +847,8 @@
         { file: 'data/ia-truck.geojson', zoom: 6, box: [-96.7, 40.3, -90.1, 43.6], load: loadIowa },
         { file: 'data/ar-truck.geojson', zoom: 6, box: [-94.7, 32.9, -89.6, 36.6], load: loadArkansas },
         { file: 'data/nc-restrictions.geojson', zoom: 6, box: [-84.5, 33.7, -75.3, 36.8], load: loadNcRestrictions },
-        { file: 'data/nyc-crossings.json', zoom: 7, box: [-74.4, 40.4, -73.6, 41.0], load: loadNycCrossings }
+        { file: 'data/nyc-crossings.json', zoom: 7, box: [-74.4, 40.4, -73.6, 41.0], load: loadNycCrossings },
+        { file: 'data/tunnel-signs.geojson', zoom: 7, box: [-180, 17, -65, 72], load: loadTunnels }
       ].concat(STATE_CLEARANCE_FILES.map(source => (
         { file: source.file, zoom: CLEARANCE_ZOOM - 1, box: source.box, load: () => loadStateClearances(source) })));
     }
@@ -1031,6 +1038,7 @@
         .setLngLat(lngLat)
         .setDOMContent(content)
         .addTo(map);
+      content.scrollTop = 0;      // the popup moves to its first link when it opens, which would hide the top
       currentPopup = popup;
       popup.on('close', () => {
         if (currentPopup === popup) map.getSource('selected').setData(EMPTY);
@@ -1048,6 +1056,8 @@
         const to = extra.findIndex(o => o.id === t.before), from = extra.indexOf(t);
         if (to >= 0 && to < from) extra.splice(to, 0, extra.splice(from, 1)[0]);
       });
+      const tunnel = extra.findIndex(t => t.id === 'tunnels');   // a tunnel sign beats every road under it
+      if (tunnel > 0) extra.unshift(extra.splice(tunnel, 1)[0]);
       const layers = extra.map(t => t.id).concat(['staa-tap'], STOP_LAYERS.filter(id => map.getLayer(id)));
       const hits = map.queryRenderedFeatures(e.point, { layers: layers });
       if (!hits.length) return;
@@ -1063,7 +1073,7 @@
         if (hit.geometry.type !== 'Point') {
           map.getSource('selected').setData({ type: 'Feature', geometry: hit.geometry, properties: {} });
         }
-        openPopup(e.lngLat, popupContent(t.info(hit.properties)));
+        openPopup(e.lngLat, t.all ? t.all(hits.filter(h => h.layer.id === t.id)) : popupContent(t.info(hit.properties)));
         return;
       }
       const road = hits.find(h => h.layer.id === 'staa-tap');
@@ -1478,6 +1488,7 @@
         [state, nbiData.get(c.key), osmData.get(c.key)].forEach(list => (list || []).forEach(spot => {
           if (seen.has(spot.id) || spot.inches >= SHOW_UNDER_INCHES || !onScreen(spot)) return;
           if (spot.id.startsWith('nbi') && nearStateSpot(spot, state)) return;
+          if (spot.where === 'Tunnel' && inPostedTunnel(spot)) return;   // the tunnel sign has the official height
           seen.add(spot.id);
           spots.push(spot);
         }));
@@ -3435,6 +3446,145 @@
         desc: p.rules || '',
         note: 'Source: ' + (src[0] || p.by) + ' (checked ' + p.checked + '). Obey posted signs.'
       };
+    }
+
+    // ---------- Road tunnels: posted heights and hazmat limits ----------
+    // data/tunnel-signs.geojson, made by scripts/build_tunnels.py from the federal tunnel inventory, FMCSA's hazmat
+    // registry and limits checked by hand (data/tunnel-limits.json). Its fields are explained in the script.
+    // The inventory's heights are measured, often above the posted limit, so popups always say which one they show.
+    let tunnelSpots = [];
+
+    // A black tunnel mouth. Under it the height: yellow, or red under 13' 6". Pink ring and HM: hazmat limits.
+    function tunnelSign(height, hazmat) {
+      const w = 74, h = height ? 74 : 50, k = 3;
+      const canvas = document.createElement('canvas');
+      canvas.width = w * k; canvas.height = h * k;
+      const c = canvas.getContext('2d');
+      c.scale(k, k);
+      const box = (x, y, bw, bh, r, color) => {
+        c.beginPath();
+        c.moveTo(x + r, y);
+        c.arcTo(x + bw, y, x + bw, y + bh, r); c.arcTo(x + bw, y + bh, x, y + bh, r);
+        c.arcTo(x, y + bh, x, y, r); c.arcTo(x, y, x + bw, y, r);
+        c.fillStyle = color;
+        c.fill();
+      };
+      const arch = (inset, color) => {
+        const r = 14 - inset;
+        c.beginPath();
+        c.moveTo(37 - r, 39); c.lineTo(37 - r, 24); c.arc(37, 24, r, Math.PI, 0); c.lineTo(37 + r, 39); c.closePath();
+        c.fillStyle = color;
+        c.fill();
+      };
+      box(15, 3, 44, 44, 9, 'white');
+      box(17, 5, 40, 40, 7, hazmat ? '#c2185b' : '#1c1c1c');
+      if (hazmat) box(20, 8, 34, 34, 5, 'white');
+      arch(0, hazmat ? '#1c1c1c' : 'white');
+      arch(4, hazmat ? 'white' : '#1c1c1c');
+      c.strokeStyle = hazmat ? '#1c1c1c' : 'white';   // the road going in
+      c.lineWidth = 2.5; c.setLineDash([4, 3]);
+      c.beginPath(); c.moveTo(37, 40); c.lineTo(37, 20); c.stroke();
+      c.setLineDash([]);
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      if (hazmat) {
+        box(47, 0, 27, 18, 6, 'white');
+        box(49, 2, 23, 14, 4, '#c2185b');
+        c.fillStyle = 'white'; c.font = 'bold 11px sans-serif';
+        c.fillText('HM', 60.5, 9.5);
+      }
+      if (height) {
+        const danger = height < DANGER_UNDER_INCHES;
+        box(5, 46, 64, 26, 6, 'black');
+        box(7, 48, 60, 22, 4, danger ? '#d7191c' : '#ffd400');
+        c.fillStyle = danger ? 'white' : 'black'; c.font = 'bold 15px sans-serif';
+        c.fillText(feetLabel(height), 37, 59.5);
+      }
+      return c.getImageData(0, 0, w * k, h * k);
+    }
+
+    function tunnelInfo(p) {
+      const limit = p.ph || 0, lines = [];
+      if (p.c) lines.push('The federal inventory listed this tunnel as closed. It may have opened again: check first.');
+      if (limit) lines.push('Posted limit: ' + feetLabel(limit) + '.');
+      if (p.h) {
+        lines.push(p.g ? 'New York legal height: ' + feetLabel(p.h) + ' (1 ft under the measured height).'
+                       : 'Measured height: ' + feetLabel(p.h) + (limit ? '.' : '. The posted limit can be lower: go by the sign.'));
+      }
+      if (!limit && !p.h) lines.push('Height not known. Go by the sign.');
+      if (p.w) lines.push('Weight posting: ' + p.w + ' tons.');
+      if (p.t) lines.push(p.t);
+      if (p.pt) lines.push('HAZMAT: ' + PA_TURNPIKE_TUNNEL_RULES);
+      else if (p.hz === '?') lines.push('HAZMAT: listed as restricted, but the federal inventory doesn\'t say which loads. Check before you go.');
+      else if (p.hz) lines.push('HAZMAT: ' + p.hz);
+      else lines.push('HAZMAT: no limit found for this tunnel. That doesn\'t mean there is none: check the signs.');
+      const height = p.i || limit, low = height && height < DANGER_UNDER_INCHES;
+      return {
+        kind: height ? 'clearance' + (low ? ' danger' : '') : p.z ? 'hazmat restricted' : 'stop weigh tunnel',
+        badge: height ? feetLabel(height) : p.z ? 'HM' : 'TUNNEL',
+        title: p.n,
+        name: [p.f !== p.n ? p.f : '', p.l ? p.l.toLocaleString('en-US') + ' ft long' : ''].filter(x => x).join(' \u00b7 '),
+        desc: lines.join('\n'),
+        note: 'Source: ' + (p.src ? p.src + ' (checked ' + p.checked + '); ' : '') + 'FHWA tunnel inventory' +
+              (p.rg ? '; FMCSA hazmat registry' : '') + '. Always obey posted signs.'
+      };
+    }
+
+    // Side by side tubes often sit under one finger, so list them all
+    function tunnelsContent(hits) {
+      const box = make('div', 'stops-popup tunnels', '');
+      const seen = new Set();
+      hits.sort((a, b) => b.properties.top - a.properties.top);   // the lowest first
+      hits.forEach(h => {
+        const p = h.properties;
+        if (seen.has(p.k) || seen.size >= 4) return;
+        seen.add(p.k);
+        const words = popupContent(tunnelInfo(p));
+        words.querySelector('.route-words').append(coordsLine({ id: 'tunnel', lon: h.geometry.coordinates[0], lat: h.geometry.coordinates[1] }));
+        box.append(words);
+      });
+      return box;
+    }
+
+    // True where the tunnel's own sign already shows an official posted height
+    function inPostedTunnel(spot) {
+      return tunnelSpots.some(t => {
+        const east = (t.lon - spot.lon) * Math.cos(spot.lat * Math.PI / 180) * 69.17, north = (t.lat - spot.lat) * 69;
+        return Math.hypot(east, north) < t.reach;
+      });
+    }
+
+    async function loadTunnels() {
+      let data;
+      try {
+        data = await loadFile('data/tunnel-signs.geojson', 'road tunnels', loadTunnels);
+      } catch (err) {
+        console.log('No tunnel data:', err);
+        return;
+      }
+      data.features.forEach((f, i) => {
+        const p = f.properties;
+        p.k = i;
+        p.checked = data.checked;
+        p.icon = 'tunnel-' + (p.i || 0) + (p.z ? '-hm' : '');
+        p.top = p.i ? 1000 - p.i : p.z ? 1 : 0;      // the lowest is drawn on top
+        if (!map.hasImage(p.icon)) map.addImage(p.icon, tunnelSign(p.i, p.z), { pixelRatio: 3 });
+      });
+      tunnelSpots = data.features.filter(f => f.properties.ph).map(f => ({
+        lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1], reach: f.properties.l / 5280 + 0.15
+      }));
+      map.addSource('tunnels', { type: 'geojson', data: data, attribution: 'Tunnels: FHWA National Tunnel Inventory' });
+      map.addLayer({
+        id: 'tunnels', type: 'symbol', source: 'tunnels', minzoom: 8,
+        filter: ['any', ['>', ['get', 'top'], 0], ['>=', ['zoom'], 11]],   // tunnels with no known limits only close in
+        layout: {
+          'icon-image': ['get', 'icon'],
+          'icon-size': ['interpolate', ['linear'], ['zoom'], 8, 0.6, 11, 0.85, 13, 1],
+          'symbol-sort-key': ['get', 'top'],
+          'icon-allow-overlap': true, 'icon-ignore-placement': true
+        }
+      });
+      tapLayers.unshift({ id: 'tunnels', info: tunnelInfo, all: tunnelsContent });
+      loadClearances();     // takes away OpenStreetMap signs these replace
     }
 
     async function loadNycCrossings() {
