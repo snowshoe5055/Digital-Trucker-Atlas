@@ -211,6 +211,18 @@
       box-shadow: 0 1px 4px rgba(0,0,0,0.3);
     }
     #overview-toggle[aria-pressed="true"] { background: #b35500; color: white; }
+    /* Hide or show the map buttons, right side above the map credits (up to 124px tall until the map is moved).
+       Search, zoom and location always stay. */
+    #buttons-toggle {
+      position: absolute; bottom: 148px; right: 10px; z-index: 1;
+      background: white; color: #333; border: 2px solid #333; border-radius: 8px;
+      font: bold 14px sans-serif; padding: 8px 10px; min-height: 40px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+    @media (max-height: 557px) { #buttons-toggle { bottom: 64px; right: 112px; } }   /* phone held sideways: no room under Far view */
+    /* Limits stays while it is on, because it changes what a tap on the map does */
+    html.buttons-hidden :is(#hazmat-toggle, #key-toggle, #limits-toggle:not([aria-pressed="true"]), #overview-toggle,
+      #satellite-toggle, #rules-link, #stops-toggle, #report-toggle, #tolls-toggle, #night-toggle) { display: none; }
     #state-panel {
       position: absolute; left: 10px; right: 10px; bottom: 30px; z-index: 3;
       max-width: 460px; max-height: 60%; overflow-y: auto; margin: 0 auto;
@@ -330,6 +342,7 @@
     html.night #overview-toggle:not([aria-pressed="true"]) { background: var(--box); color: #ffa45c; border-color: #ffa45c; }
     html.night #report-toggle { background: var(--box); color: #ff8a8a; border-color: #ff8a8a; }
     html.night #night-toggle { background: var(--box); color: #b9bdff; border-color: #b9bdff; }
+    html.night #buttons-toggle { background: var(--box); color: #d5dbe1; border-color: #d5dbe1; }
     /* The map software's own parts */
     html.night .maplibregl-ctrl-group { filter: invert(0.88) hue-rotate(180deg); }
     html.night .maplibregl-ctrl-scale { background: rgba(27,34,43,0.8); color: var(--ink); border-color: var(--soft); }
@@ -473,6 +486,7 @@
   <button id="stops-toggle" type="button" aria-pressed="false" title="Weigh stations, rest areas, service plazas, truck parking and runaway truck ramps">Stops</button>
   <a id="rules-link" href="rules.html" title="Hours of service, hazmat and FMCSA rules">Rules</a>
   <button id="overview-toggle" type="button" aria-pressed="false" title="Show STAA routes when zoomed out">Far view</button>
+  <button id="buttons-toggle" type="button" aria-expanded="true">Hide</button>
   <div id="state-panel" hidden></div>
   <div id="key" hidden>
     <h3>Map key</h3>
@@ -506,6 +520,7 @@
     <div class="row"><span class="line" style="border-color:#ff7a00;border-top-width:2px"></span>Federal STAA route, rough (zoomed out; turn off with Far view)</div>
     <div class="row"><span class="sign" style="color:#1b4d3e;font-weight:bold">Sat.</span>Satellite button: aerial photos (USGS), sharp to about street level</div>
     <div class="row"><span class="sign" style="color:#3a3f8f;font-weight:bold">Night</span>Night button: auto goes dark from sunset to sunrise. Tap to switch now, tap again for auto. Some lines get lighter so they show up</div>
+    <div class="row"><span class="sign" style="color:#555;font-weight:bold">Hide</span>Hide button: puts the map buttons away. What you turned on stays on. Tap Buttons to bring them back</div>
     <div class="row"><span class="sign" style="color:#263238;font-size:20px;line-height:1">&#9679;</span>NYC river crossing: tap for height, width, truck and hazmat rules (red = no trucks)</div>
     <div class="row"><span class="sign" style="color:#2e5d1f;font-weight:bold">Limits</span>Tap the button, then a state, for its size and weight limits</div>
     <div class="when" id="data-date">Saved map data: date unknown</div>
@@ -665,6 +680,20 @@
     map.addControl(new maplibregl.ScaleControl({ unit: 'imperial' }));
 
     // Map key button
+    // Hide or show the map buttons. What is switched on stays on. The phone remembers the choice.
+    const buttonsToggle = document.getElementById('buttons-toggle');
+    function setButtonsShown(show) {
+      document.documentElement.classList.toggle('buttons-hidden', !show);
+      buttonsToggle.textContent = show ? 'Hide' : 'Buttons';
+      buttonsToggle.title = show ? 'Hide the map buttons' : 'Show the map buttons';
+      buttonsToggle.setAttribute('aria-expanded', show ? 'true' : 'false');
+      const key = document.getElementById('key-toggle');
+      if (!show && key.getAttribute('aria-expanded') === 'true') key.click();   // its close button is about to go
+      try { localStorage.setItem('buttonsHidden', show ? '0' : '1'); } catch (err) {}
+    }
+    buttonsToggle.addEventListener('click', () => setButtonsShown(buttonsToggle.getAttribute('aria-expanded') !== 'true'));
+    try { if (localStorage.getItem('buttonsHidden') === '1') setButtonsShown(false); } catch (err) {}
+
     const keyButton = document.getElementById('key-toggle');
     keyButton.addEventListener('click', () => {
       const open = keyButton.getAttribute('aria-expanded') !== 'true';
