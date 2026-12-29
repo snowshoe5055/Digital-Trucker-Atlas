@@ -231,7 +231,7 @@ def main():
         if f['properties'].get('src') == 'osm' and len(name) > 50 and name[0].islower():
             f['properties'].pop('n')
     rest = official(checked(rest, checks.get('rest', [])), 'rest')
-    rest = moved(rest)
+    rest = moved(one_state(rest))
     add_notes(rest)
     weigh_fixes(weigh)
     weigh_parking(weigh)
@@ -282,21 +282,23 @@ def federal_sites():
         if key in seen:   # the survey lists a few places twice
             continue
         seen.add(key)
-        if str(p.get('m', '')).upper() in ('NA', 'N/A', ''):
-            p.pop('m', None)
+        for k in ('m', 'c'):      # mile and town: the survey writes NA when it has none
+            if str(p.get(k, '')).strip().upper() in ('NA', 'N/A', 'NONE', ''):
+                p.pop(k, None)
         p['src'] = 'fhwa'
         name = p.get('n') or ''
         kind = 'weigh' if FEDERAL_WEIGH.search(name) else 'plaza' if FEDERAL_PLAZA.search(name) else 'rest'
         # Fixes: by name, or by name and position when the survey uses one name for several places
         xy = f['geometry']['coordinates']
         # (or by name and road, when both directions share one spot); 'at' moves the point onto the plaza's own lot
-        fix = (fixes.get('%s|%s|%s,%s' % (p['s'], name, xy[0], xy[1])) or
+        fix = (fixes.get('%s|%s|%s|%s,%s' % (p['s'], name, p.get('r'), xy[0], xy[1])) or
+               fixes.get('%s|%s|%s,%s' % (p['s'], name, xy[0], xy[1])) or
                fixes.get('%s|%s|%s' % (p['s'], name, p.get('r'))) or
                fixes.get('%s|%s' % (p['s'], name)) or {})
         kind = fix.get('k', kind)
         if kind == 'closed':
             continue
-        p.update({k: v for k, v in fix.items() if k in ('n', 'r', 'm')})
+        p.update({k: v for k, v in fix.items() if k in ('n', 'r', 'm', 'p')})
         name = re.sub(r'^NHS (Rest Stop \d+: |[^\n]*\n)', '', p.get('n') or '').strip()   # Mississippi: "NHS Welcome Center\nPike County ..."
         if re.match(r'NHS Rest Stop or Truck Facility \d+$|UNKNOWN$', name):
             name = ''   # a survey number is no name
@@ -385,6 +387,31 @@ def weigh_parking(weigh):
             p['w'] = rule['t']
             count += 1
     print('Weigh stations with a truck parking rule: %d' % count)
+
+
+def one_state(rest):
+    """OpenStreetMap's files for two states overlap at the line, so a welcome center there comes twice.
+    Keeps the one filed under the state in its name, or the first one."""
+    names = {'NC': 'north carolina', 'SC': 'south carolina', 'TN': 'tennessee', 'VA': 'virginia', 'WV': 'west virginia'}
+    if os.path.exists('data/states.geojson'):
+        names = {f['properties']['STUSPS']: f['properties']['NAME'].lower()
+                 for f in json.load(open('data/states.geojson'))['features']}
+    spots, out = {}, []
+    for f in rest:
+        p, xy = f['properties'], tuple(f['geometry']['coordinates'])
+        if p.get('src') != 'osm':
+            out.append(f)
+            continue
+        twin = spots.get((xy, p.get('n')))
+        if twin is None:
+            spots[(xy, p.get('n'))] = f
+            out.append(f)
+        elif (p.get('n') or '').lower().startswith(names.get(p['s'], '?')):
+            out[out.index(twin)] = f
+            spots[(xy, p.get('n'))] = f
+    if len(out) < len(rest):
+        print('Listed under two states, kept once: %d' % (len(rest) - len(out)))
+    return out
 
 
 def moved(rest):

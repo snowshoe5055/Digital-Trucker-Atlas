@@ -1,5 +1,5 @@
 {
-"about": "Rest areas, truck parking and text stops whose published point is on the highway, on the wrong side of it, stacked on another one or away from the lot. scripts/build_stops.py moves them each time it rebuilds: s state, n name, road as the source writes it, from the source's point, to the lot (null = the source lists the same place twice: leave this one out). Checked Dec 27, 2026 on USGS aerial photos, with rest areas in OpenStreetMap (ODbL) as the guide.",
+"about": "Rest areas, truck parking and text stops whose published point is on the highway, on the wrong side of it, stacked on another one or away from the lot. scripts/build_stops.py moves them each time it rebuilds: s state, n name, road as the source writes it, from the source's point, to the lot (null = the source lists the same place twice: leave this one out). Checked Dec 27 and 29, 2026 on USGS aerial photos, with rest areas in OpenStreetMap (ODbL) as the guide.",
 "moves": [
 {"s": "AL", "n": "Grand Bay Welcome Center", "road": "I-10 EB", "from": [-88.39303, 30.47724], "to": [-88.38905, 30.47738]},
 {"s": "AL", "n": "Baldwin County Welcome Center", "road": "I-10 WB", "from": [-87.41828, 30.57572], "to": [-87.42229, 30.57801]},
@@ -337,6 +337,11 @@
 {"s": "WY", "n": "I-90 MM 175 Turnout westbound", "road": "I-90", "from": [-104.51967, 44.31972], "to": [-104.51963, 44.32004]},
 {"s": "WY", "n": "I-90 MM 60 Turnout eastbound", "road": "I-90", "from": [-106.63101, 44.33918], "to": [-106.63133, 44.33895]},
 {"s": "WY", "n": "I-90 MM 60 Turnout westbound", "road": "I-90", "from": [-106.63101, 44.33918], "to": [-106.63107, 44.33927]},
-{"s": "TX", "n": "", "road": "I-20W", "from": [-100.20862, 32.48743], "to": null}
+{"s": "TX", "n": "", "road": "I-20W", "from": [-100.20862, 32.48743], "to": null},
+{"s": "WY", "n": "I-90 MM 171 Turnout eastbound", "road": "I-90", "from": [-104.62402, 44.30029], "to": [-104.62363, 44.30031]},
+{"s": "WY", "n": "I-90 MM 171 Turnout westbound", "road": "I-90", "from": [-104.62402, 44.30029], "to": [-104.62426, 44.3004]},
+{"s": "TN", "n": "Truck parking, no facilities, I-40 west mile 102", "road": "I-40W", "from": [-88.47248, 35.76398], "to": [-88.48994, 35.76043]},
+{"s": "UT", "n": "Echo Reservoir(WB)", "road": "I-80", "from": [-111.40588, 40.98933], "to": [-111.4109, 40.93835]},
+{"s": "UT", "n": "Echo Reservoir (EB)", "road": "I-80", "from": [-111.40278, 40.98967], "to": [-111.41355, 40.94659]}
 ]
 }
