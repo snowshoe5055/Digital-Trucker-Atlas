@@ -102,10 +102,9 @@ def meters(a, b):
 
 def zion():
     paths = []
-    for a, g in rows(ROADS, "DOT_RTNAME LIKE '0009%' OR FULLNAME LIKE '%ZION%'", 'OBJECTID,FULLNAME,DOT_RTNAME', 'true', geometry='-112.9780,37.2080,-112.8740,37.2370',
+    for a, g in rows(ROADS, "FULLNAME = 'ZION PARK BLVD'", 'OBJECTID,FULLNAME,DOT_RTNAME', 'true', geometry='-112.9780,37.2080,-112.8740,37.2370',
                      geometryType='esriGeometryEnvelope', inSR=4326, spatialRel='esriSpatialRelIntersects'):
-        print('   Zion road piece: %s | %s | %s' % (a['FULLNAME'], a['DOT_RTNAME'], [[(round(p[0][0], 4), round(p[0][1], 4)), (round(p[-1][0], 4), round(p[-1][1], 4)), len(p)] for p in g.get('paths', [])]))
-        paths += [[[round(x, 5), round(y, 5)] for x, y in p] for p in g.get('paths', [])]
+        paths += [[[round(x, 5), round(y, 5)] for x, y in p] for p in g.get('paths', []) if p[0][0] > -112.9745]
     return paths
 
 
@@ -166,6 +165,8 @@ def signs():
         if NOT_TRUCKS.search(text) or (a['MUTCD'] or '').startswith('W12') or 'ACCESS' in text and 'BUSINESS' in text:
             continue
         code = (a['MUTCD'] or '').upper()
+        if re.search('[NP]X', a['ROUTE'][4:]):      # inside a port of entry
+            continue
         text = '' if re.fullmatch(r'0|GRAPHIC.*|NO TRUCKS|PROHIBITED', text) else text.replace('(NO TRUCKS)', 'NO TRUCKS').replace('(SYMBOL)', '').replace('(unreadable)', '')
         text = re.sub(r'\bG\.V\.W\.|\bG\.V\.W\b', 'GVW', re.sub(r'\s+', ' ', text).strip())
         kind, tons = ('weight' if code.startswith('R12') else 'no'), None
@@ -179,9 +180,9 @@ def signs():
             tons = int(re.search(r'(\d+) TONS', text)[1])
         out.append(point(a['BEG_LONG'], a['BEG_LAT'], {'k': 'sign', 'kind': kind, 'text': text, 'tons': tons, 'n': road(a['ROUTE'])}))
     seen, keep = [], []
-    for f in out:     # the same sign on both sides of the road
+    for f in sorted(out, key=lambda f: not f['properties'].get('text')):     # the same sign on both sides of the road
         here = (f['geometry']['coordinates'], f['properties']['kind'], f['properties'].get('text'))
-        if not any(meters(here[0], o[0]) < 60 and here[1:] == o[1:] for o in seen):
+        if not any(meters(here[0], o[0]) < 60 and here[1] == o[1] and here[2] in (o[2], None) for o in seen):
             seen.append(here)
             keep.append(f)
     return keep
@@ -207,6 +208,17 @@ def nice(s):
     return re.sub(r'\bUS-', 'US ', re.sub(r'\bSR-(\d+)', r'UT \1', s))
 
 
+def carried(s):
+    """'I-15 (SR-15) NBL' -> 'I-15 northbound', 'UNION PACIFIC RR' -> 'Union Pacific railroad'"""
+    s = re.sub(r'\s+', ' ', (s or '').replace('&amp', '')).strip()
+    n = road('%04d' % int(route_in(s) or 9999))
+    if n and not re.search('RAMP|RP\\.|BYPASS', s, re.I):
+        sides = {x for x in ('NB', 'SB', 'EB', 'WB') if x in s}
+        return n + {'NB': ' northbound', 'SB': ' southbound', 'EB': ' eastbound', 'WB': ' westbound'}[sides.pop()] if len(sides) == 1 else n
+    s = re.sub(r"[A-Z]{3,}", lambda m: m[0].capitalize(), s.replace('UTA,LIGHT RAIL LN', 'Trax light rail'))
+    return nice(re.sub(r'\bRR\b', 'railroad', s))
+
+
 def route_in(s):
     m = re.search(r'\b(?:I|US|SR|UT)[- ]*(\d+)', s or '')
     return m[1] if m else ''
@@ -229,6 +241,8 @@ def low():
             if SKIP.search(' '.join((name, a['FACILITY'] or ''))) or (deck and SKIP.search(name)):
                 print('   not a truck road: %.2f | %s | %s | under %s' % (feet, name, a['ROADWAY_NAME'], a['UNDER_ROADWAY_NAME']))
                 continue
+            if not deck and re.search('PARKING|GARAGE|GRAGE', a['UNDER_ROADWAY_NAME'] or '', re.I):
+                continue
             tunnel = a['STRUCTURE_NUMBER'] in ('0V  55', '0V  56')      # Red Canyon: 13 ft 6 in on the signs at both ends
             if tunnel and not deck and a['STRUCTURE_NUMBER'] == '0V  55':
                 continue
@@ -241,15 +255,12 @@ def low():
                 feet, deck, below = min(feet, 13.5), 1, 'UT 12'
             out.append(point(*a['at'], {'id': re.sub(r'\W+', '', a['STRUCTURE_NUMBER']) + ('d' if deck else ''), 'inches': math.floor(feet * 12 + 1e-6), 'feet': round(feet, 2),
                                         'over': nice(name), 'road': below if tunnel or not deck else nice(a['ROADWAY_NAME']), 'deck': deck,
-                                        'top': nice(a['FACILITY'] or a['ROADWAY_NAME']) if not deck else '', 'sign': 162 if tunnel else None,
+                                        'top': carried(a['FACILITY'] or a['ROADWAY_NAME']) if not deck else '', 'sign': 162 if tunnel else None,
                                         'note': 'UDOT: over 13 ft high, use the bypass road at mile 4.6. Call 435-893-4799 first.' if tunnel else ''}))
     groups = []
-    for b in bridges:
-        if meters(b['at'], (-111.6745, 41.0465)) < 900:
-            print('   Morgan:', b['STRUCT_NAME'], b['FACILITY'], b['UNDER_ROADWAY_NAME'], b['MIN_VERT_CLEARANCE_OVER'], b['MIN_VERT_CLEARANCE_UNDER'], b['at'])
     for a, g in rows(SIGNS, "MUTCD LIKE 'W12-2%'", FIELDS):
         h = height(re.sub(r'\s+', ' ', a['LEGEND'] or ''))
-        if not h or h[0] >= SHOW:
+        if not h or not h[1] or h[0] >= SHOW:
             continue
         s = {'at': [a['BEG_LONG'], a['BEG_LAT']], 'in': h[0], 'full': h[1], 'over': (a['MUTCD'] or '').upper() == 'W12-2A' or a['UTPOSITION'] in ('OVERHEAD', 'OTHER'), 'n': road(a['ROUTE']), 'r': a['ROUTE'], 'm': a['UDOT_BMP']}
         home = next((q for q in groups if any(meters(s['at'], o['at']) < 900 and o['n'] == s['n'] for o in q)), None)
@@ -278,10 +289,12 @@ def low():
             h.update(sign=inches, inches=min(inches, h['inches']))
             if not own and not h.get('road'):
                 h['road'] = q[0]['n']
+        elif hung and d < 60 and 90 > (near['MIN_VERT_CLEARANCE_UNDER'] or 99) > inches / 12 + 1:
+            print('      left out: measured more than a foot higher than the sign')
         elif hung and d < 60:
             deck = 1 if (near['MIN_VERT_CLEARANCE_UNDER'] or 99) > 90 else 0
             out.append(point(*near['at'], {'id': 's%s-%s' % (q[0]['r'], q[0]['m']), 'inches': inches, 'sign': inches, 'road': low_road, 'over': nice(near['STRUCT_NAME']),
-                                           'top': '' if deck else nice(near['FACILITY']), 'deck': deck, 'feet': None if deck else near['MIN_VERT_CLEARANCE_UNDER']}))
+                                           'top': '' if deck else carried(near['FACILITY']), 'deck': deck, 'feet': None if deck else near['MIN_VERT_CLEARANCE_UNDER']}))
         elif hung and spot.get('MIN_VERT_CLEARANCE_UNDER', 0) > 90:     # signs on the way to a truss or arch bridge
             out.append(point(*near['at'], {'id': 's%s-%s' % (q[0]['r'], q[0]['m']), 'inches': inches, 'sign': inches, 'road': q[0]['n'], 'over': nice(near['STRUCT_NAME']), 'deck': 1}))
         else:
