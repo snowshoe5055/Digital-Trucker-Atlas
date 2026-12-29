@@ -1,0 +1,106 @@
+   UT 9, Zion National Park: 1 points, miles 32.6 to 44.7 of 57.1
+   UT 128, Moab to Cisco: 415 points, miles 0 to 41.5 of 44.5
+   UT 148, Cedar Breaks: 24 points, miles 0 to 2.5 of 2.4
+   UT 39, Ogden Canyon ends at its junction, mile 13.8
+   UT 39, Ogden Canyon: 49 points, miles 9 to 13.8 of 67.7
+   UT 224, Empire Pass: 12 points, miles 0 to 1.2 of 11.6
+   UT 224, Deer Valley: 32 points, miles 1.2 to 4.3 of 11.6
+   UT 261, Moki Dugway: 41 points, miles 6.5 to 10.5 of 32.5
+   UT 14, Cedar City to US 89: 404 points, miles 0 to 41 of 40.4
+   UT 92, Alpine Loop: 146 points, miles 12.7 to 27.3 of 27.2
+   UT 143, Parowan to Brian Head: 108 points, miles 3.6 to 14.3 of 50.5
+   UT 153, east of Elk Meadows: 194 points, miles 21.1 to 40.5 of 40.4
+   UT 190, Big Cottonwood Canyon: 197 points, miles 0 to 19.8 of 19.7
+   UT 210, Little Cottonwood Canyon: 133 points, miles 0 to 13.5 of 13.4
+   UT 31, Fairview Canyon: 85 points, miles 0 to 8.5 of 47.6
+   Salt Lake City 200 S: 25 pieces
+   Salt Lake City 400 W: 13 pieces
+   Salt Lake City 600 N: 24 pieces
+   Salt Lake City 700 E: 7 pieces
+   Salt Lake City 700 W: 7 pieces
+   Salt Lake City 900 S: 18 pieces
+   Salt Lake City 900 W: 16 pieces
+   Salt Lake City 900 W: 8 pieces
+   Salt Lake City 1300 E: 6 pieces
+   Salt Lake City 1300 S: 9 pieces
+   Salt Lake City 2100 S: 59 pieces
+   Salt Lake City PARLEYS WAY: 11 pieces
+   Salt Lake City MAIN ST: 6 pieces
+   Salt Lake City N TEMPLE: 0 pieces
+   Salt Lake City STATE ST: 26 pieces
+bridges: 4309
+   not a truck road: 7.50 | West Temple over City Creek Parking | West Temple | under West Temple Parking Garage
+   not a truck road: 14.75 | I-84EB Bridge over Deep Creek | I-84 (SR-84) EBL | under I-84 (SR-84) EBL
+   not a truck road: 13.70 | I-70EB Bridge over Access Road,west of Clear Creek | I-70  (SR-70) EBL | under N Cedars Rd
+   not a truck road: 14.17 | I-15 NB over Deer Crossing, north of Mills Jct. | I-15 (SR-15) NB | under None
+   not a truck road: 8.00 | Cultural Center Dr Over West Valley Canal | Rosa Parks Drive | under None
+   not a truck road: 13.91 | I-15 NB Bridge over Valley Drainage Channel | I-15 (SR-15) NB | under I-15 (SR-15) NB
+   not a truck road: 10.00 | Three Gates Trail Under I-15 | I-15 NBL SBL, SR-97 | under None
+   not a truck road: 9.67 | NB SR-85 2700 S Ramp B over SUP | SR-85 | under None
+   not a truck road: 9.80 | NB SR-85 2700 S Ramp B over SUP | SR-85 | under None
+   not a truck road: 11.65 | US 40 Wildlife Crossing | US-40 (SR-40) | under None
+   not a truck road: 8.10 | 3200 N over Murdock Trail | None | under None
+   not a truck road: 8.01 | D AND RG Culvert for Legacy Trail | SR-67, Legacy Parkway | under None
+   not a truck road: 9.33 | Legacy Parkway over 1200 No. Trailhead Box | SR 67, Legacy Parkway | under None
+   not a truck road: 9.75 | Legacy Multi-use Trail Culvert | NB I-215 | under None
+   not a truck road: 8.99 | SR-71 Pedestrian Overpass, near 2700 West | SR-71, 123rd South | under SR-71, 123rd South
+   not a truck road: 13.70 | I-70WB Bridge over access road near Mill Creek | I-70  (SR-70) WBL | under I-70  (SR-70) WBL
+   not a truck road: 11.64 | I-15 NB over Wildlife Under pass at MP 123.7 | I -15 NB (SR-15) | under None
+   not a truck road: 12.83 | I-70EB Bridge over Clear Creek | I-70  (SR-70) EBL | under None
+   not a truck road: 8.47 | South Temple over City Creek Parking | South Temple | under Parking Grage
+   not a truck road: 13.25 | Deer Valley Lodge Bridge | Deer Valley Drive | under None
+   not a truck road: 10.01 | Walking Path-Storm Drain Under Dixie Drive | Dixie Drive (FA 3166) | under None
+   not a truck road: 8.99 | Ped. Walkway over Bangerter Hwy. @ 7900 S. | SR-154, Bangerter Highway | under SR-154, Bangerter Highway
+   not a truck road: 13.16 | Provo River Bridge at Nunn's Park | SR-189 | under SR-189
+   not a truck road: 7.84 | EB. Provo River Bridge on SR-265 | SR-265, EB | under SR-265, EB
+   not a truck road: 12.50 | I-70 WB Bridge over Westwater Wash | I-70 (SR-70) WBL | under Bureau of Land Management 191
+   not a truck road: 13.55 | Price River bridge at 2500 W.3550 North | County Road | under None
+   not a truck road: 13.00 | CENTER STREET BRIDGE | Center Street | under None
+   not a truck road: 13.50 | I-84 WB Bridge over Deep Creek at Snowville | I-84 (SR-84) WBL | under I-84 (SR-84) WBL
+   not a truck road: 12.56 | I-70EB Bridge over West Water Wash | I-70 (SR-70) EBL | under County Road
+   not a truck road: 14.33 | West Green River Railroad Underpass | SR-19 | under SR-19
+   not a truck road: 8.23 | West Temple over Conf Center Parking | West Temple | under None
+   not a truck road: 8.86 | Mill Creek Parkway Bridge | 500 WEST STREET (FA 1691) | under None
+   not a truck road: 14.57 | Flagstaff Skier Tunnel #1 | SR 224 | under None
+   not a truck road: 13.67 | I-15SB Bridge over Valley Draina | I-15  (SR-15) SBL | under I-15  (SR-15) SBL
+   not a truck road: 8.01 | I-15NB bridge over the Provo River | I-15NB., (SR-15) | under None
+   not a truck road: 7.02 | Flaming Gorge Dam Pedestrian Overpass | US-191 | under US-191
+   not a truck road: 12.82 | Deer Crossing Bridge on I-15 NB at  Co. Line | I-15 NB | under None
+   not a truck road: 13.91 | WEST of DEER CREEK DAM | None | under None
+   not a truck road: 12.35 | Deer Crossing Bridge on I-15SB near Co. Line | I-15 SB | under None
+   sign I-15 178 in x2 (overhead 2) at 40.81856,-111.91670; listed low bridge 5856 m ; nearest bridge 32 m US-89NB Ramp Bridge to I-15NB under 15.33
+   sign I-84 179 in x1 (overhead 1) at 41.04446,-111.52323; listed low bridge 10392 m ; nearest bridge 20 m West Henefer Interchange Bridge on I-84 under 15.15
+   sign UT 86 179 in x1 (overhead 1) at 41.04426,-111.52344; listed low bridge 38 m {'id': 's0084P-112.824', 'inches': 179, 'sign': 179, 'road': 'I-84', 'over': 'West Henefer Interchange Bridge on I-84'}; nearest bridge 38 m West Henefer Interchange Bridge on I-84 under 15.15
+   sign I-15 177 in x2 (overhead 0) at 37.24411,-113.35314; listed low bridge 26 m {'id': '3D680', 'inches': 178, 'feet': 14.9, 'over': 'I-15 SB Bridge at the North Leeds Interchange', 'road': 'I-15 SB, (UT 15)'}; nearest bridge 23 m I-15 NB Bridge at the North Leeds Interchange under 16.1
+   sign UT 266 178 in x2 (overhead 1) at 40.67444,-111.89673; listed low bridge 220 m {'id': '0C385', 'inches': 176, 'feet': 14.67, 'over': 'TRAX Bridge over 45th South at 100 West', 'road': 'UT 266'}; nearest bridge 5 m UPRR Bridge over 45th South at 200 West under 17.75
+   sign I-80 172 in x2 (overhead 0) at 41.15337,-111.14451; listed low bridge 25 m {'id': '4D652', 'inches': 174, 'feet': 14.57, 'over': 'I-80WB Bridge at Ranch Exit, east of Castle Rock', 'road': 'I-80 WBL'}; nearest bridge 25 m I-80EB Bridge at Access Int., E. of Castle Rock under 14.83
+   sign UT 282 168 in x1 (overhead 0) at 40.76053,-111.85167; listed low bridge 3304 m ; nearest bridge 199 m Campus Drive Walkway at U of U under 0
+   sign I-15 178 in x1 (overhead 1) at 40.05579,-111.73228; listed low bridge 14792 m ; nearest bridge 45 m I-15 SB Bridge at the Payson Interchange under 15.11
+   sign I-70 179 in x2 (overhead 0) at 38.87866,-111.56467; listed low bridge 28299 m ; nearest bridge 22 m I-70EB Bridge at the Spring Canyon Interchange under 15.7
+   sign UT 95 179 in x4 (overhead 0) at 37.89110,-110.37025; listed low bridge 150442 m ; nearest bridge 121 m Colorado River Arch Bridge at Lake Powell under 99.99
+   sign I-215 177 in x1 (overhead 1) at 40.70730,-111.79688; listed low bridge 2224 m ; nearest bridge 8 m Rocky Road Bridge over I-215 under 15.36
+   sign I-70 172 in x2 (overhead 0) at 38.58686,-112.58459; listed low bridge 23 m {'id': '2F193', 'inches': 174, 'feet': 14.5, 'over': 'I-70EB Bridge at the UT 161 Int. at Cove Fort', 'road': 'UT 161'}; nearest bridge 24 m I-70EB Bridge at the SR-161 Int. at Cove Fort under 14.5
+   sign UT 19 168 in x4 (overhead 2) at 38.99307,-110.18670; listed low bridge 77494 m ; nearest bridge 5 m West Green River Railroad Underpass under 14.33
+   sign I-15 177 in x2 (overhead 0) at 37.36153,-113.26218; listed low bridge 15254 m ; nearest bridge 15 m Snowfield Interchange Bridge under 16.68
+   sign US 89 174 in x2 (overhead 2) at 40.71826,-111.88826; listed low bridge 40 m {'id': '0C420', 'inches': 178, 'feet': 14.91, 'over': 'I-80 Bridge over State Street in SLC', 'road': 'US 89'}; nearest bridge 40 m I-80 Bridge over State Street in SLC under 14.91
+   sign UT 12 162 in x2 (overhead 0) at 37.74078,-112.29816; listed low bridge 52 m {'id': '0V56', 'inches': 177, 'feet': 14.83, 'over': 'Second Rock Tunnel in Red Canyon', 'road': 'UT 12'}; nearest bridge 53 m Second Rock Tunnel in Red Canyon under 14.83
+   sign UT 167 171 in x1 (overhead 0) at 41.13848,-111.82871; listed low bridge 8502 m ; nearest bridge 17 m I-84WB Bridge at the Mountain Green Int. under 15
+   sign I-15 174 in x1 (overhead 0) at 37.32607,-113.28516; listed low bridge 4419 m ; nearest bridge 23 m Browse Interchange Bridge under 16.16
+   sign UT 115 178 in x1 (overhead 1) at 40.05524,-111.73224; listed low bridge 99 m {'id': 's0015N-251.172', 'inches': 178, 'sign': 178, 'road': 'I-15', 'over': 'I-15 SB Bridge at the Payson Interchange'}; nearest bridge 34 m I-15NB Bridge at the Payson Interchange under 15.23
+   sign I-15 174 in x2 (overhead 1) at 40.74751,-111.89548; listed low bridge 93 m {'id': '2C402', 'inches': 177, 'feet': 14.83, 'over': '9th South Ramp EB Over 2nd W. and W.Temple', 'road': '200 W'}; nearest bridge 93 m 9th South Ramp EB Over 2nd W. and W.Temple under 14.83
+   sign UT 147 179 in x2 (overhead 2) at 40.11513,-111.63564; listed low bridge 4805 m ; nearest bridge 23 m US-6 Bridge over SR-147 (4th No. St.) under 15.16
+   sign UT 83 176 in x4 (overhead 4) at 41.81713,-112.41223; listed low bridge 31 m {'id': '4D619', 'inches': 177, 'feet': 14.83, 'over': 'Westbound Howell Interchange Bridge', 'road': 'I-84 WBL'}; nearest bridge 24 m Howell Interchange Eastbound Bridge under 19.41
+   sign UT 140 144 in x1 (overhead 0) at 40.48624,-111.91044; listed low bridge 923 m ; nearest bridge 326 m East Jordan Canal Culvert on SR-140 under 0
+   sign I-80 172 in x2 (overhead 0) at 41.20078,-111.10828; listed low bridge 28 m {'id': '0E1160', 'inches': 171, 'feet': 14.25, 'over': 'Wahsatch Interchange Bridge', 'road': 'I-80'}; nearest bridge 27 m Wahsatch Interchange Bridge under 14.25
+   sign I-84 171 in x1 (overhead 1) at 41.13816,-111.82865; listed low bridge 33 m {'id': 's0167P-0.039', 'inches': 171, 'sign': 171, 'road': 'UT 167', 'over': 'I-84WB Bridge at the Mountain Green Int'}; nearest bridge 21 m I-84EB, Mountain Green Interchange Bridge under 17.39
+   sign I-80 171 in x1 (overhead 0) at 40.72412,-111.77267; listed low bridge 2757 m ; nearest bridge 808 m Rock Quarry Interchange Bridge on I-80 under 17.35
+   sign UT 48 177 in x1 (overhead 0) at 40.62100,-111.90512; listed low bridge 5982 m ; nearest bridge 30 m UTA, FRONT RUNNER BRIDGE AT 7200 SOUTH under 17.33
+   sign UT 196 96 in x1 (overhead 0) at 40.74616,-112.65280; listed low bridge 62557 m ; nearest bridge 22 m I-80WB Bridge at the Rowley Interchange under 15.91
+   sign US 89 179 in x2 (overhead 2) at 40.86896,-111.89225; listed low bridge 5938 m ; nearest bridge 21 m Old Bamberger Railroad Overpass Bridge under 15.11
+   sign I-15 178 in x1 (overhead 0) at 40.81350,-111.92252; listed low bridge 757 m ; nearest bridge 4 m On I-15 NB, south of 2300 N, SLC underpass under -1
+   sign I-80 177 in x1 (overhead 1) at 40.71282,-111.82241; listed low bridge 33 m {'id': '4F793', 'inches': 177, 'feet': 14.75, 'over': 'I-80 Westbound over UT 195 at 2300 East', 'road': 'I-80 WB'}; nearest bridge 33 m I-80 Westbound over SR-195 at 2300 East under 14.75
+   sign I-84 159 in x2 (overhead 2) at 41.92455,-112.63527; listed low bridge 25 m {'id': '4D646', 'inches': 162, 'feet': 13.5, 'over': 'I-84WB Bridge at the East Snowville Interchange', 'road': 'I-84 WBL'}; nearest bridge 25 m I-84WB Bridge at the East Snowville Interchange under 13.5
+   sign I-80 178 in x2 (overhead 2) at 40.71876,-111.84213; listed low bridge 1800 m ; nearest bridge 41 m 1700 East over I-80 under 17.25
+{'ban': 6, 'warn': 4, 'pilot': 3, 'route': 14, 'sign': 70, 'clear': 67}
+wrote data/ut-truck.geojson: 97
+wrote data/ut-clearances.geojson: 67
