@@ -1598,6 +1598,8 @@
           where: p.sign ? 'On ' + (p.road || 'a Seattle street') : 'On ' + (p.road || 'a local road') + (p.deck ? ' (overhead part of the bridge)' : ''),
           detail: [p.over ? 'Bridge: ' + p.over : '',
                    p.sign ? 'The height on Seattle\'s low clearance sign.' : p.deck ? '' : 'Lowest point the state measured. It can be over the edge of the road, so go by the sign.',
+                   p.w ? { closed: 'The bridge is also closed.', other: 'It also has a special limit. Read the sign.', advised: 'A weight limit is also advised.',
+                           posted: 'It also has a weight limit. Read the sign for the tons.' }[p.w] || 'Weight limit: ' + p.w : '',
                    p.rough ? 'The state gives only a rough spot for this bridge.' : ''].filter(x => x).join('\n'),
           source: p.sign ? 'City of Seattle street signs' : 'WSDOT bridge inventory (state, county, city and railroad bridges)'
         }) },

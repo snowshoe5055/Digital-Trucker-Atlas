@@ -239,6 +239,14 @@ def tidy(s):
     return re.sub(r'(^|\. )(\w)', lambda m: m[1] + m[2].upper(), s)
 
 
+def block(desc):
+    """17TH NB AVE NE 0560 BLOCK E SIDE ( 20) ... -> 17th Ave NE, 5600 block"""
+    m = re.match(r'(.*?) (\d{4}) BLOCK', re.sub(r' [NSEW]B (?=(AVE|ST|WAY|RD|BLVD|DR)\b)', ' ', (desc or '').split(' (')[0].strip().upper()))
+    if not m:
+        return neat((desc or '').split(' (')[0].upper())
+    return '%s, %d block' % (neat(m[1]), int(m[2]) * 10)
+
+
 def seattle():
     streets, signs, clear = [], [], []
     for a, g in rows(SEATTLE + 'Freight/FeatureServer/0', where="MJTRK_STR_FLAG='Y'"):
@@ -262,7 +270,7 @@ def seattle():
         if low:
             inches = int(low[1]) * 12 + int(low[2] or 0)
             if 84 <= inches < SHOW:
-                clear.append(point(lon, lat, {'id': a['UNITID'], 'inches': inches, 'sign': 1, 'road': (a.get('UNITDESC') or '').split(' (')[0].strip().title(), 'over': ''}))
+                clear.append(point(lon, lat, {'id': a['UNITID'], 'inches': inches, 'sign': 1, 'road': block(a.get('UNITDESC')), 'over': ''}))
                 kinds['clearance'] += 1
             continue
         turn = re.search(r'NO (RIGHT|LEFT|135-DEGREE RIGHT) TURN|CIRCLE OVER (LEFT|LT|RT|135 RT) ARROW|NO TURNS ONTO (\w+)', up)
@@ -271,13 +279,15 @@ def seattle():
             who = ('trucks over 40 ft' if '40 FT' in up else 'combination trucks' if 'COMBINATION' in up
                    else 'vehicles over 10,000 lb' if re.search('10,?000', up) else 'trucks')
             kinds['turn'] += 1
-            signs.append(point(lon, lat, {'k': 'sign', 'kind': 'turn', 'n': (a.get('UNITDESC') or '').split(' (')[0].strip().title(),
+            signs.append(point(lon, lat, {'k': 'sign', 'kind': 'turn', 'n': block(a.get('UNITDESC')),
                                           'text': 'No turn %s for %s' % (way, who) if turn[3] else 'No %s turn for %s' % (way, who)}))
             continue
         if re.search(r'PARK|EMERGENCY VEH|LOAD ONLY|LOAD/UNLOAD|LOAD AND|\bCLZ\b|TRUCK ROUTE|TURN ?AROUND|LANE|STOPS|TAZ|OVERLEGAL|CURB', up):
             kinds['left out'] += 1
             continue
-        no = re.search(r'NO VEHICLES OVER|\[NO TRUCKS\]|SLASHED RED CIRCLE OVER TRUCK|LOCAL ACCESS ONLY|NO TRUCKS|VEHS? OVER 10,?000.*EXCEPT', up)
+        if 'VIADUCT' in up or 'COLUMBIA ST RAMP' in up:        # the Alaskan Way Viaduct was torn down in 2019
+            continue
+        no = re.search(r'NO VEHICLES OVER|\[NO TRUCKS\]|SLASHED (?:RED )?CIRCLE OVER TRUCK|LOCAL ACCESS ONLY|NO TRUCKS|VEHS? OVER 10,?000.*EXCEPT', up)
         weight = re.search(r'WEIGHT LIMIT|OVER \d+ ?T\b', up)
         if not no and not weight:
             kinds['other'] += 1
@@ -289,7 +299,7 @@ def seattle():
         text = re.sub(r'(\d+) ?T\b', r'\1 tons', text)
         text = text.replace('[NO TRUCKS]', 'No trucks').replace('[SLASHED RED CIRCLE OVER TRUCK]', 'No trucks').replace('[TRUCK]', 'truck').replace('[COMBINATION TRUCK]', 'combination truck')
         signs.append(point(lon, lat, {'k': 'sign', 'kind': 'no' if no else 'weight', 'text': tidy(re.sub(r'\[|\]', '', text)),
-                                      'n': (a.get('UNITDESC') or '').split(' (')[0].strip().title()}))
+                                      'n': block(a.get('UNITDESC'))}))
     print('Seattle signs:', dict(kinds))
     # The same sign faces both ways and repeats along a block: one dot per 60 m and text
     out = []
@@ -300,6 +310,11 @@ def seattle():
             continue
         out.append(f)
     return streets, out, clear
+
+
+# Rest areas whose place WSDOT writes in its own way
+PLACE = {'PROSSER': 'I-82, exit 80', 'SCHRAG SRA WB': 'I-90 Westbound, mile 199', 'SCHRAG SRA EB': 'I-90 Eastbound, mile 199',
+         'BEVIN LAKE': 'US 12, mile 126', 'ELBE': 'SR 7, mile 17', 'TRAVELERS REST': 'I-90, exit 53'}
 
 
 def stops():
@@ -321,7 +336,8 @@ def stops():
         road = 'I-82' if road == 'SR 82' else 'US 195' if a['SiteName'].startswith('HORN SCHOOL') else road
         near = min(spaces, key=lambda s: math.hypot((s['Longitude'] - g['x']) * 0.68, s['Latitude'] - g['y']))
         far = math.hypot((near['Longitude'] - g['x']) * 0.68, near['Latitude'] - g['y']) * 69
-        rest.append(point(g['x'], g['y'], {'k': 'rest', 'n': name + ' Rest Area', 'd': ' '.join(x for x in (road, {'NB': 'Northbound', 'SB': 'Southbound', 'EB': 'Eastbound', 'WB': 'Westbound'}.get(side, '')) if x) +
+        rest.append(point(g['x'], g['y'], {'k': 'rest', 'n': name.replace('Seatac', 'SeaTac') + ' Rest Area', 'd':
+                                           next((v for k, v in PLACE.items() if a['SiteName'].startswith(k)), '') or ' '.join(x for x in (road, {'NB': 'Northbound', 'SB': 'Southbound', 'EB': 'Eastbound', 'WB': 'Westbound'}.get(side, '')) if x) +
                                            (', mile %d' % round(float(loc[3])) if loc else ''),
                                            'p': near.get('FINAL_SPAC') if far < 0.4 and near.get('Public___P') == 'Public' and 'eigh' not in (near.get('Type') or '') else None,
                                            'src': 'WSDOT'}))
@@ -338,6 +354,19 @@ def stops():
                                             'p': a.get('parking_stall'), 'src': 'Washington State Patrol scale houses'}))
         print('   scale:', a.get('scale_house'), a.get('name'), '|', road, a.get('mp_display'), '|', a.get('city'), round(g['y'], 5), round(g['x'], 5), a.get('parking_stall'))
     return rest, weigh
+
+
+def both(posted, clear):
+    """An old truss can be low and weight-posted: its two dots sit on one spot, so the height popup also names the limit (w)"""
+    at = {f['properties']['id']: f['properties'] for f in posted}
+    n = 0
+    for f in clear:
+        p = f['properties']
+        b = at.get(p['id'][:8])
+        if p.get('deck') and b:
+            p['w'] = b.get('d') or b['s']
+            n += 1
+    print('Low bridges that also have a weight limit:', n)
 
 
 def save(path, feats):
@@ -362,6 +391,7 @@ def main():
     short = {k: v for k, v in counts.items() if v < MIN[k]}
     if short:
         raise SystemExit('Too few, keeping the saved files: %s' % short)
+    both(posted, clear)
     save('data/wa-truck.geojson', bans + streets + posted + signs)
     save('data/wa-clearances.geojson', clear)
     save('data/official-stops/WA-rest.geojson', rest)
