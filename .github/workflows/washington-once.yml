@@ -35,7 +35,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/wa-truck.geojson data/wa-clearances.geojson data/raw/wa-report.txt data/osm-truck data/*.geojson data/official-stops || true
+          for p in data/wa-truck.geojson data/wa-clearances.geojson data/raw/wa-report.txt data/osm-truck data/*.geojson data/official-stops; do [ -e "$p" ] && git add "$p"; done
           git diff --cached --quiet && exit 0
           git commit -qm "Washington data (first download)"
           git stash -q -u || true

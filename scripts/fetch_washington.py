@@ -99,7 +99,7 @@ def neat(s):
     return re.sub(r'\b(US|SR|I)-?\s?0*(\d+)', lambda m: m[1] + ('-' if m[1] == 'I' else ' ') + m[2], s)
 
 
-ROAD = re.compile(r"\b(ST|STREET|AVE|AVENUE|RD|ROAD|WAY|WY|DR|DRIVE|BLVD|LANE|LN|HWY|HIGHWAY|PKWY|LOOP|PL|CT|RAMP|RAMPS|"
+ROAD = re.compile(r"\b(PARKWAY|ST|STREET|AVE|AVENUE|RD|ROAD|WAY|WY|DR|DRIVE|BLVD|LANE|LN|HWY|HIGHWAY|PKWY|LOOP|PL|CT|RAMP|RAMPS|"
                   r"SR ?-?\d+|US ?-?\d+|I-?\d+|CITY STREETS|STREETS)\b", re.I)
 NOT_ROAD = re.compile(r'\b(CREEK|CR|RIVER|RIV|SLOUGH|CANAL|LAKE|LK|WASH|TRAIL|PED|PEDESTRIAN|BIKE|CROSSING|GAME|CATTLE|PASS|BAY|'
                       r'TRIBUTARY|FISH|PASSAGE|CULVERT|DITCH|CHANNEL|TERRAIN|SWALE|GULCH|ACCESS|MAINT|MAINTENANCE|PRIVATE|FARM|'
@@ -111,7 +111,10 @@ def road_under(a):
     """The public road under a bridge, or '' when only water, a trail, a track or a private lane is named there."""
     if a.get('OnUnderCode') == '2':          # the record itself is the route under the structure
         name = a.get('FeatureName') or a.get('CrossingDescription') or ''
-        return '' if NOT_ROAD.search(name) and not re.search(r'\b(SR|US|I)[ -]?\d', name) else name
+        return name if ROAD.search(name) or not NOT_ROAD.search(name) else ''
+    m = re.match(r'BURKE GILMAN TR/(.+)', a.get('CrossingDescription') or '')
+    if m:                                    # the trail's old railroad bridges over Seattle streets
+        return m[1]
     m = re.search(r'\bOVER\b(.+)$', a.get('CrossingDescription') or '', re.I)
     if not m:
         return ''
@@ -213,7 +216,8 @@ def seattle():
     where = ("CURRENT_STATUS='INSVC' AND (UPPER(TEXT) LIKE '%TRUCK%' OR UPPER(TEXT) LIKE '%GVW%' OR UPPER(TEXT) LIKE '%CLEARANCE%'"
              " OR UPPER(TEXT) LIKE '%WEIGHT LIMIT%')")
     kinds = collections.Counter()
-    for a, g in rows(SEATTLE + 'SDOT_Street_Signs/FeatureServer/0', where=where, fields='OBJECTID,UNITID,SIGNTYPE,TEXT,UNITDESC,SHAPE_LNG,SHAPE_LAT'):
+    service = SEATTLE + 'SDOT_Street_Signs/FeatureServer'      # its layer number changes when the city reloads it
+    for a, g in rows('%s/%d' % (service, get(service, {'f': 'json'})['layers'][0]['id']), where=where, fields='OBJECTID,UNITID,SIGNTYPE,TEXT,UNITDESC,SHAPE_LNG,SHAPE_LAT'):
         raw, lon, lat = a.get('TEXT') or '', a.get('SHAPE_LNG'), a.get('SHAPE_LAT')
         if not lon or not lat:
             continue
