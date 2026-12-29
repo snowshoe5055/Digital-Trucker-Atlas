@@ -8,9 +8,17 @@
 <title>Truck rules</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
+<script src="night.js"></script>
+<script>
+  // Same Night setting as the map. In auto, a phone set to dark also gets the dark page.
+  document.documentElement.dataset.theme = Night.isOn() || (Night.mode === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+</script>
 <style>
   :root { --bg:#eef1f4; --card:#fff; --ink:#1d2733; --muted:#5b6673; --line:#d7dde4; --green:#2e5d1f; --red:#c62828; --amber:#f2a900; --blue:#1a5fb4; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#14181d; --card:#1e242b; --ink:#e7ebef; --muted:#9aa5b1; --line:#333c46; --blue:#78aeff; } }
+  :root[data-theme="dark"] { --bg:#14181d; --card:#1e242b; --ink:#e7ebef; --muted:#9aa5b1; --line:#333c46; --blue:#78aeff; color-scheme:dark; }
+  :root[data-theme="dark"] .num, :root[data-theme="dark"] .hit .id { color:#8fcf78; }
+  :root[data-theme="dark"] .banner { background:#3a3016; color:#ffe9b0; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   .banner { background:#fff7d6; color:#5a4500; padding:8px 16px; font-size:13px; text-align:center; }

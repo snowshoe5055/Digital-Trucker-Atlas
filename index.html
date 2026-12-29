@@ -15,6 +15,8 @@
   <meta name="application-name" content="Truck Atlas">
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="night.js"></script>
+  <script>document.documentElement.classList.toggle('night', Night.isOn());   // before anything is drawn, so no white flash</script>
   <style>
     html, body { margin: 0; height: 100%; }
     #map { height: 100%; }
@@ -284,6 +286,60 @@
       border: 2px solid #12304f; background: #12304f; color: white; font: bold 14px sans-serif; cursor: pointer;
     }
     #install-button[hidden] { display: none; }
+
+    /* Night mode: button bottom left above Tolls; html.night is set by setNight */
+    #night-toggle {
+      position: absolute; bottom: 300px; left: 10px; z-index: 1;
+      background: white; color: #3a3f8f; border: 2px solid #3a3f8f; border-radius: 8px;
+      font: bold 14px sans-serif; padding: 8px 10px; min-height: 40px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+    @media (max-height: 430px) { #night-toggle { bottom: 40px; left: 112px; } }   /* phone held sideways: no room above Tolls */
+    html.night { color-scheme: dark; --box: #1b222b; --ink: #e6eaee; --soft: #a9b4bf; --rule: #38424d; --link: #7db4ff; }
+    html.night body, html.night #map { background: #12161c; }
+    html.night #status, html.night #search form, html.night #search-results, html.night #key, html.night #state-panel,
+    html.night .maplibregl-popup-content, html.night #terms .panel, html.night #report .panel, html.night #report-aim .bar { background: var(--box); color: var(--ink); }
+    html.night #search input, html.night #terms .text, html.night .route-name, html.night .route-desc, html.night #install-box,
+    html.night #state-panel .close, html.night #report .x { color: var(--ink); }
+    html.night #search-clear, html.night #search-results .sub, html.night #search-results .note, html.night #search-results .credit,
+    html.night .route-note, html.night .coords-note, html.night #key .when, html.night #state-panel .src, html.night #state-panel .credit,
+    html.night #report .hint, html.night .maplibregl-popup-close-button { color: var(--soft); }
+    html.night #search-results li, html.night #state-panel td, html.night #state-panel .credit, html.night #terms .text,
+    html.night #install-box, html.night .stops-popup .route-popup + .route-popup { border-color: var(--rule); }
+    html.night #search-results li.active, html.night #search-results li:hover { background: #2a3542; }
+    html.night #search-results .credit { background: #161c23; }
+    html.night .coords-text, html.night #state-panel .src a, html.night #key .terms-link { color: var(--link); }
+    html.night .coords-view:not(.first) { background: #1f2b39; color: var(--link); border-color: var(--link); }
+    html.night .coords-copy { background: #2a333d; color: var(--ink); border-color: #5a6672; }
+    html.night #state-panel th { color: #8fcf78; }
+    html.night #state-panel .basic { background: #3a3016; color: #ffe9b0; }
+    html.night #terms h2, html.night #terms .text h3, html.night #report h2, html.night #report .pick b { color: #a9c8ea; }
+    html.night #terms .lead, html.night #report .safe, html.night #report .err { color: #ff8a8a; }
+    html.night #terms-disagree { background: var(--box); color: #ff8a8a; border-color: #ff8a8a; }
+    html.night #terms-agree:not(:disabled), html.night #install-button, html.night #report .send:not(:disabled), html.night #report-aim .bar .yes { background: #2c659c; border-color: #2c659c; color: white; }
+    html.night #terms-closed button, html.night #report .pick, html.night #report .small, html.night #report-aim .bar button:not(.yes) { background: var(--box); color: #a9c8ea; border-color: #6f93b8; }
+    html.night #report .pick { color: var(--ink); }
+    html.night #report input[type=text], html.night #report select, html.night #report textarea, html.night #report .hits button { background: #12161c; color: var(--ink); border-color: #5a6672; }
+    /* Map buttons: dark, with the same color lightened. The ones that are on keep their solid color. */
+    html.night #hazmat-toggle:not([aria-pressed="true"]) { background: var(--box); color: #dd8cf0; border-color: #dd8cf0; }
+    html.night #key-toggle:not([aria-expanded="true"]) { background: var(--box); color: #a9c8ea; border-color: #a9c8ea; }
+    html.night #limits-toggle:not([aria-pressed="true"]), html.night #rules-link { background: var(--box); color: #8fcf78; border-color: #8fcf78; }
+    html.night #satellite-toggle:not([aria-pressed="true"]) { background: var(--box); color: #7fcfb3; border-color: #7fcfb3; }
+    html.night #stops-toggle:not([aria-pressed="true"]) { background: var(--box); color: #7db4ff; border-color: #7db4ff; }
+    html.night #tolls-toggle:not([aria-pressed="true"]) { background: var(--box); color: #f2c230; border-color: #f2c230; }
+    html.night #overview-toggle:not([aria-pressed="true"]) { background: var(--box); color: #ffa45c; border-color: #ffa45c; }
+    html.night #report-toggle { background: var(--box); color: #ff8a8a; border-color: #ff8a8a; }
+    html.night #night-toggle { background: var(--box); color: #b9bdff; border-color: #b9bdff; }
+    /* The map software's own parts */
+    html.night .maplibregl-ctrl-group { filter: invert(0.88) hue-rotate(180deg); }
+    html.night .maplibregl-ctrl-scale { background: rgba(27,34,43,0.8); color: var(--ink); border-color: var(--soft); }
+    html.night .maplibregl-ctrl-attrib { background: rgba(27,34,43,0.85); color: var(--soft); }
+    html.night .maplibregl-ctrl-attrib a { color: #c5ced7; }
+    html.night .maplibregl-ctrl-attrib-button { filter: invert(0.85); }
+    html.night .maplibregl-popup-anchor-top .maplibregl-popup-tip, html.night .maplibregl-popup-anchor-top-left .maplibregl-popup-tip, html.night .maplibregl-popup-anchor-top-right .maplibregl-popup-tip { border-bottom-color: #1b222b; }
+    html.night .maplibregl-popup-anchor-bottom .maplibregl-popup-tip, html.night .maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip, html.night .maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip { border-top-color: #1b222b; }
+    html.night .maplibregl-popup-anchor-left .maplibregl-popup-tip { border-right-color: #1b222b; }
+    html.night .maplibregl-popup-anchor-right .maplibregl-popup-tip { border-left-color: #1b222b; }
   </style>
 </head>
 <body>
@@ -412,6 +468,7 @@
   <button id="key-toggle" type="button" aria-expanded="false" aria-controls="key">Key</button>
   <button id="limits-toggle" type="button" aria-pressed="false">Limits</button>
   <button id="satellite-toggle" type="button" aria-pressed="false" title="Aerial photos under the map">Satellite</button>
+  <button id="night-toggle" type="button" aria-pressed="false">Night: auto</button>
   <button id="tolls-toggle" type="button" aria-pressed="false" title="Toll roads (FHWA)">Tolls</button>
   <button id="stops-toggle" type="button" aria-pressed="false" title="Weigh stations, rest areas, service plazas, truck parking and runaway truck ramps">Stops</button>
   <a id="rules-link" href="rules.html" title="Hours of service, hazmat and FMCSA rules">Rules</a>
@@ -448,6 +505,7 @@
     <div class="row"><span class="line" style="border-color:#3d3d3d"></span>State border</div>
     <div class="row"><span class="line" style="border-color:#ff7a00;border-top-width:2px"></span>Federal STAA route, rough (zoomed out; turn off with Far view)</div>
     <div class="row"><span class="sign" style="color:#1b4d3e;font-weight:bold">Sat.</span>Satellite button: aerial photos (USGS), sharp to about street level</div>
+    <div class="row"><span class="sign" style="color:#3a3f8f;font-weight:bold">Night</span>Night button: auto goes dark from sunset to sunrise. Tap to switch now, tap again for auto. Some lines get lighter so they show up</div>
     <div class="row"><span class="sign" style="color:#263238;font-size:20px;line-height:1">&#9679;</span>NYC river crossing: tap for height, width, truck and hazmat rules (red = no trucks)</div>
     <div class="row"><span class="sign" style="color:#2e5d1f;font-weight:bold">Limits</span>Tap the button, then a state, for its size and weight limits</div>
     <div class="when" id="data-date">Saved map data: date unknown</div>
@@ -488,13 +546,122 @@
       center: [-98.5, 39.5],
       zoom: 3.5
     });
+
+    // ---------- Night mode (the setting and sunset times are in night.js) ----------
+    // The loaded map is recolored in place, so the truck layers stay put and saved offline areas work as they are.
+    // Truck layer colors too dim on a dark map, and what they turn into. The map key uses the same list.
+    const NIGHT_COLORS = {
+      '#d7191c': '#ff5252', '#c2185b': '#ff6fa5', '#1f6fd1': '#3f8dfa', '#64a8f0': '#a8d0fb',
+      '#8000ff': '#a673ff', '#8e44ad': '#e8a5f7', '#7b1fa2': '#d65fe8', '#5d4037': '#c99b6d', '#8d6e63': '#e6d2c3',
+      '#455a64': '#a5b9c4', '#263238': '#b5c4cc', '#3d3d3d': '#9aa5b0', '#2e7d32': '#5fbd64', '#00838f': '#2fbccb',
+      '#00897b': '#2fc7b3', '#2e5d1f': '#8fcf78', '#1b4d3e': '#7fcfb3', '#3a3f8f': '#b9bdff',
+      '#3e2723': '#f3e4da', '#6b4e00': '#f2c230', '#fff6cc': '#2a2106'
+    };
+    const NIGHT_LAND = '#171c23', NIGHT_HALO = '#0f1318';
+    let nightOn = false;
+    let baseLayers = null;          // ids of the background map's own layers
+    const dayPaint = new Map();     // layer id -> its daytime colors, while it is dark
+
+    // Night colors for one layer of the background map, by what it shows
+    function nightBase(layer) {
+      const id = layer.id, kind = layer['source-layer'] || '', paint = layer.paint || {};
+      if (layer.type === 'background') return { 'background-color': NIGHT_LAND };
+      if (layer.type === 'raster') return { 'raster-brightness-max': 0.2, 'raster-saturation': -0.6 };
+      if (/shield/.test(id)) return { 'icon-opacity': 0.85 };   // route number signs keep their own dark numbers
+      if (layer.type === 'symbol') {
+        const water = kind.startsWith('water'), road = kind.startsWith('transportation'), poi = kind === 'poi';
+        return { 'text-color': water ? '#9cc6f0' : road ? '#dde4eb' : poi ? '#b9c3cd' : '#ffffff',
+                 'text-halo-color': NIGHT_HALO, 'icon-opacity': poi ? 0.6 : 0.85 };
+      }
+      if (layer.type === 'fill-extrusion') return { 'fill-extrusion-color': '#242b34' };
+      if (layer.type === 'fill') {
+        if (paint['fill-pattern']) return { 'fill-opacity': 0.08 };
+        const color = kind === 'water' ? '#0b1826' : kind === 'park' || /wood|grass|cemetery|pitch|track/.test(id) ? '#1a271f' :
+          kind === 'building' ? '#242b34' : /ice/.test(id) ? '#2a333c' : '#1c222a';
+        return { 'fill-color': color, 'fill-outline-color': kind === 'building' ? '#2f3843' : color };
+      }
+      if (layer.type === 'line') {
+        return { 'line-color': kind.startsWith('water') ? '#13293f' : kind === 'park' ? '#22332a' : kind === 'boundary' ? '#56616d' :
+          kind === 'aeroway' ? '#2b323b' : /casing/.test(id) ? '#0f1318' : /rail/.test(id) ? '#3a424c' : /path/.test(id) ? '#2b323b' :
+          /motorway/.test(id) ? '#c29a5e' : /trunk|primary/.test(id) ? '#939eab' : /secondary|tertiary|link/.test(id) ? '#76818e' : '#535e6b' };
+      }
+      return {};
+    }
+
+    // Night colors for one of our own layers
+    function nightTruck(layer) {
+      if (layer.type === 'raster') return { 'raster-brightness-max': 0.55 };   // aerial photos
+      const change = value => Array.isArray(value) ? value.map(change) : (typeof value === 'string' && NIGHT_COLORS[value.toLowerCase()]) || value;
+      const out = {};
+      for (const [name, value] of Object.entries(layer.paint || {})) {
+        if (name === 'text-halo-color') out[name] = value === 'white' ? NIGHT_HALO : change(value);
+        else if (name.endsWith('-color')) out[name] = change(value);
+      }
+      return out;
+    }
+
+    function darken(layer) {
+      if (dayPaint.has(layer.id)) return;
+      const colors = baseLayers.has(layer.id) ? nightBase(layer) : nightTruck(layer);
+      const day = {};
+      for (const name of Object.keys(colors)) {
+        day[name] = map.getPaintProperty(layer.id, name);
+        map.setPaintProperty(layer.id, name, colors[name]);
+      }
+      dayPaint.set(layer.id, day);
+    }
+
+    // State files add their layers when the map gets near, so each new one is darkened as it arrives
+    const plainAddLayer = map.addLayer.bind(map);
+    map.addLayer = (layer, before) => {
+      plainAddLayer(layer, before);
+      if (nightOn && baseLayers) darken(layer);
+      return map;
+    };
+
+    function setNight() {
+      nightOn = Night.isOn();
+      const button = document.getElementById('night-toggle');
+      button.textContent = 'Night: ' + Night.mode;
+      button.setAttribute('aria-pressed', nightOn ? 'true' : 'false');
+      button.title = Night.mode === 'auto' ? 'Dark from sunset to sunrise. Tap to switch now' : 'Tap to go back to auto (dark from sunset to sunrise)';
+      document.documentElement.classList.toggle('night', nightOn);
+      document.querySelector('meta[name="theme-color"]').content = nightOn ? '#12161c' : '#12304f';
+      document.querySelectorAll('#key [style]').forEach(el => {
+        el.dayStyle = el.dayStyle || el.getAttribute('style');
+        el.setAttribute('style', nightOn ? el.dayStyle.replace(/#[0-9a-f]{6}/gi, c => NIGHT_COLORS[c.toLowerCase()] || c) : el.dayStyle);
+      });
+      if (!baseLayers) return;   // the map's style isn't here yet; style.load below runs this again
+      if (nightOn) {
+        map.getStyle().layers.forEach(darken);
+      } else {
+        dayPaint.forEach((day, id) => {
+          if (map.getLayer(id)) Object.keys(day).forEach(name => map.setPaintProperty(id, name, day[name]));
+        });
+        dayPaint.clear();
+      }
+    }
+
+    map.on('style.load', () => {
+      baseLayers = new Set(map.getStyle().layers.map(l => l.id));
+      dayPaint.clear();
+      setNight();
+    });
+    document.getElementById('night-toggle').addEventListener('click', () => { Night.tap(); setNight(); });
+    const checkSun = () => { if (Night.isOn() !== nightOn) setNight(); };
+    setInterval(checkSun, 60000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) checkSun(); });
+    setNight();
+
     map.addControl(new maplibregl.NavigationControl());
     // Blue "you are here" dot; tap the button to follow along as you drive
-    map.addControl(new maplibregl.GeolocateControl({
+    const locate = new maplibregl.GeolocateControl({
       positionOptions: { enableHighAccuracy: true },
       trackUserLocation: true,
       showAccuracyCircle: false
-    }));
+    });
+    locate.on('geolocate', e => { Night.place = [e.coords.latitude, e.coords.longitude]; checkSun(); });   // exact sunset where you are
+    map.addControl(locate);
     map.addControl(new maplibregl.ScaleControl({ unit: 'imperial' }));
 
     // Map key button
