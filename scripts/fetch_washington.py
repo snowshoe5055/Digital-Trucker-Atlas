@@ -183,7 +183,7 @@ def bridges():
     for x in skipped:
         print('   -', x)
     # State bridges: the routes under them have their own clearance, exact to the route
-    have = {f['properties']['id'] for f in clear}
+    have = {f['properties']['id']: f['properties'] for f in clear}
     n = 0
     for a, g in rows(WSDOT + 'BridgeData/MapServer/1', oid='ObjectID'):
         feet = a.get('HwyMinVertClrnc') or 0
@@ -193,6 +193,8 @@ def bridges():
         inches = math.floor(round(feet, 2) * 12 + 1e-6)
         n += 1
         print('   under:', feet, a.get('FeatureName'), '|', a.get('CrossingDescription'), '|', a.get('MinVertClrncUnderBridge'))
+        if a['StructureId'] in have and neat(a.get('FeatureName'))[:5] == have[a['StructureId']]['road'][:5]:
+            have[a['StructureId']]['inches'] = min(inches, have[a['StructureId']]['inches'])      # two numbers: show the lower
         if a['StructureId'] in have or (FREEWAY.search(neat(a.get('FeatureName'))) and inches < 168):
             continue
         clear.append(point(g['x'], g['y'], {'id': a['StructureId'] + 'u%d' % n, 'inches': inches, 'road': neat(a.get('FeatureName')),
@@ -231,7 +233,7 @@ def no_trucks():
 def tidy(s):
     """Sign text in plain case: "WEIGHT LIMIT SINGLE UNIT VEHICLES 2-3 AXLES 19T" -> one limit after another"""
     s = re.sub(r'\s+', ' ', s.replace('/', '. ')).strip().lower()
-    s = s.replace('10,000gvwr', '10,000 lb').replace('10000', '10,000').replace(' gvw', ' lb gross').replace('vehs ', 'vehicles ').replace(' columbia st ', ' Columbia St ')
+    s = s.replace('10,000gvwr', '10,000 lb').replace('10000', '10,000').replace(' gvw', ' lb gross').replace('vehs ', 'vehicles ').replace('columbia st', 'Columbia St')
     s = re.sub(r'((?:\d+|\d-\d|\d\+) axles|truck|vehicles) (\d+) tons', r'\1: \2 tons', s)
     s = re.sub(r'(\d tons) (?=\d|truck|combination)', r'\1, ', s)
     return re.sub(r'(^|\. )(\w)', lambda m: m[1] + m[2].upper(), s)

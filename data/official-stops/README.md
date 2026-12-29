@@ -69,6 +69,10 @@ Red River (Moorhead) and Carlton northbound from USGS aerial photos (OpenStreetM
 Carlton southbound isn't on MnDOT's page: placed from the photo and confirmed by the owner, who also confirmed Red River and Carlton northbound. `MN-rest` is written by
 `scripts/fetch_minnesota.py` from MnDOT's REST_AREAS layer, with truck spaces from the federal truck parking survey.
 
+Washington (Dec 29, 2026): `WA-rest` and `WA-weigh` are written by `scripts/fetch_washington.py`. Rest areas are WSDOT's active safety rest areas (two sites that
+are not stops left out), with truck spaces from WSDOT's 2024 truck parking list. Weigh stations are the State Patrol's scale houses and portable scale
+sites as mapped by the Puget Sound Regional Council; most of the small ones open only now and then.
+
 `PA-ramp.geojson`: 28 runaway truck ramps from PennDOT's road segments (state routes 9300-9399), written by `scripts/fetch_pa_dc.py`. Each point is the ramp entrance. `r` is the highway, `c` the place, `to` the way the ramp points, `id` PennDOT's county code and route number.
 The owner confirmed the PA 93, US 40 and PA 711 ramps, and the OpenStreetMap ramp near Waynesboro, VA (38.03281, -78.81133), on Dec 27, 2026.
 
