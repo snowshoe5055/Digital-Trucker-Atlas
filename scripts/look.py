@@ -25,10 +25,11 @@ def cnt(u,f,w='1=1'):
 P='https://services.arcgis.com/pA2nEVnB6tquxgOW/arcgis/rest/services/'
 
 Q='https://services1.arcgis.com/99lidPhWCzftIe9K/arcgis/rest/services/'
-for u in(Q+'PortsOfEntry/FeatureServer/0',Q+'TruckParkingSupply/FeatureServer/1'):
-    m=get(u);print('F',u,m.get('copyrightText'),(m.get('description') or '')[:300],[f['name'] for f in m.get('fields',[])]);all(u)
-print(get('https://www.arcgis.com/sharing/rest/search',q='owner:UDOT_Admin (rest area OR port of entry OR weigh)',num=30).get('results') and [(r['title'],r.get('url'),r['owner']) for r in get('https://www.arcgis.com/sharing/rest/search',q='Utah (rest area OR "port of entry" OR weigh station) type:"Feature Service"',num=60)['results']])
-T='https://roads.udot.utah.gov/server/rest/services/Public/Mile_Point_Tenth_Measures_Open_Data/MapServer/0'
-import collections
-for r in('0009P','0128P','0148P','0039P','0224P','0190P','0210P','0261P','0014P','0092P','0143P','0153P','0031P','0012P'):
-    x=get(T+'/query',where="RTwithDIR='%s'"%r,outFields='Measure,XCOORD,YCOORD',orderByFields='Measure',returnGeometry='false').get('features',[]);print('M',r,len(x),[list(y['attributes'].values()) for y in x[:1]+x[-1:]])
+u=Q+'UtahRoads/FeatureServer/0';m=get(u);print('F',m.get('error'),m.get('copyrightText'),[f['name'] for f in m.get('fields',[])])
+x=get(u+'/query',where="FULLNAME IN ('900 S','600 N','N TEMPLE ST','STATE ST','700 E','400 W','MAIN ST','BECK ST','REDWOOD RD','2100 S','PARLEYS WAY','1300 E') AND (MUNI_L='SALT LAKE CITY' OR MUNI_R='SALT LAKE CITY')",groupByFieldsForStatistics='FULLNAME,DOT_RTNAME',outStatistics=json.dumps([{'statisticType':'count','onStatisticField':'OBJECTID','outStatisticFieldName':'n'}]))
+print([list(y['attributes'].values()) for y in x.get('features',[])] or x)
+print([ (y['attributes']) for y in get(u+'/query',where="MUNI_L LIKE '%alt Lake City%'",outFields='*',resultRecordCount=2,returnGeometry='false').get('features',[])])
+for n in('PortsOfEntry','TruckParkingSupply','Truck_Parking_Supply'):
+  d=get(Q+n+'/FeatureServer');print(n,d.get('error'),[(l['id'],l['name']) for l in d.get('layers',[])])
+x=get(P+'Signs/FeatureServer/0/query',where="UPPER(LEGEND) LIKE '%PORT OF ENTRY%' OR UPPER(LEGEND) LIKE '%MUST SCALE%' OR UPPER(LEGEND) LIKE '%WEIGH STATION%'",outFields='ROUTE,UDOT_BMP,TRAVEL_DIR,LEGEND,BEG_LAT,BEG_LONG',returnGeometry='false').get('features',[])
+for y in x: print('W',list(y['attributes'].values()))
