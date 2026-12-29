@@ -1601,7 +1601,7 @@
 {"type":"Feature","properties":{"s":"TN","r":"I-40W","m":"73","c":"Huntersville","p":11,"src":"fhwa","k":"rest"},"geometry":{"type":"Point","coordinates":[-88.96846,35.62836]}},
 {"type":"Feature","properties":{"s":"TN","r":"US-51","c":"Henning","p":14,"src":"fhwa","k":"rest"},"geometry":{"type":"Point","coordinates":[-89.59597,35.65367]}},
 {"type":"Feature","properties":{"s":"TN","n":"NHS Parking Area, No Facilities","r":"I-65N","m":"51","p":12,"src":"fhwa","k":"rest"},"geometry":{"type":"Point","coordinates":[-86.88802,35.67922]}},
-{"type":"Feature","properties":{"s":"TN","n":"Truck parking, no facilities, I-40 west mile 102","r":"I-40W","m":"102","p":20,"src":"fhwa","k":"rest","x":"May be closed: drivers reported in November 2024 that TDOT planned to close it over trash. Have another stop in mind."},"geometry":{"type":"Point","coordinates":[-88.48994,35.76043]}},
+{"type":"Feature","properties":{"s":"TN","n":"Truck parking, no facilities, I-40 west mile 102","r":"I-40W","m":"102","p":20,"src":"fhwa","k":"rest"},"geometry":{"type":"Point","coordinates":[-88.48994,35.76043]}},
 {"type":"Feature","properties":{"s":"TN","n":"NHS Parking Area, No Facilities","r":"I-40E","m":"103","p":20,"src":"fhwa","k":"rest"},"geometry":{"type":"Point","coordinates":[-88.47248,35.76398]}},
 {"type":"Feature","properties":{"s":"TN","n":"NHS Welcome Center, I-40","r":"I-40W","m":"446","p":10,"src":"fhwa","k":"rest"},"geometry":{"type":"Point","coordinates":[-83.15918,35.81919]}},
 {"type":"Feature","properties":{"s":"TN","r":"I-40W","m":"130","c":"Sugar Tree","p":9,"src":"fhwa","k":"rest"},"geometry":{"type":"Point","coordinates":[-88.00407,35.87026]}},
