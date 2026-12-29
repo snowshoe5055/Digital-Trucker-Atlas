@@ -3014,7 +3014,7 @@
       if (p.k === 'len48') {
         return {
           kind: 'restrict', badge: '48 FT', title: '48 ft trailer limit', name: p.n || 'Local road',
-          desc: 'Without a permit: semitrailer 48 ft at most, doubles 61 ft, 75 ft overall.\nA 53 ft trailer needs a permit here.',
+          desc: 'Without a permit: semitrailer 48 ft at most, doubles 61 ft, 75 ft overall.\n' + (p.f ? 'ITD\'s two maps disagree here: its 129,000 lb map allows 53 ft trailers. Ask before you run one.' : 'A 53 ft trailer needs a permit here.'),
           note: 'Source: Idaho Transportation Department route map. Follow the signs. Permits: 208-334-8420.'
         };
       }
@@ -3052,10 +3052,10 @@
         map.addLayer({ id: id, type: 'line', source: 'id', minzoom: zoom, filter: kind(k), layout: { 'line-cap': dash ? 'butt' : 'round' },
           paint: Object.assign({ 'line-color': color, 'line-width': ['interpolate', ['linear'], ['zoom'], zoom, 1.5, 14, width] }, dash ? { 'line-dasharray': dash } : {}) });
         map.addLayer({ id: id + '-tap', type: 'line', source: 'id', minzoom: zoom, filter: kind(k), paint: { 'line-width': 20, 'line-opacity': 0 } });
-        tapLayers.push({ id: id + '-tap', info: idInfo });
+        tapLayers.push({ id: id + '-tap', info: idInfo, before: k === 'len48' ? 'id-heavy-tap' : null });
       };
-      line('id-len48', 7, 'len48', '#5d4037', 5, [2, 1.5]);
       line('id-heavy', 8, 'heavy', '#1f6fd1', 4);
+      line('id-len48', 7, 'len48', '#5d4037', 5, [2, 1.5]);   // on top: a limit matters more than a permit route
       const shut = ['==', ['get', 's'], 'K'];
       map.addLayer({
         id: 'id-bridges',

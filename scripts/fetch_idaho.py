@@ -119,21 +119,26 @@ def road_under(s):
 def routes():
     out = []
     kinds = collections.Counter()
+    heavy = list(rows('GDWarehouse/PlanningFreightRail/MapServer/1'))
+    # ITD's 129k legend says 53 ft is legal on purple routes. Where a 48 ft route is also purple, the popup says so (f=1)
+    purple = [(a['RouteID'], a['FromMeasure'], a['ToMeasure']) for a, g in heavy if a['RouteCode'] == 1]
     for a, g in rows('GDWarehouse/PlanningFreightRail/MapServer/2'):
         kinds['length code %s' % a['ExtraLengthComboCode']] += 1
         if a['ExtraLengthComboCode'] in (3, 5, 10):
             n = road(a['RouteSystemCode'], a['RouteSystemNumber'])
-            out.append(('len48', n + ' business loop' if n.startswith('I-') else n, g))
-    for a, g in rows('GDWarehouse/PlanningFreightRail/MapServer/1'):
+            both = sum(max(0, min(a['ToMeasure'], e) - max(a['FromMeasure'], b)) for r, b, e in purple if r == a['RouteID'])
+            print('   48 ft: %s %s %.2f-%.2f code %s, %.2f mi of it purple on the 129k map' % (n, a['RouteID'], a['FromMeasure'], a['ToMeasure'], a['ExtraLengthComboCode'], both))
+            out.append(('len48', n + ' business loop' if n.startswith('I-') else n, g, both > 0.5 * (a['ToMeasure'] - a['FromMeasure'])))
+    for a, g in heavy:
         kinds['129k code %s' % a['RouteCode']] += 1
         if a['RouteCode'] in (1, 2, 5, 6) and a.get('RoadType') != 'RAMP':
-            out.append(('heavy', road(a['RouteSystemCode'], a['RouteSystemNumber']), g))
+            out.append(('heavy', road(a['RouteSystemCode'], a['RouteSystemNumber']), g, False))
     print(dict(kinds))
     feats = []
-    for k, n, g in out:
+    for k, n, g, f in out:
         paths = [thin(p) for p in g.get('paths', []) if len(p) > 1]
         if paths:
-            feats.append({'type': 'Feature', 'properties': {'k': k, 'n': n} if n else {'k': k}, 'geometry': {'type': 'MultiLineString', 'coordinates': paths}})
+            feats.append({'type': 'Feature', 'properties': dict({'k': k}, **({'n': n} if n else {}), **({'f': 1} if f else {})), 'geometry': {'type': 'MultiLineString', 'coordinates': paths}})
     print('48 ft routes:', collections.Counter(f['properties'].get('n', 'local road') for f in feats if f['properties']['k'] == 'len48'))
     return feats
 
