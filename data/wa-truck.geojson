@@ -794,7 +794,7 @@
 {"type":"Feature","properties":{"k":"sign","kind":"no","text":"No trucks over 5 tons except local access","n":"17Th Nb Ave Ne 0560 Block E Side"},"geometry":{"type":"Point","coordinates":[-122.30938,47.6698]}},
 {"type":"Feature","properties":{"k":"sign","kind":"no","text":"No trucks over 5 tons except local access","n":"18Th Ave Ne 0570 Block E Side"},"geometry":{"type":"Point","coordinates":[-122.30842,47.67052]}},
 {"type":"Feature","properties":{"k":"sign","kind":"no","text":"No trucks over 5 tons except local access","n":"19Th Ave E 0200 Block Nw Side"},"geometry":{"type":"Point","coordinates":[-122.30747,47.63789]}},
-{"type":"Feature","properties":{"k":"sign","kind":"no","text":"Columbia st ramp closed to vehicles over 10,000 lb except transit","n":"1St Ave 0070 Block Sw Side"},"geometry":{"type":"Point","coordinates":[-122.33495,47.60313]}},
+{"type":"Feature","properties":{"k":"sign","kind":"no","text":"Columbia St ramp closed to vehicles over 10,000 lb except transit","n":"1St Ave 0070 Block Sw Side"},"geometry":{"type":"Point","coordinates":[-122.33495,47.60313]}},
 {"type":"Feature","properties":{"k":"sign","kind":"no","text":"No vehicles over 10,000 lb gross","n":"1St Ave 0080 Block Ne Side"},"geometry":{"type":"Point","coordinates":[-122.33515,47.6037]}},
 {"type":"Feature","properties":{"k":"sign","kind":"no","text":"No vehicles over 10,000 lb gross","n":"1St Ave S 0050 Block W Side"},"geometry":{"type":"Point","coordinates":[-122.33434,47.59815]}},
 {"type":"Feature","properties":{"k":"sign","kind":"no","text":"No vehicles over 10,000 lb gross","n":"1St Ave S 0050 Block W Side"},"geometry":{"type":"Point","coordinates":[-122.33434,47.59669]}},
