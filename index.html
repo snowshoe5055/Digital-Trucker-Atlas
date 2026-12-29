@@ -858,6 +858,7 @@
         { file: 'data/ms-truck-weights.geojson', zoom: 6, box: [-91.8, 30.0, -87.9, 35.2], load: loadMississippiWeights },
         { file: 'data/la-truck.geojson', zoom: 7, box: [-94.2, 28.8, -88.7, 33.2], load: loadLouisiana },
         { file: 'data/mo-truck.geojson', zoom: 6, box: [-95.8, 35.9, -89.0, 40.7], load: loadMissouri },
+        { file: 'data/wa-truck.geojson', zoom: 6, box: [-124.9, 45.5, -116.9, 49.1], load: loadWashington },
         { file: 'data/mn-truck.geojson', zoom: 6, box: [-97.3, 43.4, -89.4, 49.5], load: loadMinnesota },
         { file: 'data/ia-truck.geojson', zoom: 6, box: [-96.7, 40.3, -90.1, 43.6], load: loadIowa },
         { file: 'data/ar-truck.geojson', zoom: 6, box: [-94.7, 32.9, -89.6, 36.6], load: loadArkansas },
@@ -1590,6 +1591,17 @@
           where: 'On ' + (p.route || 'a state road') + (p.county ? ', ' + p.county + (/city/i.test(p.county) ? '' : ' County') : ''),
           detail: p.over ? 'Under: ' + p.over + '.' : '',
           source: 'MoDOT vertical clearance map'
+        }) },
+      { file: 'data/wa-clearances.geojson', box: [-124.9, 45.5, -116.9, 49.1], name: 'Washington low clearances', spot: p => ({
+          id: 'wa' + p.id,
+          inches: Number(p.inches),
+          where: p.sign ? 'On ' + (p.road || 'a Seattle street') : 'On ' + (p.road || 'a local road') + (p.deck ? ' (overhead part of the bridge)' : ''),
+          detail: [p.over ? 'Bridge: ' + p.over : '',
+                   p.sign ? 'The height on Seattle\'s low clearance sign.' : p.deck ? '' : 'Lowest point the state measured. It can be over the edge of the road, so go by the sign.',
+                   p.w ? { closed: 'The bridge is also closed.', other: 'It also has a special limit. Read the sign.', advised: 'A weight limit is also advised.',
+                           posted: 'It also has a weight limit. Read the sign for the tons.' }[p.w] || 'Weight limit: ' + p.w : '',
+                   p.rough ? 'The state gives only a rough spot for this bridge.' : ''].filter(x => x).join('\n'),
+          source: p.sign ? 'City of Seattle street signs' : 'WSDOT bridge inventory (state, county, city and railroad bridges)'
         }) },
       { file: 'data/mn-clearances.geojson', box: [-97.3, 43.4, -89.4, 49.5], name: 'Minnesota low clearances', spot: p => ({
           id: 'mn' + p.id,
@@ -2731,7 +2743,7 @@
       };
     }
 
-    // Iowa's and Minnesota's own lists cover every bridge in the state, so the federal dot at the same bridge is left off
+    // Iowa's, Minnesota's and Washington's own lists cover every bridge in the state, so the federal dot at the same bridge is left off
     const ownSpots = new Set();
     const spotKey = (lon, lat) => Math.round(lon / 0.002) + ',' + Math.round(lat / 0.0015);
     function onStateList(lon, lat) {
@@ -2903,6 +2915,86 @@
         paint: { 'text-color': '#3e2723', 'text-halo-color': 'white', 'text-halo-width': 1.5 }
       });
       tapLayers.unshift({ id: 'mn-bridges', info: mnInfo });   // a point beats the line under it
+    }
+
+    // ---------- Washington (WSDOT bridges and no-truck highways; Seattle truck streets and signs) ----------
+    // scripts/fetch_washington.py -> data/wa-truck.geojson. k: no (n, d), street (Seattle major truck street),
+    // bridge (s closed|posted|other|advised, d and m = limits in tons where known), sign (kind no|turn|weight, text)
+    function waInfo(p) {
+      if (p.k === 'no') {
+        return {
+          kind: 'restrict', badge: 'NO TRUCKS', title: 'No commercial vehicles', name: p.n || '', desc: p.d || '',
+          note: 'Source: WSDOT permanent restrictions. This road also closes in winter.'
+        };
+      }
+      if (p.k === 'street') {
+        return {
+          kind: 'va', badge: 'TRUCK', title: 'Seattle truck street', name: '',
+          desc: 'One of Seattle\'s Major Truck Streets. Trucks may use other arterials too, unless a sign says no.',
+          note: 'Source: City of Seattle. Posted signs and bridge limits still apply.'
+        };
+      }
+      if (p.k === 'sign') {
+        const weight = p.kind === 'weight';
+        return {
+          kind: weight ? 'weight' : 'restrict', badge: weight ? 'WEIGHT' : p.kind === 'turn' ? 'NO TURN' : 'NO TRUCKS',
+          title: weight ? 'Weight limit sign' : p.kind === 'turn' ? 'No turn for trucks' : 'No trucks sign', name: p.n || '',
+          desc: 'Sign: ' + (p.text || 'read it on the spot.'),
+          note: 'Source: City of Seattle sign list. The sign may face a side street.'
+        };
+      }
+      const shut = p.s === 'closed';
+      const say = {
+        closed: 'Bridge closed to traffic.',
+        posted: p.d || 'Weight limit posted. The state list doesn\'t give the tons: read the sign. Some of these signs are only for emergency vehicles or short heavy trucks.',
+        other: 'Special limit, like low speed or one truck at a time. Read the sign.',
+        advised: 'A weight limit is advised here, but the sign was missing or not up yet at the last inspection.'
+      };
+      return {
+        kind: shut ? 'bridge-closed' : p.s === 'posted' ? 'weight' : 'restrict',
+        badge: shut ? 'CLOSED' : p.m ? p.m + ' T' : 'LIMIT',
+        title: shut ? 'Bridge closed' : p.s === 'posted' ? 'Posted bridge' : 'Bridge with a limit',
+        name: p.n || '',
+        desc: [say[p.s], p.x ? 'Bridge: ' + p.x : '', p.id ? 'State bridge no. ' + p.id : ''].filter(x => x).join('\n'),
+        note: 'Source: WSDOT bridge inventory (state, county and city), copied monthly. Check the sign at the bridge.'
+      };
+    }
+
+    async function loadWashington() {
+      let data;
+      try {
+        data = await loadFile('data/wa-truck.geojson', 'Washington truck limits', loadWashington);
+      } catch (err) {
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      data.features.forEach(f => {
+        if (f.properties.k === 'bridge') ownSpots.add(spotKey(...f.geometry.coordinates));
+      });
+      if (bridgesReady) drawBridges(cellsInView(BRIDGE_CELL));
+      map.addSource('wa', { type: 'geojson', data: data, attribution: 'WSDOT, City of Seattle' });
+      const kind = k => ['==', ['get', 'k'], k];
+      const line = (id, zoom, k, color, width, dash) => {
+        map.addLayer({ id: id, type: 'line', source: 'wa', minzoom: zoom, filter: kind(k), layout: { 'line-cap': dash ? 'butt' : 'round' },
+          paint: Object.assign({ 'line-color': color, 'line-width': ['interpolate', ['linear'], ['zoom'], zoom, 1.5, 14, width] }, dash ? { 'line-dasharray': dash } : {}) });
+        map.addLayer({ id: id + '-tap', type: 'line', source: 'wa', minzoom: zoom, filter: kind(k), paint: { 'line-width': 20, 'line-opacity': 0 } });
+        tapLayers.push({ id: id + '-tap', info: waInfo, before: k === 'no' ? 'osmsq-tap' : null });
+      };
+      line('wa-streets', 10, 'street', '#1f6fd1', 4);
+      line('wa-no', 7, 'no', '#d7191c', 5, [2, 1.5]);
+      const dot = (id, zoom, k, fill, ring) => map.addLayer({
+        id: id, type: 'circle', source: 'wa', minzoom: zoom, filter: kind(k),
+        paint: {
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], zoom, 2.5, zoom + 4, 7.5],
+          'circle-color': fill,
+          'circle-stroke-color': ring,
+          'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], zoom, 1, zoom + 4, 2]
+        }
+      });
+      const shut = ['==', ['get', 's'], 'closed'];
+      dot('wa-bridges', 9, 'bridge', ['case', shut, '#d7191c', 'white'], ['case', shut, 'white', '#5d4037']);
+      dot('wa-signs', 12, 'sign', ['case', ['==', ['get', 'kind'], 'weight'], '#5d4037', '#d7191c'], 'white');
+      tapLayers.unshift({ id: 'wa-signs', info: waInfo }, { id: 'wa-bridges', info: waInfo });   // a point beats the line under it
     }
 
     // ---------- North Carolina (NCDOT Road Characteristics: TrkRoute and PostedRoute) ----------

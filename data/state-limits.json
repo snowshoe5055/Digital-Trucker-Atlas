@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-29",
  "federal": {
   "title": "Federal rules on Interstates and the National Network",
   "lines": [
@@ -2715,29 +2715,95 @@
   },
   "WA": {
    "name": "Washington",
-   "width": "102 in",
-   "height": "14 ft",
-   "trailer": "53 ft",
-   "kpra": "Not checked yet",
-   "doubles": "Not checked yet",
-   "overall": "Not checked yet",
-   "gross": "80,000 lb on Interstates (GAO lists 105,500 lb as the state maximum for longer combinations)",
-   "single": "20,000 lb on Interstates (federal)",
-   "tandem": "34,000 lb on Interstates (federal)",
-   "notes": [],
-   "basic": 1,
-   "sources": [
-    [
-     "GAO-15-235SP (Feb 2015): Washington",
-     "https://files.gao.gov/special.pubs/gao-15-235sp/wa.htm"
-    ]
-   ],
+   "width": "102 in (8 ft 6 in)",
+   "height": "14 ft. Go by the sign at each bridge",
+   "trailer": "53 ft semitrailer (56 ft with a permit)",
+   "kpra": "None found. WSDOT's guide and the length law (46.44.030) limit only the trailer length",
+   "doubles": "61 ft for both trailers together (68 ft with a permit)",
+   "overall": "No limit for a tractor and semitrailer. Truck and trailer 75 ft; single truck 40 ft",
+   "gross": "80,000 lb with 5 axles; up to 105,500 lb with more axles spaced right (46.44.041)",
+   "single": "20,000 lb",
+   "tandem": "34,000 lb",
+   "speed": "60 mph at most for trucks over 10,000 lb and combinations, even where cars may do 70",
+   "lanes": "Over 10,000 lb or towing: stay out of the left lane where 3 or more lanes go one way on a freeway. No HOV lanes over 10,000 lb. I-205 near Vancouver is an exception (468-510-020)",
+   "idle": "The state copied California's 5-minute rule for diesel trucks over 10,000 lb, but a 2024 state report says it lacks the federal approval needed to enforce it. Some cities have their own rule",
+   "chain": "November 1 to April 1, over 10,000 lb: carry chains on mountain routes such as I-90 mile 32 to 101, I-82 mile 3 to 26, US 2 mile 36 to 108, US 97, US 12 mile 135 to 187, SR 14 mile 18 to 102, SR 20 mile 262 to 342 and SR 410. Always carry 2 extra chains. Put them on when the signs say so (204-24-050)",
+   "frost": "No set season. When the ground thaws, WSDOT and counties post emergency limits by tire size, for example 4,000 lb a tire on 11-22.5 or 11-24.5 tires, or 2,750 lb when it is severe. Watch for the signs (468-38-080)",
    "apu": {
-    "amount": "400 lb",
+    "amount": "550 lb",
     "rule": "Written weight certification; demonstrate it works.",
     "cite": "WAC 468-38-073",
-    "url": "https://afdc.energy.gov/fuels/laws/IR?state=wa"
-   }
+    "url": "https://app.leg.wa.gov/wac/default.aspx?cite=468-38-073"
+   },
+   "notes": [
+    "No commercial vehicles in Mount Rainier National Park: SR 123 mile 7.5 to 16.34 and SR 410 mile 57.67 to 70 (red dashes on the map).",
+    "SR 165 is closed for good at the Carbon River (Fairfax) Bridge near Carbonado.",
+    "Everett, SR 529 northbound at the Snohomish River: semi 36 tons, truck and trailer 40 tons (WSDOT, April 2026). The sign said 29 tons for a semi in June 2025, so go by the sign.",
+    "Weigh stations: about 60 State Patrol scales on the map, 5 of them ports of entry (Bow Hill, Ridgefield, Cle Elum, Plymouth, Spokane). Over 16,000 lb, pull in when the signs say open.",
+    "Low bridges: about 280 spots under 15 ft, many of them railroad bridges in Spokane. The state measures the lowest point, which can be over the edge of the road, so go by the sign.",
+    "Posted bridges: about 720 with a weight sign and about 20 closed. The state list doesn't give the tons.",
+    "Downtown Seattle (about First Avenue to Sixth, Lenora to James or Yesler): trucks 30 ft and longer are kept out from 6 to 9 am and 3 to 7 pm on weekdays and need a city permit in between.",
+    "Seattle: all arterials are truck routes; blue lines are the Major Truck Streets. Red dots are signs that ban trucks or a turn.",
+    "Permits and questions: WSDOT, 360-704-6340."
+   ],
+   "sources": [
+    [
+     "WSDOT Commercial Vehicle Guide",
+     "https://wsdot.wa.gov/publications/manuals/fulltext/M30-39/CVG.pdf"
+    ],
+    [
+     "RCW 46.44.030 (length)",
+     "https://app.leg.wa.gov/rcw/default.aspx?cite=46.44.030"
+    ],
+    [
+     "RCW 46.44.041 (weight)",
+     "https://app.leg.wa.gov/rcw/default.aspx?cite=46.44.041"
+    ],
+    [
+     "RCW 46.61.100 (left lane)",
+     "https://app.leg.wa.gov/rcw/default.aspx?cite=46.61.100"
+    ],
+    [
+     "WAC 468-510-020 (left lane exceptions)",
+     "https://app.leg.wa.gov/wac/default.aspx?cite=468-510-020"
+    ],
+    [
+     "WSDOT chain requirements",
+     "https://wsdot.wa.gov/travel/commercial-vehicles/route-commercial-vehicle-restrictions/chain-requirements-vehicles-over-10000-pounds"
+    ],
+    [
+     "WAC 468-38-080 (emergency load limits)",
+     "https://app.leg.wa.gov/wac/default.aspx?cite=468-38-080"
+    ],
+    [
+     "WAC 468-38-073 change, 2013 (APU 550 lb)",
+     "https://lawfilesext.leg.wa.gov/Law/WSR/2013/20/13-20-002.htm"
+    ],
+    [
+     "State Senate report, 2024 (idling)",
+     "https://lawfilesext.leg.wa.gov/Biennium/2023-24/Pdf/Bill%20Reports/Senate/6304%20SBR%20TRAN%20OC%2024.pdf"
+    ],
+    [
+     "WSDOT truck restrictions, updated daily",
+     "https://wsdot.com/travel/real-time/truck-restrictions"
+    ],
+    [
+     "State Patrol ports of entry",
+     "https://wsp.wa.gov/driver/commercial-vehicle-driver/find-a-port-of-entry/"
+    ],
+    [
+     "RCW 46.44.105 (stopping at scales)",
+     "https://app.leg.wa.gov/rcw/default.aspx?cite=46.44.105"
+    ],
+    [
+     "Seattle downtown truck zone",
+     "https://www.seattle.gov/Documents/Departments/SDOT/Services/Permits/DowntownTrafficControlMap.pdf"
+    ],
+    [
+     "Seattle truck streets",
+     "https://seattle.gov/transportation/projects-and-programs/programs/freight-program/truck-streets"
+    ]
+   ]
   },
   "WV": {
    "name": "West Virginia",
