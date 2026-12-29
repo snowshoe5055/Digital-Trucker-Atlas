@@ -1,5 +1,5 @@
 {
- "about": "Corrections to FHWA's truck parking survey (data/truck-parking.geojson), used by scripts/build_stops.py. Key: state|survey name, or state|survey name|longitude,latitude when one name is used for several places, or state|survey name|road when the survey puts both directions on one spot, or all of them. p: truck spaces. Wisconsin (checked Dec 29, 2026): rest area 15 closed for good in October 2019 (WisDOT 2020 traffic and water report) and isn't on WisDOT's list; rest area 16 was rebuilt in 2025 with 70 truck spaces (WisDOT TPIMS page). k: weigh, plaza, rest, parking or closed (left out). Checked Dec 26, 2026 against the agencies' lists: PA Turnpike, Ohio Turnpike, NJTA, Maine Turnpike, MassDOT, Maryland SHA (TWIS); Illinois oases closed for tollway widening; Rhode Island State Police still use the Richmond scale. at: the plaza's own lot, where the survey's point is on the highway, on the wrong side or away from the plaza (checked Dec 27, 2026 on USGS aerial photos and OpenStreetMap).",
+ "about": "Corrections to FHWA's truck parking survey (data/truck-parking.geojson), used by scripts/build_stops.py. Key: state|survey name, or state|survey name|longitude,latitude when one name is used for several places, or state|survey name|road when the survey puts both directions on one spot, or all of them. p: truck spaces. Wisconsin (checked Dec 29, 2026): rest area 15 closed for good in October 2019 (WisDOT 2020 traffic and water report) and isn't on WisDOT's list; rest area 16 was rebuilt in 2025 with 70 truck spaces (WisDOT TPIMS page). k: weigh, plaza, rest, parking or closed (left out). Checked Dec 26, 2026 against the agencies' lists: PA Turnpike, Ohio Turnpike, NJTA, Maine Turnpike, MassDOT, Maryland SHA (TWIS); Illinois oases closed for tollway widening; Rhode Island State Police still use the Richmond scale. at: the plaza's own lot, where the survey's point is on the highway, on the wrong side or away from the plaza (checked Dec 27, 2026 on USGS aerial photos and OpenStreetMap). Utah (checked Dec 29, 2026): UDOT's truck parking list calls St. George, Perry mile 359 and Wendover ports of entry, so they are weigh stations.",
  "fixes": {
   "PA|NHS Rest Stop or Truck Facility 64": {
    "k": "plaza",
@@ -551,6 +551,36 @@
   "TN|NHS Parking Area, No Facilities|I-40W|-88.47248,35.76398": {
    "n": "Truck parking, no facilities, I-40 west mile 102",
    "m": "102"
+  },
+  "UT|St. George (NB)": {
+   "k": "weigh"
+  },
+  "UT|St. George (SB)": {
+   "k": "weigh"
+  },
+  "UT|Wendover (EB)": {
+   "k": "weigh"
+  },
+  "UT|Wendover (WB)": {
+   "k": "weigh"
+  },
+  "UT|Perry (SB)": {
+   "k": "weigh"
+  },
+  "UT|Perry (NB)|-112.05605,41.43972": {
+   "k": "weigh"
+  },
+  "UT|Harely Dome (WB)": {
+   "n": "Harley Dome (WB)"
+  },
+  "UT|Perry (NB)|-112.05368,41.46709": {
+   "p": 13
+  },
+  "UT|Jeremy Ranch (EB)": {
+   "p": 15
+  },
+  "UT|Jeremy Ranch (WB)": {
+   "p": 20
   }
  }
 }
