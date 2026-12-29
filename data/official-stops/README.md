@@ -73,6 +73,9 @@ Washington (Dec 29, 2026): `WA-rest` and `WA-weigh` are written by `scripts/fetc
 are not stops left out), with truck spaces from WSDOT's 2024 truck parking list. Weigh stations are the State Patrol's scale houses and portable scale
 sites as mapped by the Puget Sound Regional Council; most of the small ones open only now and then.
 
+Idaho (Dec 29, 2026): `ID-rest` and `ID-weigh` are written by `scripts/fetch_idaho.py` from ITD's rest area and port of entry layers, with truck spaces from
+the federal truck parking survey. ITD's 209 rover (portable scale) spots are left off.
+
 `PA-ramp.geojson`: 28 runaway truck ramps from PennDOT's road segments (state routes 9300-9399), written by `scripts/fetch_pa_dc.py`. Each point is the ramp entrance. `r` is the highway, `c` the place, `to` the way the ramp points, `id` PennDOT's county code and route number.
 The owner confirmed the PA 93, US 40 and PA 711 ramps, and the OpenStreetMap ramp near Waynesboro, VA (38.03281, -78.81133), on Dec 27, 2026.
 

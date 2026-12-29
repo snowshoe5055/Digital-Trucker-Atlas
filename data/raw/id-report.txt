@@ -1,0 +1,64 @@
+   48 ft: ID 3 00140ASH003 -0.00-0.10 code 5, 0.00 mi of it purple on the 129k map
+   48 ft: US 95 01541AUS095 -0.00-0.04 code 5, 0.04 mi of it purple on the 129k map
+   48 ft: ID 54 01640ASH054 8.09-15.44 code 3, 0.00 mi of it purple on the 129k map
+   48 ft: ID 54 01640DSH054 11.79-14.60 code 3, 0.00 mi of it purple on the 129k map
+   48 ft: I-90 01714AIN090 -0.00-0.25 code 5, 0.00 mi of it purple on the 129k map
+   48 ft: I-90 01715AIN090 -0.00-0.21 code 5, 0.00 mi of it purple on the 129k map
+   48 ft: I-90 01716AIN090 -0.00-0.19 code 5, 0.00 mi of it purple on the 129k map
+   48 ft: I-90 01717AIN090 -0.00-0.24 code 5, 0.00 mi of it purple on the 129k map
+   48 ft: ID 3 01800ASH003 13.84-28.72 code 5, 0.00 mi of it purple on the 129k map
+   48 ft: ID 3 01800ASH003 38.71-116.97 code 5, 0.00 mi of it purple on the 129k map
+   48 ft: ID 58 01810ASH058 -0.00-2.94 code 5, 0.00 mi of it purple on the 129k map
+   48 ft: ID 5 01820ASH005 -0.00-19.06 code 5, 0.00 mi of it purple on the 129k map
+   48 ft: ID 6 01850ASH006 -0.00-4.42 code 5, 0.00 mi of it purple on the 129k map
+   48 ft: ID 6 01850ASH006 15.40-40.55 code 5, 0.00 mi of it purple on the 129k map
+   48 ft: ID 6 01850ASH006 5.59-15.40 code 10, 0.00 mi of it purple on the 129k map
+   48 ft: ID 9 01860ASH009 -0.00-13.39 code 5, 0.00 mi of it purple on the 129k map
+   48 ft: ID 8 01870ASH008 -0.00-1.92 code 5, 0.00 mi of it purple on the 129k map
+   48 ft: ID 8 01870ASH008 2.35-53.50 code 5, 0.00 mi of it purple on the 129k map
+   48 ft: ID 99 01880ASH099 -0.00-11.69 code 5, 0.00 mi of it purple on the 129k map
+   48 ft: US 12 01910AUS012 15.13-174.71 code 5, 0.00 mi of it purple on the 129k map
+   48 ft: ID 7 01920ASH007 12.48-16.55 code 5, 0.00 mi of it purple on the 129k map
+   48 ft: ID 11 01930ASH011 -0.00-42.30 code 5, 0.00 mi of it purple on the 129k map
+   48 ft: ID 162 01950ASH162 8.00-23.28 code 5, 0.00 mi of it purple on the 129k map
+   48 ft: ID 162 01950ASH162 -0.00-8.00 code 3, 0.00 mi of it purple on the 129k map
+   48 ft: ID 13 01960ASH013 -0.00-26.33 code 5, 0.00 mi of it purple on the 129k map
+   48 ft: ID 13 01961ASH013 -0.00-0.81 code 5, 0.00 mi of it purple on the 129k map
+   48 ft: ID 14 01970ASH014 -0.00-49.54 code 3, 0.00 mi of it purple on the 129k map
+   48 ft: ID 71 01980ASH071 -0.00-28.75 code 3, 0.00 mi of it purple on the 129k map
+   48 ft: ID 55 01990ASH055 56.92-148.11 code 5, 0.00 mi of it purple on the 129k map
+   48 ft: ID 52 02010ASH052 30.39-54.05 code 5, 0.00 mi of it purple on the 129k map
+   48 ft: ID 52 02010ASH052 1.64-2.30 code 5, 0.00 mi of it purple on the 129k map
+   48 ft: ID 21 02140ASH021 12.37-126.06 code 3, 0.00 mi of it purple on the 129k map
+   48 ft: US 93 02220AUS093 252.42-293.74 code 5, 0.00 mi of it purple on the 129k map
+   48 ft: ID 75 02230ASH075 54.60-145.52 code 5, 0.00 mi of it purple on the 129k map
+   48 ft: ID 77 02300ASH077 -0.00-23.69 code 5, 0.00 mi of it purple on the 129k map
+   48 ft: ID 34 02360ASH034 85.92-105.47 code 5, 19.56 mi of it purple on the 129k map
+   48 ft: ID 31 02450ASH031 -0.00-20.94 code 5, 0.00 mi of it purple on the 129k map
+   48 ft: ID 47 02490ASH047 6.98-12.43 code 3, 0.00 mi of it purple on the 129k map
+   48 ft: ID 29 02510ASH029 -0.00-13.55 code 3, 0.00 mi of it purple on the 129k map
+   48 ft: ID 77 05100ASH077 -0.00-16.65 code 5, 0.00 mi of it purple on the 129k map
+   48 ft:  05730AOH000 -0.00-15.73 code 3, 0.00 mi of it purple on the 129k map
+   48 ft: ID 55 16713ASH055 -0.00-0.06 code 5, 0.00 mi of it purple on the 129k map
+   48 ft: US 95 16831AUS095 -0.00-0.05 code 5, 0.00 mi of it purple on the 129k map
+   48 ft: US 95 16832AUS095 -0.00-0.06 code 5, 0.00 mi of it purple on the 129k map
+   48 ft: US 95 25512AUS095 -0.00-0.52 code 5, 0.00 mi of it purple on the 129k map
+   48 ft: US 95 25513AUS095 -0.00-0.48 code 5, 0.00 mi of it purple on the 129k map
+   48 ft: US 95 25514AUS095 -0.00-0.46 code 5, 0.00 mi of it purple on the 129k map
+   48 ft: US 95 25515AUS095 -0.00-0.51 code 5, 0.00 mi of it purple on the 129k map
+   48 ft: US 95 25521AUS095 -0.00-0.07 code 10, 0.00 mi of it purple on the 129k map
+   48 ft: ID 99 30094ASH099 -0.00-0.05 code 5, 0.00 mi of it purple on the 129k map
+   48 ft: ID 3 30360ASH003 -0.00-0.19 code 5, 0.00 mi of it purple on the 129k map
+   48 ft: US 95 01540AUS095 130.36-234.21 code 5, 103.85 mi of it purple on the 129k map
+   48 ft: I-84 02290AIN084 3.37-4.34 code 5, 0.10 mi of it purple on the 129k map
+   48 ft: I-84 02290DIN084 4.02-4.25 code 5, 0.00 mi of it purple on the 129k map
+{'length code 2': 543, 'length code 5': 43, 'length code 6': 120, 'length code 1': 20, 'length code 3': 9, 'length code 8': 11, 'length code 10': 2, '129k code 4': 821, '129k code 1': 317, '129k code 5': 96, '129k code 6': 36, '129k code 3': 15, '129k code 2': 6}
+48 ft routes: Counter({'US 95': 9, 'ID 3': 4, 'I-90 business loop': 4, 'ID 6': 3, 'ID 54': 2, 'ID 8': 2, 'ID 99': 2, 'ID 162': 2, 'ID 13': 2, 'ID 55': 2, 'ID 52': 2, 'ID 77': 2, 'I-84 business loop': 2, 'ID 58': 1, 'ID 5': 1, 'ID 9': 1, 'US 12': 1, 'ID 7': 1, 'ID 11': 1, 'ID 14': 1, 'ID 71': 1, 'ID 21': 1, 'US 93': 1, 'ID 75': 1, 'ID 34': 1, 'ID 31': 1, 'ID 47': 1, 'ID 29': 1, 'local road': 1})
+   left out, no road named under it: KOOTENAI R.;COPELAND BR. | STC 5804;COPELAND | 14.5
+   left out, no road named under it: SOUTHSIDE CANAL | I 84  EBL | 14.0
+   left out, no road named under it: SOUTHSIDE CANAL | I 84  WBL | 13.8
+{'len48': 54, 'heavy': 278, 'bridge': 359, 'clear': 90, 'rest': 28, 'weigh': 18} Counter({'P': 348, 'R': 6, 'K': 5})
+wrote data/id-truck.geojson: 691
+wrote data/id-clearances.geojson: 90
+wrote data/official-stops/ID-rest.geojson: 28
+wrote data/official-stops/ID-weigh.geojson: 18

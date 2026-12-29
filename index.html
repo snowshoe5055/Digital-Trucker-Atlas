@@ -858,6 +858,7 @@
         { file: 'data/ms-truck-weights.geojson', zoom: 6, box: [-91.8, 30.0, -87.9, 35.2], load: loadMississippiWeights },
         { file: 'data/la-truck.geojson', zoom: 7, box: [-94.2, 28.8, -88.7, 33.2], load: loadLouisiana },
         { file: 'data/mo-truck.geojson', zoom: 6, box: [-95.8, 35.9, -89.0, 40.7], load: loadMissouri },
+        { file: 'data/id-truck.geojson', zoom: 6, box: [-117.3, 41.9, -111.0, 49.1], load: loadIdaho },
         { file: 'data/wa-truck.geojson', zoom: 6, box: [-124.9, 45.5, -116.9, 49.1], load: loadWashington },
         { file: 'data/mn-truck.geojson', zoom: 6, box: [-97.3, 43.4, -89.4, 49.5], load: loadMinnesota },
         { file: 'data/ia-truck.geojson', zoom: 6, box: [-96.7, 40.3, -90.1, 43.6], load: loadIowa },
@@ -1591,6 +1592,15 @@
           where: 'On ' + (p.route || 'a state road') + (p.county ? ', ' + p.county + (/city/i.test(p.county) ? '' : ' County') : ''),
           detail: p.over ? 'Under: ' + p.over + '.' : '',
           source: 'MoDOT vertical clearance map'
+        }) },
+      { file: 'data/id-clearances.geojson', box: [-117.3, 41.9, -111.0, 49.1], name: 'Idaho low clearances', spot: p => ({
+          id: 'id' + p.id,
+          inches: Number(p.inches),   // the measured height, or the sign when it's lower or was read by eye (sign)
+          where: 'On ' + (p.road || 'a local road') + (p.deck ? ', over ' + (p.over || 'a stream') + ' (overhead part of the bridge)' : p.over ? ', under ' + p.over : ''),
+          detail: [p.where || '', 'Measured: ' + feetLabel(Math.floor(p.feet * 12 + 0.001)),
+                   p.sign ? 'On the sign: ' + feetLabel(Number(p.sign)) : p.posted ? 'On the sign: ' + p.posted + ' ft and maybe some inches (ITD\'s list drops the inches).' : 'ITD lists no height sign here.',
+                   p.w ? (p.w === 'closed' ? 'The bridge is also closed.' : p.w === 'posted' ? 'It also has a weight limit. Read the sign.' : 'Weight limit: ' + p.w + '.') : ''].filter(x => x).join('\n'),
+          source: 'Idaho Transportation Department bridge list'
         }) },
       { file: 'data/wa-clearances.geojson', box: [-124.9, 45.5, -116.9, 49.1], name: 'Washington low clearances', spot: p => ({
           id: 'wa' + p.id,
@@ -2743,7 +2753,7 @@
       };
     }
 
-    // Iowa's, Minnesota's and Washington's own lists cover every bridge in the state, so the federal dot at the same bridge is left off
+    // Iowa's, Minnesota's, Washington's and Idaho's own lists cover every bridge in the state, so the federal dot at the same bridge is left off
     const ownSpots = new Set();
     const spotKey = (lon, lat) => Math.round(lon / 0.002) + ',' + Math.round(lat / 0.0015);
     function onStateList(lon, lat) {
@@ -2995,6 +3005,82 @@
       dot('wa-bridges', 9, 'bridge', ['case', shut, '#d7191c', 'white'], ['case', shut, 'white', '#5d4037']);
       dot('wa-signs', 12, 'sign', ['case', ['==', ['get', 'kind'], 'weight'], '#5d4037', '#d7191c'], 'white');
       tapLayers.unshift({ id: 'wa-signs', info: waInfo }, { id: 'wa-bridges', info: waInfo });   // a point beats the line under it
+    }
+
+    // ---------- Idaho (ITD trailer length routes, 129,000 lb routes and bridges) ----------
+    // scripts/fetch_idaho.py -> data/id-truck.geojson. k: len48 (53 ft trailers need a permit), heavy (up to 129,000 lb with a permit),
+    // bridge (as in Iowa: s, one, semi, trl; ax = tons an axle, l = one lane, c = county)
+    function idInfo(p) {
+      if (p.k === 'len48') {
+        return {
+          kind: 'restrict', badge: '48 FT', title: '48 ft trailer limit', name: p.n || 'Local road',
+          desc: 'Without a permit: semitrailer 48 ft at most, doubles 61 ft, 75 ft overall.\n' + (p.f ? 'ITD\'s two maps disagree here: its 129,000 lb map allows 53 ft trailers. Ask before you run one.' : 'A 53 ft trailer needs a permit here.'),
+          note: 'Source: Idaho Transportation Department route map. Follow the signs. Permits: 208-334-8420.'
+        };
+      }
+      if (p.k === 'heavy') {
+        return {
+          kind: 'va', badge: '129K', title: '129,000 lb route', name: p.n || 'Local road',
+          desc: 'Trucks may go up to 129,000 lb here with a permit. Without one, the normal limits apply.',
+          note: 'Source: Idaho Transportation Department. Posted bridge limits still apply.'
+        };
+      }
+      const info = iaInfo(p);
+      info.desc = info.desc.replace('Bridge no. ', 'State bridge no. ') + (p.ax ? '\nOne axle: ' + p.ax + ' tons' : '') + (p.l ? '\nOne lane, one truck at a time.' : '') +
+        (p.c ? '\n' + p.c + ' County' : '');
+      info.note = 'Source: Idaho Transportation Department bridge list (state and local), copied monthly. Check the sign at the bridge.';
+      return info;
+    }
+
+    async function loadIdaho() {
+      let data;
+      try {
+        data = await loadFile('data/id-truck.geojson', 'Idaho truck limits', loadIdaho);
+      } catch (err) {
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      data.features.forEach(f => {
+        if (f.properties.k !== 'bridge') return;
+        f.properties.m = f.properties.s === 'K' ? 0 : iaTons(f.properties);
+        ownSpots.add(spotKey(...f.geometry.coordinates));
+      });
+      if (bridgesReady) drawBridges(cellsInView(BRIDGE_CELL));
+      map.addSource('id', { type: 'geojson', data: data, attribution: 'Idaho Transportation Department' });
+      const kind = k => ['==', ['get', 'k'], k];
+      const line = (id, zoom, k, color, width, dash) => {
+        map.addLayer({ id: id, type: 'line', source: 'id', minzoom: zoom, filter: kind(k), layout: { 'line-cap': dash ? 'butt' : 'round' },
+          paint: Object.assign({ 'line-color': color, 'line-width': ['interpolate', ['linear'], ['zoom'], zoom, 1.5, 14, width] }, dash ? { 'line-dasharray': dash } : {}) });
+        map.addLayer({ id: id + '-tap', type: 'line', source: 'id', minzoom: zoom, filter: kind(k), paint: { 'line-width': 20, 'line-opacity': 0 } });
+        tapLayers.push({ id: id + '-tap', info: idInfo, before: k === 'len48' ? 'id-heavy-tap' : null });
+      };
+      line('id-heavy', 8, 'heavy', '#1f6fd1', 4);
+      line('id-len48', 7, 'len48', '#5d4037', 5, [2, 1.5]);   // on top: a limit matters more than a permit route
+      const shut = ['==', ['get', 's'], 'K'];
+      map.addLayer({
+        id: 'id-bridges',
+        type: 'circle',
+        source: 'id',
+        minzoom: 8,
+        filter: kind('bridge'),
+        paint: {
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, 2.5, 14, 8],
+          'circle-color': ['case', shut, '#d7191c', 'white'],
+          'circle-stroke-color': ['case', shut, 'white', '#5d4037'],
+          'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 8, 1, 13, 2]
+        }
+      });
+      map.addLayer({
+        id: 'id-bridge-labels',
+        type: 'symbol',
+        source: 'id',
+        minzoom: 11,
+        filter: ['all', kind('bridge'), ['>', ['get', 'm'], 0]],
+        layout: { 'text-font': ['Noto Sans Bold'], 'text-field': ['concat', ['to-string', ['get', 'm']], ' T'], 'text-size': 11, 'text-offset': [0, 1.3],
+                  'text-anchor': 'top', 'text-allow-overlap': false },
+        paint: { 'text-color': '#3e2723', 'text-halo-color': 'white', 'text-halo-width': 1.5 }
+      });
+      tapLayers.unshift({ id: 'id-bridges', info: idInfo });   // a point beats the line under it
     }
 
     // ---------- North Carolina (NCDOT Road Characteristics: TrkRoute and PostedRoute) ----------

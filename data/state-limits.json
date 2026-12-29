@@ -768,21 +768,66 @@
   },
   "ID": {
    "name": "Idaho",
-   "width": "102 in",
-   "height": "14 ft",
-   "trailer": "53 ft",
-   "kpra": "Not checked yet",
-   "doubles": "Not checked yet",
-   "overall": "Not checked yet",
-   "gross": "80,000 lb",
-   "single": "20,000 lb on Interstates (federal)",
-   "tandem": "34,000 lb on Interstates (federal)",
-   "notes": [],
-   "basic": 1,
+   "width": "102 in (8 ft 6 in)",
+   "height": "14 ft. Go by the sign at each bridge",
+   "trailer": "53 ft on the Interstate and most state highways; 48 ft on the other routes unless you have a permit (brown dashes on the map)",
+   "kpra": "None found in Idaho's size law (49-1010) or the state truckers handbook",
+   "doubles": "68 ft for both trailers on the Interstate and national network; 61 ft on other routes, or 75 ft overall",
+   "overall": "No limit for a tractor and one semitrailer found. Truck and trailer 75 ft; single truck 45 ft. Up to 115 ft with a permit on set routes",
+   "gross": "80,000 lb without an excess weight permit. With a permit up to 105,500 lb, or 129,000 lb on set routes (blue lines)",
+   "single": "20,000 lb",
+   "tandem": "34,000 lb on the Interstate; up to 37,800 lb on other roads when the gross is 80,000 lb or less",
+   "speed": "Same as cars since July 1, 2026: 75 mph on Interstates, 80 where posted, 65 to 70 on state highways (49-654)",
+   "lanes": "None found for trucks only. Slower traffic keeps right (49-630)",
+   "idle": "No state limit found. A 2024 state law lets a commercial truck idle for heat or air while the driver rests",
+   "chain": "Only when the signs come on at Lookout Pass and Fourth of July Pass (I-90) and Lolo Pass (US 12) (49-948)",
+   "frost": "No set season. At spring breakup ITD marks weak roads; trucks of 10,000 lb or more are held to 30 mph there, and axle limits can be posted",
+   "notes": [
+    "US 95 from about mile 130 to 234, and part of ID 34: ITD's two route maps disagree. One says 48 ft trailers, the other allows 53 ft. Ask ITD before you run a 53 there.",
+    "Bridges: about 350 posted and 5 closed, with the tons on the sign for a straight truck, a semi, and a truck and trailer.",
+    "Low bridges: about 90 spots under 15 ft. ITD's list gives the sign height in whole feet only, so go by the sign.",
+    "Ports of entry: 18 on the map. Over 26,000 lb, stop at every open port; with hazmat or livestock, over 10,000 lb.",
+    "Idaho also has about 200 roadside spots for portable scales. They are not on the map.",
+    "APU: no Idaho weight allowance found. Ask a port of entry before you count on one.",
+    "The scales have no tolerance: over the limit is over.",
+    "Permits and questions: ITD, 208-334-8420."
+   ],
    "sources": [
     [
-     "GAO-15-235SP (Feb 2015): Idaho",
-     "https://files.gao.gov/special.pubs/gao-15-235sp/id.htm"
+     "Idaho Code 49-1010 (size)",
+     "https://legislature.idaho.gov/statutesrules/idstat/Title49/T49CH10/SECT49-1010"
+    ],
+    [
+     "Idaho Code 49-1001 (weight)",
+     "https://legislature.idaho.gov/statutesrules/idstat/Title49/T49CH10/SECT49-1001"
+    ],
+    [
+     "Idaho Code 49-654 (speed, changed 2026)",
+     "https://legislature.idaho.gov/statutesrules/idstat/Title49/T49CH6/SECT49-654"
+    ],
+    [
+     "House Bill 664, 2026 (truck speed)",
+     "https://legislature.idaho.gov/sessioninfo/2026/legislation/H0664/"
+    ],
+    [
+     "Idaho Code 49-948 (chains)",
+     "https://legislature.idaho.gov/statutesrules/idstat/Title49/T49CH9/SECT49-948"
+    ],
+    [
+     "ITD Truckers Handbook (August 2020)",
+     "https://itd.idaho.gov/wp-content/uploads/2016/07/TruckersHandbook.pdf"
+    ],
+    [
+     "ITD 129,000 lb questions",
+     "https://itd.idaho.gov/wp-content/uploads/2021/01/129K_FAQs.pdf"
+    ],
+    [
+     "ITD ports of entry",
+     "https://itd.idaho.gov/?p=5774"
+    ],
+    [
+     "Land Line, 2024 (idling law)",
+     "https://landline.media/?p=78601"
     ]
    ]
   },
