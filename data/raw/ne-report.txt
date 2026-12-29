@@ -46,7 +46,8 @@ baltimore: 3944 features
   MO OpenStreetMap truck-tagged roads: {"limit": 532, "destination": 137, "no": 537, "delivery": 32}
   IA OpenStreetMap truck-tagged roads: {"limit": 223, "no": 193, "destination": 61, "delivery": 1}
   MN OpenStreetMap truck-tagged roads: {"limit": 409, "time": 2, "no": 793, "delivery": 4, "destination": 29}
-  WA: no OpenStreetMap no-truck file; posted limits: {}
+  ID OpenStreetMap truck-tagged roads: {"limit": 70, "no": 39, "destination": 3, "delivery": 11}
+  WA OpenStreetMap truck-tagged roads: {"limit": 475, "no": 350, "destination": 165, "delivery": 210}
   MS OpenStreetMap truck-tagged roads: {"limit": 231, "no": 781, "destination": 48, "delivery": 1}
   LA OpenStreetMap truck-tagged roads: {"limit": 1061, "time": 12, "no": 454, "destination": 1059}
   NY: no OpenStreetMap no-truck file; posted limits: {"limit": 2099, "time": 46}
@@ -76,11 +77,12 @@ baltimore: 3944 features
   osm-MO: 1238 pieces (map squares)
   osm-IA: 478 pieces (map squares)
   osm-MN: 1237 pieces (map squares)
-  osm-WA: only 0 new pieces, keeping 1200 from last time (map squares)
+  osm-ID: 123 pieces (map squares)
+  osm-WA: 1200 pieces (map squares)
   osm-MS: 1061 pieces (map squares)
   osm-LA: 2586 pieces (map squares)
   osm-NY: 2145 pieces (map squares)
   osm-CTPK: left out (CTDOT parkway layer used instead)
   wv511: 41 pieces
-wrote data/osm-truck: 403 squares, 50.8 MB
+wrote data/osm-truck: 415 squares, 50.9 MB
 wrote data/ne-restrictions.geojson: 10173 pieces
