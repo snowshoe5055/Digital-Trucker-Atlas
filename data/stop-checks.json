@@ -386,6 +386,31 @@
     -72.45397,
     42.16914
    ]
+  },
+  {
+   "s": "UT",
+   "k": "rest",
+   "n": "Tie Fork Rest Area",
+   "d": "US 6, mile 202, both directions",
+   "p": 18,
+   "t": 1,
+   "src": "UDOT, checked on USGS aerial photos",
+   "at": [
+    -111.2178,
+    39.95024
+   ]
+  },
+  {
+   "s": "UT",
+   "k": "rest",
+   "n": "Horse Canyon view area",
+   "d": "US 6, mile 267, both directions",
+   "p": 3,
+   "src": "UDOT, checked on USGS aerial photos",
+   "at": [
+    -110.43092,
+    39.41211
+   ]
   }
  ]
 }

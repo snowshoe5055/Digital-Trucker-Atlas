@@ -2619,21 +2619,85 @@
   },
   "UT": {
    "name": "Utah",
-   "width": "102 in",
+   "width": "102 in (8 ft 6 in)",
    "height": "14 ft",
-   "trailer": "53 ft",
-   "kpra": "Not checked yet",
-   "doubles": "Not checked yet",
-   "overall": "Not checked yet",
-   "gross": "80,000 lb",
-   "single": "20,000 lb on Interstates (federal)",
-   "tandem": "34,000 lb on Interstates (federal)",
-   "notes": [],
-   "basic": 1,
+   "trailer": "53 ft. Up to 57 ft with a permit",
+   "kpra": "None found in Utah's size rule (R909-2-4)",
+   "doubles": "61 ft for both trailers coupled together. Longer sets need a permit and set routes",
+   "overall": "No limit for a tractor with one 53 ft trailer or legal doubles. Truck and trailer 65 ft; single truck 45 ft. Some canyon roads are shorter (see below)",
+   "gross": "80,000 lb without a permit. Natural gas or battery trucks up to 82,000 lb",
+   "single": "20,000 lb; 10,500 lb on one wheel",
+   "tandem": "34,000 lb",
+   "speed": "Same as cars: 75 mph on rural Interstates, 80 where posted, 65 to 70 in cities. A few steep grades post 40 or 55 mph for trucks over 10,000 lb",
+   "lanes": "On freeways with 3 or more lanes your way: stay out of the far left lane if rated 18,001 lb or more. Some signs say 12,000 lb or keep you out of the left 2 lanes. Follow the sign",
+   "idle": "No state time limit, but no idling while nobody is in the truck. Salt Lake City: 2 minutes, except below 32 or above 90 degrees or for the driver's health or safety. South Salt Lake and Holladay have the same limit",
+   "chain": "When the signs or UDOT call for them: over 12,000 lb needs chains, snow socks or similar on all drive tires (one tire of each dual pair). No fixed carry dates found (R920-6)",
+   "frost": "No statewide season found. Follow posted limits",
+   "notes": [
+    "UT 9 through Zion: no semis and no hazmat. Since June 7, 2026 also nothing over 11 ft 4 in high, 7 ft 10 in wide, 50,000 lb, 35 ft 9 in long, or 50 ft with a trailer. Use UT 59.",
+    "Red on the map, limits for all trucks: UT 128 over 55,000 lb, UT 148 over 26,000 lb, UT 39 Ogden Canyon over 50 ft, UT 224 Empire Pass over 45 to 65 ft, UT 261 Moki Dugway.",
+    "Brown dashes: over 65 ft long you need a pilot car on UT 190 and UT 210 (Cottonwood canyons) and over 75 ft on the first 8.5 miles of UT 31. Also over 65 ft in Emigration Canyon.",
+    "US 89 Logan Canyon, UT 46 and UT 211: over 80 ft long needs a pilot car.",
+    "UT 12 Red Canyon tunnels are signed 13 ft 6 in. Over 13 ft high, UDOT says to use the bypass road: call 435-893-4799 first.",
+    "Ports of entry: 12 on the map (8 places). State law: 26,001 lb or more must stop when open. Older signs still say 10,000 lb, and a port shared with another state may use the lower number.",
+    "Salt Lake City: trucks over 45 ft or registered for 36,000 lb or more stay on state highways and listed streets (blue), except to load or unload. Not downtown from 11 am to 6:30 pm.",
+    "Low bridges: about 65 spots under 15 ft, many on farm roads under the Interstates.",
+    "Bridge weight limits come from the federal bridge list and UDOT's signs. UDOT's own bridge list has no tons.",
+    "APU: no Utah weight allowance found. Ask a port of entry before you count on one.",
+    "Permits and questions: UDOT Motor Carrier, 801-965-4892."
+   ],
    "sources": [
     [
-     "GAO-15-235SP (Feb 2015): Utah",
-     "https://files.gao.gov/special.pubs/gao-15-235sp/ut.htm"
+     "Utah rule R909-2-4 (size)",
+     "https://www.law.cornell.edu/regulations/utah/Utah-Admin-Code-R909-2-4"
+    ],
+    [
+     "Utah rule R909-2-5 (weight)",
+     "https://www.law.cornell.edu/regulations/utah/Utah-Admin-Code-R909-2-5"
+    ],
+    [
+     "UDOT legal size page",
+     "https://connect.udot.utah.gov/?p=1054"
+    ],
+    [
+     "UDOT lane rules and restricted highways",
+     "https://connect.udot.utah.gov/business/motor-carriers/size-weight-permitting/highway-restrictions-2/"
+    ],
+    [
+     "UDOT restricted highway list (Sept 2025)",
+     "https://connect.udot.utah.gov/wp-content/uploads/2026/04/Secondary-Highways-with-Additional-Restrictions-Sept-2025.pdf"
+    ],
+    [
+     "Zion large vehicle limits (National Park Service)",
+     "https://www.nps.gov/zion/planyourvisit/large-vehicles.htm"
+    ],
+    [
+     "UDOT chain rules",
+     "https://connect.udot.utah.gov/public/snow-tire-and-chain-up-requirements"
+    ],
+    [
+     "Utah Code 72-9-502 (ports of entry)",
+     "https://law.justia.com/codes/utah/title-72/chapter-9/part-5/section-502"
+    ],
+    [
+     "Truck speeds (GHSA)",
+     "https://ghsa.org/node/3121"
+    ],
+    [
+     "Idling laws (U.S. DOE)",
+     "https://afdc.energy.gov/fuels/laws/IR?state=ut"
+    ],
+    [
+     "Salt Lake City idling rule",
+     "https://www.slc.gov/sustainability/air-quality/idle-free-ordinance/idle-free-ordinance/"
+    ],
+    [
+     "Salt Lake City truck streets",
+     "https://codelibrary.amlegal.com/codes/saltlakecityut/latest/saltlakecity_ut/0-0-0-54334"
+    ],
+    [
+     "Salt Lake City truck rules",
+     "https://codelibrary.amlegal.com/codes/saltlakecityut/latest/saltlakecity_ut/0-0-0-52672"
     ]
    ]
   },

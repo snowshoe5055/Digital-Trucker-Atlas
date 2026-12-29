@@ -1,0 +1,14 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","properties":{"n":"St. George Port of Entry","d":"I-15 northbound, mile 1","src":"UDOT","p":54},"geometry":{"type":"Point","coordinates":[-113.61359,37.01209]}},
+{"type":"Feature","properties":{"n":"St. George Port of Entry","d":"I-15 southbound, mile 1","src":"UDOT","p":54},"geometry":{"type":"Point","coordinates":[-113.616,37.0133]}},
+{"type":"Feature","properties":{"n":"Perry Port of Entry","d":"I-15 northbound, mile 359","src":"UDOT","p":10},"geometry":{"type":"Point","coordinates":[-112.05605,41.43972]}},
+{"type":"Feature","properties":{"n":"Perry Port of Entry","d":"I-15 southbound, mile 359","src":"UDOT","p":10},"geometry":{"type":"Point","coordinates":[-112.05756,41.44022]}},
+{"type":"Feature","properties":{"n":"Wendover Port of Entry","d":"I-80 eastbound, mile 3","src":"UDOT","p":6},"geometry":{"type":"Point","coordinates":[-113.99037,40.74459]}},
+{"type":"Feature","properties":{"n":"Wendover Port of Entry","d":"I-80 westbound, mile 3","src":"UDOT","p":6},"geometry":{"type":"Point","coordinates":[-113.99002,40.74556]}},
+{"type":"Feature","properties":{"n":"Echo Port of Entry","d":"I-80 westbound, mile 180","src":"UDOT","p":16},"geometry":{"type":"Point","coordinates":[-111.24627,41.08113]}},
+{"type":"Feature","properties":{"n":"Daniels Port of Entry","d":"US 40, south of Heber City","src":"UDOT"},"geometry":{"type":"Point","coordinates":[-111.38114,40.46232]}},
+{"type":"Feature","properties":{"n":"Kanab Port of Entry","d":"US 89, north of Kanab","src":"UDOT"},"geometry":{"type":"Point","coordinates":[-112.53948,37.08527]}},
+{"type":"Feature","properties":{"n":"Monticello Port of Entry","d":"US 491, east of Monticello","src":"UDOT"},"geometry":{"type":"Point","coordinates":[-109.30736,37.87315]}},
+{"type":"Feature","properties":{"n":"Peerless Port of Entry","d":"US 6 eastbound, north of Price","src":"UDOT"},"geometry":{"type":"Point","coordinates":[-110.85938,39.62453]}},
+{"type":"Feature","properties":{"n":"Peerless Port of Entry","d":"US 6 westbound, north of Price","src":"UDOT"},"geometry":{"type":"Point","coordinates":[-110.85905,39.62553]}}
+]}

@@ -101,3 +101,5 @@ and a second line for the same US 101 ramp (CA).
 The owner confirmed on Dec 27, 2026: Montgomery Creek (CA 299), US 221 North Cove and US 23/441 Cowee Gap (NC), PR-10 Ponce and PR-172 Caguas (18.20580, -66.07256).
 Also confirmed by the owner on Dec 27, 2026: AR 7 near Jasper, US 64 Winding Stair Gap second ramp (NC), US 431 Guntersville (AL, moved to his spot) and US 27 Alt / GA 85 (GA, the bed is in the center of the road; moved to where it starts).
 Checked, no ramp found: I-26 Saluda Grade (NC) and the US 25 grade below the NC line (SC).
+
+Utah (Dec 29, 2026): `UT-weigh` is by hand: UDOT's ports of entry layer and truck parking list, each lot found on USGS aerial photos (Peerless sits at US 6 mile 237, one lot on each side, not at mile 231 as the parking list says). Rest areas stay on the federal survey, with UDOT's space counts for Perry and Jeremy Ranch; Tie Fork and Horse Canyon on US 6 are in `data/stop-checks.json`.

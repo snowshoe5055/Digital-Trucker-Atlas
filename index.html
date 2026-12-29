@@ -859,6 +859,7 @@
         { file: 'data/la-truck.geojson', zoom: 7, box: [-94.2, 28.8, -88.7, 33.2], load: loadLouisiana },
         { file: 'data/mo-truck.geojson', zoom: 6, box: [-95.8, 35.9, -89.0, 40.7], load: loadMissouri },
         { file: 'data/id-truck.geojson', zoom: 6, box: [-117.3, 41.9, -111.0, 49.1], load: loadIdaho },
+        { file: 'data/ut-truck.geojson', zoom: 6, box: [-114.1, 36.9, -109.0, 42.1], load: loadUtah },
         { file: 'data/wa-truck.geojson', zoom: 6, box: [-124.9, 45.5, -116.9, 49.1], load: loadWashington },
         { file: 'data/mn-truck.geojson', zoom: 6, box: [-97.3, 43.4, -89.4, 49.5], load: loadMinnesota },
         { file: 'data/ia-truck.geojson', zoom: 6, box: [-96.7, 40.3, -90.1, 43.6], load: loadIowa },
@@ -1592,6 +1593,15 @@
           where: 'On ' + (p.route || 'a state road') + (p.county ? ', ' + p.county + (/city/i.test(p.county) ? '' : ' County') : ''),
           detail: p.over ? 'Under: ' + p.over + '.' : '',
           source: 'MoDOT vertical clearance map'
+        }) },
+      { file: 'data/ut-clearances.geojson', box: [-114.1, 36.9, -109.0, 42.1], name: 'Utah low clearances', spot: p => ({
+          id: 'ut' + p.id,
+          inches: Number(p.inches),   // the sign or the measured height, whichever is lower
+          where: 'On ' + (p.road || 'the road') + (p.deck ? '' : p.top ? ', under ' + p.top : ''),
+          detail: ['Bridge: ' + p.over, p.list ? 'On the sign before the tunnel: ' + feetLabel(Number(p.sign))
+                     : p.sign ? 'On the sign: ' + feetLabel(Number(p.sign)) : 'UDOT lists no height sign here.',
+                   p.feet && !(p.deck && p.sign === p.inches) ? 'Measured: ' + feetLabel(Math.floor(p.feet * 12 + 0.001)) : '', p.note || ''].filter(x => x).join('\n'),
+          source: 'UDOT bridge and sign lists'
         }) },
       { file: 'data/id-clearances.geojson', box: [-117.3, 41.9, -111.0, 49.1], name: 'Idaho low clearances', spot: p => ({
           id: 'id' + p.id,
@@ -3081,6 +3091,66 @@
         paint: { 'text-color': '#3e2723', 'text-halo-color': 'white', 'text-halo-width': 1.5 }
       });
       tapLayers.unshift({ id: 'id-bridges', info: idInfo });   // a point beats the line under it
+    }
+
+    // ---------- Utah (UDOT restricted highways and signs, Salt Lake City truck routes) ----------
+    // scripts/fetch_utah.py -> data/ut-truck.geojson. k: ban, warn (not recommended), pilot (pilot car needed for longer trucks),
+    // route (Salt Lake City), sign (as in Iowa)
+    function utInfo(p) {
+      if (p.k === 'route') {
+        return {
+          kind: 'va', badge: 'TRUCK', title: 'Salt Lake City truck route', name: p.n || '',
+          desc: 'State highways are truck routes too.\nOff these streets, no trucks over 45 ft long or registered for 36,000 lb or more, except to load or unload.',
+          note: 'Source: Salt Lake City Code 12.28.140 and 12.104.040. Posted signs still apply.'
+        };
+      }
+      if (p.k === 'sign') {
+        const info = iaInfo(p);
+        info.name = p.n || '';
+        info.note = 'Source: UDOT sign list (2023). The sign stands along a state highway but may face a side street.';
+        return info;
+      }
+      return {
+        kind: 'restrict', badge: p.b, name: p.n, desc: p.d,
+        title: p.k === 'ban' ? 'Truck limit' : p.k === 'warn' ? 'Not recommended for trucks' : 'Pilot car needed',
+        note: /Zion/.test(p.n) ? 'Source: National Park Service, limits enforced since June 7, 2026.' : 'Source: UDOT restricted highway list (September 2025) and signs. Permits: 801-965-4892.'
+      };
+    }
+
+    async function loadUtah() {
+      let data;
+      try {
+        data = await loadFile('data/ut-truck.geojson', 'Utah truck limits', loadUtah);
+      } catch (err) {
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      map.addSource('ut', { type: 'geojson', data: data, attribution: 'UDOT, UGRC' });
+      const kind = k => ['==', ['get', 'k'], k];
+      const line = (id, zoom, k, color, width, dash) => {
+        map.addLayer({ id: id, type: 'line', source: 'ut', minzoom: zoom, filter: kind(k), layout: { 'line-cap': dash ? 'butt' : 'round' },
+          paint: Object.assign({ 'line-color': color, 'line-width': ['interpolate', ['linear'], ['zoom'], zoom, 1.5, 14, width] }, dash ? { 'line-dasharray': dash } : {}) });
+        map.addLayer({ id: id + '-tap', type: 'line', source: 'ut', minzoom: zoom, filter: kind(k), paint: { 'line-width': 20, 'line-opacity': 0 } });
+        tapLayers.push({ id: id + '-tap', info: utInfo, before: k === 'ban' ? 'osmsq-tap' : null });
+      };
+      line('ut-route', 10, 'route', '#1f6fd1', 4);
+      line('ut-pilot', 7, 'pilot', '#5d4037', 5, [2, 1.5]);
+      line('ut-warn', 7, 'warn', '#d7191c', 4, [2, 1.5]);
+      line('ut-ban', 6, 'ban', '#d7191c', 5);
+      map.addLayer({
+        id: 'ut-signs',
+        type: 'circle',
+        source: 'ut',
+        minzoom: 11,
+        filter: kind('sign'),
+        paint: {
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 11, 3, 15, 8],
+          'circle-color': ['case', ['==', ['get', 'kind'], 'weight'], '#5d4037', '#d7191c'],
+          'circle-stroke-color': 'white',
+          'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 11, 1, 15, 2]
+        }
+      });
+      tapLayers.unshift({ id: 'ut-signs', info: utInfo });   // a point beats the line under it
     }
 
     // ---------- North Carolina (NCDOT Road Characteristics: TrkRoute and PostedRoute) ----------
