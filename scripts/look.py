@@ -1,23 +1,35 @@
-import urllib.request,io,os,time,concurrent.futures as cf
-from PIL import Image,ImageDraw
-exec(open('scripts/tiles.py').read()); os.makedirs('data/raw/ne',exist_ok=True)
-W,HT=480,340 # 2
-def tile(a,w):
-    n,la,lo=a; h=w*HT/W*.83
-    u='https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox=%.6f,%.6f,%.6f,%.6f&bboxSR=4326&imageSR=3857&size=%d,%d&format=jpg&f=image'%(lo-w/2,la-h/2,lo+w/2,la+h/2,W,HT)
-    for i in range(4):
-        try: im=Image.open(io.BytesIO(urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Digital Trucker Atlas'}),timeout=60).read())).convert('RGB'); break
-        except Exception as e: im=Image.new('RGB',(W,HT),'gray'); time.sleep(3)
-    d=ImageDraw.Draw(im); d.rectangle((0,0,150,13),fill='black'); d.text((3,1),n,fill='yellow'); d.line((W/2-6,HT/2,W/2+6,HT/2),fill='red'); d.line((W/2,HT/2-6,W/2,HT/2+6),fill='red')
-    for x in range(0,W,60): d.line((x,HT-5,x,HT),fill='yellow')
-    for y in range(0,HT,60): d.line((0,y,5,y),fill='yellow')
-    return im
-for nm,L,w,per in (('st',A,.010,12),('br',B,.004,12)):
-    with cf.ThreadPoolExecutor(6) as e: T=list(e.map(lambda a:tile(a,w),L))
-    for k in range(0,len(T),per):
-        g=T[k:k+per]; s=Image.new('RGB',(W*4+12,(HT+4)*((len(g)+3)//4)),'white')
-        for i,t in enumerate(g): s.paste(t,((i%4)*(W+4),(i//4)*(HT+4)))
-        s.save('data/raw/ne/sheet_%s%d.jpg'%(nm,k//per),quality=88); print('SHEET',nm,k//per)
-# 2b
-# 3
-# 4
+import json,urllib.request,urllib.parse,os,re,ssl
+os.makedirs('data/raw/mke',exist_ok=True)
+C=ssl.create_default_context()
+def J(u,q=None,t=60,raw=False):
+    try:
+        r=urllib.request.urlopen(urllib.request.Request(u,urllib.parse.urlencode(q).encode() if q else None,{'User-Agent':'Mozilla/5.0 Digital Trucker Atlas'}),timeout=t,context=C).read()
+        return r if raw else json.loads(r)
+    except Exception as e: print('ERR',u[:110],str(e)[:90]); return b'' if raw else {}
+K=re.compile(r'truck|heavy|weight|clearance|height|bridge|freight|haul|restrict|structure',re.I)
+for base in ('https://milwaukeemaps.milwaukee.gov/arcgis/rest/services','https://itmdapps.milwaukee.gov/arcgis/rest/services','https://lio.milwaukeecountywi.gov/arcgis/rest/services','https://services1.arcgis.com/5ly0cVV70qsN8Soc/arcgis/rest/services','https://services2.arcgis.com/s1wgJQKbKJihhhaT/arcgis/rest/services'):
+    d=J(base+'?f=json'); S=d.get('services',[]); 
+    for f in d.get('folders',[]): S+=J(base+'/'+f+'?f=json').get('services',[])
+    print('SERVER',base,len(S),d.get('folders'))
+    for s in S:
+        u=s.get('url') or base+'/'+s['name']+'/'+s['type']
+        if s['type'] not in('MapServer','FeatureServer'): continue
+        L=J(u+'?f=json').get('layers',[])
+        for l in L:
+            if K.search(l['name']) or K.search(s['name']): print('  LAYER',u.replace(base,''),l['id'],l['name'])
+for q in ('Milwaukee truck routes','Milwaukee heavy traffic','Milwaukee truck restrictions','Milwaukee bridge clearance','Milwaukee freight'):
+    for r in J('https://www.arcgis.com/sharing/rest/search?'+urllib.parse.urlencode({'q':q+' AND (type:"Feature Service" OR type:"Map Service")','num':25,'f':'json'})).get('results',[]): print('AGOL',q,'|',r['title'],'|',r['owner'],'|',r.get('url'),'|',(r.get('licenseInfo') or '')[:80])
+for q in ('truck','bridge','heavy'):
+    for r in J('https://data.milwaukee.gov/api/3/action/package_search?rows=30&q='+q).get('result',{}).get('results',[]): print('CKAN',q,r['name'],r.get('license_title'))
+for n,u in (('ch101.pdf','https://city.milwaukee.gov/ImageLibrary/Groups/ccClerk/Ordinances/Volume-1/CH101.pdf'),):
+    b=J(u,raw=True); print('PDF',n,len(b),b[:8])
+    if b[:4]==b'%PDF': open('data/raw/mke/'+n,'wb').write(b)
+Q={'h':'way["highway"]["maxheight"](42.84,-88.10,43.20,-87.82);','hs':'node["maxheight"](42.84,-88.10,43.20,-87.82);','w':'way["highway"][~"^maxweight"~"."](42.84,-88.10,43.20,-87.82);','t':'way["highway"][~"^(hgv|goods|truck)"~"."](42.84,-88.10,43.20,-87.82);'}
+for k,q in Q.items():
+    for h in ('https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'):
+        r=J(h,{'data':'[out:json][timeout:90];(%s);out geom tags;'%q},t=120)
+        if r.get('elements') is not None: json.dump(r['elements'],open('data/raw/mke/osm_%s.json'%k,'w')); print('OSM',k,len(r['elements'])); break
+B='https://geo.dot.gov/server/rest/services'
+u='https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0/query'
+r=J(u,{'where':"STATE_CODE_001='55' AND COUNTY_CODE_003='079'",'outFields':'*','returnGeometry':'true','outSR':4326,'f':'geojson','resultRecordCount':2000})
+json.dump(r.get('features',[]),open('data/raw/mke/nbi.json','w')); print('NBI',len(r.get('features',[])),str(r)[:200] if not r.get('features') else '')

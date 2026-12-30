@@ -1,8 +1,8 @@
-name: Nebraska look (branch only)
+name: Milwaukee look (branch only)
 on:
   push:
-    branches: [ne-look]
-    paths: [.github/workflows/ne-look.yml, scripts/look.py]
+    branches: [mke-look]
+    paths: [.github/workflows/mke-look.yml, scripts/look.py]
 permissions:
   contents: write
 jobs:
@@ -11,10 +11,10 @@ jobs:
     timeout-minutes: 50
     steps:
       - uses: actions/checkout@v5
-        with: { ref: ne-look }
+        with: { ref: mke-look }
       - run: pip install -q pillow
       - run: python3 scripts/look.py
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/raw/ne && git commit -qm "Nebraska data" && git pull -q --rebase origin ne-look && git push -q origin HEAD:ne-look
+          git add -f data/raw/mke && git commit -qm "Milwaukee data" && git pull -q --rebase origin mke-look && git push -q origin HEAD:mke-look
