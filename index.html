@@ -1597,9 +1597,9 @@
         }) },
       { file: 'data/wi-clearances.geojson', box: [-92.9, 42.4, -86.7, 47.1], name: 'Wisconsin low clearances', spot: p => ({
           id: 'wi' + p.id,
-          inches: Number(p.inches),   // the lower of the two directions on WisDOT's list
+          inches: Number(p.inches),   // the lower of the two directions on WisDOT's list, or the sign when it's lower
           where: 'On ' + p.road + (p.deck ? (p.over ? ', over ' + p.over : '') + ' (overhead part of the bridge)' : p.over ? ', under ' + p.over : ''),
-          detail: ['WisDOT\'s list: ' + p.feet + ' ft. One direction or lane can be higher.', p.w ? 'Weight limit: ' + p.w + '.' : ''].filter(x => x).join('\n'),
+          detail: [p.sign ? 'On the sign: ' + feetLabel(Number(p.sign)) : '', 'WisDOT\'s list: ' + p.feet + ' ft. ' + (p.sign ? 'Go by the sign.' : 'One direction or lane can be higher, and the sign can be lower.'), p.w ? 'Weight limit: ' + p.w + '.' : ''].filter(x => x).join('\n'),
           source: 'WisDOT height list, state highways only' + (p.date ? ' (' + p.date + ')' : '')
         }) },
       { file: 'data/ut-clearances.geojson', box: [-114.1, 36.9, -109.0, 42.1], name: 'Utah low clearances', spot: p => ({

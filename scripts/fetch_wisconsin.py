@@ -29,6 +29,8 @@ PDF = 'https://wisconsindot.gov/Documents/dmv/shared/%s.pdf'
 MIN = {'len65': 90, 'bridge': 350, 'spring': 12, 'route': 5, 'clear': 60, 'rest': 24, 'weigh': 11}    # fewer = broken download
 UA = {'User-Agent': 'Digital-Trucker-Atlas data job (+https://github.com/snowshoe5055/Digital-Trucker-Atlas)'}
 SHOW = 180      # inches: 15 ft
+# Heights read off the sign itself (inches). Marquette Ave, South Milwaukee: 12 FT, owner's Street View picture from March 2025
+SIGNS = {'B400942': 144}
 # On the height list but not on the structure list, and the row's columns run together: (road on top, road below)
 NAMES = {'B400360': ('CTH EE-W HAMPTON AVE', 'IH 41 NB/USH 45 NB'), 'B050149': ('STH 172', 'STH 57-RIVERSIDE DR')}
 
@@ -156,7 +158,7 @@ def heights(limits):
         sort = 'I-' if route in ('39', '41', '43', '90', '94', '535', '794', '894') else 'US ' if route in ('2', '8', '10', '12', '14', '18', '45', '51', '53', '61', '63', '141', '151') else 'WIS '
         under = neat(s['under'])
         road = neat(s['on']) if deck else under if re.search(r'\d', under) else sort + route + (' (%s)' % under if under else '')
-        out.append(point(*s['at'], {'id': '%s-%s' % (bid, route), 'inches': math.floor(s['feet'] * 12 + 1e-6), 'feet': s['feet'], 'road': road,
+        out.append(point(*s['at'], {'id': '%s-%s' % (bid, route), 'inches': min(math.floor(s['feet'] * 12 + 1e-6), SIGNS.get(bid, 999)), 'feet': s['feet'], 'sign': SIGNS.get(bid), 'road': road,
                                     'over': under if deck else neat(s['on']), 'deck': deck, 'w': limits.get(bid) if deck else '', 'date': dates[0] if dates else ''}))
     return out
 

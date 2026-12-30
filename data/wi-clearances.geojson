@@ -1,6 +1,6 @@
 {"type":"FeatureCollection","features":[
 {"type":"Feature","properties":{"id":"B0501340025-57","inches":177,"feet":14.75,"road":"WIS 54 westbound On Ramp From WIS 57-Monroe St","over":"2.5M N Jct WIS 172 To W 14.83 14.75","deck":1,"date":"10/27/2026"},"geometry":{"type":"Point","coordinates":[-88.01391,44.50613]}},
-{"type":"Feature","properties":{"id":"B400942-32","inches":157,"feet":13.09,"road":"WIS 32 (Marquette Ave)","over":"Railroad","date":"10/27/2026"},"geometry":{"type":"Point","coordinates":[-87.86286,42.90791]}},
+{"type":"Feature","properties":{"id":"B400942-32","inches":144,"feet":13.09,"road":"WIS 32 (Marquette Ave)","over":"Railroad","date":"10/27/2026","sign":144},"geometry":{"type":"Point","coordinates":[-87.86286,42.90791]}},
 {"type":"Feature","properties":{"id":"B400949-32","inches":157,"feet":13.13,"road":"WIS 32 (Kinnickinnic St)","over":"Railroad","date":"10/27/2026"},"geometry":{"type":"Point","coordinates":[-87.90888,43.00942]}},
 {"type":"Feature","properties":{"id":"B400946-32","inches":158,"feet":13.2,"road":"WIS 32 (Kinnickinnic St)","over":"Railroad","date":"10/27/2026"},"geometry":{"type":"Point","coordinates":[-87.90785,43.0074]}},
 {"type":"Feature","properties":{"id":"B400948-32","inches":160,"feet":13.35,"road":"WIS 32 (Kinnickinnic St)","over":"Railroad","date":"10/27/2026"},"geometry":{"type":"Point","coordinates":[-87.90886,43.00922]}},
