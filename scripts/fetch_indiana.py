@@ -72,7 +72,11 @@ def slim_clearances(features):
             feet = float(p.get('MIN_VERT_C') or 0)
         except ValueError:
             continue
-        if not 0 < feet < 15.5:
+        try:
+            sign = float(p.get('POSTED_HT') or 99)
+        except ValueError:
+            sign = 99
+        if not (0 < feet < 15.5 or (feet > 0 and 6 <= sign < 15)):
             continue
         lanes = [p[k] for k in ('LANE1_FTIN', 'LANE2_FTIN', 'LANE3_FTIN', 'LANE4_FTIN', 'LANE5_FTIN', 'LANE6_FTIN',
                                 'LANE7_FTIN', 'LANE8_FTIN', 'LANE9_FTIN', 'LANE10FTIN') if p.get(k)]
