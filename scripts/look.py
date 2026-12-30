@@ -29,17 +29,6 @@ def pages(u,where,out='*',n=1000,geom='true',prec=6):
     while 1:
         r=J(u+'/query?'+urllib.parse.urlencode({'where':where,'outFields':out,'outSR':4326,'f':'geojson','resultOffset':o,'resultRecordCount':n,'orderByFields':'OBJECTID','geometryPrecision':prec,'returnGeometry':geom})); f=r.get('features',[]); got+=f; o+=len(f)
         if not f or not (r.get('exceededTransferLimit') or (r.get('properties')or{}).get('exceededTransferLimit') or len(f)==n): return got
-N=[x['name'] for x in J(T+'?f=json').get('services',[])]; C=[x for x in N if re.search('marker|milepost|mile_point|reference',x,re.I)]; print('MK',C)
-for x in C:
-    m=ok(T+'/'+x+'/FeatureServer')
-    for l in m.get('layers',[]):
-        q=ok(T+'/%s/FeatureServer/%d'%(x,l['id'])); F=[f['name'] for f in q.get('fields',[])]; g=J(T+'/%s/FeatureServer/%d/query?'%(x,l['id'])+urllib.parse.urlencode({'where':'1=1','outFields':'*','resultRecordCount':2,'f':'json','returnGeometry':'false'})); print('MKL',x,l['id'],l['name'],q.get('geometryType'),[f['attributes'] for f in g.get('features',[])])
-P=T+'/TxDOT_Reference_Markers/FeatureServer/0'
-g=[]
-q=ok(P); fs=[f['name'] for f in q.get('fields',[])]; print('RM',fs)
-if fs:
-    rn=[f for f in fs if re.search('RTE_NM|RTE_ID|HWY',f)][0]; o=0
-    while 1:
-        f=J(P+'/query?'+urllib.parse.urlencode({'where':rn+" LIKE 'IH%' OR "+rn+" LIKE 'US0287%' OR "+rn+" LIKE 'US0281%' OR "+rn+" LIKE 'US0077%' OR "+rn+" LIKE 'US0059%'",'outFields':'*','outSR':4326,'f':'geojson','geometryPrecision':5,'resultOffset':o,'resultRecordCount':1000})).get('features',[]); g+=f; o+=len(f)
-        if len(f)<1000: break
-print('RMN',len(g),g[:2]); json.dump({'type':'FeatureCollection','features':g},open('data/raw/tx/marks.geojson','w'))
+for n in ('Roadside_Parks','Rest_Areas'):
+    m=ok(T+'/'+n+'/FeatureServer'); print('SV',n,[(l['id'],l['name']) for l in m.get('layers',[])])
+    for l in m.get('layers',[]): grab(n+'_%d'%l['id'],T+'/%s/FeatureServer/%d'%(n,l['id']))
