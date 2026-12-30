@@ -3519,7 +3519,7 @@
       if (p.c) {
         return p.c === 2 ? {
           kind: 'weight', badge: 'CHECK', title: 'Listed as closed', name: name,
-          desc: ['KDOT\'s list has this bridge as closed, but the turnpike is open here. The list may be old, or traffic may be on the other bridge.', 'Check kandrive.gov for work zones.', county].filter(x => x).join('\n'),
+          desc: ['KDOT\'s list has this bridge as closed, but this is a turnpike lane that normally carries traffic. The list may be old, or traffic may be on the other bridge.', 'Check kandrive.gov for work zones.', county].filter(x => x).join('\n'),
           note: 'Source: KDOT bridge list, December 2026.'
         } : {
           kind: 'restrict', badge: 'CLOSED', title: 'Bridge closed', name: name, desc: county, note: 'Source: KDOT bridge list, December 2026.'
