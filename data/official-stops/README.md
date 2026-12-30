@@ -105,3 +105,5 @@ Checked, no ramp found: I-26 Saluda Grade (NC) and the US 25 grade below the NC 
 Utah (Dec 29, 2026): `UT-weigh` is by hand: UDOT's ports of entry layer and truck parking list, each lot found on USGS aerial photos (Peerless sits at US 6 mile 237, one lot on each side, not at mile 231 as the parking list says). Rest areas stay on the federal survey, with UDOT's space counts for Perry and Jeremy Ranch; Tie Fork and Horse Canyon on US 6 are in `data/stop-checks.json`.
 
 Wisconsin (Dec 29, 2026): `WI-rest` and `WI-weigh` are written by `scripts/fetch_wisconsin.py` from WisDOT's rest area and SWEF layers. WisDOT has the two Menomonie rest areas (61 eastbound, 62 westbound) on each other's lot; the script puts them right (USGS aerial photo).
+
+Arizona (Dec 29, 2026): `AZ-rest` and `AZ-weigh` are written by `scripts/fetch_arizona.py`. Rest areas: ADOT's layer. Ports of entry: ADOT's port page for names and hours, highway lots placed by hand on USGS aerial photos.

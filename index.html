@@ -860,6 +860,7 @@
         { file: 'data/la-truck.geojson', zoom: 7, box: [-94.2, 28.8, -88.7, 33.2], load: loadLouisiana },
         { file: 'data/mo-truck.geojson', zoom: 6, box: [-95.8, 35.9, -89.0, 40.7], load: loadMissouri },
         { file: 'data/id-truck.geojson', zoom: 6, box: [-117.3, 41.9, -111.0, 49.1], load: loadIdaho },
+        { file: 'data/az-truck.geojson', zoom: 6, box: [-114.9, 31.2, -109.0, 37.1], load: loadArizona },
         { file: 'data/wi-truck.geojson', zoom: 6, box: [-92.9, 42.4, -86.7, 47.1], load: loadWisconsin },
         { file: 'data/ut-truck.geojson', zoom: 6, box: [-114.1, 36.9, -109.0, 42.1], load: loadUtah },
         { file: 'data/wa-truck.geojson', zoom: 6, box: [-124.9, 45.5, -116.9, 49.1], load: loadWashington },
@@ -1595,6 +1596,13 @@
           where: 'On ' + (p.route || 'a state road') + (p.county ? ', ' + p.county + (/city/i.test(p.county) ? '' : ' County') : ''),
           detail: p.over ? 'Under: ' + p.over + '.' : '',
           source: 'MoDOT vertical clearance map'
+        }) },
+      { file: 'data/az-clearances.geojson', box: [-114.9, 31.2, -109.0, 37.1], name: 'Arizona low clearances', spot: p => ({
+          id: 'az' + p.id,
+          inches: Number(p.inches),   // the lowest direction
+          where: 'On ' + p.road + (p.over ? ', under ' + p.over : ''),
+          detail: p.words + (p.mile ? '\nMile ' + p.mile + '.' : ''),
+          source: p.county ? 'Yuma County posted height' : 'ADOT road restriction table (July 2025)'
         }) },
       { file: 'data/dc-clearances.geojson', box: [-77.2, 38.7, -76.8, 39.1], name: 'Washington DC low clearances', spot: p => ({
           id: 'dc' + p.id,
@@ -3257,6 +3265,59 @@
         paint: { 'text-color': '#3e2723', 'text-halo-color': 'white', 'text-halo-width': 1.5 }
       });
       tapLayers.unshift({ id: 'wi-bridges', info: wiInfo });   // a point beats the line under it
+    }
+
+    // ---------- Arizona (ADOT road restriction table and bridge list; Phoenix through truck routes) ----------
+    // scripts/fetch_arizona.py -> data/az-truck.geojson. k: len (m = feet, hard = no permits), weight, route (Phoenix), bridge (t = tons)
+    function azInfo(p) {
+      if (p.k === 'len') {
+        return {
+          kind: 'restrict', badge: p.m + ' FT', title: p.hard ? 'No trucks over ' + p.m + ' ft' : p.m + ' ft limit', name: p.n,
+          desc: 'Whole truck: ' + p.m + ' ft at most.\n' + p.d,
+          note: 'Source: ADOT road restriction table (July 2025), Ariz. Admin. Code R17-6-412. Follow the signs.'
+        };
+      }
+      if (p.k === 'route') {
+        return {
+          kind: 'va', badge: 'TRUCK', title: 'Phoenix through truck route', name: p.n,
+          desc: 'Open to trucks at all hours, also when the downtown rush hour limits are on.\nPhoenix lets trucks use its other main streets too, unless a sign says no.',
+          note: 'Source: Phoenix City Code 36-160. Streets from OpenStreetMap.'
+        };
+      }
+      return {
+        kind: 'weight', badge: p.t + ' T', title: p.k === 'bridge' ? 'Bridge weight limit' : 'Weight limit', name: p.n,
+        desc: p.t + ' tons (' + (p.t * 2000).toLocaleString('en-US') + ' lb).' + (p.r ? '\n' + p.r : '') + (p.d ? '\n' + p.d : ''),
+        note: 'Source: ADOT. Check the sign.'
+      };
+    }
+
+    async function loadArizona() {
+      let data;
+      try {
+        data = await loadFile('data/az-truck.geojson', 'Arizona truck limits', loadArizona);
+      } catch (err) {
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      data.features.forEach(f => { if (f.properties.k === 'bridge') ownSpots.add(spotKey(...f.geometry.coordinates)); });
+      if (bridgesReady) drawBridges(cellsInView(BRIDGE_CELL));
+      map.addSource('az', { type: 'geojson', data: data, attribution: 'ADOT, City of Phoenix' });
+      const line = (id, zoom, filter, color, width, dash, before) => {
+        map.addLayer({ id: id, type: 'line', source: 'az', minzoom: zoom, filter: filter, layout: { 'line-cap': dash ? 'butt' : 'round' },
+          paint: Object.assign({ 'line-color': color, 'line-width': ['interpolate', ['linear'], ['zoom'], zoom, 1.5, 14, width] }, dash ? { 'line-dasharray': dash } : {}) });
+        map.addLayer({ id: id + '-tap', type: 'line', source: 'az', minzoom: zoom, filter: filter, paint: { 'line-width': 20, 'line-opacity': 0 } });
+        tapLayers.push({ id: id + '-tap', info: azInfo, before: before || null });
+      };
+      const kind = k => ['==', ['get', 'k'], k];
+      line('az-route', 11, kind('route'), '#1f6fd1', 4);
+      line('az-len', 7, ['all', kind('len'), ['!', ['has', 'hard']]], '#5d4037', 5, [2, 1.5], 'osmsq-tap');
+      line('az-no', 7, ['any', ['has', 'hard'], kind('weight')], '#d7191c', 5, [2, 1.5], 'osmsq-tap');
+      map.addLayer({ id: 'az-bridges', type: 'circle', source: 'az', minzoom: 8, filter: kind('bridge'),
+        paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, 3, 14, 8], 'circle-color': 'white', 'circle-stroke-color': '#5d4037', 'circle-stroke-width': 2 } });
+      map.addLayer({ id: 'az-bridge-labels', type: 'symbol', source: 'az', minzoom: 11, filter: kind('bridge'),
+        layout: { 'text-font': ['Noto Sans Bold'], 'text-field': ['concat', ['to-string', ['get', 't']], ' T'], 'text-size': 11, 'text-offset': [0, 1.3], 'text-anchor': 'top' },
+        paint: { 'text-color': '#3e2723', 'text-halo-color': 'white', 'text-halo-width': 1.5 } });
+      tapLayers.unshift({ id: 'az-bridges', info: azInfo });
     }
 
     // ---------- North Carolina (NCDOT Road Characteristics: TrkRoute and PostedRoute) ----------

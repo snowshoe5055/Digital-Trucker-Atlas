@@ -227,29 +227,76 @@
   },
   "AZ": {
    "name": "Arizona",
-   "width": "102 in",
-   "height": "14 ft",
-   "trailer": "53 ft",
-   "kpra": "Not checked yet",
-   "doubles": "Not checked yet",
-   "overall": "Not checked yet",
-   "gross": "80,000 lb",
-   "single": "20,000 lb on Interstates (federal)",
-   "tandem": "34,000 lb on Interstates (federal)",
-   "notes": [],
-   "basic": 1,
-   "sources": [
-    [
-     "GAO-15-235SP (Feb 2015): Arizona",
-     "https://files.gao.gov/special.pubs/gao-15-235sp/az.htm"
-    ]
-   ],
+   "width": "8 ft 6 in. Two mountain roads: 8 ft (see below)",
+   "height": "14 ft on state highways. 13' 6\" where ADOT limits a road",
+   "trailer": "57 ft 6 in on Interstates and the National Network. 53 ft on other state highways",
+   "kpra": "None found",
+   "doubles": "28 ft 6 in each trailer",
+   "overall": "No limit with a trailer of 53 ft or less. Off the National Network: 65 ft in all if the trailer is longer. Single truck: 40 ft",
+   "gross": "80,000 lb. Natural gas or electric trucks up to 82,000 lb",
+   "single": "20,000 lb",
+   "tandem": "34,000 lb",
+   "speed": "65 mph at most for trucks over 26,000 lb, even where cars may go 75, unless a sign gives trucks more",
+   "lanes": "No statewide rule. Where signs give truck lanes, trucks over 26,000 lb must use them",
+   "idle": "No statewide limit found. Maricopa County (Phoenix): 5 minutes for diesels over 14,000 lb. Heat or A/C for the sleeper during a rest period is allowed. Fines start at $100",
+   "chain": "No carry law found. Signs can require chains in the high country",
+   "frost": "None found",
    "apu": {
     "amount": "550 lb",
     "rule": "Prove the weight and that it works.",
     "cite": "A.R.S. 28-1100",
     "url": "https://afdc.energy.gov/fuels/laws/IR?state=az"
-   }
+   },
+   "notes": [
+    "Brown dashes: mountain roads with a 40 or 50 ft limit for the whole truck. Longer needs a permit from ADOT first. Covers AZ 89A through Jerome and Oak Creek Canyon, AZ 89 (southbound Yarnell Hill, and Wilhoit to Prescott), AZ 88, AZ 366 and US 191 north of Morenci.",
+    "Red dashes: AZ 88 Fish Creek Hill, no trucks over 40 ft at all. AZ 473 to Hawley Lake, 20,000 lb.",
+    "Over 8 ft wide needs a permit on AZ 89 from Wilhoit to Prescott and AZ 89A from Old Fain Road to Clarkdale.",
+    "Lowest posted heights on state roads: AZ 288 Salt River bridge 12 ft 3 in, the US 191 rock tunnel at Morenci 12 ft 7 in, AZ 84 Casa Grande 13 ft 3 in eastbound, US 60 Wickenburg 13 ft 7 in westbound, Business I-40 Flagstaff 13 ft 9 in.",
+    "Phoenix: a truck is 3 or more axles and 36 ft or longer. Use main streets, or the most direct way to a stop. Downtown has rush hour bans (4 to 6 pm, and 7 to 9 am in part of it). Blue streets stay open.",
+    "Phoenix: no hazmat in the I-10 Deck Park Tunnel (7th Ave to 7th St). Use I-17.",
+    "Tucson: over 20,000 lb, stay on arterial and collector streets except to deliver.",
+    "Ports of entry: hours are on the map. Many close nights and some days, so check the sign.",
+    "Parks (I-40) and Christensen (I-17) rest areas are for trucks only."
+   ],
+   "sources": [
+    [
+     "Ariz. Admin. Code R17-6-102 (size and weight)",
+     "https://apps.azsos.gov/public_services/Title_17/17-06.pdf"
+    ],
+    [
+     "ADOT road restriction table",
+     "https://azdot.gov/sites/default/files/2023-12/table-4-road-restriction-info.pdf"
+    ],
+    [
+     "A.R.S. 28-709 (truck speed)",
+     "https://www.azleg.gov/ars/28/00709.htm"
+    ],
+    [
+     "A.R.S. 28-736 (truck lanes)",
+     "https://www.azleg.gov/ars/28/00736.htm"
+    ],
+    [
+     "Maricopa County idling rule",
+     "https://www.maricopa.gov/7779/P-21---Vehicle-Idling-Restriction"
+    ],
+    [
+     "Phoenix truck routes",
+     "https://www.phoenix.gov/content/dam/phoenix/streetssite/documents/truckmap1.pdf"
+    ],
+    [
+     "Tucson City Code 20-15.1",
+     "https://codelibrary.amlegal.com/codes/tucson/latest/tucson_az/0-0-0-14929"
+    ],
+    [
+     "ADOT port of entry hours",
+     "https://azdot.gov/motor-vehicles/enforcement/port-entry-locations"
+    ]
+   ],
+   "credit": [
+    "ADOT",
+    "City of Phoenix",
+    "OpenStreetMap contributors"
+   ]
   },
   "AR": {
    "name": "Arkansas",
