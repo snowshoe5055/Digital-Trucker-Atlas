@@ -19,16 +19,14 @@ def pages(u,where='1=1',out='*',prec=5):
     while 1:
         r=J(u+'/query?'+urllib.parse.urlencode({'where':where,'outFields':out,'outSR':4326,'f':'geojson','resultOffset':len(got),'resultRecordCount':n,'geometryPrecision':prec})); f=r.get('features',[]); got+=f
         if not f or not ((r.get('properties') or {}).get('exceededTransferLimit') or len(f)==n): return m,got
-N=[x['name'] for x in ok(T).get('services',[])]; print('ALL',sorted(set(N)))
-for s in ('OnSystem_Bridges','OffSystem_Bridges','Bridges_Turnpike','Load_Posted_Bridges','Bridges_Posted_15Tons','PortsOfEntry_WeighStations','RestAreaParking','MPR_RestParking_Interstates'):
-    fs=ok(T+'/'+s+'/FeatureServer')
-    for l in fs.get('layers',[])[:4]:
-        m,g=pages(T+'/%s/FeatureServer/%d'%(s,l['id'])); print('LAY',s,l['id'],l['name'],m.get('geometryType'),len(g),m.get('editingInfo'),re.sub('<[^>]+>',' ',m.get('description') or '')[:200]); print('   P',json.dumps(g[0]['properties'])[:3500] if g else ''); json.dump({'type':'FeatureCollection','features':g},open('data/raw/ok/%s_%d.geojson'%(s,l['id']),'w'),separators=(',',':'))
-for nm,q in (('enid','https://services6.arcgis.com/LIvKKeLD11lMmJuJ/arcgis/rest/services/Truck_Routes/FeatureServer'),('enidT','https://services6.arcgis.com/LIvKKeLD11lMmJuJ/arcgis/rest/services/Enid_Transportation/FeatureServer'),('tcbr','https://services6.arcgis.com/afI6w4ZBSVtA8tmF/arcgis/rest/services/Editable_Bridge_Structures_view/FeatureServer')):
-    for l in ok(q).get('layers',[]):
-        m,g=pages(q+'/%d'%l['id']); print('LAY',nm,l['id'],l['name'],m.get('geometryType'),len(g),m.get('editingInfo')); print('   P',json.dumps(g[0]['properties'])[:1200] if g else ''); json.dump({'type':'FeatureCollection','features':g},open('data/raw/ok/%s_%d.geojson'%(nm,l['id']),'w'),separators=(',',':'))
-import subprocess
-b=get('https://oklahoma.gov/content/dam/ok/en/odot/about-us/laws-rules/size-and-weight-permits/size-weight-restrictions/restriction-list.pdf')
-if b:
-    open('/tmp/r.pdf','wb').write(b); subprocess.run(['pdftotext','-layout','/tmp/r.pdf','data/raw/ok/restrict.txt']); print('PDF',len(b))
-P=get('https://oklahoma.gov/odot/about-us/laws-rules/size-and-weight-permits.html').decode('utf8','replace'); print('LINKS',sorted(set(re.findall(r'href="([^"]*(?:pdf|map|bridge|clear)[^"]*)"',P)))[:60])
+for h in ('https://services6.arcgis.com/RBtoEUQ2lmN0K3GY/ArcGIS/rest/services/MPR_RestParking_Interstates/FeatureServer','https://services7.arcgis.com/p6OX6CjG8lXHZvik/arcgis/rest/services/ODOT_LRTP_Statewide_Basemap/FeatureServer'):
+    d=ok(h); print('SVC',h[-60:],[(l['id'],l['name']) for l in d.get('layers',[])+d.get('tables',[])],d.get('error'))
+    for l in d.get('layers',[]):
+        if re.search('rest|park|port|weigh|truck|plaza|freight',l['name'],re.I):
+            m,g=pages(h+'/%d'%l['id']); print('LAY',l['id'],l['name'],len(g),m.get('editingInfo'),g[0]['properties'] if g else ''); json.dump({'type':'FeatureCollection','features':g},open('data/raw/ok/x%s_%d.geojson'%(h.split('/')[-2][:6],l['id']),'w'))
+qs={'x':'nwr["highway"~"^(services|rest_area)$"](33.6,-103.1,37.05,-94.4);','h':'nwr["maxheight"](33.6,-100.05,37.05,-94.4);nwr["maxheight"](36.4,-103.1,37.05,-100);'}
+for k,q in qs.items():
+    for srv in ('https://maps.mail.ru/osm/tools/overpass/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass-api.de/api/interpreter')*2:
+        try:
+            r=json.load(urllib.request.urlopen(urllib.request.Request(srv,urllib.parse.urlencode({'data':'[out:json][timeout:170];('+q+');out center tags;'}).encode(),{'User-Agent':'Digital Trucker Atlas'}),timeout=200)); json.dump(r['elements'],open('data/raw/ok/osm_%s.json'%k,'w')); print('OP',k,len(r['elements'])); break
+        except Exception as e: print('OPFAIL',srv,e); time.sleep(5)
