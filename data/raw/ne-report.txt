@@ -1,4 +1,3 @@
-    HTTP Error 504: Gateway Timeout; trying again in a minute
 ma-roads: 5543 features
   fields: ['CITY', 'FM_ST_NAME', 'JURISDICTN', 'MGIS_TOWN', 'STREETNAME', 'STREET_NAME', 'TO_ST_NAME', 'TRUCK_RTE', 'T_EXC_TIME', 'T_EXC_TYPE']
   sample: {"STREET_NAME": "SOUTH STREET", "STREETNAME": "SOUTH STREET", "FM_ST_NAME": "HARTFORD TURNPIKE ", "TO_ST_NAME": null, "CITY": 271, "MGIS_TOWN": "SHREWSBURY", "T_EXC_TYPE": 2, "T_EXC_TIME": 2, "TRUCK_RTE": 0, "JURISDICTN": "2"}

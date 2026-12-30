@@ -3,6 +3,7 @@ no: 25
 season: 22
 limit: 5
 bridge: 1244
+  try 1 failed: {'code': 429, 'message': 'Unable to perform query. Too many requests.', 'details': ['API calls quota exceeded (6347 request units)! maximum allowed request units (6000) per Minute. Retry after 60 sec.']}
 clear: 367
 rest: 60
 wrote data/mn-truck.geojson (1936 features)
