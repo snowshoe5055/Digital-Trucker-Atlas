@@ -1,4 +1,3 @@
-  try 1 failed: {'code': 429, 'message': 'Unable to perform query. Too many requests.', 'details': ['API calls quota exceeded (6011 request units)! maximum allowed request units (6000) per Minute. Retry after 60 sec.']}
 route: 640
 no: 25
 season: 22
