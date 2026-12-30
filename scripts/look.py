@@ -29,15 +29,12 @@ def pages(u,where,out='*',n=1000,geom='true',prec=6):
     while 1:
         r=J(u+'/query?'+urllib.parse.urlencode({'where':where,'outFields':out,'outSR':4326,'f':'geojson','resultOffset':o,'resultRecordCount':n,'orderByFields':'OBJECTID','geometryPrecision':prec,'returnGeometry':geom})); f=r.get('features',[]); got+=f; o+=len(f)
         if not f or not (r.get('exceededTransferLimit') or (r.get('properties')or{}).get('exceededTransferLimit') or len(f)==n): return got
-NBI='https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0/query'
-g=[]; o=0
-while 1:
-    r=J(NBI+'?'+urllib.parse.urlencode({'where':"STATE_CODE_001='48' AND ((VERT_CLR_UND_REF_054A = 'H' AND VERT_CLR_UND_054B > 0 AND VERT_CLR_UND_054B < 4.572) OR (VERT_CLR_OVER_MT_053 > 0 AND VERT_CLR_OVER_MT_053 < 4.572))",'outFields':'OBJECTID,STRUCTURE_NUMBER_008,VERT_CLR_UND_REF_054A,VERT_CLR_UND_054B,VERT_CLR_OVER_MT_053,FEATURES_DESC_006A,FACILITY_CARRIED_007,LOCATION_009,YEAR_BUILT_027','outSR':4326,'resultOffset':o,'resultRecordCount':1000,'f':'geojson'})); f=r.get('features',[]); g+=f; o+=len(f)
-    if len(f)<1000: break
-print('NBI',len(g),g[0]['properties'] if g else r); json.dump({'type':'FeatureCollection','features':g},open('data/raw/tx/nbi.geojson','w'))
-def find(q):
-    r=J('https://www.arcgis.com/sharing/rest/search?'+urllib.parse.urlencode({'q':q+' AND (type:"Feature Service" OR type:"Map Service")','num':12})+'&f=json&z=1')
-    for x in r.get('results',[]): print('Q',q[:40],'|',x['title'],'|',x['owner'],'|',x.get('url'))
-for c in ('Austin','Houston','San Antonio','El Paso','Laredo','Corpus Christi','Lubbock','Amarillo','Waco','Killeen','Midland','Beaumont','Brownsville','McAllen','Tyler','Abilene','Wichita Falls','Pasadena','Arlington','College Station','Round Rock','Georgetown','New Braunfels','Temple','Conroe','Baytown','Longview'):
-    find('"truck route" AND '+c)
-find('title:"hazardous materials routes" AND owner:TPP_GIS'); find('title:"truck routes" AND texas'); find('hazmat route AND texas'); find('load zoned roads texas'); find('title:"load zone" AND txdot'); find('DPS weigh station texas')
+for nm,q in (('longview','https://gis3.mylongview.com/map/rest/services/LV_Public/TruckRoutes_Public/MapServer'),('longviewB','https://cloud.longviewtexas.gov/arcgis/rest/services/WebMaps/WebMapServices/MapServer'),('pasadena','https://services7.arcgis.com/Ah2brHjl6hrJODma/arcgis/rest/services/a_Truck_Route/FeatureServer'),('texascity','https://services2.arcgis.com/82iS1Pc7dgs3LFZv/arcgis/rest/services/Texas_City_Truck_Routes/FeatureServer')):
+    m=ok(q); print('SVC',nm,[(l['id'],l['name']) for l in m.get('layers',[])][:40],(m.get('description') or m.get('serviceDescription') or '')[:300])
+    for l in m.get('layers',[]):
+        if nm=='longviewB' and l['id']!=31: continue
+        qq=q+'/%d'%l['id']; mm=ok(qq)
+        if mm.get('geometryType')!='esriGeometryPolyline': continue
+        g=J(qq+'/query?'+urllib.parse.urlencode({'where':'1=1','outFields':'*','outSR':4326,'f':'geojson','geometryPrecision':5})).get('features',[])
+        print('CITY',nm,l['id'],l['name'],len(g),[f['properties'] for f in g[:3]],mm.get('editingInfo')); json.dump({'type':'FeatureCollection','features':g},open('data/raw/tx/%s_%d.geojson'%(nm,l['id']),'w'))
+u=T+'/TxDOT_Roadway_Inventory_2019/FeatureServer/0'; print('RI19',ok(u).get('description','')[:600])
