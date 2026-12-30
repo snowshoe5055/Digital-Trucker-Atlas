@@ -13,9 +13,22 @@ def ok(u): return J(u+'?f=json')
 def find(q,n=25):
     r=J('https://www.arcgis.com/sharing/rest/search?'+urllib.parse.urlencode({'q':q+' AND (type:"Feature Service" OR type:"Map Service")','num':n})+'&f=json&z=1')
     for x in r.get('results',[]): print('Q',q[:45],'|',x['title'],'|',x['owner'],'|',x.get('url'))
-for q in ('owner:ODOT_GIS','oklahoma AND odot AND bridge','oklahoma AND "vertical clearance"','oklahoma AND (posted OR "load posted") AND bridge','oklahoma AND "weigh station"','oklahoma AND "port of entry"','oklahoma AND "rest area"','oklahoma AND "truck route"','oklahoma AND freight','oklahoma AND turnpike AND plaza','"truck route" AND tulsa','"truck route" AND "oklahoma city"','"truck routes" AND norman','"truck route" AND lawton','"truck route" AND enid','"truck route" AND edmond','"truck parking" AND oklahoma','odot oklahoma highway restrictions','oklahoma AND "low clearance"','ACOG truck route','INCOG truck route'): find(q)
-for h in ('https://gis.odot.ok.gov/arcgis/rest/services','https://gis.okladot.state.ok.us/arcgis/rest/services','https://okgis.odot.ok.gov/arcgis/rest/services','https://services6.arcgis.com/RBtoEUQ2lmN0K3GY/arcgis/rest/services','https://map11.incog.org/arcgis11wa/rest/services','https://gis.okc.gov/arcgis/rest/services','https://maps.cityoftulsa.org/arcgis/rest/services','https://gis.cityoftulsa.org/arcgis/rest/services','https://maps.normanok.gov/arcgis/rest/services','https://gis.lawtonok.gov/arcgis/rest/services','https://gis.acogok.org/arcgis/rest/services'):
-    d=ok(h); L=[x['name'] for x in d.get('services',[])]; print('SRV',h,d.get('folders'),len(L),[x for x in L if re.search('truck|bridge|clear|freight|weigh|rest|port|park|restrict|post|route|load|height',x,re.I)][:80])
-    for f in d.get('folders') or []:
-        e=ok(h+'/'+f); L=[x['name'] for x in e.get('services',[])]; k=[x for x in L if re.search('truck|bridge|clear|freight|weigh|rest_|restarea|port|restrict|post|load|height|transp',x,re.I)]
-        if k: print('  ',f,k)
+T='https://services6.arcgis.com/RBtoEUQ2lmN0K3GY/arcgis/rest/services'
+def pages(u,where='1=1',out='*',prec=5):
+    m=ok(u); n=min(1000,m.get('maxRecordCount') or 1000); got=[]
+    while 1:
+        r=J(u+'/query?'+urllib.parse.urlencode({'where':where,'outFields':out,'outSR':4326,'f':'geojson','resultOffset':len(got),'resultRecordCount':n,'geometryPrecision':prec})); f=r.get('features',[]); got+=f
+        if not f or not ((r.get('properties') or {}).get('exceededTransferLimit') or len(f)==n): return m,got
+N=[x['name'] for x in ok(T).get('services',[])]; print('ALL',sorted(set(N)))
+for s in ('OnSystem_Bridges','OffSystem_Bridges','Bridges_Turnpike','Load_Posted_Bridges','Bridges_Posted_15Tons','PortsOfEntry_WeighStations','RestAreaParking','MPR_RestParking_Interstates'):
+    fs=ok(T+'/'+s+'/FeatureServer')
+    for l in fs.get('layers',[])[:4]:
+        m,g=pages(T+'/%s/FeatureServer/%d'%(s,l['id'])); print('LAY',s,l['id'],l['name'],m.get('geometryType'),len(g),m.get('editingInfo'),re.sub('<[^>]+>',' ',m.get('description') or '')[:200]); print('   P',json.dumps(g[0]['properties'])[:3500] if g else ''); json.dump({'type':'FeatureCollection','features':g},open('data/raw/ok/%s_%d.geojson'%(s,l['id']),'w'),separators=(',',':'))
+for nm,q in (('enid','https://services6.arcgis.com/LIvKKeLD11lMmJuJ/arcgis/rest/services/Truck_Routes/FeatureServer'),('enidT','https://services6.arcgis.com/LIvKKeLD11lMmJuJ/arcgis/rest/services/Enid_Transportation/FeatureServer'),('tcbr','https://services6.arcgis.com/afI6w4ZBSVtA8tmF/arcgis/rest/services/Editable_Bridge_Structures_view/FeatureServer')):
+    for l in ok(q).get('layers',[]):
+        m,g=pages(q+'/%d'%l['id']); print('LAY',nm,l['id'],l['name'],m.get('geometryType'),len(g),m.get('editingInfo')); print('   P',json.dumps(g[0]['properties'])[:1200] if g else ''); json.dump({'type':'FeatureCollection','features':g},open('data/raw/ok/%s_%d.geojson'%(nm,l['id']),'w'),separators=(',',':'))
+import subprocess
+b=get('https://oklahoma.gov/content/dam/ok/en/odot/about-us/laws-rules/size-and-weight-permits/size-weight-restrictions/restriction-list.pdf')
+if b:
+    open('/tmp/r.pdf','wb').write(b); subprocess.run(['pdftotext','-layout','/tmp/r.pdf','data/raw/ok/restrict.txt']); print('PDF',len(b))
+P=get('https://oklahoma.gov/odot/about-us/laws-rules/size-and-weight-permits.html').decode('utf8','replace'); print('LINKS',sorted(set(re.findall(r'href="([^"]*(?:pdf|map|bridge|clear)[^"]*)"',P)))[:60])
