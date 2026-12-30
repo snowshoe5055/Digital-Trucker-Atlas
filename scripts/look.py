@@ -9,11 +9,4 @@ def info(u,tag,get=True,where='1=1',mx=30000):
         if get and n and n<mx:
             z=layer('%s/%d'%(u,l['id']),where); save('%s_%d.json'%(tag,l['id']),z); print('ROW',tag,str([f['properties'] for f in z[:2]])[:1500])
 
-E='https://gis.ne.gov/dot/rest/services/'
-for n in ('PostedBridgesDOT','ClosedBridgesDOT'):
-    info(E+n+'/MapServer',n)
-info(E+'TruckParkingUtilizationDOT/FeatureServer','parking')
-for n in ('PostedBridgesDOT','ClosedBridgesDOT'):
-    x=js(E+n+'/MapServer/info/iteminfo?f=json'); print('INFO',n,str(x)[:1500]); x=js(E+n+'/MapServer?f=json'); print('SVC',n,x.get('serviceDescription'),x.get('copyrightText'),x.get('description'),x.get('documentInfo'))
-r=js('https://gis.ne.gov/portal/sharing/rest/search?'+urllib.parse.urlencode({'q':'title:PostedBridgesDOT OR title:ClosedBridgesDOT','f':'json','num':10}))
-for x in r.get('results',[]): print('LIC',x['title'],x['type'],re.sub('<[^>]+>','',x.get('licenseInfo') or '')[:800],x.get('accessInformation'),re.sub('<[^>]+>','',x.get('description') or '')[:900])
+z=layer(G+'/Highway_Mile_Markers/FeatureServer/0',"RouteID IN ('77','2','30','136','81','20','6','275')"); save('mm.json',z); print('MM',len(z),str([f['properties'] for f in z[:3]]))
