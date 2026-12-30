@@ -29,6 +29,8 @@ PDF = 'https://wisconsindot.gov/Documents/dmv/shared/%s.pdf'
 MIN = {'len65': 90, 'bridge': 350, 'spring': 12, 'route': 5, 'clear': 60, 'rest': 24, 'weigh': 11}    # fewer = broken download
 UA = {'User-Agent': 'Digital-Trucker-Atlas data job (+https://github.com/snowshoe5055/Digital-Trucker-Atlas)'}
 SHOW = 180      # inches: 15 ft
+# On the height list but not on the structure list, and the row's columns run together: (road on top, road below)
+NAMES = {'B400360': ('CTH EE-W HAMPTON AVE', 'IH 41 NB/USH 45 NB'), 'B050149': ('STH 172', 'STH 57-RIVERSIDE DR')}
 
 
 def fetch(url, tries=6):
@@ -138,7 +140,7 @@ def heights(limits):
             key = (m[2], m[1])
             if key in spots and spots[key]['feet'] <= min(feet):
                 continue
-            on, under = names.get(m[2]) or names.get(m[2][:7]) or ('', '')
+            on, under = NAMES.get(m[2]) or names.get(m[2]) or names.get(m[2][:7]) or ('', '')
             if not on and not under:      # not on the structure list: read the names off the row
                 cells = re.split(r'\s{2,}', m[5].strip())
                 on, under = (cells + ['', '', ''])[1:3]
