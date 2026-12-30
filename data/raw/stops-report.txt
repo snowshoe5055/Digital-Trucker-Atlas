@@ -74,7 +74,7 @@ KY rest: 27 from the state's own data (OpenStreetMap left out)
 MI rest: 74 from the state's own data (OpenStreetMap left out)
 MN rest: 60 from the state's own data (OpenStreetMap left out)
 NY rest: 86 from the state's own data (OpenStreetMap left out)
-TX rest: 95 from the state's own data (OpenStreetMap left out)
+TX rest: 89 from the state's own data (OpenStreetMap left out)
 WA rest: 46 from the state's own data (OpenStreetMap left out)
 WI rest: 28 from the state's own data (OpenStreetMap left out)
 Listed under two states, kept once: 2
@@ -114,4 +114,4 @@ VT ramp: 4 from the state's own data (OpenStreetMap left out)
 WA ramp: 6 from the state's own data (OpenStreetMap left out)
 WV ramp: 11 from the state's own data (OpenStreetMap left out)
 WY ramp: 10 from the state's own data (OpenStreetMap left out)
-Total: 570 weigh stations, 2060 rest areas, plazas and parking, 1384 truck stops, 222 escape ramps
+Total: 570 weigh stations, 2054 rest areas, plazas and parking, 1384 truck stops, 222 escape ramps
