@@ -1,7 +1,7 @@
 import urllib.request,io,os,time,concurrent.futures as cf
 from PIL import Image,ImageDraw
 exec(open('scripts/tiles.py').read()); os.makedirs('data/raw/nm',exist_ok=True)
-W,HT=480,340
+W,HT=480,340 # 2
 def tile(a,w):
     n,la,lo=a; h=w*HT/W*.83
     u='https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox=%.6f,%.6f,%.6f,%.6f&bboxSR=4326&imageSR=3857&size=%d,%d&format=jpg&f=image'%(lo-w/2,la-h/2,lo+w/2,la+h/2,W,HT)
