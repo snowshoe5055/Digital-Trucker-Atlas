@@ -41,7 +41,7 @@ WEIGHTS = [('S 473', 0.0, 10.03, 'AZ 473, Hawley Lake', 10, "ADOT's road table l
 HEIGHTS = [
     ('SB010', 305.80, 'Business I-10, Benson', 'AZ 80 and the railroad', 168, "Both directions: 14' 0\".\nTwo bridges close together.", 'b10'),
     ('SB040', 195.96, 'Business I-40, Flagstaff', 'the railroad', 165, "13' 9\"", 'b40-rr'),
-    ('S 084', 177.66, 'AZ 84, Casa Grande', 'the railroad', 163, "Eastbound sign: 13' 7\". Westbound: 14' 0\".\nADOT's table still says 13' 3\" for eastbound, from before the road work in February 2024.", '84-rr')   # sign read by the owner, December 2026,
+    ('S 084', 177.66, 'AZ 84, Casa Grande', 'the railroad', 163, "Eastbound sign: 13' 7\". Westbound: 14' 0\".\nADOT's table still says 13' 3\" for eastbound, from before the road work in February 2024.", '84-rr'),   # sign read by the owner, December 2026
     ('U 060', 110.24, 'US 60, Wickenburg', 'Washington St, the railroad and Frontier St', 163, "Westbound: 13' 7\". Eastbound: 13' 10\".\nThree bridges close together.", '60-110'),
     ('S 288', 262.44, 'AZ 288, over the Salt River', '', 147, "12' 3\" (steel over the bridge)", '288'),
     ('S 088', 209.62, 'AZ 88, over First Water Creek', '', 168, "14' 0\" (steel over the bridge)", '88-209'),
