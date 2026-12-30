@@ -8,7 +8,7 @@ ODOT's bridge layers carry the height on the sign (EXISTING_P), the measured hei
 (1307 = 13 ft 7 in), and the weight sign (POSTED_WEI): six digits, tons for H (straight truck), HS (tractor-trailer) and 3-3 (doubles).
 STATUS_FLA I = in service. ON_UNDER 1 = the record's road is on the bridge, 2 = the bridge is over the road.
 SIGNS, typed in December 2026: the height sign as OpenStreetMap's volunteers mapped it at the same bridge, inches and street name. The
-lower of the two signs is shown. LIMITS: ODOT's list for permit loads, December 18, 2026.
+lower of the two signs is shown, unless READ has the sign itself. LIMITS: ODOT's list for permit loads, December 18, 2026.
 Run offline: python scripts/fetch_oklahoma.py FOLDER (with the LAYERS as .geojson files in it).
 """
 import collections
@@ -126,6 +126,8 @@ SIGNS = {
     '16001': (168, 'Tiger Mountain Road'), '17199': (164, 'Liberty Road'), '17223': (160, ''), '4948': (166, ''), '16965': (168, 'Northwest 5th Street'), '18791': (167, 'North Choctaw Road'),
     '4447': (165, 'East Main Street'), '13529': (167, ''),
 }
+# The sign as the atlas's owner read it in Street View, December 2026: this one wins. Inches, year of the picture if he gave it
+READ = {'9432': (157, ''), '1478': (162, '2025'), '2534': (150, ''), '6448': (163, '2024'), '11080': (164, '')}
 # Heights ODOT gives permit loads that the bridge list doesn't have, or has higher: inches, spot, road, over, words
 LIMITS = [
     (167, -96.88443, 35.71871, 'Turner Turnpike (I-44) eastbound, Chandler', 'SH 18', "ODOT's list for permit loads, since January 2026.\nThe rest of the turnpike: 14' 0\"."),
@@ -328,7 +330,8 @@ def heights(all_bridges):
         if not now or now > 168 or key in SKIP or p.get('BRIDGE_OPE') == 'K':
             continue
         limit, words = WORDS.get(key, (0, ''))
-        inches = min(x for x in (now, sign, limit) if x)
+        read, year = READ.get(key, (0, ''))
+        inches = read or min(x for x in (now, sign, limit) if x)
         bridge = p['FACILITY_C'].strip()
         crossed = p['FEATURE_IN'].strip()
         portal = p.get('ON_UNDER') == '1' and not re.search(r'UND|& RD|DEEP FORK CR &|R\.R', crossed)
@@ -348,7 +351,7 @@ def heights(all_bridges):
         on = re.sub(r'^CR (?=[NE])', 'County road ', name or on) + (', ' + town if town else '')
         way = re.search(r' ?([NS]\.?B|[EW]\.?B)$', over)
         over = re.sub(r' (north|south)bound$', '', over[:way.start()] if way else over)
-        out.append({'id': key, 'inches': inches, 'road': on, 'over': over, 'y': county(p), 'sign': sign, 'post': posted, 'min': least, 'd': words, 'xy': spot})
+        out.append({'id': key, 'inches': inches, 'road': on, 'over': over, 'y': county(p), 'sign': sign, 'post': posted, 'min': least, 'read': read, 'yr': year, 'd': words, 'xy': spot})
     for n, (inches, x, y, on, over, words) in enumerate(LIMITS):
         out.append({'id': 'L%d' % n, 'inches': inches, 'road': on, 'over': over, 'y': '', 'sign': 0, 'post': 0, 'min': 0, 'd': words, 'xy': [x, y]})
     out.sort(key=lambda b: (b['inches'], b['id']))

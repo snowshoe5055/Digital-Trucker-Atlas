@@ -1609,13 +1609,14 @@
         }) },
       { file: 'data/ok-clearances.geojson', box: [-103.1, 33.6, -94.4, 37.1], name: 'Oklahoma low clearances', spot: p => ({
           id: 'ok' + p.id,
-          inches: Number(p.inches),   // the lower of the two signs; the measured height where there is no sign
+          inches: Number(p.inches),   // the sign read in Street View, else the lower of the two listed signs, else the measured height
           where: 'On ' + p.road + (p.over ? ', under ' + p.over : '') + (p.y ? '. ' + p.y + ' County' : ''),
           detail: [p.d || '',
-                   p.post ? 'Sign on ODOT\'s bridge list: ' + feetLabel(Number(p.post)) + '.' : '',
-                   p.sign && Number(p.sign) !== Number(p.post) ? 'Sign as mapped by volunteers: ' + feetLabel(Number(p.sign)) + '.' : '',
+                   p.read ? 'On the sign: ' + feetLabel(Number(p.read)) + (p.yr ? ', in a ' + p.yr + ' Street View picture' : ', in Street View') + '.' : '',
+                   p.post && Number(p.post) !== Number(p.read) ? 'Sign on ODOT\'s bridge list: ' + feetLabel(Number(p.post)) + '.' : '',
+                   p.sign && Number(p.sign) !== Number(p.post) && Number(p.sign) !== Number(p.read) ? 'Sign as mapped by volunteers: ' + feetLabel(Number(p.sign)) + '.' : '',
                    p.min && !p.post && !p.sign ? 'Measured by ODOT: ' + feetLabel(Number(p.min)) + '. A sign is mostly a few inches lower.' : ''].filter(x => x).join('\n'),
-          source: String(p.id)[0] === 'L' ? 'ODOT restriction list, December 18, 2026' : 'ODOT bridge list, December 2026' + (p.sign ? '; OpenStreetMap' : '')
+          source: String(p.id)[0] === 'L' ? 'ODOT restriction list, December 18, 2026' : 'ODOT bridge list, December 2026' + (p.read ? '; the sign, checked December 2026' : p.sign ? '; OpenStreetMap' : '')
         }) },
       { file: 'data/az-clearances.geojson', box: [-114.9, 31.2, -109.0, 37.1], name: 'Arizona low clearances', spot: p => ({
           id: 'az' + p.id,
