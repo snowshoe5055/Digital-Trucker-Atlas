@@ -1,12 +1,23 @@
-s=open('scripts/look1.py').read(); exec(s[:s.index("ORG='https")])
-G='https://gis.ne.gov/Enterprise/rest/services'
-def info(u,tag,get=True,where='1=1',mx=30000):
-    for l in (js(u+'?f=json').get('layers') or []):
-        q=js('%s/%d?f=json'%(u,l['id'])); n=js('%s/%d/query'%(u,l['id']),{'where':where,'returnCountOnly':'true','f':'json'}).get('count')
-        ed=((q.get('editingInfo') or {}).get('dataLastEditDate') or (q.get('editingInfo') or {}).get('lastEditDate') or 0)/1000
-        print('LAYER',tag,l['id'],l['name'],q.get('geometryType'),n,time.strftime('%Y-%m-%d',time.gmtime(ed)),(q.get('copyrightText') or '')[:150],'|',re.sub('<[^>]+>','',q.get('description') or '')[:250])
-        print('FIELDS',tag,l['id'],[(f['name'],(f.get('alias') or '')[:28]) for f in q.get('fields') or []])
-        if get and n and n<mx:
-            z=layer('%s/%d'%(u,l['id']),where); save('%s_%d.json'%(tag,l['id']),z); print('ROW',tag,str([f['properties'] for f in z[:2]])[:1500])
-
-z=layer(G+'/Highway_Mile_Markers/FeatureServer/0',"RouteID IN ('077','002','030','081','020','006','275','136','077N','2','075','092')"); save('mm.json',z); print('MM',len(z),str([f['properties'] for f in z[:3]]))
+import urllib.request,io,os,time,concurrent.futures as cf
+from PIL import Image,ImageDraw
+exec(open('scripts/tiles.py').read()); os.makedirs('data/raw/ne',exist_ok=True)
+W,HT=480,340 # 2
+def tile(a,w):
+    n,la,lo=a; h=w*HT/W*.83
+    u='https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox=%.6f,%.6f,%.6f,%.6f&bboxSR=4326&imageSR=3857&size=%d,%d&format=jpg&f=image'%(lo-w/2,la-h/2,lo+w/2,la+h/2,W,HT)
+    for i in range(4):
+        try: im=Image.open(io.BytesIO(urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Digital Trucker Atlas'}),timeout=60).read())).convert('RGB'); break
+        except Exception as e: im=Image.new('RGB',(W,HT),'gray'); time.sleep(3)
+    d=ImageDraw.Draw(im); d.rectangle((0,0,150,13),fill='black'); d.text((3,1),n,fill='yellow'); d.line((W/2-6,HT/2,W/2+6,HT/2),fill='red'); d.line((W/2,HT/2-6,W/2,HT/2+6),fill='red')
+    for x in range(0,W,60): d.line((x,HT-5,x,HT),fill='yellow')
+    for y in range(0,HT,60): d.line((0,y,5,y),fill='yellow')
+    return im
+for nm,L,w,per in (('st',A,.010,12),('br',B,.003,12)):
+    with cf.ThreadPoolExecutor(6) as e: T=list(e.map(lambda a:tile(a,w),L))
+    for k in range(0,len(T),per):
+        g=T[k:k+per]; s=Image.new('RGB',(W*4+12,(HT+4)*((len(g)+3)//4)),'white')
+        for i,t in enumerate(g): s.paste(t,((i%4)*(W+4),(i//4)*(HT+4)))
+        s.save('data/raw/ne/sheet_%s%d.jpg'%(nm,k//per),quality=88); print('SHEET',nm,k//per)
+# 2b
+# 3
+# 4
