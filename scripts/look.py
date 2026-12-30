@@ -18,9 +18,12 @@ def nbi(s):
     URL=os.environ.get('NBI') or 'https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0/query'
     out=[]
     while 1:
-        p={'where':"STATE_CODE_001='%s' AND ((VERT_CLR_UND_REF_054A='H' AND VERT_CLR_UND_054B>0 AND VERT_CLR_UND_054B<5.2) OR (VERT_CLR_OVER_MT_053>0 AND VERT_CLR_OVER_MT_053<5.2))"%FIPS[s],'outFields':'OBJECTID,VERT_CLR_UND_REF_054A,VERT_CLR_UND_054B,VERT_CLR_OVER_MT_053,FEATURES_DESC_006A,FACILITY_CARRIED_007','outSR':4326,'f':'geojson','resultOffset':len(out),'resultRecordCount':2000,'orderByFields':'OBJECTID'}
-        r=json.load(urllib.request.urlopen(urllib.request.Request(URL+'?'+urllib.parse.urlencode(p),headers=UA),timeout=120)); f=r.get('features',[]); out+=[[x['properties'].get(k) for k in p['outFields'].split(',')]+x['geometry']['coordinates'][:2] for x in f if x.get('geometry')]
-        if len(f)<2000: return out
+        p={'where':"STATE_CODE_001='%s' AND ((VERT_CLR_UND_REF_054A='H' AND VERT_CLR_UND_054B>0 AND VERT_CLR_UND_054B<5.2) OR (VERT_CLR_OVER_MT_053>0 AND VERT_CLR_OVER_MT_053<5.2))"%FIPS[s],'outFields':'OBJECTID,VERT_CLR_UND_REF_054A,VERT_CLR_UND_054B,VERT_CLR_OVER_MT_053,FEATURES_DESC_006A,FACILITY_CARRIED_007','outSR':4326,'f':'geojson','resultOffset':len(out),'resultRecordCount':300,'orderByFields':'OBJECTID'}
+        for k in range(6):
+          try: r=json.load(urllib.request.urlopen(urllib.request.Request(URL+'?'+urllib.parse.urlencode(p),headers=UA),timeout=120)); break
+          except Exception as x: print('  retry',s,x); time.sleep(10)
+        f=r.get('features',[]); out+=[[x['properties'].get(k) for k in p['outFields'].split(',')]+x['geometry']['coordinates'][:2] for x in f if x.get('geometry')]
+        if not f: return out
 for s in ST:  # second pass: what is missing
     for n,g in (('osm',osm),('nbi',nbi)):
         fn='%s_%s.json'%(n,s)
