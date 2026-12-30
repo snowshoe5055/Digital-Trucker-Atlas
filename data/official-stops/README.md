@@ -108,4 +108,4 @@ Wisconsin (Dec 29, 2026): `WI-rest` and `WI-weigh` are written by `scripts/fetch
 
 Arizona (Dec 29, 2026): `AZ-rest` and `AZ-weigh` are written by `scripts/fetch_arizona.py`. Rest areas: ADOT's layer. Ports of entry: ADOT's port page for names and hours, highway lots placed by hand on USGS aerial photos.
 
-Texas (Dec 30, 2026): `TX-rest` and `TX-weigh` are written by `scripts/fetch_texas.py`. Rest areas: TxDOT's safety rest area layer, truck spaces from TxDOT's truck parking inventory. Weigh stations: no official list exists, so the 15 lots were placed by hand on USGS aerial photos.
+Texas (Dec 30, 2026): `TX-rest` and `TX-weigh` are written by `scripts/fetch_texas.py`. Rest areas: TxDOT's safety rest area layer, truck spaces and the exact lot from TxDOT's truck parking inventory (the rest area layer's own points sit where the entrance ramp starts). Weigh stations: no official list exists, so the 15 lots were placed by hand on USGS aerial photos.

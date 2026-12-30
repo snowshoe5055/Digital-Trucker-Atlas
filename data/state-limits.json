@@ -2697,9 +2697,10 @@
    "notes": [
     "Brown dashes: about 16,000 miles of road, mostly FM and RM roads, with a low weight limit. Nearly all are 58,420 lb for the whole truck. The list is from 2019 and some roads were rebuilt since, so go by the sign.",
     "That road limit does not apply to trucks delivering groceries, farm products or propane.",
-    "White dots with tons: posted bridges. Many Texas signs limit only the axles, for example 12 tons on a tandem.",
+    "White dots with tons: posted bridges. Many Texas signs limit only the axles, for example 12 tons on a tandem. A sign can give one whole truck limit for straight trucks and a higher one for tractor-trailers.",
+    "SH 63 Sabine River bridge at the Louisiana line: no big trucks. Since May 2026 the limit is 3 tons on an axle and 4 on a tandem. It is also only 12 ft 3 in high.",
     "Low bridges: 86 places where TxDOT lists under 14 ft. A red LOW dot means TxDOT gives no exact height, so read the sign. Watch the U-turn lanes under freeways: many are 13 ft 6 in or less.",
-    "Low spots on main routes: US 67 Texarkana 13 ft 4 in, SH 63 Sabine River bridge 12 ft 3 in, FM 60 Burleson County 13 ft 3 in, US 90 near Harwood 13 ft 7 in, SH 7 Crockett 13 ft 8 in, Landa St New Braunfels 11 ft 8 in, FM 1997 near Marshall 10 ft 8 in, US 67 and US 90 Alpine 13 ft 7 in.",
+    "Low spots on main routes: US 67 Texarkana 13 ft 4 in, FM 60 Burleson County 13 ft 3 in, US 90 near Harwood 13 ft 7 in, SH 7 Crockett 13 ft 8 in, Landa St New Braunfels 11 ft 8 in, FM 1997 near Marshall 10 ft 8 in, US 67 and US 90 Alpine 13 ft 7 in.",
     "Blue streets are truck routes from Dallas, Fort Worth and about 100 other North Texas towns, plus Odessa, Longview, Pasadena and La Porte.",
     "San Antonio: over 18,000 lb, stay on numbered highways except to reach a stop.",
     "Houston: a truck route plan was proposed in 2023. We could not find it in force. Austin bans trucks only where signs are posted.",
@@ -2736,6 +2737,10 @@
     [
      "San Antonio City Code, chapter 19",
      "https://library.municode.com/tx/san_antonio/codes/code_of_ordinances?nodeId=PTIICO_CH19MOVETR_ARTVIIIMIDRRU"
+    ],
+    [
+     "TxDOT guide to bridge weight signs",
+     "https://ftp.txdot.gov/pub/txdot-info/brg/understanding-bridge-weight-restrictions.pdf"
     ],
     [
      "Houston Police hazmat route",
