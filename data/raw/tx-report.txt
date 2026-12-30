@@ -1,0 +1,3 @@
+   low clearances: 66 with a height, 20 without, 0 new on the list []
+   rest areas: 91, 52 with truck spaces; 4 other public lots
+Texas: 1575 loads, 1653 bridges, 984 routes, 23 lanes, 66 low clearances, 20 without a number

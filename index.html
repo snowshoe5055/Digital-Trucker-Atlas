@@ -861,6 +861,7 @@
         { file: 'data/mo-truck.geojson', zoom: 6, box: [-95.8, 35.9, -89.0, 40.7], load: loadMissouri },
         { file: 'data/id-truck.geojson', zoom: 6, box: [-117.3, 41.9, -111.0, 49.1], load: loadIdaho },
         { file: 'data/az-truck.geojson', zoom: 6, box: [-114.9, 31.2, -109.0, 37.1], load: loadArizona },
+        { file: 'data/tx-truck.geojson', zoom: 7, box: [-106.7, 25.8, -93.5, 36.6], load: loadTexas },
         { file: 'data/wi-truck.geojson', zoom: 6, box: [-92.9, 42.4, -86.7, 47.1], load: loadWisconsin },
         { file: 'data/ut-truck.geojson', zoom: 6, box: [-114.1, 36.9, -109.0, 42.1], load: loadUtah },
         { file: 'data/wa-truck.geojson', zoom: 6, box: [-124.9, 45.5, -116.9, 49.1], load: loadWashington },
@@ -1596,6 +1597,14 @@
           where: 'On ' + (p.route || 'a state road') + (p.county ? ', ' + p.county + (/city/i.test(p.county) ? '' : ' County') : ''),
           detail: p.over ? 'Under: ' + p.over + '.' : '',
           source: 'MoDOT vertical clearance map'
+        }) },
+      { file: 'data/tx-clearances.geojson', box: [-106.7, 25.8, -93.5, 36.6], name: 'Texas low clearances', spot: p => ({
+          id: 'tx' + p.id,
+          inches: Number(p.inches),   // the lowest mapped sign, or the federal height where no sign is mapped
+          where: 'On ' + p.road + (p.over ? ', under ' + p.over : ''),
+          detail: [p.sign ? 'Sign, as mapped by volunteers: ' + feetLabel(Number(p.inches)) + '.' : 'From the federal bridge list. The sign can be lower.', p.d || '',
+                   Number(p.inches) < 168 ? 'TxDOT also lists it as under 14 ft.' : 'TxDOT lists it as under 14 ft.'].filter(x => x).join('\n'),
+          source: 'TxDOT low bridge list (2025); height from ' + (p.sign ? 'OpenStreetMap' : 'the FHWA National Bridge Inventory')
         }) },
       { file: 'data/az-clearances.geojson', box: [-114.9, 31.2, -109.0, 37.1], name: 'Arizona low clearances', spot: p => ({
           id: 'az' + p.id,
@@ -3318,6 +3327,82 @@
         layout: { 'text-font': ['Noto Sans Bold'], 'text-field': ['concat', ['to-string', ['get', 't']], ' T'], 'text-size': 11, 'text-offset': [0, 1.3], 'text-anchor': 'top' },
         paint: { 'text-color': '#3e2723', 'text-halo-color': 'white', 'text-halo-width': 1.5 } });
       tapLayers.unshift({ id: 'az-bridges', info: azInfo });
+    }
+
+    // ---------- Texas (TxDOT load limited roads, posted bridges and low bridges; city truck routes; truck lane rules) ----------
+    // scripts/fetch_texas.py -> data/tx-truck.geojson. k: load (g gross, a axle, t tandem, pounds), bridge (g, a, t in tons, c = closed),
+    // route (c = city), lane, low (under 14 ft, no exact height)
+    function txInfo(p) {
+      const lb = x => (Number(x)).toLocaleString('en-US') + ' lb';
+      if (p.k === 'load') {
+        return {
+          kind: 'weight', badge: p.g ? Math.floor(p.g / 1000) + 'K' : Math.floor(p.a / 1000) + 'K', title: 'Low weight limit', name: p.n,
+          desc: [p.g ? 'Whole truck: ' + lb(p.g) + '.' : '', p.a ? 'Single axle: ' + lb(p.a) + '.' : '', p.t ? 'Tandem: ' + lb(p.t) + '.' : '',
+                 'It counts only where the signs are up.', 'State law lets trucks delivering groceries, farm products or propane go over it.'].filter(x => x).join('\n'),
+          note: 'Source: TxDOT road list, 2019 (the newest with limits). Some roads were rebuilt since: go by the sign. Transp. Code 621.102.'
+        };
+      }
+      if (p.k === 'bridge') {
+        const tons = [p.g ? 'Whole truck: ' + p.g + ' tons.' : '', p.a ? 'Single axle: ' + p.a + ' tons.' : '', p.t ? 'Tandem: ' + p.t + ' tons.' : ''].filter(x => x);
+        return {
+          kind: p.c ? 'restrict' : 'weight', badge: p.c ? 'CLOSED' : (p.g || p.t || p.a) + ' T', title: p.c ? 'Bridge closed' : 'Bridge weight limit',
+          name: (p.n || 'Bridge') + (p.o ? ' over ' + p.o : ''),
+          desc: tons.concat(p.w ? [p.w + '.'] : [], p.y ? [p.y + ' County.'] : []).join('\n'),
+          note: 'Source: TxDOT load restricted bridges (June 2026). Check the sign.'
+        };
+      }
+      if (p.k === 'low') {
+        return {
+          kind: 'restrict', badge: 'LOW', title: 'Low bridge: under 14 ft', name: p.n,
+          desc: "TxDOT lists it as under 14 ft but doesn't say how high.\nRead the sign before you go under.",
+          note: 'Source: TxDOT vertical clearances (2025).'
+        };
+      }
+      if (p.k === 'lane') {
+        return {
+          kind: 'va', badge: 'LANE', title: 'No trucks in the left lane', name: p.n,
+          desc: 'Trucks with 3 or more axles: stay out of the left lane where the signs are up, except to pass.',
+          note: 'Source: North Central Texas Council of Governments. Follow the signs.'
+        };
+      }
+      return {
+        kind: 'va', badge: 'TRUCK', title: p.c + ' truck route', name: p.n,
+        desc: (p.d ? p.d + '.\n' : '') + 'Texas cities with truck routes mostly let you leave them only to load, unload or reach your stop.\nWatch for low bridges: a truck route is not a height check.',
+        note: 'Source: ' + (['Dallas', 'Odessa', 'La Porte', 'Pasadena', 'Longview'].includes(p.c) ? 'City of ' + p.c : 'North Central Texas Council of Governments, from city rules') + '. Follow the signs.'
+      };
+    }
+
+    async function loadTexas() {
+      let data;
+      try {
+        data = await loadFile('data/tx-truck.geojson', 'Texas truck limits', loadTexas);
+      } catch (err) {
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      data.features.forEach(f => { if (f.properties.k === 'bridge') ownSpots.add(spotKey(...f.geometry.coordinates)); });
+      if (bridgesReady) drawBridges(cellsInView(BRIDGE_CELL));
+      map.addSource('tx', { type: 'geojson', data: data, attribution: 'TxDOT, NCTCOG, Cities of Dallas, Odessa, La Porte, Pasadena and Longview' });
+      const line = (id, zoom, filter, color, width, dash, before) => {
+        map.addLayer({ id: id, type: 'line', source: 'tx', minzoom: zoom, filter: filter, layout: { 'line-cap': dash ? 'butt' : 'round' },
+          paint: Object.assign({ 'line-color': color, 'line-width': ['interpolate', ['linear'], ['zoom'], zoom, 1.2, 14, width] }, dash ? { 'line-dasharray': dash } : {}) });
+        map.addLayer({ id: id + '-tap', type: 'line', source: 'tx', minzoom: zoom, filter: filter, paint: { 'line-width': 20, 'line-opacity': 0 } });
+        tapLayers.push({ id: id + '-tap', info: txInfo, before: before || null });
+      };
+      const kind = k => ['==', ['get', 'k'], k];
+      line('tx-route', 10, kind('route'), '#1f6fd1', 4);
+      line('tx-lane', 9, kind('lane'), '#00897b', 4, [3, 1.5], 'tx-route-tap');
+      line('tx-load', 8, kind('load'), '#5d4037', 4, [2, 1.5], 'osmsq-tap');
+      const closed = ['has', 'c'];
+      map.addLayer({ id: 'tx-bridges', type: 'circle', source: 'tx', minzoom: 9, filter: ['any', kind('bridge'), kind('low')],
+        paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 2.5, 14, 8], 'circle-color': ['match', ['get', 'k'], 'low', '#d7191c', 'white'],
+                 'circle-stroke-color': ['case', closed, '#d7191c', ['==', ['get', 'k'], 'low'], 'white', '#5d4037'], 'circle-stroke-width': 2 } });
+      map.addLayer({ id: 'tx-bridge-labels', type: 'symbol', source: 'tx', minzoom: 11, filter: ['any', kind('bridge'), kind('low')],
+        layout: { 'text-font': ['Noto Sans Bold'],
+                  'text-field': ['case', ['==', ['get', 'k'], 'low'], 'LOW', closed, 'CLOSED', ['concat', ['to-string', ['coalesce', ['get', 'g'], ['get', 't'], ['get', 'a']]], ' T']],
+                  'text-size': 11, 'text-offset': [0, 1.3], 'text-anchor': 'top' },
+        paint: { 'text-color': '#3e2723', 'text-halo-color': 'white', 'text-halo-width': 1.5 } });
+      tapLayers.unshift({ id: 'tx-bridges', info: txInfo });
     }
 
     // ---------- North Carolina (NCDOT Road Characteristics: TrkRoute and PostedRoute) ----------
