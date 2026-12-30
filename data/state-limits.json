@@ -1142,20 +1142,50 @@
    "name": "Kansas",
    "width": "102 in",
    "height": "14 ft",
-   "trailer": "59' 6\"",
+   "trailer": "59 ft 6 in",
    "kpra": "Not set in state law",
-   "doubles": "28' 6\" each trailer",
-   "overall": "65 ft for combinations, except truck-tractor combinations within the trailer limits",
-   "gross": "80,000 lb",
-   "single": "20,000 lb on Interstates (federal)",
-   "tandem": "34,000 lb on Interstates (federal)",
+   "doubles": "28 ft 6 in each trailer",
+   "overall": "No limit for a tractor with a semitrailer. Most other combinations: 65 ft. Single truck: 45 ft",
+   "gross": "80,000 lb on Interstates. Other highways: up to 85,500 lb if your axles fit the bridge table",
+   "single": "20,000 lb",
+   "tandem": "34,000 lb",
    "notes": [
-    "Single motor vehicle 45 ft."
+    "Low spots on state highways: K-147 under I-70 (Ogallah) 13 ft 8 in, US 40 Lawrence (railroad) 13 ft 9 in, K-31 east of US 59 (railroad) 13 ft 11 in, US 59 Garnett (bike path bridge) 14 ft 0 in.",
+    "Kansas Turnpike (I-35, I-335, I-70 east of Topeka): many bridges at 14 ft 5 in to 14 ft 11 in.",
+    "Red and yellow height signs: under 15 ft on state highways and the turnpike. County roads and city streets come from the federal list and OpenStreetMap.",
+    "White dots with tons: 16 posted state bridges. All but one allow 43 tons for a tractor-trailer, but only 25 tons for a single truck. The other is a park road in Woodson County, 15 tons.",
+    "County bridges: about 7,400 are posted. The state's list doesn't give the tons, so read the sign.",
+    "Weigh stations: eight, with the hours the Highway Patrol lists. At Wabaunsee (I-70), oversize loads need the permit before they pull in.",
+    "Blue streets are Topeka's truck routes. We found no map data for Wichita, Kansas City, Kansas or Johnson County truck routes; red streets there come from OpenStreetMap."
    ],
    "sources": [
     [
-     "K.S.A. 8-1904 (length)",
+     "K.S.A. 8-1904 (length, height)",
      "https://ksrevisor.gov/statutes/chapters/ch08/008_019_0004.html"
+    ],
+    [
+     "K.S.A. 8-1908 (axle weight)",
+     "https://www.ksrevisor.gov/statutes/chapters/ch08/008_019_0008.html"
+    ],
+    [
+     "K.S.A. 8-1909 (gross weight)",
+     "https://www.ksrevisor.gov/statutes/chapters/ch08/008_019_0009.html"
+    ],
+    [
+     "K.S.A. 8-1912 (local weight limits)",
+     "https://ksrevisor.gov/statutes/chapters/ch08/008_019_0012.html"
+    ],
+    [
+     "K.S.A. 8-1558 (speed)",
+     "https://ksrevisor.gov/statutes/chapters/ch08/008_015_0058.html"
+    ],
+    [
+     "K.S.A. 8-1522 (left lane)",
+     "https://ksrevisor.gov/statutes/chapters/ch08/008_015_0022.html"
+    ],
+    [
+     "Kansas Highway Patrol weigh stations",
+     "https://kansashighwaypatrol.gov/ej4g"
     ],
     [
      "GAO-15-235SP: Kansas",
@@ -1167,7 +1197,16 @@
     "rule": "Written proof of the weight and that it works at all times, on request.",
     "cite": "K.S.A. 8-1909, 8-1917",
     "url": "https://afdc.energy.gov/fuels/laws/IR?state=ks"
-   }
+   },
+   "speed": "Go by the signs. State law allows up to 75 mph on posted divided highways, 65 mph on other highways and 55 mph on county roads. The Kansas Turnpike sets its own limits",
+   "lanes": "No truck-only rule. Everyone: outside cities, where there are 3 or more lanes your way, the far left lane is only for passing",
+   "idle": "None found",
+   "chain": "None found",
+   "frost": "No statewide rule. Counties and cities can lower the weight limit on their roads for up to 90 days a year. Signs stand at both ends",
+   "credit": [
+    "KDOT",
+    "City of Topeka"
+   ]
   },
   "KY": {
    "name": "Kentucky",

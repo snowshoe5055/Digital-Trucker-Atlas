@@ -1,6 +1,7 @@
 """Kansas: low clearances, posted and closed state bridges, Topeka truck routes, rest areas, turnpike service areas and weigh stations.
 
-Writes data/ks-truck.geojson         k bridge = posted state bridge (a single truck, b tractor-trailer, d truck and trailer, tons; c 1 = closed), k route = Topeka truck route
+Writes data/ks-truck.geojson         k bridge = posted state bridge (a single truck, b tractor-trailer, d truck and trailer, tons; c 1 = closed,
+                                       2 = a turnpike bridge KDOT lists as closed while the turnpike is open), k route = Topeka truck route
        data/ks-clearances.geojson    heights under 15 ft 0 in on the state system and the Kansas Turnpike, the lowest direction (d = each direction)
        data/official-stops/KS-rest.geojson and KS-weigh.geojson
 
@@ -26,6 +27,14 @@ LAYERS = {
     'clearances': (KDOT + 'Vertical_Clearances/MapServer/0', '1=1'),
     'bridges': (KDOT + 'State_Bridges/MapServer/0', "OPPOSTCL IN ('Weight','Closed')"),
     'topeka': ('https://services1.arcgis.com/EvtgI3PZ9PyCGJZS/arcgis/rest/services/Topeka_Truck_Routes/FeatureServer/0', '1=1'),
+}
+NAMES = {   # KDOT's short words, spelled out
+    'Pedestrian Bicyle': 'a bike path bridge', 'Matfieldcatl Xing': 'Matfield cattle crossing', 'Rp To & From Kta': 'the US 56 ramps', 'Andover Ic Ramp': 'the Andover ramp',
+    'Auburn R': 'Auburn Road', 'Clark Rd(SW 69th': 'SW 69th Street', 'I-35 To US 54': 'the I-35 to US 54 ramp', 'Prairie Cntr Rd': 'Prairie Center Road', 'Old K-15 El': 'old K-15',
+    'Skol railroad': 'SK&O railroad', 'Golden St.': 'Golden Street', 'Fees St.': 'Fees Street', 'Local Road': 'a local road', 'Local Rd': 'A local road', 'Ks River,Rr Yard,3 Str': 'the Kansas River and rail yard',
+    'Kansas River,3 Rr,5 St': 'the Kansas River', 'I-70 &I-670 Hwys': 'I-70 and I-670', 'a county road, US 81 Alt': 'US 81 Alternate', 'East Forkwolf Creek': 'East Fork Wolf Creek',
+    'Prairie Dog Cr Drainage': 'Prairie Dog Creek drainage', 'Cottonwood R Ovfl,Rd': 'Cottonwood River overflow', 'Hydraulic Ave.': 'Hydraulic Avenue', 'I-70 eastbound/ westbound': 'I-70',
+    'NE 70th Ave (Left)': 'NE 70th Avenue', 'Stream': 'a stream', 'Mill St': 'Mill Street', 'Abandoned railroad': 'an old railroad bridge', 'East 200th': 'East 200th Street',
 }
 WAYS = {'NB': 'northbound', 'SB': 'southbound', 'EB': 'eastbound', 'WB': 'westbound'}
 
@@ -127,12 +136,16 @@ def tidy(words):
     t = re.sub(r'\bRS(\d+)( ?LT| ?RT)?\b', 'a county road', t)
     t = re.sub(r'\bHWY\b|\bHIGHWAY\b|\(KTA\)', '', t, flags=re.I)
     t = re.sub(r'\bUP\b(?! RAIL)|\bUP RAIL(ROAD|WAY)', 'Union Pacific railroad', t)
+    t = re.sub(r'\b(EAST|WEST|NORTH|SOUTH)BOUND\b', lambda m: m.group(0).lower(), t)
+    t = re.sub(r'\bK (\d+)', r'K-\1', t)
     t = re.sub(r'\b(ATSF|BNSF) RAIL(ROAD|WAY)', 'BNSF railroad', t)
     t = re.sub(r'\bRAILWAY\b', 'railroad', t)
     t = ' '.join(t.replace(' ,', ',').split()).strip(' ,')
     t = re.sub(r',? ?\b(NB|SB|EB|WB)\b', lambda m: ' ' + WAYS[m.group(1)], t)
     t = re.sub(r"\b[A-Z][A-Z']+\b", lambda m: m.group(0) if m.group(0) in ('US', 'BNSF', 'SW', 'SE', 'NW', 'NE') else m.group(0).capitalize(), t)
-    return re.sub(r'\bRailroad\b', 'railroad', t).replace(' Of ', ' of ').strip()
+    t = re.sub(r'\b(\d+)(ST|ND|RD|TH)\b', lambda m: m.group(0).lower(), t)
+    t = re.sub(r'\bRailroad\b', 'railroad', t).replace(' Of ', ' of ').strip()
+    return NAMES.get(t, t)
 
 
 def route(code):
@@ -186,7 +199,8 @@ def bridges():
         name = tidy(p['FACILITY']).replace('K-900 Parks Route', 'Park road')
         out.append(feature('Point', [round(x, 5), round(y, 5)], {'k': 'bridge', 'n': name + (' (Kansas Turnpike)' if '(KTA)' in p['FACILITY'] else ''), 'o': tidy(p['FEATINT']),
                                                                  'a': 0 if closed else tons[0], 'b': 0 if closed else tons[1], 'd': 0 if closed else tons[2],
-                                                                 'y': (p.get('COUNTYNAME') or '').strip().title(), 'c': 1 if closed else 0}))
+                                                                 'y': (p.get('COUNTYNAME') or '').strip().title().replace('Mcph', 'McPh'),
+                                                                 'c': 0 if not closed else 2 if name.startswith('I-') else 1}))
     return out
 
 
@@ -248,7 +262,7 @@ def main():
     write('data/official-stops/KS-rest.geojson', stops())
     write('data/official-stops/KS-weigh.geojson', [feature('Point', [x, y], {'n': n, 'd': d, 'src': 'Kansas Highway Patrol, USGS aerial photos'}) for x, y, n, d in WEIGH])
     print('Kansas: %d heights under 15 ft (%d of them 14 ft 0 in or less), %d posted or closed state bridges (%d closed), %d Topeka truck route streets, %d rest areas and service areas, %d weigh stations'
-          % (len(low), sum(f['properties']['inches'] <= 168 for f in low), len(posted), sum('c' in f['properties'] for f in posted), len(streets), len(stops()), len(WEIGH)))
+          % (len(low), sum(f['properties']['inches'] <= 168 for f in low), len(posted), sum(f['properties'].get('c') == 1 for f in posted), len(streets), len(stops()), len(WEIGH)))
 
 
 if __name__ == '__main__':
