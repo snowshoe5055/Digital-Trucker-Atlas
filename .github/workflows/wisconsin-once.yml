@@ -8,7 +8,7 @@ permissions:
 jobs:
   get:
     runs-on: ubuntu-latest
-    timeowi-minutes: 40
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
         with: { ref: wisconsin }
