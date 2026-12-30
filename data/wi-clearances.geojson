@@ -1,5 +1,4 @@
 {"type":"FeatureCollection","features":[
-{"type":"Feature","properties":{"id":"B400360-41","inches":175,"feet":14.63,"road":"County EE / W Hampton Ave I-41 northbound / US 45 northbound","over":"1.2M N Jct WIS 190 To E 14.63 15.11","deck":1,"date":"10/27/2026"},"geometry":{"type":"Point","coordinates":[-88.05836,43.10463]}},
 {"type":"Feature","properties":{"id":"B0501340025-57","inches":177,"feet":14.75,"road":"WIS 54 westbound On Ramp From WIS 57-Monroe St","over":"2.5M N Jct WIS 172 To W 14.83 14.75","deck":1,"date":"10/27/2026"},"geometry":{"type":"Point","coordinates":[-88.01391,44.50613]}},
 {"type":"Feature","properties":{"id":"B400942-32","inches":157,"feet":13.09,"road":"WIS 32 (Marquette Ave)","over":"Railroad","date":"10/27/2026"},"geometry":{"type":"Point","coordinates":[-87.86286,42.90791]}},
 {"type":"Feature","properties":{"id":"B400949-32","inches":157,"feet":13.13,"road":"WIS 32 (Kinnickinnic St)","over":"Railroad","date":"10/27/2026"},"geometry":{"type":"Point","coordinates":[-87.90888,43.00942]}},
@@ -58,7 +57,7 @@
 {"type":"Feature","properties":{"id":"B400301-43","inches":173,"feet":14.47,"road":"I-43 northbound","over":"WIS 100 southbound-S 108th St","date":"10/27/2026"},"geometry":{"type":"Point","coordinates":[-88.04821,42.95575]}},
 {"type":"Feature","properties":{"id":"B400334-45","inches":173,"feet":14.47,"road":"Ramp, I-41 / US 45 - WIS 190","over":"I-41 / US 45 northbound","date":"10/27/2026"},"geometry":{"type":"Point","coordinates":[-88.05778,43.08871]}},
 {"type":"Feature","properties":{"id":"B170060-12","inches":174,"feet":14.5,"road":"US 12-WIS 29","over":"I-94 eastbound","date":"10/27/2026"},"geometry":{"type":"Point","coordinates":[-91.7307,44.88614]}},
-{"type":"Feature","properties":{"id":"B050149-57","inches":174,"feet":14.51,"road":"WIS 57 (Riverside Dr-Fox R)","over":"WIS 172","date":"10/27/2026"},"geometry":{"type":"Point","coordinates":[-88.04984,44.47625]}},
+{"type":"Feature","properties":{"id":"B050149-57","inches":174,"feet":14.51,"road":"WIS 57 (Riverside Dr)","over":"WIS 172","date":"10/27/2026"},"geometry":{"type":"Point","coordinates":[-88.04984,44.47625]}},
 {"type":"Feature","properties":{"id":"B400205-43","inches":174,"feet":14.53,"road":"I-43","over":"Ring St Ped Bridge","date":"10/27/2026"},"geometry":{"type":"Point","coordinates":[-87.92098,43.07733]}},
 {"type":"Feature","properties":{"id":"B400009-175","inches":174,"feet":14.54,"road":"WIS 175","over":"US 18 (W Bluemound Rd)","date":"10/27/2026"},"geometry":{"type":"Point","coordinates":[-87.97096,43.03739]}},
 {"type":"Feature","properties":{"id":"B400042-175","inches":174,"feet":14.55,"road":"WIS 175 northbound & Ramp I-94 eastbound - I-175 northbound","over":"I-94 westbound","date":"10/27/2026"},"geometry":{"type":"Point","coordinates":[-87.9696,43.03369]}},
@@ -73,6 +72,7 @@
 {"type":"Feature","properties":{"id":"B400369-41","inches":175,"feet":14.6,"road":"I-41 / US 45 / WIS 100","over":"W Florist Ave","date":"10/27/2026"},"geometry":{"type":"Point","coordinates":[-88.0564,43.12654]}},
 {"type":"Feature","properties":{"id":"B400170-43","inches":175,"feet":14.61,"road":"I-43 northbound / I-94 westbound","over":"W Greenfield Ave","date":"10/27/2026"},"geometry":{"type":"Point","coordinates":[-87.91667,43.01696]}},
 {"type":"Feature","properties":{"id":"B590025-42","inches":175,"feet":14.62,"road":"WIS 42","over":"I-43 southbound","date":"10/27/2026"},"geometry":{"type":"Point","coordinates":[-87.76438,43.79372]}},
+{"type":"Feature","properties":{"id":"B400360-41","inches":175,"feet":14.63,"road":"I-41 northbound / US 45 northbound","over":"County EE-W Hampton Ave","date":"10/27/2026"},"geometry":{"type":"Point","coordinates":[-88.05836,43.10463]}},
 {"type":"Feature","properties":{"id":"B400056-175","inches":175,"feet":14.64,"road":"WIS 175","over":"W Washington Blvd","date":"10/27/2026"},"geometry":{"type":"Point","coordinates":[-87.97221,43.0527]}},
 {"type":"Feature","properties":{"id":"B400209-43","inches":175,"feet":14.64,"road":"I-43","over":"W Wright St","date":"10/27/2026"},"geometry":{"type":"Point","coordinates":[-87.92114,43.06392]}},
 {"type":"Feature","properties":{"id":"B400052-175","inches":175,"feet":14.65,"road":"WIS 175","over":"W Wells St","date":"10/27/2026"},"geometry":{"type":"Point","coordinates":[-87.97258,43.03968]}},
