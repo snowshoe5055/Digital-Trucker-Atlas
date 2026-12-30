@@ -2280,35 +2280,77 @@
   },
   "OK": {
    "name": "Oklahoma",
-   "width": "102 in",
-   "height": "13' 6\"",
-   "trailer": "59' 6\"",
-   "kpra": "Not checked yet",
-   "doubles": "Not checked yet",
-   "overall": "Not checked yet",
-   "gross": "80,000 lb",
-   "single": "20,000 lb on Interstates (federal)",
-   "tandem": "34,000 lb on Interstates (federal)",
-   "notes": [
-    "Doubles: trailers up to 53 ft each only on the National Network; 29 ft each elsewhere (47 O.S. 14-103)."
-   ],
-   "basic": 1,
-   "sources": [
-    [
-     "GAO-15-235SP (Feb 2015): Oklahoma",
-     "https://files.gao.gov/special.pubs/gao-15-235sp/ok.htm"
-    ],
-    [
-     "47 O.S. 14-103 (length)",
-     "https://law.justia.com/codes/oklahoma/title-47/section-47-14-103/"
-    ]
-   ],
+   "width": "8 ft 6 in",
+   "height": "14 ft on turnpikes, Interstates, US and state highways. 13 ft 6 in on county roads",
+   "trailer": "53 ft. Up to 59 ft 6 in on the National Network",
+   "kpra": "None found",
+   "doubles": "53 ft each trailer on Interstates and four-lane divided highways. 29 ft each on other roads",
+   "overall": "No limit for a tractor with a semitrailer. Other combinations: 70 ft. Single truck: 45 ft",
+   "gross": "80,000 lb on Interstates. Other highways: up to 90,000 lb if your axles fit the bridge formula",
+   "single": "20,000 lb",
+   "tandem": "34,000 lb",
+   "speed": "Go by the signs. State law allows up to 75 mph on rural Interstates and 80 mph on turnpikes. The turnpikes can post a lower truck speed. County roads: 55 mph",
+   "lanes": "No truck-only rule. Everyone: left lane only to pass on highways outside cities",
+   "idle": "None found",
+   "chain": "None found",
+   "frost": "None found",
    "apu": {
     "amount": "400 lb",
     "rule": "No more than the certified unit weight; proof of weight and that it works, on request.",
     "cite": "47 O.S. 14-109",
     "url": "https://afdc.energy.gov/fuels/laws/IR?state=ok"
-   }
+   },
+   "notes": [
+    "Over 13 ft 6 in high, damage to a bridge is on you, even on a road where 14 ft is legal.",
+    "Low spots on highways: SH 78 Durant 12 ft 11 in, US 75A Okmulgee County 13 ft 4 in, SH 164 Noble County 13 ft 6 in, US 69A near Quapaw 13 ft 7 in, US 59 Sallisaw (Cherokee Ave) 13 ft 7 in, US 270 and SH 9 Pottawatomie County 13 ft 7 in, US 62 Oklahoma City (NE 23rd St) 13 ft 8 in, SH 10 Muskogee County 13 ft 8 in, US 77 Kay County 13 ft 9 in, I-40 Business El Reno 13 ft 11 in.",
+    "Turner Turnpike: 14 ft 0 in, but 13 ft 11 in eastbound under the Chandler bridge (since January 2026). I-244 in Tulsa: 13 ft 5 in under 2nd St (since February 2026).",
+    "Red and yellow height signs: 141 spots at 14 ft 0 in or less. Many are county roads that go under I-35 or I-40, so watch out when you leave the highway.",
+    "White dots with tons: about 3,700 posted bridges, nearly all on county roads. Red rings: closed bridges.",
+    "Bridge signs can give 3 numbers: straight truck, tractor-trailer, doubles. The dot shows the tractor-trailer one.",
+    "Posted state highway bridges: SH 71 Eufaula dam 10 tons, SH 100 Tenkiller dam 16 tons, SH 251A Fort Gibson dam 20 tons, SH 31 Coal County 24 tons, SH 28 Pensacola dam 36 tons, SH 58A Canton dam 18 tons, SH 10 Copan dam 17 tons.",
+    "Drumright (SH 33): the state sends oversize loads on the truck bypass. Tryon: no trucks over 2 tons on town streets.",
+    "Blue streets are Enid's truck routes. In Pryor, through trucks stay on US 69 and SH 20. We found no map data for Oklahoma City or Tulsa truck routes.",
+    "Rest areas: both sides of I-40 at mile 197 (Seminole County) are closed.",
+    "Going into Kansas: 14 ft is the most, and US 69A takes no loads over 13 ft 6 in at the state line."
+   ],
+   "sources": [
+    [
+     "47 O.S. 14-103 (width, height, length)",
+     "https://law.justia.com/codes/oklahoma/title-47/section-47-14-103/"
+    ],
+    [
+     "47 O.S. 14-109 (weight)",
+     "https://law.justia.com/codes/oklahoma/title-47/section-47-14-109/"
+    ],
+    [
+     "47 O.S. 11-801 (speed)",
+     "https://law.justia.com/codes/oklahoma/title-47/section-47-11-801/"
+    ],
+    [
+     "47 O.S. 11-309 (left lane)",
+     "https://law.justia.com/codes/oklahoma/title-47/section-47-11-309/"
+    ],
+    [
+     "ODOT restriction list, December 18, 2026",
+     "https://oklahoma.gov/content/dam/ok/en/odot/about-us/laws-rules/size-and-weight-permits/size-weight-restrictions/restriction-list.pdf"
+    ],
+    [
+     "ODOT bridge field manual (weight signs)",
+     "https://www.odot.org/pontis_files/2024%20FIELD%20MANUAL%20FINAL.pdf"
+    ],
+    [
+     "Enid City Code 6-1-14",
+     "https://codelibrary.amlegal.com/codes/enidok/latest/enid_ok/0-0-0-4380"
+    ],
+    [
+     "Pryor Creek City Code (truck routes)",
+     "https://codelibrary.amlegal.com/codes/pryorcreekok/latest/pryorcreek_ok/0-0-0-3829"
+    ]
+   ],
+   "credit": [
+    "ODOT",
+    "City of Enid"
+   ]
   },
   "OR": {
    "name": "Oregon",

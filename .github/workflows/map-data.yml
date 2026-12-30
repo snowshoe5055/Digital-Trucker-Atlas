@@ -34,6 +34,7 @@ on:
       - scripts/fetch_dc.py
       - scripts/fetch_arizona.py
       - scripts/fetch_texas.py
+      - scripts/fetch_oklahoma.py
       - scripts/fetch_florida.py
       - scripts/fetch_california.py
       - scripts/fetch_weigh.py
@@ -337,6 +338,10 @@ jobs:
         id: texas
         continue-on-error: true
         run: python scripts/fetch_texas.py | tee data/raw/tx-report.txt
+      - name: Oklahoma posted bridges, low bridges, Enid truck routes, rest areas (ODOT, Enid)
+        id: oklahoma
+        continue-on-error: true
+        run: python scripts/fetch_oklahoma.py | tee data/raw/ok-report.txt
       - name: DC truck routes, posted heights and bridge weights (DDOT)
         id: dc
         continue-on-error: true
