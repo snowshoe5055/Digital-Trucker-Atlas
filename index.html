@@ -842,6 +842,7 @@
       return [
         { file: 'data/pa-posted.geojson', zoom: 7, box: [-80.7, 39.6, -74.6, 42.4], load: loadPaPosted },
         { file: 'data/dc-truck.geojson', zoom: 8, box: [-77.2, 38.7, -76.8, 39.1], load: loadDcTruck },
+        { file: 'data/dc-routes.geojson', zoom: 8, box: [-77.2, 38.7, -76.8, 39.1], load: loadDcRoutes },
         { file: 'data/fl-truck.geojson', zoom: 5, box: [-87.8, 24.3, -79.8, 31.2], load: loadFlTruck },
         { file: 'data/ny-posted-bridges.geojson', zoom: 8, box: [-79.9, 40.4, -71.7, 45.2], load: loadStateBridges },
         { file: 'data/nj-truck-network.geojson', zoom: 6, box: [-75.7, 38.8, -73.8, 41.5], load: loadNjNetwork },
@@ -1594,6 +1595,13 @@
           where: 'On ' + (p.route || 'a state road') + (p.county ? ', ' + p.county + (/city/i.test(p.county) ? '' : ' County') : ''),
           detail: p.over ? 'Under: ' + p.over + '.' : '',
           source: 'MoDOT vertical clearance map'
+        }) },
+      { file: 'data/dc-clearances.geojson', box: [-77.2, 38.7, -76.8, 39.1], name: 'Washington DC low clearances', spot: p => ({
+          id: 'dc' + p.id,
+          inches: Number(p.inches),   // the lowest height DDOT posts there
+          where: 'On ' + p.road + (p.over ? ', under ' + p.over : ''),
+          detail: ['Posted by DDOT: ' + p.posted, p.note || '', p.meas ? 'Measured: ' + feetLabel(Number(p.meas)) + '. Go by the sign.' : ''].filter(x => x).join('\n'),
+          source: 'DDOT bridge list (CC BY 4.0)'
         }) },
       { file: 'data/wi-clearances.geojson', box: [-92.9, 42.4, -86.7, 47.1], name: 'Wisconsin low clearances', spot: p => ({
           id: 'wi' + p.id,
@@ -4347,10 +4355,17 @@
     // ---------- DC truck restrictions (DDOT open data, CC BY 4.0) ----------
     function dcInfo(p) {
       const rules = [];
+      // DDOT's truck map draws the streets without local deliveries as "Trucks Prohibited"
+      if (p.LOCAL_DELIVERIES_ALLOWED === 'No') {
+        return {
+          kind: 'restrict', badge: 'NO', title: 'DC: no trucks', name: 'No trucks, not even for deliveries',
+          desc: 'Covers trucks over 1¼ tons. DDOT\'s truck map shows it as "Trucks Prohibited".',
+          note: 'Source: DC Department of Transportation (DDOT), CC BY 4.0. Obey posted signs.'
+        };
+      }
       if (p.OVER_1AND1QTR_TON_NOT_ALLOWED === 'Yes') rules.push('No through trucks over 1¼ tons');
       if (p.OVER_2_AXLES_NOT_ALLOWED === 'Yes') rules.push('No through trucks over 2 axles');
       if (p.LOCAL_DELIVERIES_ALLOWED === 'Yes') rules.push('Local deliveries allowed');
-      if (p.LOCAL_DELIVERIES_ALLOWED === 'No') rules.push('No local deliveries either');
       return {
         kind: 'restrict',
         badge: 'NO',
@@ -4396,7 +4411,48 @@
         minzoom: 9,
         paint: { 'line-width': 24, 'line-opacity': 0 }
       });
-      tapLayers.push({ id: 'dc-truck-tap', info: dcInfo });
+      tapLayers.push({ id: 'dc-truck-tap', info: dcInfo, before: 'dc-routes-tap' });   // a ban beats the route under it
+    }
+
+    // DC truck routes and posted bridges (scripts/fetch_dc.py -> data/dc-routes.geojson). k: route, weight
+    function dcRouteInfo(p) {
+      if (p.k === 'weight') {
+        return {
+          kind: 'weight', badge: p.t + ' T', title: 'Bridge weight limit', name: p.n,
+          desc: [p.ev ? '' : p.t + ' tons (' + (p.t * 2000).toLocaleString('en-US') + ' lb)', p.x || '',
+                 p.ev ? 'DDOT\'s truck map prints 27 T as the gross limit for this freeway, but its bridge list says that is for emergency vehicles. Go by the sign.' : ''].filter(x => x).join('\n'),
+          note: 'Source: DDOT bridge list (CC BY 4.0). Check the sign at the bridge.'
+        };
+      }
+      return {
+        kind: 'va', badge: 'TRUCK', title: 'DC truck route', name: p.n || '',
+        desc: 'Stay on these streets as long as you can. Use other streets only for the last part of a trip, by the shortest way.',
+        note: 'Source: DC Department of Transportation (DDOT), CC BY 4.0. Low bridges and tunnels are still on these routes: watch the height signs.'
+      };
+    }
+
+    async function loadDcRoutes() {
+      let data;
+      try {
+        data = await loadFile('data/dc-routes.geojson', 'Washington DC truck routes', loadDcRoutes);
+      } catch (err) {
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      data.features.forEach(f => { if (f.properties.k === 'weight') ownSpots.add(spotKey(...f.geometry.coordinates)); });
+      if (bridgesReady) drawBridges(cellsInView(BRIDGE_CELL));
+      map.addSource('dc-routes', { type: 'geojson', data: data, attribution: 'DC truck routes: DDOT (CC BY 4.0)' });
+      const route = ['==', ['get', 'k'], 'route'], weight = ['==', ['get', 'k'], 'weight'];
+      map.addLayer({ id: 'dc-routes', type: 'line', source: 'dc-routes', minzoom: 9, filter: route, layout: { 'line-cap': 'round' },
+        paint: { 'line-color': '#1f6fd1', 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1.5, 14, 4] } }, map.getLayer('dc-truck') ? 'dc-truck' : undefined);
+      map.addLayer({ id: 'dc-routes-tap', type: 'line', source: 'dc-routes', minzoom: 9, filter: route, paint: { 'line-width': 20, 'line-opacity': 0 } });
+      map.addLayer({ id: 'dc-bridges', type: 'circle', source: 'dc-routes', minzoom: 10, filter: weight,
+        paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 4, 14, 8], 'circle-color': 'white', 'circle-stroke-color': '#5d4037', 'circle-stroke-width': 2 } });
+      map.addLayer({ id: 'dc-bridge-labels', type: 'symbol', source: 'dc-routes', minzoom: 11, filter: weight,
+        layout: { 'text-font': ['Noto Sans Bold'], 'text-field': ['concat', ['to-string', ['get', 't']], ' T'], 'text-size': 11, 'text-offset': [0, 1.3], 'text-anchor': 'top' },
+        paint: { 'text-color': '#3e2723', 'text-halo-color': 'white', 'text-halo-width': 1.5 } });
+      tapLayers.push({ id: 'dc-routes-tap', info: dcRouteInfo });
+      tapLayers.unshift({ id: 'dc-bridges', info: dcRouteInfo });
     }
 
     // ---------- Florida: FDOT truck lane restrictions and Tampa truck routes (scripts/fetch_florida.py) ----------
@@ -4895,7 +4951,8 @@
         const at = map.getCenter();
         const code = stateAt(at.lng, at.lat);
         const state = code && stateShapes.features.find(f => f.properties.STUSPS === code);
-        if (state && !weighStates.has(code)) text = 'No weigh station data yet for ' + state.properties.NAME;
+        if (code === 'DC') text = 'DC has no weigh station lots. It has scales in the road on I-295 and New York Ave NE.';
+        else if (state && !weighStates.has(code)) text = 'No weigh station data yet for ' + state.properties.NAME;
       }
       showStatus('stops', text);
     }
