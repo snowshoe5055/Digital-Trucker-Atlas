@@ -1486,7 +1486,7 @@
           badge: label,
           title: 'Low clearance',
           name: spot.where,
-          desc: spot.detail || '',
+          desc: [SEEN[spot.id], spot.detail].filter(x => x).join('\n'),
           note: 'Source: ' + spot.source + '. Always obey posted signs.'
         });
         box.querySelector('.route-words').append(coordsLine(spot));
@@ -1745,6 +1745,19 @@
         }) }
     ];
 
+    // What was seen in Street View (December 2026) at spots where the lists disagree, by spot.
+    // Notes only: they never raise a height.
+    const SEEN = {
+      ny1027740: 'On the signs: 15\' 0" in the center and 12\' 6" near the shoulder.',
+      ny7032650: 'No height sign was seen here in Street View, December 2026. Volunteers list 15\' 6" for a new bridge built in 2023, so this height may be out of date.',
+      'moL0408-171-159': 'No height sign was seen here in Street View, December 2026, so the lower height is not confirmed.',
+      osmway1086711049: 'No height sign was seen here in Street View, December 2026. The federal list measures 14\' 6" near here.',
+      osmway1078314071: 'No height sign was seen here in Street View, December 2026. The federal list measures 14\' 4" near here.',
+      osmway1389285848: 'No height sign was seen here in Street View, December 2026. The state lists 14\' 3".',
+      osmway1389285850: 'No height sign was seen here in Street View, December 2026. The state lists 14\' 3".',
+      osmway24170979: 'This is the center of the road. The sign near the shoulder says 12\' 6".'
+    };
+
     // Where a height sign mapped on the same road is lower than the state's or city's list: the sign's height, by spot
     // (scripts/check_heights.py). Used only while the list still says the same height as when it was checked (was).
     let heightChecks = null;
@@ -1762,9 +1775,9 @@
       if (!check || check.was !== spot.inches || check.sign >= spot.inches) return spot;
       return Object.assign(spot, {
         inches: check.sign,
-        detail: ['Sign, as mapped by volunteers: ' + feetLabel(check.sign) + '. The list says ' + feetLabel(check.was) + '. Go by the lower one.',
+        detail: [(check.read ? 'On the sign: ' : 'Sign, as mapped by volunteers: ') + feetLabel(check.sign) + '. The list says ' + feetLabel(check.was) + '. Go by the lower one.',
                  spot.detail].filter(x => x).join('\n'),
-        source: spot.source + '; sign from OpenStreetMap, December 2026'
+        source: spot.source + (check.read ? '; the sign, checked December 2026' : '; sign from OpenStreetMap, December 2026')
       });
     }
 

@@ -47,12 +47,19 @@ for (const file of fs.readdirSync(process.argv[2]).filter(f => /^osm_..\.json$/.
 }
 
 const out = {}, count = {};
+// Signs read in Street View (December 2026) that the names can't match: SR-53 is Broadway in Gary, one 12' 5" sign for both railroad bridges
+const SIGNS = { 'in90002-North': 149, 'in90002-South': 149, 'in90003-South': 149 };
 for (const source of map.STATE_CLEARANCE_FILES) {
   const code = /data\/(\w+)-clearances/.exec(source.file)[1];
   if (SKIP.has(code)) continue;
   for (const f of JSON.parse(fs.readFileSync(path.join(root, source.file))).features) {
     const p = f.properties, spot = source.spot(p), at = { lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] };
     if (p.deck || spot.inches >= 190 || READ.has(spot.id)) continue;
+    if (SIGNS[spot.id] < spot.inches) {
+      out[spot.id] = { was: spot.inches, sign: SIGNS[spot.id], read: 1 };
+      count[code] = (count[code] || 0) + 1;
+      continue;
+    }
     const mine = words(roadName(code, p));
     const near = [];
     for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
