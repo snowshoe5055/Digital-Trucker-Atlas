@@ -3517,7 +3517,7 @@
       if (p.k === 'lane') return { kind: 'va', badge: 'LANE', title: 'Truck lane sign', name: p.r || 'Truck lane', desc: says, note: note };
       if (p.k === 'route') return { kind: 'va', badge: 'TRUCK', title: 'Truck route sign', name: p.r || 'Truck route', desc: says || 'Truck route sign.', note: note };
       if (p.k === 'roll') return { kind: 'weight', badge: 'CURVE', title: 'Truck rollover curve', name: p.r || 'Curve or ramp', desc: ['Sign: trucks can tip over in this curve. Slow down.', says].filter(x => x).join('\n'), note: note };
-      const rule = /OVER 65|RETARDER|TURN FOR|TURN EXCEPT|LEFT TURN/.test(p.t || '');
+      const rule = /OVER 65|RETARDER|TURN FOR|TURN EXCEPT|LEFT TURN|TURNING|NO RIGHT|NO LEFT/.test(p.t || '');
       return {
         kind: 'restrict', badge: /OVER 65/.test(p.t || '') ? '65 FT' : p.a ? p.a + ' T' : 'NO', title: rule ? 'Truck rule sign' : p.a ? 'No trucks over ' + p.a + ' tons' : 'No trucks sign', name: p.r || 'Local street',
         desc: [says || 'The sign: a truck with a red slash.', rule ? '' : 'It can be for this road or the side street.'].filter(x => x).join('\n'), note: note

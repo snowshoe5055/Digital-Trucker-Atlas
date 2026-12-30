@@ -196,6 +196,10 @@ SKIP = re.compile(r'TURNING|CROSSING|ENTER|ENTRANCE|EXITING|EXISTING|TURN ?AROUN
 
 def kind(p, t):
     c, n = p.get('MUTCDCODE') or '', p.get('MUTCDNAME') or ''
+    if re.search(r'NO (BIG )?TRUCKS? TURNING|TRUCKS? NO (LEFT|RIGHT)|^RES[. ].*OVER \d+ TONS', t):
+        return 'no'
+    if re.match(r'\d+ TONS EXCEPT', t):
+        return 'wt'
     if SKIP.search(t):
         return None
     if c.startswith('W1-13'):
