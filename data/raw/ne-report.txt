@@ -13,9 +13,9 @@ ct-parkways: 175 features
   sample: {"OBJECTID": 526, "RouteID": "15-S-196", "FromMilePoint": 0, "ToMilePoint": 0.07, "ParkwayRegulation": "CONNECTICUT GENERAL STATUTES SECTION 13A-26; REGULATIONS OF CONNECTICUT STATE AGENCIES SECTION 14-298-249", "ParkwayName": "MERRITT PARKWAY", "Comments": "HIGHWAY DESIGNATED AS A 'PARKWAY.' COMMERCIAL MOTOR VEHICLES ARE PROHIBITED FROM ENTRY UPON AND USE OF THE HIGHWAY RIGHT OF WAY OF THOSE LIMITED ACCESS STATE HIGHWAYS DESIGNATED AS PARKWAYS.", "VehicleHeightRestriction": "8", "VehicleLengthRestriction": "24", "VehicleWidthRestriction": "7.5", "GrossVehicleWeightRestriction": "7500", "Snaps
   ct: 734 pieces
   ctpk: 175 pieces
-baltimore: 3944 features
-  fields: ['BLOCKTEXT', 'CLASS_MAP', 'FULLNAME', 'ROADNAME']
-  sample: {"FULLNAME": "FRANCIS SCOTT KEY BR", "ROADNAME": "BALTIMORE BELTWAY", "BLOCKTEXT": " ", "CLASS_MAP": "Thru Ex"}
+    <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>; trying again in a minute
+    <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>; trying again in a minute
+baltimore: download failed (<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)>); using the last saved copy (3944 features)
   Baltimore classes: {"Thru Ex": 287, "Thru": 2187, "Local": 884, "Thru Ramp": 295, "7am to 7pm": 244, "Rstrct-Lcl": 47}
   bal: 3944 pieces
   NH OpenStreetMap truck-tagged roads: {"limit": 159, "time": 3, "no": 182, "destination": 187, "delivery": 5}
@@ -46,6 +46,7 @@ baltimore: 3944 features
   MN OpenStreetMap truck-tagged roads: {"limit": 409, "time": 2, "no": 793, "delivery": 4, "destination": 29}
   ID OpenStreetMap truck-tagged roads: {"limit": 70, "no": 39, "destination": 3, "delivery": 11}
   AZ OpenStreetMap truck-tagged roads: {"limit": 326, "time": 4, "delivery": 1213, "destination": 2110, "no": 498}
+  OK OpenStreetMap truck-tagged roads: {"limit": 493, "time": 4, "destination": 1458, "no": 318, "delivery": 29}
   TX OpenStreetMap truck-tagged roads: {"limit": 2254, "time": 272, "no": 5753, "destination": 5033, "delivery": 113}
   WI OpenStreetMap truck-tagged roads: {"limit": 4548, "time": 32, "destination": 735, "no": 984, "delivery": 5}
   UT OpenStreetMap truck-tagged roads: {"limit": 271, "no": 172, "destination": 11}
@@ -81,6 +82,7 @@ baltimore: 3944 features
   osm-MN: 1237 pieces (map squares)
   osm-ID: 123 pieces (map squares)
   osm-AZ: 4151 pieces (map squares)
+  osm-OK: 2302 pieces (map squares)
   osm-TX: 13425 pieces (map squares)
   osm-WI: 6304 pieces (map squares)
   osm-UT: 454 pieces (map squares)
@@ -90,5 +92,5 @@ baltimore: 3944 features
   osm-NY: 2145 pieces (map squares)
   osm-CTPK: left out (CTDOT parkway layer used instead)
   wv511: 41 pieces
-wrote data/osm-truck: 503 squares, 57.2 MB
+wrote data/osm-truck: 513 squares, 57.8 MB
 wrote data/ne-restrictions.geojson: 10173 pieces

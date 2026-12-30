@@ -52,6 +52,7 @@
 {"type":"Feature","properties":{"s":"AR","n":"Social Hill Rest Area","r":"I-30E","m":"93","c":"Social Hill","p":18,"src":"fhwa","k":"rest"},"geometry":{"type":"Point","coordinates":[-92.8917,34.3506]}},
 {"type":"Feature","properties":{"s":"AR","n":"Social Hill Rest Area","r":"I-30W","m":"93","c":"Social Hill","p":18,"src":"fhwa","k":"rest"},"geometry":{"type":"Point","coordinates":[-92.8922,34.3517]}},
 {"type":"Feature","properties":{"s":"AR","src":"osm","k":"rest","n":"Rest Area"},"geometry":{"type":"Point","coordinates":[-92.89461,34.53844]}},
+{"type":"Feature","properties":{"s":"AR","src":"osm","k":"rest"},"geometry":{"type":"Point","coordinates":[-94.45584,34.69365]}},
 {"type":"Feature","properties":{"s":"AR","src":"osm","k":"rest","n":"Iron Springs Recreation Area","o":"US Forest Service"},"geometry":{"type":"Point","coordinates":[-93.07147,34.76214]}},
 {"type":"Feature","properties":{"s":"AR","src":"osm","k":"rest"},"geometry":{"type":"Point","coordinates":[-93.08794,34.7741]}},
 {"type":"Feature","properties":{"s":"AR","src":"osm","k":"rest","n":"I 40 Truck Rest Area Eastbound","t":1},"geometry":{"type":"Point","coordinates":[-91.98261,34.80194]}},
