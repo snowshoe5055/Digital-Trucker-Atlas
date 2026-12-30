@@ -31,9 +31,9 @@ def pages(u,where,out='*',n=1000,geom='true',prec=6):
         if not f or not (r.get('exceededTransferLimit') or (r.get('properties')or{}).get('exceededTransferLimit') or len(f)==n): return got
 P=json.load(open('data/raw/tx/lowpts.json')); out=[]
 import time
-for a in range(0,len(P),30):
-    q='[out:json][timeout:90];('+''.join('nwr["maxheight"](around:130,%f,%f);nwr["maxheight:physical"](around:130,%f,%f);'%(y,x,y,x) for x,y in P[a:a+30])+');out center tags;'
-    for srv in ('https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter'):
+for a in range(30,120,10):
+    q='[out:json][timeout:90];('+''.join('nwr["maxheight"](around:110,%f,%f);nwr["maxheight:physical"](around:110,%f,%f);'%(y,x,y,x) for x,y in P[a:a+10])+');out center tags;'
+    for srv in ('https://maps.mail.ru/osm/tools/overpass/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter'):
         try:
             r=json.load(urllib.request.urlopen(urllib.request.Request(srv,urllib.parse.urlencode({'data':q}).encode(),{'User-Agent':'Digital Trucker Atlas'}),timeout=120)); out+=r['elements']; print('OP',a,len(r['elements'])); break
         except Exception as e: print('OPFAIL',srv,e); time.sleep(5)
