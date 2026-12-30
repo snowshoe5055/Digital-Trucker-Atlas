@@ -19,11 +19,6 @@ def pages(u,where='1=1',out='*',prec=5):
     while 1:
         r=J(u+'/query?'+urllib.parse.urlencode({'where':where,'outFields':out,'outSR':4326,'f':'geojson','resultOffset':len(got),'resultRecordCount':n,'geometryPrecision':prec})); f=r.get('features',[]); got+=f
         if not f or not ((r.get('properties') or {}).get('exceededTransferLimit') or len(f)==n): return m,got
-for h in ('https://services6.arcgis.com/RBtoEUQ2lmN0K3GY/ArcGIS/rest/services/MPR_RestParking_Interstates/FeatureServer','https://services7.arcgis.com/p6OX6CjG8lXHZvik/arcgis/rest/services/ODOT_LRTP_Statewide_Basemap/FeatureServer'):
-    d=ok(h); print('SVC',h[-60:],[(l['id'],l['name']) for l in d.get('layers',[])+d.get('tables',[])],d.get('error'))
-    for l in d.get('layers',[]):
-        if re.search('rest|park|port|weigh|truck|plaza|freight',l['name'],re.I):
-            m,g=pages(h+'/%d'%l['id']); print('LAY',l['id'],l['name'],len(g),m.get('editingInfo'),g[0]['properties'] if g else ''); json.dump({'type':'FeatureCollection','features':g},open('data/raw/ok/x%s_%d.geojson'%(h.split('/')[-2][:6],l['id']),'w'))
 qs={'x':'nwr["highway"~"^(services|rest_area)$"](33.6,-103.1,37.05,-94.4);','h':'nwr["maxheight"](33.6,-100.05,37.05,-94.4);nwr["maxheight"](36.4,-103.1,37.05,-100);'}
 for k,q in qs.items():
     for srv in ('https://maps.mail.ru/osm/tools/overpass/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass-api.de/api/interpreter')*2:
