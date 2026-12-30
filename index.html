@@ -1258,12 +1258,18 @@
     // and OpenStreetMap (adds railroad bridges, tunnels and barriers when its free server is up).
 
     // Turns an OpenStreetMap height like 13'6" or 4.1 (meters) into inches
-    // Also handles 13.5', 13 ft 6 in, 13'-6", 4,1 m and 4.1m. Feet with inches round down.
+    // Also handles 13.5', 13 ft 6 in, 13'-6", 4,1 m and 4.1m, and how people mistype them: 13'6'', 13"6', 126".
+    // A plain number from 8 to 17 is feet: no US height sign says 26 ft, and mappers forget the foot mark.
+    // Feet with inches round down.
     function heightInInches(value) {
       if (!value) return null;
-      const text = value.trim().toLowerCase().replace(/(\d),(\d)/g, '$1.$2').replace(/[’′]/g, "'").replace(/[”″]/g, '"');
+      const text = value.trim().toLowerCase().replace(/(\d),(\d)/g, '$1.$2').replace(/[’′]/g, "'").replace(/[”″]/g, '"').replace(/''/g, '"').replace(/^(\d+)"\s*(\d+)'$/, "$1'$2\"");
       const feet = text.match(/^(\d+(?:\.\d+)?)\s*(?:'|ft|feet)\s*-?\s*(?:(\d+(?:\.\d+)?)\s*(?:"|in|inches)?)?$/);
       if (feet) return Math.floor(Number(feet[1]) * 12 + Number(feet[2] || 0));
+      const inches = text.match(/^(\d{2,3})\s*(?:"|in|inches)$/);
+      if (inches) return Number(inches[1]);
+      const plain = /^\d+(?:\.\d+)?$/.test(text) ? Number(text) : 0;
+      if (plain >= 8 && plain <= 17) return Math.floor(plain * 12 + 0.05);   // 14.083 is 14' 1"
       const meters = text.match(/^(\d+(?:\.\d+)?)\s*m?$/);
       if (meters) return metersToInches(Number(meters[1]));
       return null;
@@ -1333,7 +1339,7 @@
           where: under <= over
             ? 'On ' + below + ', under ' + bridge
             : 'On the bridge itself (' + bridge + '), overhead beams',
-          detail: legal.detail,
+          detail: legal.detail || 'Measured height. The sign can be lower, so go by the sign.',
           source: 'FHWA National Bridge Inventory'
         };
       });
@@ -1344,7 +1350,10 @@
 
     // Volunteer heights that are wrong, by OpenStreetMap way. Used only while the tag still says the wrong thing (was).
     // Santa Rosa, NM, old Route 66 under the railroad: NMDOT's sign photos (April 2024) read 17' 6" and 17' 5", tagged as 3.50
+    // SR 380, McMinnville, TN: a mapper put 11 on the whole road "to prevent through truck traffic", so it isn't a sign (null = skip)
     const OSM_FIXES = { 52494668: { was: '3.50', inches: 209 }, 226667254: { was: '3.50', inches: 209 } };
+    [19649826, 19650289, 19651771, 19652372, 19652517, 19654033, 1182701358, 1182701359, 1566573723]
+      .forEach(id => { OSM_FIXES[id] = { was: '11', inches: null }; });
 
     async function osmClearances(c) {
       const box = [c.south, c.west, c.north, c.east].map(v => Number(v.toFixed(4))).join(',');
@@ -1555,6 +1564,8 @@
       const n = tidy(name);
       const code = n.match(/^(9\d\d[A-Z]{1,2})/);
       if (code) return 'a parkway or ramp (NYSDOT route ' + code[1] + ')';
+      const route = n.match(/^(\d{1,3}[A-Z]?)\s+\1 ?\d/);   // "37 37 73011004" is Route 37
+      if (route) return 'Route ' + route[1];
       return n || 'the road';
     }
 
@@ -1573,17 +1584,26 @@
 
     const STATE_CLEARANCE_FILES = [
       { file: 'data/in-clearances.geojson', box: [-88.1, 37.7, -84.7, 41.8], name: 'Indiana low clearances', spot: p => {
-          const lines = [];
-          if (p.lanes && p.lanes.length) lines.push('Lanes, left to right: ' + p.lanes.join(', '));
-          if (p.left || p.right) lines.push('Edges: left ' + (p.left || '?') + ', right ' + (p.right || '?'));
-          if (p.posted) lines.push('Posted on the sign: ' + feetLabel(Math.round(Number(p.posted) * 12)));
+          const lines = [], real = x => x && !/^0' ?0"$/.test(x);   // INDOT writes 0' 0" for lanes that don't exist
+          const measured = Math.floor(Number(p.feet) * 12 + 1e-6);      // round down, never show more room than there is
+          const sign = p.posted ? Math.round(Number(p.posted) * 12) : 0;
+          const lower = sign >= 72 && sign < measured;
+          if (sign >= 72) lines.push('Posted on the sign: ' + feetLabel(sign) + '.' + (lower ? ' Go by the sign.' : ''));
+          if (lower) lines.push('Lowest point INDOT measured: ' + feetLabel(measured));
+          const lanes = (p.lanes || []).filter(real);
+          if (lanes.length) lines.push('Lanes, left to right: ' + lanes.join(', '));
+          if (real(p.left) || real(p.right)) lines.push('Edges: ' + [real(p.left) ? 'left ' + p.left : '', real(p.right) ? 'right ' + p.right : ''].filter(x => x).join(', '));
           if (p.year) lines.push('Measured ' + p.year);
+          // INDOT's route is the road on top and "under" is what the bridge crosses. Over water only, the height is on the bridge itself.
+          const top = tidy(p.route), below = tidy(p.under), dir = p.dir ? ' (' + p.dir + ')' : '';
+          const water = /\b(river|creek|crk|ditch|branch|run|drain|lake|stream|canal|fork)\b/i.test(below) && !/&|road|\brd\b|street|\bst\b|ave|parkway|pkwy|drive|boulevard|blvd|\b(sr|us|cr|i)[- ]?\d/i.test(below);
           return {
             id: 'in' + p.id,
-            inches: Math.floor(Number(p.feet) * 12),   // round down, never show more room than there is
-            where: 'On ' + (p.route || 'the road') + (p.dir ? ' (' + p.dir + ')' : '') + (p.under ? ', under ' + tidy(p.under) : ''),
+            inches: lower ? sign : measured,   // the sign when it's lower
+            where: !below || water ? 'On ' + (top || 'the road') + dir + (water ? ', over ' + below + ' (overhead part of the bridge)' : '')
+              : 'On ' + below + dir + (top ? ', under ' + top : ''),
             detail: lines.join('\n'),
-            source: 'INDOT bridge clearances (lowest measured point)'
+            source: lower ? 'INDOT bridge clearances (the posted sign)' : 'INDOT bridge clearances (lowest measured point)'
           };
         } },
       // NYSDOT posted (legal) heights, incl. railroad bridges over local streets (NYC, Long Island).
@@ -1725,8 +1745,32 @@
         }) }
     ];
 
+    // Where a height sign mapped on the same road is lower than the state's or city's list: the sign's height, by spot
+    // (scripts/check_heights.py). Used only while the list still says the same height as when it was checked (was).
+    let heightChecks = null;
+    function loadHeightChecks() {
+      heightChecks = heightChecks || getJson('data/height-checks.json').catch(err => {
+        console.log('No height checks:', err);
+        heightChecks = null;
+        return {};
+      });
+      return heightChecks;
+    }
+
+    function checkedHeight(spot, checks) {
+      const check = checks[spot.id];
+      if (!check || check.was !== spot.inches || check.sign >= spot.inches) return spot;
+      return Object.assign(spot, {
+        inches: check.sign,
+        detail: ['Sign, as mapped by volunteers: ' + feetLabel(check.sign) + '. The list says ' + feetLabel(check.was) + '. Go by the lower one.',
+                 spot.detail].filter(x => x).join('\n'),
+        source: spot.source + '; sign from OpenStreetMap, December 2026'
+      });
+    }
+
     async function loadStateClearances(source) {
       let data;
+      const checks = await loadHeightChecks();
       try {
         data = await loadFile(source.file, source.name, () => loadStateClearances(source));
       } catch (err) {
@@ -1736,7 +1780,7 @@
       (data.features || []).forEach(f => {
         const [lon, lat] = f.geometry.coordinates;
         const key = Math.floor(lon / CLEARANCE_CELL) + ',' + Math.floor(lat / CLEARANCE_CELL);
-        const spot = Object.assign({ lon: lon, lat: lat }, source.spot(f.properties));
+        const spot = checkedHeight(Object.assign({ lon: lon, lat: lat }, source.spot(f.properties)), checks);
         if (!stateClearances.has(key)) stateClearances.set(key, []);
         stateClearances.get(key).push(spot);
       });
