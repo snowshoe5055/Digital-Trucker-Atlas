@@ -1,6 +1,6 @@
 // Saves the app and everything you look at, so the atlas still works with no signal.
 // Change VERSION when the app's own files change in a way that needs a fresh copy.
-const VERSION = 'v23';
+const VERSION = 'v24';
 const SHELL = 'atlas-shell-' + VERSION;
 const TILES = 'atlas-map-tiles';
 const DATA = 'atlas-route-data';

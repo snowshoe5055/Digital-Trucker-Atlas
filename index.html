@@ -1342,6 +1342,10 @@
     const OSM_LIMIT = 2000;          // most clearances one square can bring back
     const osmFull = new Set();       // squares that hit the limit
 
+    // Volunteer heights that are wrong, by OpenStreetMap way. Used only while the tag still says the wrong thing (was).
+    // Santa Rosa, NM, old Route 66 under the railroad: NMDOT's sign photos (April 2024) read 17' 6" and 17' 5", tagged as 3.50
+    const OSM_FIXES = { 52494668: { was: '3.50', inches: 209 }, 226667254: { was: '3.50', inches: 209 } };
+
     async function osmClearances(c) {
       const box = [c.south, c.west, c.north, c.east].map(v => Number(v.toFixed(4))).join(',');
       const query =
@@ -1357,7 +1361,8 @@
       const spots = [];
       data.elements.forEach(item => {
         const tags = item.tags || {};
-        const inches = heightInInches(tags.maxheight);
+        const fix = item.type === 'way' && OSM_FIXES[item.id];
+        const inches = fix && fix.was === tags.maxheight ? fix.inches : heightInInches(tags.maxheight);
         if (inches === null) return;
         let where = 'Under a bridge or overpass';
         if (tags.tunnel && tags.tunnel !== 'no') where = 'Tunnel';
@@ -1624,7 +1629,7 @@
           inches: Number(p.inches),   // the number on the sign
           where: 'On ' + p.road + (p.over ? ', under ' + p.over : ''),
           detail: ['On the sign: ' + feetLabel(Number(p.inches)) + '.', p.d || ''].filter(x => x).join('\n'),
-          source: 'NMDOT sign list, photographed 2023-2024'
+          source: 'NMDOT sign list, photographed 2023-2024' + (p.read ? '; the sign, checked December 2026' : '')
         }) },
       { file: 'data/az-clearances.geojson', box: [-114.9, 31.2, -109.0, 37.1], name: 'Arizona low clearances', spot: p => ({
           id: 'az' + p.id,

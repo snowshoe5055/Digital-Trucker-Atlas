@@ -43,7 +43,6 @@ HEIGHTS = [
     (152, -105.24360, 33.36690, 'NM 395 bridge, Hondo', '', 'The steel is over the road.'),
     (167, -106.64696, 35.08396, 'Central Ave, Albuquerque', 'the railroad', ''),
     (167, -106.66645, 35.14308, 'Montano Rd NW, Albuquerque', 'the street bridge', ''),
-    (167, -106.63764, 35.07870, 'Coal Ave SE, Albuquerque', 'I-25', "OpenStreetMap's volunteers have 15' 7\" here."),
     (167, -106.62650, 35.00800, 'Los Picaros Rd SE, Albuquerque', 'the highway', ''),
     (167, -106.64329, 35.18278, 'NM 423 (Paseo del Norte), Albuquerque', 'Rio Grande Blvd', "Westbound 13' 11\", eastbound 14' 1\". No trucks over 5 tons here."),
     (167, -106.63574, 35.18112, 'NM 423 (Paseo del Norte), Albuquerque', 'the street bridge', "No trucks over 5 tons here."),
@@ -57,6 +56,11 @@ HEIGHTS = [
     (158, -108.77962, 35.52278, 'Acoma St, Gallup', 'I-40', ''),
     (162, -108.95133, 35.45183, 'NM 118 (old US 66), west of Gallup', 'I-40', ''),
 ]
+
+# Low on the sign list, but not low: spot, why
+NOT_LOW = [(-106.63764, 35.07870, 'Coal Ave SE under I-25: the list says 13 ft 11 in, the sign reads 15 ft 7 in (owner in Street View, December 2026, and OpenStreetMap)'),
+           (-107.68746, 35.06524, 'NM 124: warning sign for the I-40 bridge at McCartys'), (-107.65881, 35.0729, 'NM 124: warning sign for the I-40 bridge at McCartys')]
+READ = {'NM 313, Algodones', 'I-25 frontage road, south of Las Vegas'}     # read again in Street View, December 2026
 
 # route, from, to (NMDOT route measure, miles), h = hard rule or a = advice, badge, name, words
 RULES = [
@@ -326,8 +330,8 @@ def heights(signs):
     for n, (h, x, y, on, over, words) in enumerate(HEIGHTS):
         if not any(s[0] == h and meters(s[1], [x, y]) < 400 for s in low):
             print('   height sign changed or gone: %s' % on)
-        out.append(feature('Point', [x, y], {'id': str(n + 1), 'inches': h, 'road': on, 'over': over, 'd': words}))
-    left = [s for s in low if not any(meters(s[1], [x[1], x[2]]) < 1300 for x in HEIGHTS)]
+        out.append(feature('Point', [x, y], {'id': str(n + 1), 'inches': h, 'road': on, 'over': over, 'd': words, 'read': 1 if on in READ else 0}))
+    left = [s for s in low if not any(meters(s[1], [x[1], x[2]]) < 1300 for x in HEIGHTS) and not any(meters(s[1], [x[0], x[1]]) < 60 for x in NOT_LOW)]
     print('   low clearances: %d; low signs not near one: %s' % (len(out), [(s[0], [round(c, 5) for c in s[1]]) for s in left]))
     return out
 
