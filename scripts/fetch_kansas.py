@@ -96,6 +96,11 @@ PLAZAS = [  # Kansas Turnpike service areas, in the middle of the road: both dir
     (-95.13610, 39.01970, 'Lawrence Service Area', 'Kansas Turnpike (I-70), both directions', 80),
 ]
 
+OTHERS = [  # not on KDOT's list, but in FHWA's survey, and the lot is there in the aerial photos
+    (-100.74980, 37.15021, 'Arkalon roadside park', 'US 54, near Arkalon', 5),
+    (-95.73890, 37.96115, 'Yates Center roadside park', 'US 75, north of Yates Center', 3),
+]
+
 
 def get(name):
     url, where = LAYERS[name]
@@ -243,6 +248,8 @@ def stops():
     for lat, lon, px, py, name, road, spaces, toilets in STOPS:
         out.append(feature('Point', [round(lon + (px - 240) * .010 / 480, 5), round(lat - (py - 170) * .0058792 / 340, 5)],
                            {'k': 'rest', 'n': name, 'd': road, 'p': spaces, 't': toilets, 'src': 'KDOT, USGS aerial photos'}))
+    for x, y, name, road, spaces in OTHERS:
+        out.append(feature('Point', [x, y], {'k': 'rest', 'n': name, 'd': road, 'p': spaces, 'src': 'FHWA truck parking survey, USGS aerial photos'}))
     for x, y, name, road, spaces in PLAZAS:
         out.append(feature('Point', [x, y], {'k': 'plaza', 'n': name, 'd': road, 'p': spaces, 't': 1, 'src': 'FHWA truck parking survey, OpenStreetMap, USGS aerial photos'}))
     return out
