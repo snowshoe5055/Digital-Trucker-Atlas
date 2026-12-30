@@ -31,7 +31,8 @@ UA = {'User-Agent': 'Digital-Trucker-Atlas data job (+https://github.com/snowsho
 SHOW = 180      # inches: 15 ft
 # Heights read off the sign itself (inches), from the owner's Street View pictures of March 2025:
 # Marquette Ave, South Milwaukee 12 FT; Kinnickinnic Ave at Stewart St, Milwaukee 12'-9"
-SIGNS = {'B400942': 144, 'B400946': 153}
+# Read by the owner, December 2026: the two Kinnickinnic Ave railroad bridges by 43.0094 12'-10", Milwaukee St 13'-3"
+SIGNS = {'B400942': 144, 'B400946': 153, 'B400949': 154, 'B400948': 154, 'B400950': 159}
 # On the height list but not on the structure list, and the row's columns run together: (road on top, road below)
 NAMES = {'B400360': ('CTH EE-W HAMPTON AVE', 'IH 41 NB/USH 45 NB'), 'B050149': ('STH 172', 'STH 57-RIVERSIDE DR')}
 
