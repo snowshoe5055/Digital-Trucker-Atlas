@@ -4951,7 +4951,8 @@
         const at = map.getCenter();
         const code = stateAt(at.lng, at.lat);
         const state = code && stateShapes.features.find(f => f.properties.STUSPS === code);
-        if (state && !weighStates.has(code)) text = 'No weigh station data yet for ' + state.properties.NAME;
+        if (code === 'DC') text = 'DC has no weigh station lots. It has scales in the road on I-295 and New York Ave NE.';
+        else if (state && !weighStates.has(code)) text = 'No weigh station data yet for ' + state.properties.NAME;
       }
       showStatus('stops', text);
     }
