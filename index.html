@@ -3510,7 +3510,7 @@
       const note = 'Source: NMDOT sign list' + (p.m ? ', photographed ' + p.m : '') + '. Follow the signs.';
       if (p.k === 'wt') {
         return {
-          kind: 'weight', badge: p.a + ' T', title: 'Weight limit sign', name: p.b ? 'Straight truck ' + p.a + ' tons, tractor-trailer ' + p.b + ' tons' + (p.d ? ', longer ' + p.d + ' tons' : '') : /AXLE/.test(p.t || '') && !/GROSS/.test(p.t) ? p.a + ' tons on an axle' : p.a + ' tons',
+          kind: 'weight', badge: (p.b || p.a) + ' T', title: 'Weight limit sign', name: p.b ? 'Straight truck ' + p.a + ' tons, tractor-trailer ' + p.b + ' tons' + (p.d ? ', longer ' + p.d + ' tons' : '') : /AXLE/.test(p.t || '') && !/GROSS/.test(p.t) ? p.a + ' tons on an axle' : p.a + ' tons',
           desc: [says, where, 'It can be for this road or the side street.'].filter(x => x).join('\n'), note: note
         };
       }
@@ -3550,7 +3550,7 @@
         paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 2.5, 15, 8], 'circle-color': 'white', 'circle-stroke-color': color, 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 10, 1.5, 14, 3] } });
       map.addLayer({ id: 'nm-sign-labels', type: 'symbol', source: 'nm', minzoom: 13, filter: dot,
         layout: { 'text-font': ['Noto Sans Bold'],
-                  'text-field': ['match', ['get', 'k'], 'route', 'TRUCK ROUTE', 'lane', 'TRUCK LANE', 'roll', 'CURVE', 'wt', ['concat', ['to-string', ['get', 'a']], ' T'],
+                  'text-field': ['match', ['get', 'k'], 'route', 'TRUCK ROUTE', 'lane', 'TRUCK LANE', 'roll', 'CURVE', 'wt', ['concat', ['to-string', ['coalesce', ['get', 'b'], ['get', 'a']]], ' T'],
                                  ['case', ['has', 'a'], ['concat', 'NO TRUCKS OVER ', ['to-string', ['get', 'a']], ' T'], 'NO TRUCKS']],
                   'text-size': 11, 'text-offset': [0, 1.2], 'text-anchor': 'top', 'text-max-width': 8 },
         paint: { 'text-color': '#3e2723', 'text-halo-color': 'white', 'text-halo-width': 1.5 } });

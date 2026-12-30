@@ -73,7 +73,7 @@ RULES = [
     ('NM4P', 0, 63.1, 'a', '!', 'NM 4, San Ysidro to White Rock', 'Mountain road. The signs tell through trucks to take another road.'),
     ('NM15P', 6.5, 25.0, 'a', '!', 'NM 15, Pinos Altos to NM 35', 'Mountain road. The signs tell through trucks and trailers to take another road.'),
     ('NM152P', 15.0, 48.0, 'a', '!', 'NM 152 over Emory Pass', 'Mountain road. The signs tell through trucks and trailers to take another road, and say trailers are not recommended.'),
-    ('NM78P', 0, 15.23, 'a', '!', 'NM 78, Mule Creek to Arizona', 'Curves and mountain grades. The sign says truckers not recommended.'),
+    ('NM78P', 0, 15.23, 'a', '!', 'NM 78, US 180 to Arizona', 'Curves and mountain grades. The sign says truckers not recommended.'),
     ('NM159P', 0, 26.16, 'a', '!', 'NM 159, Mogollon', 'Sharp turns and steep grades. The sign says trailers over 17 ft are unsafe.'),
 ]
 
