@@ -1,9 +1,9 @@
-  Closed: 125 so far
-  3 Tons: 178 so far
-  5 Tons: 347 so far
-  10-15 Tons: 786 so far
-  15-25 Tons: 1246 so far
-  20-35 Tons: 1466 so far
+  Closed: 124 so far
+  3 Tons: 177 so far
+  5 Tons: 346 so far
+  10-15 Tons: 785 so far
+  15-25 Tons: 1245 so far
+  20-35 Tons: 1465 so far
   25-40 Tons: 1735 so far
   30-44 Tons: 1826 so far
   35-44 Tons: 1907 so far
@@ -11,5 +11,5 @@ bridge: 1907
 route: 3604
   Baton Rouge sign rows: 1256
 sign: 730
-posted bridges by category: {"10-15 Tons": 439, "15-25 Tons": 460, "20-35 Tons": 220, "25-40 Tons": 269, "3 Tons": 53, "30-44 Tons": 91, "35-44 Tons": 81, "5 Tons": 169, "Closed": 125}
+posted bridges by category: {"10-15 Tons": 439, "15-25 Tons": 460, "20-35 Tons": 220, "25-40 Tons": 270, "3 Tons": 53, "30-44 Tons": 91, "35-44 Tons": 81, "5 Tons": 169, "Closed": 124}
 wrote data/la-truck.geojson (6241 features)

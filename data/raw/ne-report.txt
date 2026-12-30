@@ -1,3 +1,4 @@
+    HTTP Error 504: Gateway Timeout; trying again in a minute
 ma-roads: 5543 features
   fields: ['CITY', 'FM_ST_NAME', 'JURISDICTN', 'MGIS_TOWN', 'STREETNAME', 'STREET_NAME', 'TO_ST_NAME', 'TRUCK_RTE', 'T_EXC_TIME', 'T_EXC_TYPE']
   sample: {"STREET_NAME": "SOUTH STREET", "STREETNAME": "SOUTH STREET", "FM_ST_NAME": "HARTFORD TURNPIKE ", "TO_ST_NAME": null, "CITY": 271, "MGIS_TOWN": "SHREWSBURY", "T_EXC_TYPE": 2, "T_EXC_TIME": 2, "TRUCK_RTE": 0, "JURISDICTN": "2"}
@@ -47,6 +48,7 @@ baltimore: 3944 features
   IA OpenStreetMap truck-tagged roads: {"limit": 223, "no": 193, "destination": 61, "delivery": 1}
   MN OpenStreetMap truck-tagged roads: {"limit": 409, "time": 2, "no": 793, "delivery": 4, "destination": 29}
   ID OpenStreetMap truck-tagged roads: {"limit": 70, "no": 39, "destination": 3, "delivery": 11}
+  AZ OpenStreetMap truck-tagged roads: {"limit": 326, "time": 4, "delivery": 1213, "destination": 2110, "no": 498}
   WI OpenStreetMap truck-tagged roads: {"limit": 4548, "time": 32, "destination": 735, "no": 984, "delivery": 5}
   UT OpenStreetMap truck-tagged roads: {"limit": 271, "no": 172, "destination": 11}
   WA OpenStreetMap truck-tagged roads: {"limit": 475, "no": 350, "destination": 165, "delivery": 210}
@@ -80,6 +82,7 @@ baltimore: 3944 features
   osm-IA: 478 pieces (map squares)
   osm-MN: 1237 pieces (map squares)
   osm-ID: 123 pieces (map squares)
+  osm-AZ: 4151 pieces (map squares)
   osm-WI: 6304 pieces (map squares)
   osm-UT: 454 pieces (map squares)
   osm-WA: 1200 pieces (map squares)
@@ -88,5 +91,5 @@ baltimore: 3944 features
   osm-NY: 2145 pieces (map squares)
   osm-CTPK: left out (CTDOT parkway layer used instead)
   wv511: 41 pieces
-wrote data/osm-truck: 441 squares, 53.1 MB
+wrote data/osm-truck: 452 squares, 54.1 MB
 wrote data/ne-restrictions.geojson: 10173 pieces

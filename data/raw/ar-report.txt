@@ -1,5 +1,5 @@
 hwy: 145
-  bridge names: 12894
+  bridge names: 12893
   posted only for emergency vehicles, left out: 100
 bridge: 1312
 sign: 840
