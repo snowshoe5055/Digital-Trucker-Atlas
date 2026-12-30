@@ -24,9 +24,16 @@
   {"s": "MA", "m": "CANA TUNNEL", "h": [13, 6], "t": "", "src": "MassDOT; 700 CMR 7.07", "url": "https://truckcheck.mass.gov/height", "hz": "No placarded hazmat in the Boston tunnels."},
   {"s": "MI", "m": "DETROIT WINDSOR", "h": [12, 8], "t": "Max width 8' 6\".", "hz": "No placarded hazmat.", "src": "Detroit Windsor Tunnel", "url": "https://www.dwtunnel.com/faqs/"},
   {"s": "AL", "m": "Bankhead Tunnel", "h": [12, 0], "t": "Trucks keep getting stuck here. Large trucks use the Wallace Tunnel (I-10); hazmat uses the Cochrane-Africatown Bridge.", "src": "ALDOT", "url": "https://www.fox10tv.com/2022/08/31/aldot-puts-fresh-coat-paint-east-side-bankhead-tunnel-effort-keep-trucks-entering/"},
-  {"s": "DC", "m": "3rd Street NW", "h": [13, 0], "t": "", "hz": "No hazmat.", "src": "DDOT truck map 2023", "url": "https://godcgo.com/wp-content/uploads/DC-Truck-Map-2023_091423-compressed_FINAL-WEB.pdf"},
-  {"s": "DC", "m": "U.S. Tax Court Tunnel", "h": [13, 0], "t": "", "hz": "No hazmat.", "src": "DDOT truck map 2023", "url": "https://godcgo.com/wp-content/uploads/DC-Truck-Map-2023_091423-compressed_FINAL-WEB.pdf"},
-  {"s": "DC", "m": "12th Street Expwy", "t": "DDOT's truck map shows a posted height limit here: go by the sign.", "hz": "No hazmat.", "src": "DDOT truck map 2023", "url": "https://godcgo.com/wp-content/uploads/DC-Truck-Map-2023_091423-compressed_FINAL-WEB.pdf"},
-  {"s": "DC", "m": "9th St Tunnel", "t": "DDOT's truck map shows a posted height limit here: go by the sign.", "hz": "No hazmat.", "src": "DDOT truck map 2023", "url": "https://godcgo.com/wp-content/uploads/DC-Truck-Map-2023_091423-compressed_FINAL-WEB.pdf"}
+  {"s": "DC", "m": "3rd Street NW", "h": [13, 0], "t": "", "hz": "No hazmat.", "src": "DDOT 2026 truck map and bridge list", "url": "https://freight.ddot.dc.gov/pages/commercial-vehicle-routing"},
+  {"s": "DC", "m": "U.S. Tax Court Tunnel", "h": [13, 0], "t": "", "hz": "No hazmat.", "src": "DDOT 2026 truck map and bridge list", "url": "https://freight.ddot.dc.gov/pages/commercial-vehicle-routing"},
+  {"s": "DC", "m": "12th Street Expwy", "h": [13, 9], "t": "", "hz": "No hazmat.", "src": "DDOT 2026 truck map and bridge list", "url": "https://freight.ddot.dc.gov/pages/commercial-vehicle-routing"},
+  {"s": "DC", "m": "9th St Tunnel", "h": [13, 9], "t": "", "hz": "No hazmat.", "src": "DDOT 2026 truck map and bridge list", "url": "https://freight.ddot.dc.gov/pages/commercial-vehicle-routing"},
+  {"s": "DC", "m": "Thomas Circle Tunnel", "h": [12, 6], "t": "", "src": "DDOT 2026 truck map and bridge list", "url": "https://freight.ddot.dc.gov/pages/commercial-vehicle-routing"},
+  {"s": "DC", "m": "Scott Circle Tunnel", "h": [13, 6], "t": "", "src": "DDOT 2026 truck map and bridge list", "url": "https://freight.ddot.dc.gov/pages/commercial-vehicle-routing"},
+  {"s": "DC", "m": "DuPont Circle Tunnel", "h": [13, 6], "t": "", "src": "DDOT 2026 truck map and bridge list", "url": "https://freight.ddot.dc.gov/pages/commercial-vehicle-routing"},
+  {"s": "DC", "m": "Washington Circle Tunnel", "h": [13, 9], "t": "", "src": "DDOT 2026 truck map and bridge list", "url": "https://freight.ddot.dc.gov/pages/commercial-vehicle-routing"},
+  {"s": "DC", "m": "I-395 SW Ramp Tunnel", "h": [13, 0], "t": "", "src": "DDOT 2026 truck map and bridge list", "url": "https://freight.ddot.dc.gov/pages/commercial-vehicle-routing"},
+  {"s": "DC", "m": "12th Street SW Tunnel", "h": [14, 0], "t": "14' 0\" westbound, 14' 6\" eastbound.", "src": "DDOT 2026 truck map and bridge list", "url": "https://freight.ddot.dc.gov/pages/commercial-vehicle-routing"},
+  {"s": "DC", "m": "E St NW Expressway Tunnel", "h": [14, 0], "t": "The 14' 0\" is for eastbound.", "src": "DDOT 2026 truck map and bridge list", "url": "https://freight.ddot.dc.gov/pages/commercial-vehicle-routing"}
  ]
 }

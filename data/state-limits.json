@@ -574,23 +574,61 @@
   },
   "DC": {
    "name": "District of Columbia",
-   "width": "102 in",
-   "height": "13' 6\"",
-   "trailer": "48 ft",
-   "kpra": "Not checked yet",
-   "doubles": "Not checked yet",
-   "overall": "Not checked yet",
+   "width": "8 ft (96 in) on city streets. 8 ft 6 in for tractor-trailers only on freeways and Interstates",
+   "height": "13' 6\". Many underpasses and tunnels are posted lower",
+   "trailer": "48 ft, on the routes DC designates (18 DCMR 2502.3)",
+   "kpra": "None found",
+   "doubles": "28 ft each on Interstates and the National Network (federal rule). DC's own list of roads for doubles not checked",
+   "overall": "55 ft for any combination on other streets. No overall limit on designated routes with a 48 ft trailer. A yearly DDOT tag allows up to 70 ft. Single truck: 40 ft",
    "gross": "80,000 lb",
-   "single": "20,000 lb on Interstates (federal)",
-   "tandem": "34,000 lb on Interstates (federal)",
+   "single": "21,000 lb (DDOT). 20,000 lb on Interstates (federal)",
+   "tandem": "34,000 lb (two axles less than 10 ft apart)",
+   "speed": "No lower truck limit found. Any street without a sign: 20 mph",
+   "lanes": "No citywide truck lane rule found. Follow the signs",
+   "idle": "3 minutes, also when it's for heat or air conditioning. 5 minutes at 32 degrees or below. Fines start at $500",
+   "chain": "No truck chain law found. In a snow emergency, breaking down on a snow emergency route without all-weather tires or chains is a $250 fine, and parking there gets you towed",
+   "frost": "None found",
    "notes": [
-    "DDOT truck restrictions: no through trucks over 1 1/4 tons on many streets (see the map)."
+    "Blue on the map: DDOT's truck routes. Stay on them until the last part of your trip.",
+    "Red dashes: no through trucks over 1 1/4 tons or 2 axles, local deliveries allowed. Tap one: some allow no trucks at all.",
+    "3rd Street Tunnel (I-395): 13 ft 0 in and no hazmat. 9th St and 12th St tunnels: 13 ft 9 in and no hazmat.",
+    "No trucks on the Roosevelt Bridge (I-66), or on National Park Service roads: Rock Creek Pkwy, Beach Dr, George Washington Pkwy, Clara Barton Pkwy, Spout Run, Baltimore-Washington Pkwy, Arlington Memorial Bridge. Suitland Pkwy: the Maryland part.",
+    "Virginia bans trucks on I-66 inside the Beltway (east of I-495).",
+    "DC 295 between Eastern Ave and Benning Rd NE: over 13 ft 9 in, use the service roads.",
+    "Low spots: about 105 underpasses posted at 14 ft or less are on the map, with DDOT's posted height.",
+    "Weigh sites: scales in the road, both directions, on I-295 by Blue Plains and on New York Ave NE (US 50) at the Maryland line. No pull-off lot, so there is no scale pin on the map.",
+    "Parking: almost none for tractor-trailers. A trailer can't park next to homes, houses of worship, schools, playgrounds, hospitals or parks unless it is working there.",
+    "Loading zones: usually 7 am to 6:30 pm, 2 hours at most, paid by permit or phone. Read the sign.",
+    "Permits: DDOT, 202-442-4670. DDOT also has a truck route planner at routeplanner.ddot.dc.gov/routeplanner."
    ],
-   "basic": 1,
    "sources": [
     [
-     "GAO-15-235SP (Feb 2015): District of Columbia",
-     "https://files.gao.gov/special.pubs/gao-15-235sp/dc.htm"
+     "DDOT size and weight limits",
+     "https://freight.ddot.dc.gov/pages/oversizeoverweight-vehicles"
+    ],
+    [
+     "DDOT truck routes and bans",
+     "https://freight.ddot.dc.gov/pages/commercial-vehicle-routing"
+    ],
+    [
+     "DDOT truck map 2026",
+     "https://dcgis.maps.arcgis.com/sharing/rest/content/items/cb01772a88e04df684c2721ac80d9580/data"
+    ],
+    [
+     "18 DCMR 2502 (length)",
+     "http://dcrules.elaws.us/dcmr/18-2502"
+    ],
+    [
+     "Idling (DOEE)",
+     "https://doee.dc.gov/sites/default/files/dc/sites/ddoe/service_content/attachments/turn-it-off-combined.pdf"
+    ],
+    [
+     "Snow emergency routes (DPW)",
+     "https://dpw.dc.gov/release/snow-emergency-routes"
+    ],
+    [
+     "Weigh sites (DDOT freight plan)",
+     "https://ddot.dc.gov/sites/default/files/dc/sites/ddot/publication/attachments/District%20Freight%20Plan%20Addendum.pdf"
     ]
    ],
    "credit": [
