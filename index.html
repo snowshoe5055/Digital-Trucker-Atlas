@@ -1602,9 +1602,9 @@
           id: 'tx' + p.id,
           inches: Number(p.inches),   // the lowest mapped sign, or the federal height where no sign is mapped
           where: 'On ' + p.road + (p.over ? ', under ' + p.over : ''),
-          detail: [p.sign ? 'Sign, as mapped by volunteers: ' + feetLabel(Number(p.inches)) + '.' : 'From the federal bridge list. The sign can be lower.', p.d || '',
+          detail: [p.sign ? (p.sign === 2 ? 'On the sign: ' : 'Sign, as mapped by volunteers: ') + feetLabel(Number(p.inches)) + '.' : 'From the federal bridge list. The sign can be lower.', p.d || '',
                    Number(p.inches) < 168 ? 'TxDOT also lists it as under 14 ft.' : 'TxDOT lists it as under 14 ft.'].filter(x => x).join('\n'),
-          source: 'TxDOT low bridge list (2025); height from ' + (p.sign ? 'OpenStreetMap' : 'the FHWA National Bridge Inventory')
+          source: 'TxDOT low bridge list (2025); height from ' + (p.sign === 2 ? 'the sign in Street View, checked December 2026' : p.sign ? 'OpenStreetMap' : 'the FHWA National Bridge Inventory')
         }) },
       { file: 'data/az-clearances.geojson', box: [-114.9, 31.2, -109.0, 37.1], name: 'Arizona low clearances', spot: p => ({
           id: 'az' + p.id,
@@ -3354,7 +3354,7 @@
       if (p.k === 'low') {
         return {
           kind: 'restrict', badge: 'LOW', title: 'Low bridge: under 14 ft', name: p.n,
-          desc: "TxDOT lists it as under 14 ft but doesn't say how high.\nRead the sign before you go under.",
+          desc: "TxDOT lists it as under 14 ft but doesn't say how high.\n" + (p.d ? p.d + '\n' : '') + 'Be sure of the height before you go under.',
           note: 'Source: TxDOT vertical clearances (2025).'
         };
       }
