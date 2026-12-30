@@ -1,7 +1,5 @@
 s=open('scripts/look1.py').read(); exec(s[:s.index("ORG='https")])
 G='https://gis.ne.gov/Enterprise/rest/services'
-r=js(G+'?f=json'); names=sorted({z['name'] for z in r.get('services',[])}); print('ALL',names)
-for b in ('https://gis.ne.gov/agency/rest/services',): print('ALL2',sorted({z['name'] for z in js(b+'?f=json').get('services',[])}))
 def info(u,tag,get=True,where='1=1',mx=30000):
     for l in (js(u+'?f=json').get('layers') or []):
         q=js('%s/%d?f=json'%(u,l['id'])); n=js('%s/%d/query'%(u,l['id']),{'where':where,'returnCountOnly':'true','f':'json'}).get('count')
@@ -10,20 +8,19 @@ def info(u,tag,get=True,where='1=1',mx=30000):
         print('FIELDS',tag,l['id'],[(f['name'],(f.get('alias') or '')[:28]) for f in q.get('fields') or []])
         if get and n and n<mx:
             z=layer('%s/%d'%(u,l['id']),where); save('%s_%d.json'%(tag,l['id']),z); print('ROW',tag,str([f['properties'] for f in z[:2]])[:1500])
-info('https://services1.arcgis.com/tIBLyYZX96jUntYm/arcgis/rest/services/Truck_Routes/FeatureServer','omaha')
-info(G+'/Bridges/FeatureServer','bridges'); info(G+'/Rest_Areas/FeatureServer','rest')
-for n in names:
-    if re.search(r'highway|road|street|transport|weigh|truck|freight|restric|milepost|reference|sign',n,re.I): info(G+'/'+n+'/FeatureServer',n.replace('/','_'),get=False)
-info('https://gis.lincoln.ne.gov/public/rest/services/LTUEngineeringServices/LincolnBridges/MapServer','lbridge')
-L='https://gis.lincoln.ne.gov/public/rest/services/'
-for z in ('LTUTraffic/TrafficManagement','LTUStreetMaintenance/StreetMaintenance','LTUTraffic/Markings'):
-    print('LINC',z,[(l['id'],l['name']) for l in js(L+z+'/MapServer?f=json').get('layers',[])])
-for f in ('InformationServices','CityCounty','CountyEngineer','EmergencyManagement','Planning'):
-    for z in js(L+f+'?f=json').get('services',[]):
-        ls=[(l['id'],l['name']) for l in js(L+z['name']+'/'+z['type']+'?f=json').get('layers',[]) or [] if re.search(r'truck|bridge|clearance|street|weight|route',l['name'],re.I)]
-        if ls: print('LINC2',z['name'],z['type'],ls[:12])
-for h,q in (('omaha.maps.arcgis.com','owner:nanothstine_omaha'),('','lincoln nebraska truck route owner:*lincoln*')):
-    r=js('https://www.arcgis.com/sharing/rest/search?'+urllib.parse.urlencode({'q':q,'f':'json','num':60})); print('OWN',[(x['title'],x['type'],(x.get('licenseInfo') or '')[:80],x.get('url')) for x in r.get('results',[])][:40])
-for n,u in (('lincoln_routes.pdf','https://www.lincoln.ne.gov/files/sharedassets/public/v/2/ltu/transportation/traffic-engineering/truck-routes.pdf'),('legal.pdf','https://dot.nebraska.gov/media/y1idsekz/legal-sizes-weights.pdf')):
-    b=raw(u); 
-    if b: open(D+n,'wb').write(b); print('PDF',n,len(b))
+
+P='https://gis.ne.gov/portal/sharing/rest/'
+for it in ('2b0d57ee88fb40c68e1060187d792da3','061c81dd136842c3b185c08325e62fef'):
+    x=js(P+'content/items/'+it+'?f=json'); print('ITEM',it,x.get('title'),x.get('type'),x.get('url'),'LIC',re.sub('<[^>]+>','',x.get('licenseInfo') or '')[:900],'ACC',x.get('accessInformation'),'|',re.sub('<[^>]+>','',x.get('description') or '')[:900])
+    if x.get('url') and 'rest/services' in x['url']:
+        u=re.sub(r'/\d+$','',x['url']); info(u,'posted')
+r=js(P+'search?'+urllib.parse.urlencode({'q':'bridge OR truck OR weigh OR restriction OR clearance','f':'json','num':100}))
+for x in r.get('results',[]): print('PORT',x['title'],'|',x['type'],'|',x['owner'],'|',x.get('url'))
+d=raw(P+'content/items/061c81dd136842c3b185c08325e62fef/data?f=json') or b''
+print('APPURL',sorted(set(re.findall(rb'https://[^"\\ ]+(?:rest/services|items)[^"\\ ]*',d)))[:20]); print('APPITEMS',sorted(set(re.findall(rb'"itemId":"([0-9a-f]{32})"',d))))
+for m in sorted(set(re.findall(rb'"itemId":"([0-9a-f]{32})"',d))):
+    m=m.decode(); x=js(P+'content/items/'+m+'?f=json'); print('SUB',m,x.get('title'),x.get('type'),x.get('url'))
+    w=raw(P+'content/items/'+m+'/data?f=json') or b''
+    for u in sorted(set(re.findall(rb'"url":"([^"]+rest/services[^"]+)"',w))): print('SUBURL',m,u.decode())
+info('https://services1.arcgis.com/tIBLyYZX96jUntYm/arcgis/rest/services/Truck_Routes_Viewer_Layer/FeatureServer','omahav')
+info(G+'/Highways/FeatureServer','hwy')
