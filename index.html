@@ -3609,6 +3609,9 @@
       }
       if (!data.features || !data.features.length) return;
       alabamaFederal = data.features.map(f => f.properties.fed);
+      // AL 50 over Wind Creek (004389): the 1952 bridge was replaced (new bridge at 32.67884, -85.87598 in February 2026 Street View, no weight sign,
+      // not on ALDOT's list), and the federal list has it 1.5 miles off, on another bridge
+      alabamaFederal.push([-85.90135, 32.67546]);
       if (bridgesReady) drawBridges(cellsInView(BRIDGE_CELL));
       map.addSource('al', { type: 'geojson', data: data, attribution: 'ALDOT' });
       map.addLayer({ id: 'al-bridges', type: 'circle', source: 'al', minzoom: 7,
