@@ -16,7 +16,8 @@ const map = new Function(cut('    function heightInInches', '    // The federal 
   'return { heightInInches, feetLabel, OSM_FIXES, STATE_CLEARANCE_FILES };')();
 
 const ROADS = /^(motorway|trunk|primary|secondary|tertiary|unclassified|residential)(_link)?$/;
-const SKIP = new Set(['tx', 'ok', 'nm', 'sf']);   // Texas, Oklahoma and New Mexico already use the mapped signs
+const SKIP = new Set(['tx', 'ok', 'nm']);      // these already use the mapped signs
+const READ = new Set(['az84-rr']);             // sign read in Street View, December 2026: 13' 7", same as ADOT's list
 const SHORT = { STREET: 'ST', AVENUE: 'AVE', AV: 'AVE', ROAD: 'RD', DRIVE: 'DR', BOULEVARD: 'BLVD' };
 const JUNK = new Set(('ST AVE RD DR BLVD PARKWAY PKWY PLACE PL LANE LN N S E W NORTH SOUTH EAST WEST NW NE SW SE HIGHWAY HWY CITY COUNTY OLD THE OF AND ' +
   'CR SR US STATE NB SB EB WB AT ON UNDER OVER RAILROAD RAMP ROUTE LOOP CT TOWNSHIP LOCAL PARK LAKE RIVER').split(' '));
@@ -51,7 +52,7 @@ for (const source of map.STATE_CLEARANCE_FILES) {
   if (SKIP.has(code)) continue;
   for (const f of JSON.parse(fs.readFileSync(path.join(root, source.file))).features) {
     const p = f.properties, spot = source.spot(p), at = { lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] };
-    if (p.deck || spot.inches >= 190) continue;
+    if (p.deck || spot.inches >= 190 || READ.has(spot.id)) continue;
     const mine = words(roadName(code, p));
     const near = [];
     for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
