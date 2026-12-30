@@ -14,6 +14,11 @@ def find(q,n=25):
     r=J('https://www.arcgis.com/sharing/rest/search?'+urllib.parse.urlencode({'q':q+' AND (type:"Feature Service" OR type:"Map Service")','num':n})+'&f=json&z=1')
     for x in r.get('results',[]): print('Q',q[:45],'|',x['title'],'|',x['owner'],'|',x.get('url'))
 
+def pages(u,where='1=1',out='*',prec=5):
+    m=ok(u); n=min(1000,m.get('maxRecordCount') or 1000); got=[]
+    while 1:
+        r=J(u+'/query?'+urllib.parse.urlencode({'where':where,'outFields':out,'outSR':4326,'f':'geojson','resultOffset':len(got),'resultRecordCount':n,'geometryPrecision':prec,'orderByFields':'OBJECTID'})); f=r.get('features',[]); got+=f
+        if not f or not ((r.get('properties') or {}).get('exceededTransferLimit') or len(f)==n): return m,got
 O='https://services.arcgis.com/hOpd7wfnKm16p9D9/arcgis/rest/services/'
 S=O+'Sign/FeatureServer/0'
 m=ok(S); print('SIGN',m.get('description','')[:900],m.get('maxRecordCount'),m.get('editingInfo'),[f['name'] for f in m['fields']])
