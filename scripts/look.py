@@ -12,7 +12,7 @@ def tile(a,w):
     for x in range(0,W,60): d.line((x,HT-5,x,HT),fill='yellow')
     for y in range(0,HT,60): d.line((0,y,5,y),fill='yellow')
     return im
-for nm,L,w,per in (('st',A,.010,12),('br',B,.003,12)):
+for nm,L,w,per in (('st',A,.010,12),('br',B,.004,12)):
     with cf.ThreadPoolExecutor(6) as e: T=list(e.map(lambda a:tile(a,w),L))
     for k in range(0,len(T),per):
         g=T[k:k+per]; s=Image.new('RGB',(W*4+12,(HT+4)*((len(g)+3)//4)),'white')
