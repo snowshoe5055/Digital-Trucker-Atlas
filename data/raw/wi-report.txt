@@ -1,0 +1,32 @@
+structures: 44642
+height lists dated ['10/27/2026', '10/30/2026']
+   no name on the state list: 032  BROWN  B0501340001 44.511722N 88.029836W C-GREEN BAY  STH 54-MASON ST  STH 32 - ASHLAND AVE.  2.5M N JCT STH 172  15.  14.75
+   no name on the state list: 057  BROWN  B0501340025 44.506131N 88.013911W C-GREEN BAY  STH 54 WB ON RAMP FROM STH 57-MONROE ST  2.5M N JCT STH 172 TO W 14.83 14.75
+   no name on the state list: 057  BROWN  B050149  44.47625N 88.049836W V-ASHWAUBENON  STH 172  STH57-RIVERSIDE DR-FOX R 2.1M N JCT STH 32 TO N 14.51 14.56
+   no name on the state list: 019  DANE  B130270  43.187225N 89.233319W C-SUN PRAIRIE  USH 151 NB  STH 19-WINDSOR ST  1.5M E JCT CTH C  15.22 14.96
+   no name on the state list: 012  DUNN  B170055  44.906939N 91.938922W T-MENOMONIE  IH 94 EB  USH 12  1.8M E JCT CTH BB  14.42 14.42
+   no name on the state list: 012  DUNN  B170060  44.886136N 91.7307W  T-ELK MOUND  IH 94 EB  USH 12-STH 29  5.1M E JCT CTH E (H)  15.5 14.5
+   no name on the state list: 043  MILWAUKEE  B400171  43.014114N 87.916539W C-MILWAUKEE  W LAPHAM BLVD  IH 43 NB/94 WB  4.4M N JCT IH 894 TO W 14.72 17.
+   no name on the state list: 43  MILWAUKEE  B400265  42.973686N 87.91595W C-MILWAUKEE  W HOWARD AVE  IH 43 NB/94 WB  1.5M N JCT IH 894 TO W 15.3 14.92
+   no name on the state list: 41  MILWAUKEE  B400360  43.104633N 88.058361W C-MILWAUKEE  CTH EE/W HAMPTON AVE IH-41 NB/ USH 45 NB  1.2M N JCT STH 190 TO E 14.63 15.11
+   no name on the state list: 035  ST. CROIX  B550066  44.962508N 92.752694W C-HUDSON  IH 94-USH 12-STH 35 SB  STH 35 SB  AT JCT IH 94  14.84 15.
+   no name on the state list: 042  SHEBOYGAN  B590025  43.793722N 87.764381W T-SHEBOYGAN  IH 43 SB  STH 42  AT JCT STH 42-IH 43  14.78 14.62
+   no name on the state list: 012  WALWORTH  B640031  42.605469N 88.418797W T-LYONS  SHERIDAN SPRING RD  USH 12  0.2M E JCT STH 120  16.33 14.72
+   scale 11: Open
+   scale 16: Open
+   scale 19: Open
+   scale 21: Open
+   scale 22: Open
+   scale 34: Closed until June 2026
+   scale 35: Open
+   scale 41: Open
+   scale 44: Open
+   scale 54: Open
+   scale 61: Closed until October 2026
+   scale 63: Open
+   scale 72: Open
+{'len65': 100, 'spring': 19, 'route': 18, 'bridge': 485, 'clear': 129, 'rest': 28, 'weigh': 13}
+wrote data/wi-truck.geojson: 622
+wrote data/wi-clearances.geojson: 129
+wrote data/official-stops/WI-rest.geojson: 28
+wrote data/official-stops/WI-weigh.geojson: 13
