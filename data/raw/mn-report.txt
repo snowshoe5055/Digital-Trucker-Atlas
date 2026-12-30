@@ -1,27 +1,11 @@
-  try 1 failed: Expecting value: line 1 column 1 (char 0)
-  try 2 failed: Expecting value: line 1 column 1 (char 0)
-  try 3 failed: Expecting value: line 1 column 1 (char 0)
-route download failed: no answer from https://webgis.dot.state.mn.us/65agsf1/rest/services/sdw_incdt/NATL_TRUCK_NETWORK/FeatureServer/0/query
-route: 0
-  too few; keeping the old 640
-no: 0
-  too few; keeping the old 25
+  try 1 failed: {'code': 429, 'message': 'Unable to perform query. Too many requests.', 'details': ['API calls quota exceeded (6011 request units)! maximum allowed request units (6000) per Minute. Retry after 60 sec.']}
+route: 640
+no: 25
 season: 22
 limit: 5
-  try 1 failed: Expecting value: line 1 column 1 (char 0)
-  try 2 failed: Expecting value: line 1 column 1 (char 0)
-  try 3 failed: Expecting value: line 1 column 1 (char 0)
-bridge download failed: no answer from https://webgis.dot.state.mn.us/65agsf1/rest/services/sdw_infra/BRIDGES/FeatureServer/0/query
-bridge: 0
-  too few; keeping the old 1244
-clear: 58
-  too few; keeping the old 367
-  try 1 failed: Expecting value: line 1 column 1 (char 0)
-  try 2 failed: Expecting value: line 1 column 1 (char 0)
-  try 3 failed: Expecting value: line 1 column 1 (char 0)
-rest download failed: no answer from https://webgis.dot.state.mn.us/65agsf1/rest/services/sdw_infra/REST_AREAS/FeatureServer/0/query
-rest: 0
-  too few; keeping the old 60
+bridge: 1244
+clear: 367
+rest: 60
 wrote data/mn-truck.geojson (1936 features)
 wrote data/mn-clearances.geojson (367 features)
 wrote data/official-stops/MN-rest.geojson (60 features)

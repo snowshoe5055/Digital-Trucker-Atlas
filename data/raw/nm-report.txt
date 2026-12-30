@@ -1,2 +1,2 @@
-   low clearances: 22; low signs not near one: [(162, [-107.68746, 35.06524]), (162, [-107.65881, 35.0729])]
-New Mexico: 22 low bridges, 15 road rules, {'route': 203, 'wt': 204, 'no': 728, 'lane': 71, 'roll': 26}, 92 Santa Fe streets, 31 weigh stations
+   low clearances: 21; low signs not near one: []
+New Mexico: 21 low bridges, 15 road rules, {'route': 203, 'wt': 204, 'no': 728, 'lane': 71, 'roll': 26}, 92 Santa Fe streets, 31 weigh stations
