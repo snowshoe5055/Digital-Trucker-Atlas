@@ -30,7 +30,8 @@ LAYERS = {
     'loads19': (ORG + 'TxDOT_Roadway_Inventory_2019/FeatureServer/0', 'LOAD_GROSS>0 OR LOAD_AXLE>0 OR LOAD_TAND>0',
                 'OBJECTID,HWY,FRM_DFO,TO_DFO,RDBD_ID,LOAD_GROSS,LOAD_AXLE,LOAD_TAND'),
     'TXDOT__0': (ORG + 'TXDOT_BRIDGES_LRBM/FeatureServer/0', '1=1',
-                 'OBJECTID,ID01_BRDG_NBR,FACLTY_CARRD_BY_STRUC,FEAT_CROSSED,L11_BRDG_LOCN,TXDOT_CNTY_DESC,PS01_LD_POST_STAT_CURR_CD,POST_SUMR'),
+                 'OBJECTID,ID01_BRDG_NBR,FACLTY_CARRD_BY_STRUC,FEAT_CROSSED,L11_BRDG_LOCN,TXDOT_CNTY_DESC,PS01_LD_POST_STAT_CURR_CD,POST_SUMR,PS02_POST_STAT_CHNG_DT'),
+    'LRBM_0': ('https://maps.dot.state.tx.us/arcgis/rest/services/LRBM/MapServer/0', '1=1', 'OBJECTID,BRKEY,LD_RSTRCN,RSTRCN_CD'),   # the older list, to compare
     'rest': (ORG + 'TxDOT_Safety_Rest_Areas/FeatureServer/0', '1=1', '*'),
     'park': (ORG + 'Truck_Parking_Inventory/FeatureServer/0', "OWNERSHIP='PUBLIC'", '*'),
     'nct_7': (NCT + '7', '1=1', '*'),
@@ -75,7 +76,7 @@ HEIGHTS = [
     ('201240002813086', 'Magnolia Ave, Beaumont', 'I-10', 0, '', ''),
     ('162050007405038 162050007405039', 'I-37 frontage road', 'SH 234', 166, 'fed', ''),
     ('162050010104040', TURN + 'Wildcat Dr, Portland', 'US 181', 162, 'sign', ''),
-    ('201760021404005', 'SH 63, Sabine River bridge', '', 147, 'sign', 'Louisiana line. Steel over the road.'),
+    ('201760021404005', 'SH 63, Sabine River bridge', '', 147, 'sign', 'Louisiana line. Steel over the road.\nBridge weight limit since May 2026: 3 tons on an axle, 4 on a tandem. Not for big trucks.'),
     ('221360201202001', 'FM 1572, Spofford', 'the railroad', 160, 'sign', ''),
     ('222400001806092', TURN + 'Jefferson St, Laredo', 'I-35', 169, 'sign', ''),
     ('222400001806094', TURN + 'Park St, Laredo', 'I-35', 162, 'sign', ''),
@@ -234,12 +235,14 @@ def feature(kind, coordinates, props):
 
 def tidy(words):
     words = re.sub(r'\s+', ' ', words or '').strip(' .')
-    words = ' '.join(w if re.search(r'\d', w) or w in ('US', 'FM', 'SH', 'IH', 'CR', 'RM', 'BU', 'WB', 'EB', 'NB', 'SB', 'NE', 'NW', 'SE', 'SW', 'N', 'S', 'E', 'W') or not w.isupper() else w.capitalize()
-                     for w in words.split(' '))
+    words = re.sub(r'\bC/L\b', 'county line', re.sub(r'\bS/L\b', 'state line', words))
+    words = re.sub(r"[A-Za-z0-9'-]+", lambda m: w if re.search(r'\d', (w := m[0])) or w in ('US', 'FM', 'SH', 'IH', 'CR', 'RM', 'BU', 'WB', 'EB', 'NB', 'SB', 'NE', 'NW', 'SE', 'SW', 'N', 'S', 'E', 'W') or not w.isupper() else w.capitalize(), words)
     return re.sub(r'\bIH[ -]?(\d)', r'I-\1', words)
 
 
 def road(name):
+    if name in ('SHOSR', 'LS0000'):
+        return 'SH OSR (Old San Antonio Rd)' if name == 'SHOSR' else 'State loop'
     m = re.match(r'([A-Z]{2})0*(\d+)([A-Z]?)', name or '')
     if not m:
         return tidy(name)
@@ -251,7 +254,8 @@ def loads():
     groups = collections.defaultdict(list)
     for f in get('loads19'):
         p = f['properties']
-        if p['HWY'][:2] == 'CR':
+        # The inventory spreads limits of ramps, boat ramps and frontage roads (TxDOT's load zone list says so) over the freeway itself
+        if p['HWY'][:2] == 'CR' or p['LOAD_AXLE'] == 4000 or p['HWY'] in ('SH0288', 'US0059', 'SL0375') or (p['HWY'][:2] == 'IH' and p['RDBD_ID'] not in ('AG', 'XG')):
             continue
         side = p['RDBD_ID'] if p['RDBD_ID'] in ('AG', 'XG') else ''      # frontage roads apart
         groups[(p['HWY'], side, p['LOAD_GROSS'] or 0, p['LOAD_AXLE'] or 0, p['LOAD_TAND'] or 0)].append((p['RDBD_ID'], p['FRM_DFO'], paths(f)))
@@ -270,12 +274,27 @@ def loads():
 
 def bridges():
     out = []
+    try:
+        other = {f['properties']['BRKEY'].strip(): f['properties'] for f in get('LRBM_0')}
+    except Exception as e:      # an old server: the map can do without it
+        print('   older bridge list not available:', e)
+        other = {}
     for f in get('TXDOT__0'):
         p, g = f['properties'], f.get('geometry')
         if not g or not g.get('coordinates'):
             continue
         text = p.get('POST_SUMR') or ''
         tons = {k: float(m[1]) for k, m in ((k, re.search(w + r': *([\d.]+)T', text)) for k, w in (('g', 'Gross'), ('a', 'Single Axle'), ('t', 'Tandem Axle'))) if m}
+        if len(tons) == 3 and tons['a'] > tons['g']:      # typed in the wrong order
+            tons = dict(zip('atg', sorted(tons.values())))
+        # Texas signs can give two whole truck limits (TxDOT, Understanding Bridge Weight Restrictions): single vehicle, and a higher one
+        # for combinations. This list keeps the lower, the older one often the higher: show both. 34, 10 and 17 tons are the ordinary legal
+        # weights (69,000 lb single vehicle, 80,000 lb combination): l = 1
+        old, clash = other.get(p['ID01_BRDG_NBR'].strip()), 0
+        if old and tons.get('g') and (old['RSTRCN_CD'] or ' ')[0] in '39' and re.fullmatch(r'\d+', old['LD_RSTRCN'] or ''):
+            pounds = int(old['LD_RSTRCN']) * 1000
+            clash = pounds if abs(pounds - tons['g'] * 2000) > 2500 else 0
+        changed = time.strftime('%B %Y', time.gmtime(p['PS02_POST_STAT_CHNG_DT'] / 1000)) if (p.get('PS02_POST_STAT_CHNG_DT') or 0) > 1.76e12 else ''   # since October 2025
         closed = p.get('PS01_LD_POST_STAT_CURR_CD') == 'C'
         # 40, 10 and 17 tons are the ordinary legal weights: only lower limits matter
         if not closed and not (0 < tons.get('g', 99) < 40 or 0 < tons.get('a', 99) < 10 or 0 < tons.get('t', 99) < 17):
@@ -283,7 +302,7 @@ def bridges():
         where = re.sub(r'\b(Mi|Of|From|And|To)\b', lambda m: m[0].lower(), tidy(p.get('L11_BRDG_LOCN')))
         out.append(feature('Point', [round(x, 5) for x in g['coordinates'][:2]],
                            dict({k: (int(v) if v == int(v) else v) for k, v in tons.items() if not closed}, k='bridge', n=tidy(p.get('FACLTY_CARRD_BY_STRUC')), o=tidy(p.get('FEAT_CROSSED')),
-                                w=where, y=(p.get('TXDOT_CNTY_DESC') or '').title(), c=1 if closed else 0)))
+                                w=where, y=(p.get('TXDOT_CNTY_DESC') or '').title(), c=1 if closed else 0, b=0 if closed else clash, s=changed, l=1 if not closed and tons.get('g') == 34 and tons.get('a', 0) >= 10 and tons.get('t', 0) >= 17 else 0)))
     return out
 
 
@@ -344,40 +363,74 @@ def heights():
 WAYS = {'NB': 'northbound', 'SB': 'southbound', 'EB': 'eastbound', 'WB': 'westbound'}
 
 
+def side(a, b, p):
+    """Above 0: p is right of the line from a to b."""
+    kx = math.cos(math.radians(a[1]))
+    return (b[1] - a[1]) * (p[0] - a[0]) * kx - (b[0] - a[0]) * kx * (p[1] - a[1])
+
+
+def lots_for(rests, lots):
+    """TxDOT's points sit where the entrance ramp starts, up to half a mile before the parking. Match each rest area to its lot."""
+    match = {}
+    spot = lambda f: f['geometry']['coordinates'][:2]
+    pairs = [(i, k) for i in range(len(rests)) for k in range(i) if meters(spot(rests[i]), spot(rests[k])) < 3000 and rests[i]['way'] and rests[k]['way'] and rests[i]['way'] != rests[k]['way']]
+    done = set()
+    for i, k in pairs:
+        a, b = rests[i], rests[k]
+        near = [n for n, q in enumerate(lots) if min(meters(spot(a), spot(q)), meters(spot(b), spot(q))) < 1000]
+        if len(near) == 2:          # a's lot is the one on the right hand side going a's way
+            here, there = spot(a), spot(b)
+            ahead = {'EB': there[0] - here[0], 'WB': here[0] - there[0], 'NB': there[1] - here[1], 'SB': here[1] - there[1]}[a['way']]
+            if ahead < 0:
+                here, there = there, here
+            right = max(near, key=lambda n: side(here, there, spot(lots[n])))
+            match[i], match[k] = right, next(n for n in near if n != right)
+            done |= {i, k}
+    for i, a in enumerate(rests):
+        if i in done:
+            continue
+        free = sorted((meters(spot(a), spot(q)), n) for n, q in enumerate(lots) if n not in match.values())
+        if free and free[0][0] < 1000:
+            match[i] = free[0][1]
+    return match
+
+
 def rest():
-    parking = [f for f in get('park') if f['properties']['OWNERSHIP'] == 'PUBLIC' and f.get('geometry')]
-    used, out = set(), []
-    for f in get('rest'):
-        p, spot = f['properties'], [round(x, 5) for x in f['geometry']['coordinates'][:2]]
-        near = sorted((meters(spot, q['geometry']['coordinates']), i) for i, q in enumerate(parking))
-        spaces = 0
-        if near and near[0][0] < 350:
-            spaces = parking[near[0][1]]['properties']['Parking_Inventory']
-            used.add(near[0][1])
+    lots = [f for f in get('park') if f['properties']['OWNERSHIP'] == 'PUBLIC' and f.get('geometry')]
+    rests = [f for f in get('rest') if f.get('geometry') and not re.search(r'Capitol|Judge Roy Bean', f['properties']['Rest_Area_Name'])]   # an office downtown; a second dot for Langtry
+    for f in rests:
+        m = re.search(r'(NB|SB|EB|WB)$', (f['properties']['RTE_NM'] or '').strip())
+        f['way'] = m[1] if m and 'both directions' not in (f['properties']['Location'] or '') else ''
+    match = lots_for(rests, lots)
+    out = []
+    for i, f in enumerate(rests):
+        p, spot, spaces = f['properties'], [round(x, 5) for x in f['geometry']['coordinates'][:2]], 0
+        if i in match:
+            q = lots[match[i]]
+            spot, spaces = [round(x, 5) for x in q['geometry']['coordinates'][:2]], q['properties']['Parking_Inventory']
         name = p['Rest_Area_Name'].strip()
-        m = re.match(r'(\S+)(?: (NB|SB|EB|WB))?', (p['RTE_NM'] or '').strip())
-        d = m[1].replace('IH', 'I') if m else ''
+        d = re.sub(r'\s*(NB|SB|EB|WB)$', '', (p['RTE_NM'] or '').strip()).replace('IH', 'I')
         d = d if d.startswith('I-') else d.replace('-', ' ')
-        if m and m[2] and 'both directions' not in (p['Location'] or ''):
-            d += ' ' + WAYS[m[2]]
-        elif 'both directions' in (p['Location'] or ''):
-            d += ', both directions'
-        if (p.get('Mile_Post') or '').strip():
-            d += ', mile ' + str(p['Mile_Post']).strip()
+        way = WAYS.get(f['way'], '')
+        if 'Van Zandt' in name:
+            d = 'I-20'              # TxDOT's list says I-10 for one side
+        if 'Denison' in name:
+            d, way = 'US 69 and US 75', 'southbound'    # from the aerial photo: on the southbound side, just over the Red River
+        d += ' ' + way if way else ', both directions' if 'both directions' in (p['Location'] or '') else ''
+        mile = (p.get('Mile_Post') or '').strip().rstrip('ABC')
+        if mile and 'Denison' not in name:
+            d += ', mile ' + mile
         kind = ' Travel Information Center' if 'Information' in (p['Rest_Area_Description'] or '') else ' Rest Area'
-        name = re.sub(r' (North|South|East|West)bound$', '', name)
+        name = re.sub(r' (North|South|East|West)bound( - IH 35)?$', '', name)
         if re.search(r'Information|Rest Area|Center', name):
             kind = ''
         out.append(feature('Point', spot, {'k': 'rest', 'n': name + kind, 'd': d, 'p': spaces, 'src': 'TxDOT'}))
-    lots = 0
-    for i, q in enumerate(parking):
-        spot = [round(x, 5) for x in q['geometry']['coordinates'][:2]]
-        p = q['properties']
-        if i in used or not p['Parking_Inventory'] or any(meters(spot, f['geometry']['coordinates']) < 500 for f in out if f['properties']['k'] == 'rest'):
-            continue
-        lots += 1
-        out.append(feature('Point', spot, {'k': 'parking', 'n': 'Truck parking near ' + (p['CITY_NM'] or p['CNTY_NM'] + ' County'), 'd': p['CNTY_NM'] + ' County', 'p': p['Parking_Inventory'], 'src': 'TxDOT truck parking list'}))
-    print('   rest areas: %d, %d with truck spaces; %d other public lots' % (len(out) - lots, sum(1 for f in out if f['properties']['k'] == 'rest' and f['properties'].get('p')), lots))
+    left = [q for n, q in enumerate(lots) if n not in match.values()]
+    for q in left:
+        spot, p = [round(x, 5) for x in q['geometry']['coordinates'][:2]], q['properties']
+        if p['Parking_Inventory'] and not any(meters(spot, f['geometry']['coordinates']) < 500 for f in out):
+            out.append(feature('Point', spot, {'k': 'parking', 'n': 'Truck parking near ' + (p['CITY_NM'] or p['CNTY_NM'] + ' County'), 'd': p['CNTY_NM'] + ' County', 'p': p['Parking_Inventory'], 'src': 'TxDOT truck parking list'}))
+    print('   rest areas: %d, %d on their parking lot; %d other public lots' % (len(rests), len(match), len(left)))
     return out
 
 

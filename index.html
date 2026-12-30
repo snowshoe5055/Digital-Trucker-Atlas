@@ -3330,7 +3330,7 @@
     }
 
     // ---------- Texas (TxDOT load limited roads, posted bridges and low bridges; city truck routes; truck lane rules) ----------
-    // scripts/fetch_texas.py -> data/tx-truck.geojson. k: load (g gross, a axle, t tandem, pounds), bridge (g, a, t in tons, c = closed),
+    // scripts/fetch_texas.py -> data/tx-truck.geojson. k: load (g gross, a axle, t tandem, pounds), bridge (g, a, t in tons, c = closed, b = other list's pounds, s = changed, l = legal weights only),
     // route (c = city), lane, low (under 14 ft, no exact height)
     function txInfo(p) {
       const lb = x => (Number(x)).toLocaleString('en-US') + ' lb';
@@ -3343,11 +3343,20 @@
         };
       }
       if (p.k === 'bridge') {
+        if (p.l) {
+          return {
+            kind: 'weight', badge: 'LEGAL', title: 'Bridge: legal weight only', name: (p.n || 'Bridge') + (p.o ? ' over ' + p.o : ''),
+            desc: ['Single axle 20,000 lb, tandem 34,000 lb.', 'Straight truck: about 69,000 lb. Tractor-trailer: 80,000 lb.', 'Overweight permit loads: check this one first.']
+              .concat(p.s ? ['Limit changed ' + p.s + '.'] : [], p.w ? [p.w + '.'] : [], p.y ? [p.y + ' County.'] : []).join('\n'),
+            note: 'Source: TxDOT load restricted bridges (June 2026) and its bridge sign guide. Check the sign.'
+          };
+        }
         const tons = [p.g ? 'Whole truck: ' + p.g + ' tons.' : '', p.a ? 'Single axle: ' + p.a + ' tons.' : '', p.t ? 'Tandem: ' + p.t + ' tons.' : ''].filter(x => x);
         return {
           kind: p.c ? 'restrict' : 'weight', badge: p.c ? 'CLOSED' : (p.g || p.t || p.a) + ' T', title: p.c ? 'Bridge closed' : 'Bridge weight limit',
           name: (p.n || 'Bridge') + (p.o ? ' over ' + p.o : ''),
-          desc: tons.concat(p.w ? [p.w + '.'] : [], p.y ? [p.y + ' County.'] : []).join('\n'),
+          desc: tons.concat(p.b ? ["TxDOT's other list says " + lb(p.b) + '. A Texas sign can give a lower limit for straight trucks and a higher one for tractor-trailers.']
+            : p.g && p.a && p.t && !p.c ? ['The whole truck number may be for straight trucks only. A sign can give tractor-trailers a higher one.'] : [], p.s && !p.c ? ['Limit changed ' + p.s + '.'] : [], p.w ? [p.w + '.'] : [], p.y ? [p.y + ' County.'] : []).join('\n'),
           note: 'Source: TxDOT load restricted bridges (June 2026). Check the sign.'
         };
       }
@@ -3399,7 +3408,7 @@
                  'circle-stroke-color': ['case', closed, '#d7191c', ['==', ['get', 'k'], 'low'], 'white', '#5d4037'], 'circle-stroke-width': 2 } });
       map.addLayer({ id: 'tx-bridge-labels', type: 'symbol', source: 'tx', minzoom: 11, filter: ['any', kind('bridge'), kind('low')],
         layout: { 'text-font': ['Noto Sans Bold'],
-                  'text-field': ['case', ['==', ['get', 'k'], 'low'], 'LOW', closed, 'CLOSED', ['concat', ['to-string', ['coalesce', ['get', 'g'], ['get', 't'], ['get', 'a']]], ' T']],
+                  'text-field': ['case', ['==', ['get', 'k'], 'low'], 'LOW', closed, 'CLOSED', ['has', 'l'], 'LEGAL', ['concat', ['to-string', ['coalesce', ['get', 'g'], ['get', 't'], ['get', 'a']]], ' T']],
                   'text-size': 11, 'text-offset': [0, 1.3], 'text-anchor': 'top' },
         paint: { 'text-color': '#3e2723', 'text-halo-color': 'white', 'text-halo-width': 1.5 } });
       tapLayers.unshift({ id: 'tx-bridges', info: txInfo });

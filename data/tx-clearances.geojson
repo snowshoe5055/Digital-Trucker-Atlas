@@ -21,7 +21,7 @@
 {"type":"Feature","properties":{"id":"231410027301012","inches":87,"road":"the park road, Lampasas","over":"US 183 at Sulphur Creek"},"geometry":{"type":"Point","coordinates":[-98.10463,31.03274]}},
 {"type":"Feature","properties":{"id":"162050007405038","inches":166,"road":"I-37 frontage road","over":"SH 234"},"geometry":{"type":"Point","coordinates":[-97.6722,27.97304]}},
 {"type":"Feature","properties":{"id":"162050010104040","inches":162,"road":"U-turn lane at Wildcat Dr, Portland","over":"US 181","sign":1},"geometry":{"type":"Point","coordinates":[-97.31886,27.88146]}},
-{"type":"Feature","properties":{"id":"201760021404005","inches":147,"road":"SH 63, Sabine River bridge","sign":1,"d":"Louisiana line. Steel over the road."},"geometry":{"type":"Point","coordinates":[-93.51975,31.06436]}},
+{"type":"Feature","properties":{"id":"201760021404005","inches":147,"road":"SH 63, Sabine River bridge","sign":1,"d":"Louisiana line. Steel over the road.\nBridge weight limit since May 2026: 3 tons on an axle, 4 on a tandem. Not for big trucks."},"geometry":{"type":"Point","coordinates":[-93.51975,31.06436]}},
 {"type":"Feature","properties":{"id":"221360201202001","inches":160,"road":"FM 1572, Spofford","over":"the railroad","sign":1},"geometry":{"type":"Point","coordinates":[-100.25967,29.21963]}},
 {"type":"Feature","properties":{"id":"222400001806092","inches":169,"road":"U-turn lane at Jefferson St, Laredo","over":"I-35","sign":1},"geometry":{"type":"Point","coordinates":[-99.50317,27.52371]}},
 {"type":"Feature","properties":{"id":"222400001806094","inches":162,"road":"U-turn lane at Park St, Laredo","over":"I-35","sign":1},"geometry":{"type":"Point","coordinates":[-99.50325,27.51728]}},
