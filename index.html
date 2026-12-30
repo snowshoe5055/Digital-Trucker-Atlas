@@ -862,6 +862,7 @@
         { file: 'data/id-truck.geojson', zoom: 6, box: [-117.3, 41.9, -111.0, 49.1], load: loadIdaho },
         { file: 'data/az-truck.geojson', zoom: 6, box: [-114.9, 31.2, -109.0, 37.1], load: loadArizona },
         { file: 'data/tx-truck.geojson', zoom: 7, box: [-106.7, 25.8, -93.5, 36.6], load: loadTexas },
+        { file: 'data/ks-truck.geojson', zoom: 7, box: [-102.1, 36.95, -94.55, 40.05], load: loadKansas },
         { file: 'data/ok-truck.geojson', zoom: 7, box: [-103.1, 33.6, -94.4, 37.1], load: loadOklahoma },
         { file: 'data/nm-truck.geojson', zoom: 6, box: [-109.1, 31.3, -103.0, 37.05], load: loadNewMexico },
         { file: 'data/wi-truck.geojson', zoom: 6, box: [-92.9, 42.4, -86.7, 47.1], load: loadWisconsin },
@@ -1632,6 +1633,13 @@
           detail: [p.sign ? (p.sign === 2 ? 'On the sign: ' : 'Sign, as mapped by volunteers: ') + feetLabel(Number(p.inches)) + '.' : 'From the federal bridge list. The sign can be lower.', p.d || '',
                    Number(p.inches) < 168 ? 'TxDOT also lists it as under 14 ft.' : 'TxDOT lists it as under 14 ft.'].filter(x => x).join('\n'),
           source: 'TxDOT low bridge list (2025); height from ' + (p.sign === 2 ? 'the sign in Street View, checked December 2026' : p.sign ? 'OpenStreetMap' : 'the FHWA National Bridge Inventory')
+        }) },
+      { file: 'data/ks-clearances.geojson', box: [-102.1, 36.95, -94.55, 40.05], name: 'Kansas low clearances', spot: p => ({
+          id: 'ks' + p.id,
+          inches: Number(p.inches),   // the lowest direction
+          where: 'On ' + p.road + (p.over ? ', under ' + p.over : ''),
+          detail: [p.d ? p.d + '.' : '', 'KDOT\'s list. The sign can be lower, so go by the sign.'].filter(x => x).join('\n'),
+          source: 'KDOT vertical clearance list, state highways and the Kansas Turnpike'
         }) },
       { file: 'data/ok-clearances.geojson', box: [-103.1, 33.6, -94.4, 37.1], name: 'Oklahoma low clearances', spot: p => ({
           id: 'ok' + p.id,
@@ -3494,6 +3502,62 @@
                   'text-size': 11, 'text-offset': [0, 1.3], 'text-anchor': 'top' },
         paint: { 'text-color': '#3e2723', 'text-halo-color': 'white', 'text-halo-width': 1.5 } });
       tapLayers.unshift({ id: 'tx-bridges', info: txInfo });
+    }
+
+    // ---------- Kansas (KDOT posted and closed state bridges; Topeka truck routes) ----------
+    // scripts/fetch_kansas.py -> data/ks-truck.geojson. k: bridge (a single truck, b tractor-trailer, d truck and trailer, tons; y county;
+    // c 1 closed, 2 = a turnpike bridge listed as closed while the turnpike is open), route
+    function ksInfo(p) {
+      if (p.k === 'route') {
+        return {
+          kind: 'va', badge: 'TRUCK', title: 'Topeka truck route', name: p.n,
+          desc: 'One of the main streets the city lists for trucks.\nWatch for low bridges: a truck route is not a height check.',
+          note: 'Source: City of Topeka map (2024). Follow the signs.'
+        };
+      }
+      const name = (p.n || 'Bridge') + (p.o ? ' over ' + p.o : ''), county = p.y ? p.y + ' County.' : '';
+      if (p.c) {
+        return p.c === 2 ? {
+          kind: 'weight', badge: 'CHECK', title: 'Listed as closed', name: name,
+          desc: ['KDOT\'s list has this bridge as closed, but this is a turnpike lane that normally carries traffic. The list may be old, or traffic may be on the other bridge.', 'Check kandrive.gov for work zones.', county].filter(x => x).join('\n'),
+          note: 'Source: KDOT bridge list, December 2026.'
+        } : {
+          kind: 'restrict', badge: 'CLOSED', title: 'Bridge closed', name: name, desc: county, note: 'Source: KDOT bridge list, December 2026.'
+        };
+      }
+      return {
+        kind: 'weight', badge: p.b + ' T', title: 'Bridge weight limit', name: name,
+        desc: ['Single truck: ' + p.a + ' tons.', 'Tractor-trailer: ' + p.b + ' tons.', 'Truck and trailer: ' + p.d + ' tons.',
+               p.b >= 40 ? 'An 80,000 lb tractor-trailer is 40 tons, so it is under this limit.' : '', county].filter(x => x).join('\n'),
+        note: 'Source: KDOT bridge list, December 2026. Go by the sign.'
+      };
+    }
+
+    async function loadKansas() {
+      let data;
+      try {
+        data = await loadFile('data/ks-truck.geojson', 'Kansas truck limits', loadKansas);
+      } catch (err) {
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      data.features.forEach(f => { if (f.properties.k === 'bridge') ownSpots.add(spotKey(...f.geometry.coordinates)); });
+      if (bridgesReady) drawBridges(cellsInView(BRIDGE_CELL));
+      map.addSource('ks', { type: 'geojson', data: data, attribution: 'KDOT, City of Topeka' });
+      const kind = k => ['==', ['get', 'k'], k];
+      map.addLayer({ id: 'ks-route', type: 'line', source: 'ks', minzoom: 10, filter: kind('route'), layout: { 'line-cap': 'round' },
+        paint: { 'line-color': '#1f6fd1', 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 1.2, 14, 4] } });
+      map.addLayer({ id: 'ks-route-tap', type: 'line', source: 'ks', minzoom: 10, filter: kind('route'), paint: { 'line-width': 20, 'line-opacity': 0 } });
+      tapLayers.push({ id: 'ks-route-tap', info: ksInfo, before: null });
+      const closed = ['==', ['get', 'c'], 1];
+      map.addLayer({ id: 'ks-bridges', type: 'circle', source: 'ks', minzoom: 7, filter: kind('bridge'),
+        paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 7, 3, 14, 8], 'circle-color': 'white',
+                 'circle-stroke-color': ['case', closed, '#d7191c', '#5d4037'], 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 7, 1.5, 12, 2] } });
+      map.addLayer({ id: 'ks-bridge-labels', type: 'symbol', source: 'ks', minzoom: 10, filter: ['all', kind('bridge'), ['!=', ['get', 'c'], 2]],
+        layout: { 'text-font': ['Noto Sans Bold'], 'text-field': ['case', closed, 'CLOSED', ['concat', ['to-string', ['get', 'b']], ' T']],
+                  'text-size': 11, 'text-offset': [0, 1.3], 'text-anchor': 'top' },
+        paint: { 'text-color': '#3e2723', 'text-halo-color': 'white', 'text-halo-width': 1.5 } });
+      tapLayers.unshift({ id: 'ks-bridges', info: ksInfo });
     }
 
     // ---------- Oklahoma (ODOT posted and closed bridges; Enid truck routes) ----------
