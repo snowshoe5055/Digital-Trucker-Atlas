@@ -20,6 +20,7 @@ MI                  3          94      23           0           30             1
 MN                  8          86      13           0           21             1
 MS                  7          16      21           0           38             0
 MO                  6          40      45           0           77             0
+NE                  2          22      47           0           28             0
 NH                  3          21       2           0           14             1
 NM                  2          64      17           0           41             4
 NY                  4          84      43           5           34             3
@@ -35,7 +36,7 @@ VA                  8          38      23           0           46            10
 WA                  8          55      12           0           30             6
 WV                  2          16       3           0            6            11
 WI                  9          62      25           0           35             0
-Kept from the last run (no file this run): IL, MA, MD, MT, ND, NE, NJ, NV, OH, OR, PA, SC, SD, WY
+Kept from the last run (no file this run): IL, MA, MD, MT, ND, NJ, NV, OH, OR, PA, SC, SD, WY
 Weigh stations: 107 OpenStreetMap ones left out (truck stop pay scales, private yards)
 Federal weigh stations: 141 sites; 8 OpenStreetMap ones left out as duplicates
 AK weigh: 9 from the state's own data (OpenStreetMap left out)
@@ -58,6 +59,7 @@ MN weigh: 10 from the state's own data (OpenStreetMap left out)
 MO weigh: 14 from the state's own data (OpenStreetMap left out)
 MS weigh: 27 from the state's own data (OpenStreetMap left out)
 NC weigh: 16 from the state's own data (OpenStreetMap left out)
+NE weigh: 11 from the state's own data (OpenStreetMap left out)
 NJ weigh: 6 from the state's own data (OpenStreetMap left out)
 NM weigh: 31 from the state's own data (OpenStreetMap left out)
 NY weigh: 1 from the state's own data (OpenStreetMap left out)
@@ -71,7 +73,7 @@ UT weigh: 12 from the state's own data (OpenStreetMap left out)
 VA weigh: 20 from the state's own data (OpenStreetMap left out)
 WA weigh: 61 from the state's own data (OpenStreetMap left out)
 WI weigh: 13 from the state's own data (OpenStreetMap left out)
-Federal rest areas: 1759 sites; 790 OpenStreetMap ones left out as duplicates
+Federal rest areas: 1759 sites; 806 OpenStreetMap ones left out as duplicates
 AZ rest: 33 from the state's own data (OpenStreetMap left out)
 CA rest: 87 from the state's own data (OpenStreetMap left out)
 FL rest: 84 from the state's own data (OpenStreetMap left out)
@@ -82,14 +84,15 @@ KS rest: 44 from the state's own data (OpenStreetMap left out)
 KY rest: 27 from the state's own data (OpenStreetMap left out)
 MI rest: 74 from the state's own data (OpenStreetMap left out)
 MN rest: 60 from the state's own data (OpenStreetMap left out)
+NE rest: 22 from the state's own data (OpenStreetMap left out)
 NY rest: 86 from the state's own data (OpenStreetMap left out)
 OK rest: 35 from the state's own data (OpenStreetMap left out)
 TX rest: 89 from the state's own data (OpenStreetMap left out)
 WA rest: 46 from the state's own data (OpenStreetMap left out)
 WI rest: 28 from the state's own data (OpenStreetMap left out)
 Listed under two states, kept once: 2
-Rest areas moved onto their lot: 250 of 342
-  no longer at the old spot: AZ Texas Canyon (EB) I-10E; AZ Mohawk (EB) I-8E; AZ Sentinel (EB) I-8E; AZ Sacaton (WB) I-10W; AZ Sacaton (EB) I-10E; AZ Meteor Crater (EB) I-40E; ID Cotterell W I-84W; ID Bliss E I-84E; ID Blacks Creek E I-84E; ID Snake River View I-84; ID Lenore US12; ID Huetter E I-90E; ID Huetter W I-90W; KS  US 169; KS  US 400; KS  I135N; KS  I-135S; KS  I-70E; KS  I-70E; KS  I-70W; KS  I-70E; KS  I-70W; KS  I-70E; KS  I-70E; KS  I-70E; OK Love Visitor Center NB I-35N; OK McIntosh Rest Area EB I-40E; OK McIntosh Rest Area WB I-40W; OK Muskogee Rest Area EB I-40E; OK Muskogee Rest Area WB I-40W; OK Logan Turnout NB I-35N; OK Payne Turnout SB I-35S; OK Noble Turnout SB I-35N; OK Kay Turnout NB I-35N; OK Kay Turnout SB I-35S; TX  I-37N; TX  US59N; TX  I-35N; TX  I-10E; TX  I-10E; TX  I-10W; TX  I-35N; TX  I-10E; TX  I-10W; TX  I-10E; TX  I-20E; TX  I-20W; TX  US87; TX  I-45S; TX  I-35N; TX  I-35S; TX  IH20E; TX  I-20E; TX  I-20W; TX  IH20W; TX  US385N; TX  US277S; TX  IH30E; TX  IH30W; TX  US287; TX  US82E; TX  US287N; TX  I-40E; WI Rest Area #22 I-39N/I-90W; WI Rest Area #106 US51/161; WI Rest Area #14 I-94W; WI Rest Area #9 I-90/I-94E; WI Rest Area #31 I-90E; WI Rest Area #16 I-90W; WI Rest Area #82 I-39N; WI Rest Area #81 I-39S; WI Rest Area #54 I-94W; WI Rest Area #52 I-43N; WI Rest Area #33 US53S; WI Rest Area #23 US2E/53S; KS  US 54W; KS  US 50E; KS  US 50; KS  US 75; KS  Hwy156; KS  US 81S; KS  US 81N; OK Love Rest Area SB I-35S; OK Sequoyah Rest Area WB I-40W; OK Logan Turnout SB I-35S; TX  US77N; TX  I-37S; TX  US90E; TX  US87N; WI Rest Area #26 I-94W; WI Rest Area #53 I-94E; TX  I-20W
+Rest areas moved onto their lot: 244 of 342
+  no longer at the old spot: AZ Texas Canyon (EB) I-10E; AZ Mohawk (EB) I-8E; AZ Sentinel (EB) I-8E; AZ Sacaton (WB) I-10W; AZ Sacaton (EB) I-10E; AZ Meteor Crater (EB) I-40E; ID Cotterell W I-84W; ID Bliss E I-84E; ID Blacks Creek E I-84E; ID Snake River View I-84; ID Lenore US12; ID Huetter E I-90E; ID Huetter W I-90W; KS  US 169; KS  US 400; KS  I135N; KS  I-135S; KS  I-70E; KS  I-70E; KS  I-70W; KS  I-70E; KS  I-70W; KS  I-70E; KS  I-70E; KS  I-70E; NE Kearney Rest Area Eastbound I-80E; NE Grand Island Rest Area Eastbound I-80E; NE Platte River Rest Area Eastbound I-80E; NE Brady Rest Area Westbound I-80W; NE Sutherland Rest Area Eastbound I-80E; OK Love Visitor Center NB I-35N; OK McIntosh Rest Area EB I-40E; OK McIntosh Rest Area WB I-40W; OK Muskogee Rest Area EB I-40E; OK Muskogee Rest Area WB I-40W; OK Logan Turnout NB I-35N; OK Payne Turnout SB I-35S; OK Noble Turnout SB I-35N; OK Kay Turnout NB I-35N; OK Kay Turnout SB I-35S; TX  I-37N; TX  US59N; TX  I-35N; TX  I-10E; TX  I-10E; TX  I-10W; TX  I-35N; TX  I-10E; TX  I-10W; TX  I-10E; TX  I-20E; TX  I-20W; TX  US87; TX  I-45S; TX  I-35N; TX  I-35S; TX  IH20E; TX  I-20E; TX  I-20W; TX  IH20W; TX  US385N; TX  US277S; TX  IH30E; TX  IH30W; TX  US287; TX  US82E; TX  US287N; TX  I-40E; WI Rest Area #22 I-39N/I-90W; WI Rest Area #106 US51/161; WI Rest Area #14 I-94W; WI Rest Area #9 I-90/I-94E; WI Rest Area #31 I-90E; WI Rest Area #16 I-90W; WI Rest Area #82 I-39N; WI Rest Area #81 I-39S; WI Rest Area #54 I-94W; WI Rest Area #52 I-43N; WI Rest Area #33 US53S; WI Rest Area #23 US2E/53S; KS  US 54W; KS  US 50E; KS  US 50; KS  US 75; KS  Hwy156; KS  US 81S; KS  US 81N; NE Ogallala Rest Area Eastbound I-80E; OK Love Rest Area SB I-35S; OK Sequoyah Rest Area WB I-40W; OK Logan Turnout SB I-35S; TX  US77N; TX  I-37S; TX  US90E; TX  US87N; WI Rest Area #26 I-94W; WI Rest Area #53 I-94E; TX  I-20W
 Weigh stations put right: 17
 Weigh stations with a truck parking rule: 142
 AL ramp: 2 from the state's own data (OpenStreetMap left out)
@@ -124,4 +127,4 @@ VT ramp: 4 from the state's own data (OpenStreetMap left out)
 WA ramp: 6 from the state's own data (OpenStreetMap left out)
 WV ramp: 11 from the state's own data (OpenStreetMap left out)
 WY ramp: 10 from the state's own data (OpenStreetMap left out)
-Total: 639 weigh stations, 2124 rest areas, plazas and parking, 1639 truck stops, 222 escape ramps
+Total: 650 weigh stations, 2125 rest areas, plazas and parking, 1667 truck stops, 222 escape ramps
