@@ -1,13 +1,34 @@
-s=open('scripts/look1.py').read().replace('raw/co','raw/al'); exec(s[:s.index("ORG='https")])
-N='https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0'
-a=layer(N,"STATE_CODE_001='01' AND (OPEN_CLOSED_POSTED_041 IN ('P','R','B','D','E','K','G') OR FACILITY_CARRIED_007 LIKE '%SR%212%' OR STRUCTURE_NUMBER_008 LIKE '%7755%' OR STRUCTURE_NUMBER_008 LIKE '%2844%' OR STRUCTURE_NUMBER_008 LIKE '%928%' OR STRUCTURE_NUMBER_008 LIKE '%16258%')"); save('nbi.json',a)
-for f in a:
-    p=f['properties']; n=p['STRUCTURE_NUMBER_008'].strip()
-    if re.search('7755|2844|0928|16258',n) or p['OWNER_022']=='01': print('NBI',n,p['OPEN_CLOSED_POSTED_041'],p['OWNER_022'],'|',p['FACILITY_CARRIED_007'],'|',p['FEATURES_DESC_006A'],'|',p['LOCATION_009'],'|',p['KILOPOINT_011'],'op',p['OPERATING_RATING_064'],'inv',p['INVENTORY_RATING_066'],'post',p['POSTING_EVAL_070'],p['YEAR_BUILT_027'],p['DATE_OF_INSPECT_090'],f['geometry']['coordinates'])
-for u in ('http://aldotgis.dot.state.al.us/pubgis2/rest/services/AGOL/PostedBridgesStatewide','https://aldotgis.dot.state.al.us/pubgis2/rest/services/AGOL/PostedBridgesStatewide'):
-    for k in('MapServer','FeatureServer'):
-        r=js(u+'/'+k+'?f=json',t=40); print('OLD',u[:8],k,str(r)[:500])
-        for l in r.get('layers',[]):
-            z=layer('%s/%s/%d'%(u,k,l['id'])); save('old_%d.json'%l['id'],z); print('OLDROW',str(z[:3])[:1500])
-r=js('https://www.arcgis.com/sharing/rest/search?'+urllib.parse.urlencode({'q':'Alabama posted bridges (type:"Feature Service" OR type:"Map Service")','f':'json','num':30}))
-for x in r.get('results',[]): print('AGOL',x['title'],'|',x['owner'],'|',x.get('url'),'|',x.get('extent'))
+import json,urllib.request,urllib.parse,os
+os.makedirs('data/raw/al',exist_ok=True)
+Q={'wet':'way["highway"]["bridge"](32.50,-86.27,32.62,-86.18);','cul':'way["highway"~"trunk|primary|secondary|motorway"]["bridge"](34.16,-86.86,34.19,-86.82);','one':'way["highway"~"trunk|primary"]["bridge"](33.90,-86.40,33.95,-86.34);','dal':'way["highway"]["bridge"](31.29,-85.76,31.34,-85.71);'}
+for k,q in Q.items():
+    for h in ('https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'):
+        try:
+            r=json.load(urllib.request.urlopen(urllib.request.Request(h,urllib.parse.urlencode({'data':'[out:json][timeout:60];(%s);out geom tags;'%q}).encode(),{'User-Agent':'Digital Trucker Atlas'}),timeout=90))
+            for e in r['elements']:
+                g=e['geometry']; t=e['tags']; print('WAY',k,e['id'],t.get('ref'),t.get('name'),t.get('highway'),t.get('maxweight'),{a:b for a,b in t.items() if 'weight' in a or 'bridge' in a},round((g[0]['lat']+g[-1]['lat'])/2,5),round((g[0]['lon']+g[-1]['lon'])/2,5),len(g))
+            break
+        except Exception as x: print('ERRO',k,h,x)
+import urllib.request,io,os,time,concurrent.futures as cf
+from PIL import Image,ImageDraw
+exec(open('scripts/tiles.py').read()); os.makedirs('data/raw/al',exist_ok=True)
+W,HT=480,340 # 2
+def tile(a,w):
+    n,la,lo=a; h=w*HT/W*.83
+    u='https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox=%.6f,%.6f,%.6f,%.6f&bboxSR=4326&imageSR=3857&size=%d,%d&format=jpg&f=image'%(lo-w/2,la-h/2,lo+w/2,la+h/2,W,HT)
+    for i in range(4):
+        try: im=Image.open(io.BytesIO(urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Digital Trucker Atlas'}),timeout=60).read())).convert('RGB'); break
+        except Exception as e: im=Image.new('RGB',(W,HT),'gray'); time.sleep(3)
+    d=ImageDraw.Draw(im); d.rectangle((0,0,150,13),fill='black'); d.text((3,1),n,fill='yellow'); d.line((W/2-6,HT/2,W/2+6,HT/2),fill='red'); d.line((W/2,HT/2-6,W/2,HT/2+6),fill='red')
+    for x in range(0,W,60): d.line((x,HT-5,x,HT),fill='yellow')
+    for y in range(0,HT,60): d.line((0,y,5,y),fill='yellow')
+    return im
+for nm,L,w,per in (('st',A,.010,12),('br',B,.004,12)):
+    with cf.ThreadPoolExecutor(6) as e: T=list(e.map(lambda a:tile(a,w),L))
+    for k in range(0,len(T),per):
+        g=T[k:k+per]; s=Image.new('RGB',(W*4+12,(HT+4)*((len(g)+3)//4)),'white')
+        for i,t in enumerate(g): s.paste(t,((i%4)*(W+4),(i//4)*(HT+4)))
+        s.save('data/raw/al/sheet_%s%d.jpg'%(nm,k//per),quality=88); print('SHEET',nm,k//per)
+# 2b
+# 3
+# 4
