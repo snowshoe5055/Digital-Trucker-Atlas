@@ -76,7 +76,7 @@ bridges: 4309
    sign I-15 177 in x2 (overhead 2) at 37.36153,-113.26218; listed low bridge 15254 m ; nearest bridge 15 m Snowfield Interchange Bridge under 16.68
       left out: measured more than a foot higher than the sign
    sign US 89 174 in x2 (overhead 2) at 40.71826,-111.88826; listed low bridge 40 m {'id': '0C420', 'inches': 178, 'feet': 14.91, 'over': 'I-80 Bridge over State Street in SLC', 'road': 'US 89', 'top': 'I-80'}; nearest bridge 40 m I-80 Bridge over State Street in SLC under 14.91
-   sign UT 12 162 in x2 (overhead 0) at 37.74078,-112.29816; listed low bridge 52 m {'id': '0V56d', 'inches': 162, 'feet': 13.5, 'over': 'Second Rock Tunnel in Red Canyon', 'road': 'UT 12', 'deck': 1, 'sign': 162, 'note': 'UDOT: over 13 ft high, use the bypass road at mile 4.6. Call 435-893-4799 first.'}; nearest bridge 53 m Second Rock Tunnel in Red Canyon under 14.83
+   sign UT 12 162 in x2 (overhead 0) at 37.74078,-112.29816; listed low bridge 52 m {'id': '0V56d', 'inches': 162, 'feet': 13.5, 'over': 'Second Rock Tunnel in Red Canyon', 'road': 'UT 12', 'deck': 1, 'sign': 162, 'list': 1, 'note': 'UDOT: over 13 ft high, use the bypass road at mile 4.6. Call 435-893-4799 first.'}; nearest bridge 53 m Second Rock Tunnel in Red Canyon under 14.83
    sign UT 167 171 in x1 (overhead 1) at 41.13848,-111.82871; listed low bridge 8502 m ; nearest bridge 17 m I-84WB Bridge at the Mountain Green Int. under 15
    sign I-15 174 in x1 (overhead 1) at 37.32607,-113.28516; listed low bridge 10855 m ; nearest bridge 23 m Browse Interchange Bridge under 16.16
       left out: measured more than a foot higher than the sign
