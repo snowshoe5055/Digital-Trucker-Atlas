@@ -12,6 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with: { ref: ks-look }
+      - run: pip install -q pillow
       - run: python3 scripts/look.py
       - run: |
           git config user.name "github-actions[bot]"
