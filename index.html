@@ -510,7 +510,8 @@
     <div class="row"><span class="line dash" style="border-color:#d7191c"></span>No trucks or restricted</div>
     <div class="row"><span class="line dash" style="border-color:#8000ff"></span>Local delivery only, or banned some hours</div>
     <div class="row"><span class="line dots" style="border-color:#5d4037"></span>Posted weight, length or width limit, or no hazmat; Mississippi 57,650 lb and Arkansas weight-restricted highways (tap for details)</div>
-    <div class="row"><span class="line dots" style="border-color:#00897b"></span>Truck lane rule, e.g. no trucks in the left lane (FL; tap for details)</div>
+    <div class="row"><span class="line dots" style="border-color:#00897b"></span>Truck lane rule, e.g. no trucks in the left lane (FL, CO; tap for details)</div>
+    <div class="row"><span class="line dash" style="border-color:#ad1457"></span>Trucks must carry chains, September to May; dots are chain-up areas (CO)</div>
     <div class="row"><span class="line dash" style="border-color:#2e7d32"></span>Extra heavy duty highway (IN)</div>
     <div class="row"><span class="line dash" style="border-color:#00838f"></span>Commercial zone line: 15 ft high allowed inside (MO)</div>
     <div class="row"><span class="line" style="border-color:#455a64"></span>California Legal route: no STAA trucks, 65 ft max (CA)</div>
@@ -862,6 +863,7 @@
         { file: 'data/id-truck.geojson', zoom: 6, box: [-117.3, 41.9, -111.0, 49.1], load: loadIdaho },
         { file: 'data/az-truck.geojson', zoom: 6, box: [-114.9, 31.2, -109.0, 37.1], load: loadArizona },
         { file: 'data/tx-truck.geojson', zoom: 7, box: [-106.7, 25.8, -93.5, 36.6], load: loadTexas },
+        { file: 'data/co-truck.geojson', zoom: 6, box: [-109.1, 36.95, -102.0, 41.05], load: loadColorado },
         { file: 'data/ks-truck.geojson', zoom: 7, box: [-102.1, 36.95, -94.55, 40.05], load: loadKansas },
         { file: 'data/ok-truck.geojson', zoom: 7, box: [-103.1, 33.6, -94.4, 37.1], load: loadOklahoma },
         { file: 'data/nm-truck.geojson', zoom: 6, box: [-109.1, 31.3, -103.0, 37.05], load: loadNewMexico },
@@ -1633,6 +1635,14 @@
           detail: [p.sign ? (p.sign === 2 ? 'On the sign: ' : 'Sign, as mapped by volunteers: ') + feetLabel(Number(p.inches)) + '.' : 'From the federal bridge list. The sign can be lower.', p.d || '',
                    Number(p.inches) < 168 ? 'TxDOT also lists it as under 14 ft.' : 'TxDOT lists it as under 14 ft.'].filter(x => x).join('\n'),
           source: 'TxDOT low bridge list (2025); height from ' + (p.sign === 2 ? 'the sign in Street View, checked December 2026' : p.sign ? 'OpenStreetMap' : 'the FHWA National Bridge Inventory')
+        }) },
+      { file: 'data/co-clearances.geojson', box: [-109.1, 36.95, -102.0, 41.05], name: 'Colorado low clearances', spot: p => ({
+          id: 'co' + p.id,
+          inches: Number(p.inches),   // the lowest point of the lower direction
+          where: 'On ' + p.road + (p.over ? ', under ' + p.over : ''),
+          detail: [p.d ? p.d + '.' : '', p.m ? 'This is the lowest point, often at the edge. The highest part is ' + feetLabel(Number(p.m)) + '.' : '',
+                   'CDOT\'s list. The sign can be lower, so go by the sign.'].filter(x => x).join('\n'),
+          source: 'CDOT bridge clearance list, 2026'
         }) },
       { file: 'data/ks-clearances.geojson', box: [-102.1, 36.95, -94.55, 40.05], name: 'Kansas low clearances', spot: p => ({
           id: 'ks' + p.id,
@@ -3504,6 +3514,68 @@
                   'text-size': 11, 'text-offset': [0, 1.3], 'text-anchor': 'top' },
         paint: { 'text-color': '#3e2723', 'text-halo-color': 'white', 'text-halo-width': 1.5 } });
       tapLayers.unshift({ id: 'tx-bridges', info: txInfo });
+    }
+
+    // ---------- Colorado (CDOT posted bridges and chain-up areas; no-trailer passes, I-70 left lane rule, chain season roads) ----------
+    // scripts/fetch_colorado.py -> data/co-truck.geojson. k: rule (h ban, lane or chain; q badge, n name, t words),
+    // bridge (a single truck, b tractor-trailer, d truck and trailer, tons; none = black on CDOT's map with no tons; m mile), chain = chain-up area (d where)
+    function coInfo(p) {
+      if (p.k === 'rule') {
+        const lane = p.h === 'lane', chain = p.h === 'chain';
+        return {
+          kind: lane ? 'va' : 'restrict', badge: p.q, title: lane ? 'No trucks in the left lane' : chain ? 'Carry chains, September to May' : 'Closed to long trucks', name: p.n, desc: p.t,
+          note: (lane || chain ? 'Source: Colorado Senate Bill 24-100 (2024).' : p.q === '35 FT' ? 'Source: CDOT restriction list, December 2026.' : 'Source: National Park Service.') + ' Follow the signs. Road conditions: cotrip.org.'
+        };
+      }
+      if (p.k === 'chain') {
+        return { kind: 'va', badge: 'CHAINS', title: 'Chain-up area', name: p.n, desc: p.d + '.', note: 'Source: CDOT chain station map, December 2026.' };
+      }
+      const name = p.n + (p.o ? (p.o.startsWith('bridge') ? ', ' : ' over ') + p.o : ''), mile = p.m ? 'Mile ' + p.m + '.' : '';
+      if (!p.b) {
+        return {
+          kind: 'weight', badge: 'CHECK', title: 'Weak bridge, no tons listed', name: name,
+          desc: ['CDOT marks this bridge black, its lowest rating. The list has no tons for it, so read the sign.', 'No overweight permit loads.', mile].filter(x => x).join('\n'),
+          note: 'Source: CDOT bridge weight map, December 2026.'
+        };
+      }
+      return {
+        kind: 'weight', badge: p.b + ' T', title: 'Bridge weight limit', name: name,
+        desc: ['Single truck: ' + p.a + ' tons.', 'Tractor-trailer: ' + p.b + ' tons.', 'Truck and trailer: ' + p.d + ' tons.',
+               p.b >= 40 ? 'An 80,000 lb tractor-trailer is 40 tons, so it is under this limit.' : '', mile].filter(x => x).join('\n'),
+        note: 'Source: CDOT bridge weight map, December 2026. Go by the sign.'
+      };
+    }
+
+    async function loadColorado() {
+      let data;
+      try {
+        data = await loadFile('data/co-truck.geojson', 'Colorado truck limits', loadColorado);
+      } catch (err) {
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      data.features.forEach(f => { if (f.properties.k === 'bridge') ownSpots.add(spotKey(...f.geometry.coordinates)); });
+      if (bridgesReady) drawBridges(cellsInView(BRIDGE_CELL));
+      map.addSource('co', { type: 'geojson', data: data, attribution: 'CDOT' });
+      const line = (h, zoom, color, width, dash, before) => {
+        const filter = ['==', ['get', 'h'], h];
+        map.addLayer({ id: 'co-' + h, type: 'line', source: 'co', minzoom: zoom, filter: filter, layout: { 'line-cap': dash ? 'butt' : 'round' },
+          paint: Object.assign({ 'line-color': color, 'line-width': ['interpolate', ['linear'], ['zoom'], zoom, 1.5, 14, width] }, dash ? { 'line-dasharray': dash } : {}) });
+        map.addLayer({ id: 'co-' + h + '-tap', type: 'line', source: 'co', minzoom: zoom, filter: filter, paint: { 'line-width': 20, 'line-opacity': 0 } });
+        tapLayers.push({ id: 'co-' + h + '-tap', info: coInfo, before: before || null });
+      };
+      line('ban', 6, '#d7191c', 5, null, 'osmsq-tap');
+      line('lane', 7, '#00897b', 5, [1, 1.5]);
+      line('chain', 7, '#ad1457', 3, [2, 3]);
+      const dots = ['match', ['get', 'k'], ['bridge', 'chain'], true, false], chain = ['==', ['get', 'k'], 'chain'];
+      map.addLayer({ id: 'co-dots', type: 'circle', source: 'co', minzoom: 8, filter: dots,
+        paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, 3, 14, 8], 'circle-color': 'white',
+                 'circle-stroke-color': ['case', chain, '#ad1457', '#5d4037'], 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 8, 1.5, 12, 2.5] } });
+      map.addLayer({ id: 'co-dot-labels', type: 'symbol', source: 'co', minzoom: 10, filter: dots,
+        layout: { 'text-font': ['Noto Sans Bold'], 'text-field': ['case', chain, 'CHAIN UP', ['has', 'b'], ['concat', ['to-string', ['get', 'b']], ' T'], 'CHECK'],
+                  'text-size': 11, 'text-offset': [0, 1.3], 'text-anchor': 'top' },
+        paint: { 'text-color': ['case', chain, '#880e4f', '#3e2723'], 'text-halo-color': 'white', 'text-halo-width': 1.5 } });
+      tapLayers.unshift({ id: 'co-dots', info: coInfo });
     }
 
     // ---------- Kansas (KDOT posted and closed state bridges; Topeka truck routes) ----------

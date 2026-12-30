@@ -484,12 +484,43 @@
    "single": "20,000 lb",
    "tandem": "36,000 lb on Interstates; 40,000 lb on other highways",
    "notes": [
-    "Longer combination vehicles need permits."
+    "Eisenhower Tunnel (I-70): over 13 ft 11 in is not allowed. Placarded hazmat must use US 6 over Loveland Pass while the pass is open.",
+    "Low spots on state roads: CO 265 Brighton Boulevard, Denver (railroad) 11 ft 4 in; US 6 Clear Creek Canyon tunnels 12 ft 4 in at the edge, signed 13 ft 0 in; US 550 tunnel south of Ouray 13 ft 9 in; CO 14 tunnel 14 ft 1 in.",
+    "CDOT measures the lowest point, often over the shoulder. I-25 under Speer Boulevard is 12 ft 8 in at its lowest and 17 ft 3 in at its highest.",
+    "No tractor-trailers: CO 82 Independence Pass (35 ft limit) and US 34 Trail Ridge Road through Rocky Mountain National Park.",
+    "White dots with tons are posted bridges. CHECK means CDOT rates the bridge black, its lowest, but lists no tons.",
+    "Pink dashes: roads where trucks must carry chains. Pink dots: chain-up areas.",
+    "Longer combination vehicles need permits. Oversize rules, work zones and closures change every week: check CDOT's freight page and cotrip.org.",
+    "We found no usable truck route map for Denver or Colorado Springs. Red streets there come from OpenStreetMap."
    ],
    "sources": [
     [
      "CDOT legal load and permit info",
      "https://freight.colorado.gov/sites/g/files/lrnvjt896/files/documents/CDOT%20FYI%20Legal%20Load%20and%20Permit%20Info_0.pdf"
+    ],
+    [
+     "C.R.S. 42-4-504 (height, length)",
+     "https://law.justia.com/codes/colorado/title-42/regulation-of-vehicles-and-traffic/article-4/part-5/section-42-4-504/"
+    ],
+    [
+     "Senate Bill 24-100 (left lane, chains)",
+     "https://leg.colorado.gov/bills/sb24-100"
+    ],
+    [
+     "C.R.S. 42-14-105 (idling)",
+     "https://afdc.energy.gov/fuels/laws/IR?state=co"
+    ],
+    [
+     "Rocky Mountain National Park truck permits",
+     "https://www.nps.gov/romo/planyourvisit/commercial_trucking_permits.htm"
+    ],
+    [
+     "Colorado State Patrol ports of entry",
+     "https://csp.colorado.gov/contact-us/port-of-entry"
+    ],
+    [
+     "CDOT Eisenhower Tunnel",
+     "https://www.codot.gov/travel/ejmt"
     ]
    ],
    "apu": {
@@ -497,7 +528,15 @@
     "rule": "Written proof of the weight; demonstrate or certify it works at all times.",
     "cite": "8 CCR 1507-28",
     "url": "https://afdc.energy.gov/fuels/laws/IR?state=co"
-   }
+   },
+   "speed": "Go by the signs. Same as cars on most roads. Some steep grades post a lower speed for trucks",
+   "lanes": "I-70: commercial vehicles stay out of the far left lane in Glenwood Canyon (miles 115.5 to 131), Dowd Junction (169.5 to 173), Vail Pass (180 to 190.5), the Eisenhower Tunnel (205.5 to 221), Georgetown Hill (224 to 228.5) and Floyd Hill (243 to 247), except for a legal pass. Everyone: where the limit is 65 or more, the left lane is only for passing",
+   "idle": "Over 14,000 lb: 5 minutes in any hour, 20 minutes if it is under 10 degrees. Sleeping in the berth is allowed",
+   "chain": "September 1 to May 31, commercial vehicles of 16,001 lb or more must carry chains on I-70 (miles 133 to 259), CO 9 (63 to 97), US 40 west of Empire, US 50 west of Salida, US 160 west of Walsenburg, US 285 west of Morrison and all of US 550. Put them on when the chain law is on (cotrip.org)",
+   "frost": "No statewide season found. Follow posted limits",
+   "credit": [
+    "CDOT"
+   ]
   },
   "CT": {
    "name": "Connecticut",
