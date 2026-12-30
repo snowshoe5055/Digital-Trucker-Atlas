@@ -1,0 +1,10 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","properties":{"id":"b10","inches":168,"road":"Business I-10, Benson","over":"AZ 80 and the railroad","words":"Both directions: 14' 0\".\nTwo bridges close together.","mile":305.8},"geometry":{"type":"Point","coordinates":[-110.29027,31.96646]}},
+{"type":"Feature","properties":{"id":"b40-rr","inches":165,"road":"Business I-40, Flagstaff","over":"the railroad","words":"13' 9\"","mile":195.96},"geometry":{"type":"Point","coordinates":[-111.654,35.19788]}},
+{"type":"Feature","properties":{"id":"84-rr","inches":159,"road":"AZ 84, Casa Grande","over":"the railroad","words":"Eastbound: 13' 3\". Westbound: 14' 0\".\nADOT noted 13' 7\" for eastbound after work in February 2024. Go by the sign.","mile":177.66},"geometry":{"type":"Point","coordinates":[-111.76223,32.87982]}},
+{"type":"Feature","properties":{"id":"60-110","inches":163,"road":"US 60, Wickenburg","over":"Washington St, the railroad and Frontier St","words":"Westbound: 13' 7\". Eastbound: 13' 10\".\nThree bridges close together.","mile":110.24},"geometry":{"type":"Point","coordinates":[-112.73097,33.96802]}},
+{"type":"Feature","properties":{"id":"288","inches":147,"road":"AZ 288, over the Salt River","words":"12' 3\" (steel over the bridge)","deck":1,"mile":262.44},"geometry":{"type":"Point","coordinates":[-110.92182,33.61933]}},
+{"type":"Feature","properties":{"id":"88-209","inches":168,"road":"AZ 88, over First Water Creek","words":"14' 0\" (steel over the bridge)","deck":1,"mile":209.62},"geometry":{"type":"Point","coordinates":[-111.44177,33.53855]}},
+{"type":"Feature","properties":{"id":"88-211","inches":168,"road":"AZ 88, over Boulder Canyon","words":"14' 0\" (steel over the bridge)","deck":1,"mile":211.05},"geometry":{"type":"Point","coordinates":[-111.42391,33.53353]}},
+{"type":"Feature","properties":{"id":"yuma-ligurta","inches":162,"road":"Old US 80 at Ligurta","over":"the railroad","words":"Yuma County: 13' 6\"","county":1},"geometry":{"type":"Point","coordinates":[-114.29255,32.67469]}}
+]}

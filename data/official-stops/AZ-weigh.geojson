@@ -1,0 +1,20 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","properties":{"n":"Ehrenberg Port of Entry","d":"I-10 eastbound, mile 3.8. Hours: Tue to Fri 6 am to 4 pm","src":"ADOT"},"geometry":{"type":"Point","coordinates":[-114.4712,33.6126]}},
+{"type":"Feature","properties":{"n":"San Simon Port of Entry","d":"I-10 westbound, mile 383.3. Hours: Mon to Fri 6 am to 4 pm","src":"ADOT"},"geometry":{"type":"Point","coordinates":[-109.1806,32.2579]}},
+{"type":"Feature","properties":{"n":"Topock Port of Entry","d":"I-40 eastbound, mile 3.8. Hours: Tue to Fri 6 am to midnight","src":"ADOT"},"geometry":{"type":"Point","coordinates":[-114.4204,34.723]}},
+{"type":"Feature","properties":{"n":"Topock Port of Entry","d":"I-40 westbound, mile 3.8. Hours: Tue to Fri 6 am to midnight","src":"ADOT"},"geometry":{"type":"Point","coordinates":[-114.4209,34.7242]}},
+{"type":"Feature","properties":{"n":"Sanders Port of Entry","d":"I-40 westbound, mile 340. Hours: Sun to Thu 7 am to 5 pm","src":"ADOT"},"geometry":{"type":"Point","coordinates":[-109.322,35.2238]}},
+{"type":"Feature","properties":{"n":"Sanders Port of Entry (small lot)","d":"I-40 eastbound, mile 340. Hours: Sun to Thu 7 am to 5 pm","src":"ADOT"},"geometry":{"type":"Point","coordinates":[-109.3212,35.2228]}},
+{"type":"Feature","properties":{"n":"Yuma Port of Entry","d":"I-8 eastbound, mile 1. Hours: Mon to Fri 6 am to 6 pm","src":"ADOT"},"geometry":{"type":"Point","coordinates":[-114.6122,32.7144]}},
+{"type":"Feature","properties":{"n":"Yuma Port of Entry","d":"I-8 westbound, mile 1. Hours: Mon to Sat, times vary","src":"ADOT"},"geometry":{"type":"Point","coordinates":[-114.6106,32.7096]}},
+{"type":"Feature","properties":{"n":"Kingman Port of Entry","d":"US 93 southbound, mile 67. Hours: Mon to Thu 7 am to 5 pm","src":"ADOT"},"geometry":{"type":"Point","coordinates":[-114.1205,35.218]}},
+{"type":"Feature","properties":{"n":"Teec Nos Pos Port of Entry","d":"US 160, mile 465. Hours: Mon to Thu 6 am to 4 pm (daylight saving time)","src":"ADOT"},"geometry":{"type":"Point","coordinates":[-109.0907,36.923]}},
+{"type":"Feature","properties":{"n":"Page Port of Entry","d":"US 89, mile 551. Hours: Mon to Thu 6 am to 4 pm","src":"ADOT"},"geometry":{"type":"Point","coordinates":[-111.4986,36.9512]}},
+{"type":"Feature","properties":{"n":"Douglas Port of Entry","d":"AZ 80, mile 370.5. Hours: Mon to Fri 8 am to 4 pm","src":"ADOT"},"geometry":{"type":"Point","coordinates":[-109.517,31.3835]}},
+{"type":"Feature","properties":{"n":"Douglas Port of Entry (US 191)","d":"2065 N Highway 191. Hours: Mon to Fri 8 am to 4 pm","src":"ADOT"},"geometry":{"type":"Point","coordinates":[-109.57855,31.35305]}},
+{"type":"Feature","properties":{"n":"Nogales Mariposa Port of Entry","d":"AZ 189 at the border. Hours: Mon to Fri 8 am to 8 pm, Sat 8 am to 6 pm","src":"ADOT"},"geometry":{"type":"Point","coordinates":[-110.96568,31.33407]}},
+{"type":"Feature","properties":{"n":"San Luis II Port of Entry","d":"At the commercial border crossing. Hours: Mon to Fri 8 am to 6 pm, Sat 8 am to 3 pm","src":"ADOT"},"geometry":{"type":"Point","coordinates":[-114.78215,32.48539]}},
+{"type":"Feature","properties":{"n":"Yuma Business 8 Port of Entry","d":"150 N 4th Ave. Hours: Mon to Fri 7 am to 5 pm","src":"ADOT"},"geometry":{"type":"Point","coordinates":[-114.62489,32.7263]}},
+{"type":"Feature","properties":{"n":"Fredonia Port of Entry","d":"US 89A, 699 N Main St. Hours: Mon to Thu 6 am to 4 pm","src":"ADOT"},"geometry":{"type":"Point","coordinates":[-112.52731,36.95995]}},
+{"type":"Feature","properties":{"n":"Parker Port of Entry","d":"310 California Ave. Hours: Tue to Fri 7 am to 5 pm","src":"ADOT"},"geometry":{"type":"Point","coordinates":[-114.29472,34.15621]}}
+]}
