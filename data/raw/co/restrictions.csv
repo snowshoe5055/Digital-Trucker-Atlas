@@ -1,0 +1,69 @@
+Route,BeginRefPoint,EndRefPoint,HighwayNum,Full_Closure,Direction,Restrictions,Highway_Ty
+001A,0,9.6,1,NO,BOTH,"17' width, 16' height, 24 hrs/day, 7 days/week",CO-1
+006E,156,160,6,YES,BOTH,"Width restriction: Beginning March 30, 2026; No loads over 12 feet, Monday-Friday from 6:00am to 6:00pm until January 2027.",US-6
+006J,453,467,6,NO,BOTH,"Width Restriction:  Beginning March 9, 2026; no loads over 12 feet; twenty-four hours a day, 7 days a week until further notice",US-6
+024A,153.4,153.5,24,NO,BOTH,Weight restriction: Beginning immediately; Structure F-11-T (black structure) ,US-24
+024G,332,343,24,NO,BOTH,"Width Restriction: Beginning April 13, 2026; No loads over 11 feet; twenty-four hours a day, 7 days a week until January 2027.",US-24
+025A,99.5,101,25,NO,BOTH,"Width & Height Restrictions: Beginning November 9, 2026; no loads over 24 feet wide and/or 19' tall; twenty-four hours a day, 7 days a week until April 2027.",I-25
+025A,229,229,25,YES,BOTH ,"Full Night Closure: On Thursday night February 12, 2026;, northbound I-25 will be closed from 10pm-4am for girder placement.",I-25
+025A,243,250,25,NO,BOTH,"Width Restriction: Beginning May 1, 2024; No loads over 11 feet; twenty-four hours a day, 7 days a week until August 2027.",I-25
+025A,257,257.1,25,NO,BOTH,"Hazmat & LVC detour for loads in excess of 100' long -southbound-
+HAZMAT & LVC DETOUR - SOUTHBOUND ONLY: Beginning Immediately: Southbound Hazmat and/or LVC loads exceeding 100' in length will exit I-25 at Exit 257 (US34) and go eastbound on US34 to CO257, southbound on CO257 to CO60, westbound on CO60 back to I-25 southbound; until further notice.",I-25
+034A,15,59,34,YES,BOTH,Closed for the season through Rocky Mountain National Park.,US-34
+040A,233,257.6,40,NO,BOTH,Berthoud Pass - Length restriction: No loads over 70 feet.  This restriction is permanent.,US-40
+040A,227,227.3,40,NO,BOTH,"Width Restriction: No permits over 15 feet wide through downtown Fraser,Co.  This restriction is permanent.",US-40
+047A,3,4.5,47,NO,BOTH,"Width, Height & Length restrictions: Beginning Jan 4, 2027; No loads over 11 feet wide &/or over 20 feet tall &/or over 50' long (making turn onto or from Pete Jimenez Pkwy) twenty-four hours a day, seven days a week until June 2027.",
+040C,311,312,40,NO,BOTH,"Width restriction: Beginning June 16, 2025; no loads over 11 feet; twenty-four hours a day, 7 days a week until further notice.",US-40
+050A,31.75,32.5,50,NO,BOTH,"Width & Length Restrictions: Beginning February 16, 2026; no loads over 10 feet wide and/or 75 feet long; twenty-four hours a day, 7 days a week until February 2027.  OS/OW loads may use CO141 as a detour.",US-50
+050B,316,317,50,YES,BOTH,"US 50, MP 316 (I-25 exit 100A) NO OS/OW LOADS -both directions-
+EXIT 100A on I-25 CLOSED TO OS/OW LOADS: Beginning Immediately: No OS/OW loads allowed on bridge K-18-J on US50, at exit 100A on I-25; until further notice.",US-50
+050C,,,,,,"Width & Height restrictions: Beginning immediately; No loads over 11 feet wide &/or 20 feet tall, Mon-Fri from 6:00am to 6:00pm until June 2027.",
+052A,29.5,30,52,NO,BOTH,"Width, Length, & Weight Restriction: Beginning September 1, 2026; No loads over 10' width, 100' length, 85k GVW, 24 hours a day, 7 days a week until January 2027. OS/OW trucks are strictly prohibited from entering the work zone from either direction and may not use the detour.",
+066B,43,45,66,YES,BOTH,Complete Closure: On April 19. 2026; this section of CO66 will be completely closed from 8:00pm - 5:00am.,CO-66
+069A,71.5,82.5,69,NO,BOTH,"Width & Length Restriction: Beginning Immediately, No loads over 10 feet and/or 80 feet total length, Monday - Friday from 6:00am to 8:00pm; until January 2027.",
+070Z,1,1.5,70Z,NO,WESTBOUND,"Width & Length Restrictions: Beginning February 16, 2026; no loads over 10 feet wide and/or 75 feet long; twenty-four hours a day, 7 days a week until February 2027. OS/OW loads may use CO141 as a detour.",70Z
+070B,5,6,70B,NO,EASTBOUND,"Width & Length Restrictions: Beginning February 16, 2026; no loads over 10 feet wide and/or 75 feet long; twenty-four hours a day, 7 days a week until February 2027. OS/OW loads may use CO141 as a detour.",70B
+070A,116,133,70,NO,BOTH,Permanent Restriction: 13' width/85' length must have a pilot escort in the rear.,I-70
+070A,138,147,70,NO,BOTH,"Width Restriction: Beginning April 13, 2026; No loads over 11 feet; Monday - Thursday from 7:00am-7:00pm & from 7:00am-12:00pm noon on Fridays; until January 2027.",I-70
+070A,213,213.5,70,NO,BOTH,"Loads over 11' wide must pull over and get permission to pull through the tunnel; 13'11"" in height and less may travel through the tunnel.",I-70
+070A,205,216,70,NO,EASTBOUND,"Width Restriction: No loads over 12 feet due to nightly ;lane closures starting Sunday September 14, 2025 until further notice.   Check cotrip.org for daily updates.",I-70
+070A,216,205,70,NO,WESTBOUND,"Width Restriction: No loads over 12 feet due to nightly ;lane closures starting Monday September 15, 2025  until further notice.   Check cotrip.org for daily updates.
+",I-70
+070A,241,248,70,NO,BOTH,"Width Restriction: Beginning Immediately, no loads over 11 feet; Sundays - Saturdays from 7:00 p.m. to 6:00 a.m. until January 2031.",I-70
+070A,243.5,243.5,70,NO,EASTBOUND,"Height Restriction: Beginning January 25, 2027, No loads over 14 feet 2 inches tall; every night from 8:00pm to 6:00am until September 2027",
+070A,244,248,70,NO,EASTBOUND,"Sun Glare Curfew: Beginning October 21, 2026; Sun glare safety curfews at Floyd Hill may be required on bright mornings from sunrise to 8:30am; until March 2027.  Check cotrip.org for details.",I-70
+070A,274.5,276.58,70,NO,BOTH,No OSOW permitted loads on elevated portion of I-70.,I-70
+070A,286,288,70,NO,BOTH,"Width Restriction: Beginning December 2, 2024; no loads over 11 feet, twenty-four hours a day, 7 days a week until further notice.",I-70
+070A,290,292,70,NO,BOTH,"Width Restriction: No loads over 12 feet, Monday-Friday from 6:00am to 6:00pm, overnight from 7:00pm to 5:00am; with some weekend work also to be expected until further notice.  Check cotrip.org for current updates.",I-70
+071C,27.5,28,71,YES,BOTH,"Complete Closure: Beginning December 14, 2026; this section CO71 near County Rd H will be completely closed until December 18, 2026 @ 5pm.",
+082A,42,79,82,NO,BOTH,No vehicles over 35 feet long. Whenever Independence Pass is open this restriction is active & permanent.,CO-82
+085A,28,28.5,85,NO,BOTH,Updated the rating of Structure J-18-M Color Code = BLACK.     Structure J-18-M carries US 85 at MP 128.371.,US-85
+085C,258.8,258.8,85,NO,SOUTHBOUND,"C-18-RA, 258.8, US 85 ML (S/W), 19'10""",US-85
+085C,258.8,258.8,85,NO,NORTHBOUND,"C-18-RA, 258.8, US 85 ML (N/E), 20'10""-21'4""",US-85
+086A,22.5,23,86,NO,BOTH,"Width Restriction:  Beginning March 9, 2026; No loads over 12'; twenty-four hours a day, 7 days a week until January 2027.",CO-86
+086A,22.5,59,86,NO,BOTH,Width restriction: Beginning immediately: No loads over 15' width until further notice.,CO-86
+091A,21.8,22.6,91,NO,BOTH,"Width restriction: Beginning December 5, 2026; no loads over 11' wide on Saturdays and Sundays between 8 AM​and 12 PM until March 29, 2027.",CO-91
+092A,37,73.25,92,NO,BOTH,70' maximum length per Pilot Escort & Restriction Map.,CO-92
+094A,35,76,94,NO,BOTH,"Width restriction: Beginning July 20, 2026; No loads over 12 feet wide; Monday-Saturday from 6:00am to 6:00pm until January 16, 2027.",CO-94
+114A,0,61.5,114,NO,BOTH,"11' width, 85' length, 24 hrs/day, 7 days/week. This restriction is permanent.",CO-114
+131B,52,68.7,131,NO,BOTH,"100 ft length, Loads over 70' long will require a pilot escort in front. Permanent.",CO-131
+145A,71.5,72,145,NO,BOTH,"Width Restriction: Beginning immediately; no loads over 11 feet, twenty-four hours a day, 7 days a week until January 2027.",CO-145
+149A,0,117.5,149,NO,BOTH,No permits over 11' width and/or 85' length. Permanent Restriction.,CO-149
+160A,121,127,160,YES,BOTH,"Complete Closure: Beginning Immediately: This segment of US-160 is completely closed due to safety concerns until further notice, due to a flooding event.",
+160A,142.5,144,160,NO,BOTH,"Width Restriction: No loads over 10 feet wide; twenty-four hours a day, 7 days a week until December 15, 2026.",US-160
+160A,173,177,160,NO,BOTH,"Width Restriction: No loads over 10 feet wide; twenty-four hours a day, 7 days a week until further notice.",US-160
+160B,305.75,306,160,NO,BOTH,"City of WALSENBURG, (jct of US160,SH10 & 25Bus), no OS loads -both directions-NO OVERSIZE LOADS: Loads accessing US160 from I-25, or vice versa; cannot use US160bus through downtown Walsenburg, Co.
+25bus, exit 49 off of I-25, is now the designated ""truck route"" for oversize loads accessing US160 & vice versa. 
+This restriction is permanent. Contact our office with any questions.",US-160
+172A,2,3.5,172,NO,BOTH,"Width Restriction: Beginning immediately, no loads over 10 feet; everyday from 7:00am to 7:00pm, 7 days a week until December 8, 2026 at 6:00am, when CO172 will be completely close until Wednesday December 13, 2026. And then this 7:00am-7:00pm 10 foot wide restriction will again be in place until January 2027.",
+225A,0,2.11,225,YES,NORTHBOUND,"Nightly Closure: Beginning immediately; Intermittent ramp closures from I-25 to I-225 for paving and maintenance, Sunday nights through Thursday nights from 10 PM to 6 AM.",I-225
+287A,20,26,287,NO,BOTH,"Width Restriction: Beginning September 13, 2026; no loads over 11 feet, every night from 7:00pm to 7:00am until November 13, 2026.",US-287
+287C,360,378,287,NO,BOTH,"Width restriction: Beginning June 8, 2026; no loads over 11 feet, Monday-Friday from 7am-7pm, until January 2027.",US-287
+291A,1,2,291,YES,BOTH,"This section of CO291 has been devolved to the City of Salida,Co.  Please contact the City of Salida (719-539-6257) for permission to use this section of former CO291. ",CO-291
+317A,6.2,12,317,NO,BOTH,NO OVERWEIGHT LOADS. Loads that exceed secondary weight limits will be Ch. 6 Special Permit.,CO-317
+340A,9.5,10.5,340,NO,BOTH,"Width Restriction: Beginning October 1, 2026; no loads over 11 feet; twenty-four hours a day, 7 days a week until January 15, 2027.",CO-340
+348A,0,17,348,NO ,BOTH,"Width restriction: Beginning November 2, 2026, No loads over 11 feet; twenty-four hours a day, 7 days a week until July 2027.",
+385D,289.5,292,385,NO,BOTH,"Width Restriction: No loads over 12 feet wide; twenty-four hours a day, 7 days a week until January 2027.",US-385
+385D,310.6,310.99,385,NO,BOTH,Width & Length restriction: No permits over 12 feet wide and/or over over 90 feet long. Both these restrictions are permanent.,US-385
+550B,56.5,59.5,550,NO,BOTH,"Width Restriction: Beginning June 30, 2025; no loads over 10 feet, twenty-four hours a day, 7 days a week until December 19, 2025.",US-550
+550B,90.5,91.5,550,NO,BOTH,No OS/OW loads permitted through the tunnel. This is a permanent restriction.,US-550
