@@ -85,7 +85,9 @@ def neat(s, county=''):
     s = re.sub(r'(\d)(St|Nd|Rd|Th)\b', lambda m: m[1] + m[2].lower(), s)
     for a, b in ((' NB', ' northbound'), (' SB', ' southbound'), (' EB', ' eastbound'), (' WB', ' westbound')):
         s = re.sub(a + r'\b', b, s)
-    return re.sub(r' ?/ ?', ' / ', s)
+    s = re.sub(r'[- ]+(N-S|E-W) Freeway( X)?|[- ]+Stadium (Freewa?y?|In\w+)', '', s).replace('Cmstp&P RR', 'Railroad').replace('Hast', 'Hank Aaron State Trail')
+    s = re.sub(r'^((?:I-|US |WIS )[\d/ ]*\d) ?- ?([NSEW] |)(?=[A-Z0-9])(?!(?:I-|US |WIS ))(.+)$', r'\1 (\2\3)', s)
+    return re.sub(r'\bWis (?=\d)', 'WIS ', re.sub(r' ?/ ?(?!\d)|(?<=[a-z]) ?/ ?', ' / ', s))
 
 
 def bridges():
@@ -115,9 +117,6 @@ def pdf_text(name):
         return subprocess.run(['pdftotext', '-layout', f.name, '-'], capture_output=True, text=True, check=True).stdout
 
 
-WATER = re.compile(r'\b(RIVER|CREEK|CR|SLOUGH|LAKE|FLOWAGE|CHANNEL|BAY)\b')
-
-
 def heights(limits):
     names = {}
     for a, g in rows(HUB % 'STRUCTURES_INVENTORY', "STRUCTURETYPECODE IS NOT NULL"):
@@ -140,6 +139,10 @@ def heights(limits):
             if key in spots and spots[key]['feet'] <= min(feet):
                 continue
             on, under = names.get(m[2]) or names.get(m[2][:7]) or ('', '')
+            if not on and not under:      # not on the structure list: read the names off the row
+                cells = re.split(r'\s{2,}', m[5].strip())
+                on, under = (cells + ['', '', ''])[1:3]
+                on, under = (on, re.sub(r'(?<=[A-Z ])\s*\d+\.\dM .*', '', under)) if '-' in cells[0] else ('', '')
             spots[key] = {'feet': min(feet), 'on': on, 'under': under, 'route': m[1], 'at': (-float(m[4]), float(m[3])), 'row': re.sub(r'\s{2,}', '  ', row.strip())}
     print('height lists dated', dates)
     out = []
@@ -147,7 +150,7 @@ def heights(limits):
         n = r'\b(IH?|USH?|STH)[- /]*(\d+[-/])*0*%s\b' % route
         if not s['on'] and not s['under']:
             print('   no name on the state list: ' + s['row'])
-        deck = 1 if WATER.search(s['under']) or (re.search(n, s['on']) and not re.search(n, s['under'])) else 0
+        deck = 1 if re.search(n, s['on']) and not re.search(n, s['under']) else 0
         sort = 'I-' if route in ('39', '41', '43', '90', '94', '535', '794', '894') else 'US ' if route in ('2', '8', '10', '12', '14', '18', '45', '51', '53', '61', '63', '141', '151') else 'WIS '
         under = neat(s['under'])
         road = neat(s['on']) if deck else under if re.search(r'\d', under) else sort + route + (' (%s)' % under if under else '')
@@ -181,7 +184,10 @@ def stops():
             lon, lat = (-91.90675, 44.907) if num == '61' else (-91.90881, 44.90857)
         if (a['STATUS'] or 'Open') != 'Open':
             print('   rest area %s: %s' % (num, a['STATUS']))
-        road = re.sub(r', Mile Marker', ', mile', a['HIGHWAY']).replace('WIS ', 'WIS ')
+        road = re.sub(r', Mile Marker', ', mile', a['HIGHWAY'])
+        for short, full in (('NB', 'northbound'), ('SB', 'southbound'), ('EB', 'eastbound'), ('WB', 'westbound')):
+            road = re.sub(r',? %s\b' % short, ' ' + full, road)
+        road = road.replace(' eastbound/WB', ', both directions').replace(' eastbound/ westbound', ', both directions')
         rest.append(point(lon, lat, {'p': int(a['TRUCK_PARKING_SPACES'] or 0), 'k': 'rest', 'n': 'Rest Area %s, %s' % (num, name), 'd': road, 't': 1, 'src': 'WisDOT'}))
     for a, g in rows(HUB % 'SAFETY_WEIGHT_ENFORCEMENT_FACILITIES'):
         m = re.match(r'SWEF (\d+) (.*)', a['PROPERTY_NAME'])

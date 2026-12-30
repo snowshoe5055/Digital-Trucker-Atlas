@@ -30,6 +30,7 @@ on:
       - scripts/fetch_washington.py
       - scripts/fetch_idaho.py
       - scripts/fetch_utah.py
+      - scripts/fetch_wisconsin.py
       - scripts/fetch_florida.py
       - scripts/fetch_california.py
       - scripts/fetch_weigh.py
@@ -135,7 +136,7 @@ jobs:
             osmium export --overwrite -f geojsonseq -x print_record_separator=false --geometry-types=linestring \
               /tmp/osm/tolls-$2.osm.pbf -o osm-results/tolls-$2.geojsonseq
           }
-          for st in new-york new-hampshire vermont maine delaware rhode-island connecticut virginia west-virginia north-carolina south-carolina ohio pennsylvania kentucky michigan georgia tennessee florida alabama california indiana alaska puerto-rico mississippi louisiana arkansas missouri iowa minnesota washington idaho utah; do
+          for st in new-york new-hampshire vermont maine delaware rhode-island connecticut virginia west-virginia north-carolina south-carolina ohio pennsylvania kentucky michigan georgia tennessee florida alabama california indiana alaska puerto-rico mississippi louisiana arkansas missouri iowa minnesota washington idaho utah wisconsin; do
             # Mississippi's numbered highways (ms-roads) were added after its first run: fetch it again once to cut them
             if [ -e osm-results/$st.done ] && ! { [ "$st" = mississippi ] && [ ! -e osm-results/ms-roads.geojsonseq ]; }; then
               # Saved before weigh stations were added: pick them out of an old saved copy if there is one,
@@ -319,6 +320,12 @@ jobs:
         id: utah
         continue-on-error: true
         run: python scripts/fetch_utah.py | tee data/raw/ut-report.txt
+      - name: Wisconsin 65 ft routes, bridges, low clearances, spring limits, rest areas, scales (WisDOT, Madison)
+        id: wisconsin
+        continue-on-error: true
+        run: |
+          which pdftotext || (sudo apt-get update -qq > /dev/null && sudo apt-get install -y -qq poppler-utils > /dev/null)
+          python scripts/fetch_wisconsin.py | tee data/raw/wi-report.txt
       - name: Northeast truck restrictions (MA, CT, Baltimore) and OpenStreetMap no-truck streets
         id: northeast
         continue-on-error: true

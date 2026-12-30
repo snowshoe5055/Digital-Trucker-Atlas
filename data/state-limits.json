@@ -2977,30 +2977,79 @@
   },
   "WI": {
    "name": "Wisconsin",
-   "width": "102 in",
-   "height": "13' 6\"",
-   "trailer": "48 ft; 53 ft with kingpin 43 ft or less",
-   "kpra": "43 ft (for 53 ft trailers)",
-   "doubles": "28' 6\" each trailer on designated highways",
-   "overall": "No limit on designated highways; 75 ft for tractor-semitrailers elsewhere; 70 ft for other 2-vehicle combinations",
-   "gross": "80,000 lb on Interstates",
-   "single": "20,000 lb on Interstates (federal)",
-   "tandem": "34,000 lb on Interstates (federal)",
-   "notes": [
-    "Up to 15 miles off designated highways for fuel, food, repairs and similar."
-   ],
-   "sources": [
-    [
-     "Wis. Stat. 348.07 (length)",
-     "https://law.justia.com/codes/wisconsin/chapter-348/section-348-07/"
-    ]
-   ],
+   "width": "102 in (8 ft 6 in)",
+   "height": "13 ft 6 in",
+   "trailer": "53 ft when the kingpin rule is met, else 48 ft. Only 48 ft on the brown dashed roads",
+   "kpra": "43 ft from the kingpin to the axle, for trailers over 48 ft",
+   "doubles": "28 ft 6 in each trailer, on designated long truck routes",
+   "overall": "No limit on designated long truck routes. 75 ft for a tractor and trailer on other state highways; 65 ft on the brown dashed roads and on local roads. Other two-vehicle combinations 70 ft; single truck 45 ft",
+   "gross": "80,000 lb. Natural gas trucks may add up to 2,000 lb",
+   "single": "20,000 lb; 11,000 lb on one wheel",
+   "tandem": "34,000 lb",
+   "speed": "Same as cars: up to 70 mph on Interstates and freeways",
+   "lanes": "None found for trucks only. Follow the signs",
+   "idle": "No state limit found",
+   "chain": "Not required. Chains are allowed when snow or ice calls for them (347.45)",
+   "frost": "Spring: some state highways are posted at 6 tons an axle, 10 tons a tandem and 24 tons gross, usually from the second week of March to late April or early May (red dots). Counties and towns post their own roads",
    "apu": {
     "amount": "550 lb",
     "rule": "Written weight certification; show it works at all times.",
     "cite": "Wis. Stat. 348.15(3)(f), (h)",
     "url": "https://afdc.energy.gov/fuels/laws/IR?state=wi"
-   }
+   },
+   "notes": [
+    "Brown dashed roads (about 1,800 miles): 65 ft for the whole truck, 48 ft trailers, no doubles (Trans 276.065).",
+    "Up to 15 miles off designated routes is allowed for fuel, food, repairs and loading. That does not work from a 75 ft road.",
+    "Class B roads: many county, town and city roads carry only 60 percent of the normal weights, except for pickup and delivery there. Look for the signs.",
+    "Bridges: 485 posted or closed, state and local, most with one limit for every truck.",
+    "Low bridges: about 130 spots under 15 ft on state highways. Local roads are not on WisDOT's list. The lowest are the railroad bridges on WIS 32 in South Milwaukee and Milwaukee, near 13 ft 1 in.",
+    "I-43 and I-94 in Milwaukee: WisDOT lists 13 ft 6 in under Chase Avenue and 13 ft 9 in at the Stadium Interchange.",
+    "Weigh stations: over 10,000 lb must stop when open. 13 on the map.",
+    "Madison: truck routes in blue. No Milwaukee truck route data found; heavy trucks there go by the signs.",
+    "Permits and length questions: WisDOT, 608-266-7320."
+   ],
+   "sources": [
+    [
+     "Wis. Stat. 348.07 (length)",
+     "https://law.justia.com/codes/wisconsin/chapter-348/section-348-07/"
+    ],
+    [
+     "Trans 276 (truck routes and lengths)",
+     "https://docs.legis.wisconsin.gov/code/admin_code/trans/276.pdf"
+    ],
+    [
+     "65 ft routes (Trans 276.065)",
+     "https://www.law.cornell.edu/regulations/wisconsin/Wis-Admin-Code-SS-Trans-276-065"
+    ],
+    [
+     "WisDOT long truck map",
+     "https://wisconsindot.gov/Pages/dmv/com-drv-vehs/mtr-car-trkr/truck-routes.aspx"
+    ],
+    [
+     "WisDOT weight limits (SP4075)",
+     "https://www.wisconsindot.gov/Documents/formdocs/sp4075.pdf"
+    ],
+    [
+     "WisDOT spring posted roads",
+     "https://wisconsindot.gov/Pages/dmv/com-drv-vehs/mtr-car-trkr/ssnl-wt-rsrctns/postedroads.aspx"
+    ],
+    [
+     "Trans 312 (weigh stations)",
+     "https://docs.legis.wisconsin.gov/code/admin_code/trans/312"
+    ],
+    [
+     "Truck speeds (GHSA)",
+     "https://www.ghsa.org/state-laws/states/wisconsin"
+    ],
+    [
+     "Tire chains (347.45)",
+     "https://codes.findlaw.com/wi/vehicles-ch-340-to-351/wi-st-347-45/"
+    ],
+    [
+     "APU and natural gas weight (U.S. DOE)",
+     "https://afdc.energy.gov/fuels/laws/IR?state=wi"
+    ]
+   ]
   },
   "WY": {
    "name": "Wyoming",
