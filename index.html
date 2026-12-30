@@ -3532,8 +3532,8 @@
     }
 
     // ---------- Nebraska (NDOT posted and closed bridges) ----------
-    // scripts/fetch_nebraska.py -> data/neb-truck.geojson. k: bridge (g one number for every truck; or a single truck, b tractor-trailer, d truck and trailer, tons;
-    // c = closed; x 1 = listed as "Other", x 2 = weight limit with no number; s = state bridge; w where, y county)
+    // scripts/fetch_nebraska.py -> data/neb-truck.geojson. k: bridge (g the only number on the list; or a single truck, b tractor-trailer, d truck and trailer, tons;
+    // c = closed; x 1 = listed as "Other", x 2 = weight limit with no number; s = state bridge; w where, y county, r what the sign says)
     function nebInfo(p) {
       const name = (p.n || 'Bridge') + (p.o ? ' over ' + p.o : '');
       const where = [p.w ? p.w.charAt(0).toUpperCase() + p.w.slice(1) + '.' : '', p.y ? p.y + ' County.' : ''].filter(x => x);
@@ -3547,8 +3547,9 @@
       }
       return {
         kind: 'weight', badge: (p.g || p.b || p.a) + ' T', title: 'Bridge weight limit', name: name,
-        desc: (p.g ? ['Any truck: ' + p.g + ' tons total weight.']
-          : [p.a ? 'Single truck: ' + p.a + ' tons.' : '', p.b ? 'Tractor-trailer: ' + p.b + ' tons.' : '', p.d ? 'Truck and trailer: ' + p.d + ' tons.' : ''].filter(x => x)).concat(where).join('\n'),
+        desc: (p.g ? ['The list has one number: ' + p.g + ' tons.', p.r ? '' : p.s ? 'On the state highway signs we checked, that is for a single truck, with no number for a tractor-trailer. Read the sign.'
+            : 'It can be for every truck or only for a single truck. Read the sign.']
+          : [p.a ? 'Single truck: ' + p.a + ' tons.' : '', p.b ? 'Tractor-trailer: ' + p.b + ' tons.' : '', p.d ? 'Truck and trailer: ' + p.d + ' tons.' : '']).concat(p.r || '', where).filter(x => x).join('\n'),
         note: note
       };
     }

@@ -1,11 +1,13 @@
 """Nebraska: posted and closed bridges, low clearances in Lincoln, rest areas, weigh stations.
 
-Writes data/neb-truck.geojson         k bridge = posted bridge (g one number for every truck; or a single truck, b tractor-trailer, d truck and trailer, tons;
-                                       c 1 = closed; x 1 = on the state's list as "Other", x 2 = weight limit with no number; s 1 = state bridge; w where, y county)
+Writes data/neb-truck.geojson         k bridge = posted bridge (g the only number on the list; or a single truck, b tractor-trailer, d truck and trailer, tons;
+                                       c 1 = closed; x 1 = on the state's list as "Other", x 2 = weight limit with no number; s 1 = state bridge; w where, y county, r what the sign says)
        data/neb-clearances.geojson    typed below: the City of Lincoln's bridge list and signs read in Street View
        data/official-stops/NE-rest.geojson and NE-weigh.geojson
 
-NDOT refreshes its posted and closed bridge layers every day. SignType...: the tons on the sign, "24T" for that kind of truck, "24G" = one gross limit.
+NDOT refreshes its posted and closed bridge layers every day. SignType...: the tons on the sign, "24T" for that kind of truck. "24G" = the list has one number. In Street View
+that was two kinds of sign: "WEIGHT LIMIT 5 TONS" for everybody (Stanton, 14th Street), and on state roads the sign with three trucks and tons only beside
+the single truck (NE 16, NE 40, US 20). So the map says to read the sign.
 Road and creek names come from NDOT's list of all bridges (same structure number).
 The layers may be used with credit to NDOT; no promise that they are complete or right.
 Run offline: python scripts/fetch_nebraska.py FOLDER (with the LAYERS as .geojson files in it).
@@ -27,7 +29,7 @@ LAYERS = {
 CLEARANCES = [   # inches, spot, road, over, source (l = City of Lincoln bridge list, s = sign read in Street View), words
     (162, -96.65363, 40.85113, 'N 48th Street, Lincoln', 'the BNSF railroad', 's', "The sign says 13' 6\" (picture from April 2025). The city's own list says 13' 9\"."),
     (166, -96.80848, 40.81367, 'US 6 (W O Street), west of Lincoln', 'the railroad', 's', "The sign on the bridge says 13' 10\" (picture from March 2025)."),
-    (148, -96.71274, 40.81366, 'the streets under the Harris Overpass (O Street), Lincoln', 'the overpass, between Canopy Street and 8th Street', 'l', ''),
+    (148, -96.71274, 40.81366, 'the streets between Canopy Street and 8th Street, Lincoln', 'the Harris Overpass (O Street)', 'l', ''),
     (165, -96.64196, 40.85724, 'Havelock Avenue westbound, Lincoln', 'the BNSF railroad', 'l', ''),
     (177, -96.70130, 40.83916, 'US 6 (Cornhusker Highway), Lincoln', 'N 14th Street', 'l', ''),
     (116, -96.67707, 40.79621, 'Garfield Street, Lincoln', 'the Rock Island trail bridge', 'l', ''),
@@ -62,6 +64,12 @@ NAMES = {   # rows whose own words don't read well: road, over
     'S026 15009R': ('US 26 and NE 61 southbound (Ogallala)', 'Railroad Street and the railroad'), 'S051 03644': ('NE 51 (Decatur toll bridge)', 'the Missouri River'), 'S075 18205L': ('US 75 and US 77 (Dakota City)', 'the railroad and a county road'),
     'S075 18205R': ('US 75 and US 77 (Dakota City)', 'the railroad and a county road'), 'S275 18910': ('US 275 (L Street, Omaha)', 'US 75 (Kennedy Freeway)'), 'S080 14567': ('NE Link 51C (Paxton exit)', None),
     'S080 30569': ('NE Link 40C (Alda exit)', None), 'S077 06207L': ('S Coddington Avenue (Lincoln)', None), 'S180 00164': ('Adams Street (Lincoln)', None),
+}
+SIGNS = {   # read in Street View, December 2026; w words
+    'S012 15268': 'The sign in August 2024: 11 tons for a single truck, 16 for a tractor-trailer, 29 for a truck and trailer.',
+    'S016 01890': 'The sign (picture from May 2024) has 23 tons beside the single truck and no number for a tractor-trailer.',
+    'S020 36120': 'The sign (picture from July 2026) has a number beside the single truck only, none for a tractor-trailer.',
+    'S040 06642': 'The sign (picture from September 2026) has 23 tons beside the single truck and no number for a tractor-trailer.',
 }
 SMALL = {'Of', 'And', 'At', 'The', 'In', 'To'}
 
@@ -199,6 +207,7 @@ def bridges():
              'y': (b.get('County') or '').strip() or re.sub(r' County$', '', p['Owner']) * p['Owner'].endswith(' County'), 's': int(p['MapLayer'] != 'LocalSystem')}
         fix = NAMES.get(key, (None, None))
         q['n'], q['o'] = fix[0] or q['n'], fix[1] or q['o']
+        q['r'] = SIGNS.get(key)
         if is_closed:
             q['c'] = 1
         else:
