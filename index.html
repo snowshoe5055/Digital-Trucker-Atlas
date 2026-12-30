@@ -862,6 +862,7 @@
         { file: 'data/id-truck.geojson', zoom: 6, box: [-117.3, 41.9, -111.0, 49.1], load: loadIdaho },
         { file: 'data/az-truck.geojson', zoom: 6, box: [-114.9, 31.2, -109.0, 37.1], load: loadArizona },
         { file: 'data/tx-truck.geojson', zoom: 7, box: [-106.7, 25.8, -93.5, 36.6], load: loadTexas },
+        { file: 'data/ok-truck.geojson', zoom: 7, box: [-103.1, 33.6, -94.4, 37.1], load: loadOklahoma },
         { file: 'data/wi-truck.geojson', zoom: 6, box: [-92.9, 42.4, -86.7, 47.1], load: loadWisconsin },
         { file: 'data/ut-truck.geojson', zoom: 6, box: [-114.1, 36.9, -109.0, 42.1], load: loadUtah },
         { file: 'data/wa-truck.geojson', zoom: 6, box: [-124.9, 45.5, -116.9, 49.1], load: loadWashington },
@@ -1605,6 +1606,16 @@
           detail: [p.sign ? (p.sign === 2 ? 'On the sign: ' : 'Sign, as mapped by volunteers: ') + feetLabel(Number(p.inches)) + '.' : 'From the federal bridge list. The sign can be lower.', p.d || '',
                    Number(p.inches) < 168 ? 'TxDOT also lists it as under 14 ft.' : 'TxDOT lists it as under 14 ft.'].filter(x => x).join('\n'),
           source: 'TxDOT low bridge list (2025); height from ' + (p.sign === 2 ? 'the sign in Street View, checked December 2026' : p.sign ? 'OpenStreetMap' : 'the FHWA National Bridge Inventory')
+        }) },
+      { file: 'data/ok-clearances.geojson', box: [-103.1, 33.6, -94.4, 37.1], name: 'Oklahoma low clearances', spot: p => ({
+          id: 'ok' + p.id,
+          inches: Number(p.inches),   // the lower of the two signs; the measured height where there is no sign
+          where: 'On ' + p.road + (p.over ? ', under ' + p.over : '') + (p.y ? '. ' + p.y + ' County' : ''),
+          detail: [p.d || '',
+                   p.post ? 'Sign on ODOT\'s bridge list: ' + feetLabel(Number(p.post)) + '.' : '',
+                   p.sign && Number(p.sign) !== Number(p.post) ? 'Sign as mapped by volunteers: ' + feetLabel(Number(p.sign)) + '.' : '',
+                   p.min && !p.post && !p.sign ? 'Measured by ODOT: ' + feetLabel(Number(p.min)) + '. A sign is mostly a few inches lower.' : ''].filter(x => x).join('\n'),
+          source: String(p.id)[0] === 'L' ? 'ODOT restriction list, December 18, 2026' : 'ODOT bridge list, December 2026' + (p.sign ? '; OpenStreetMap' : '')
         }) },
       { file: 'data/az-clearances.geojson', box: [-114.9, 31.2, -109.0, 37.1], name: 'Arizona low clearances', spot: p => ({
           id: 'az' + p.id,
@@ -3412,6 +3423,61 @@
                   'text-size': 11, 'text-offset': [0, 1.3], 'text-anchor': 'top' },
         paint: { 'text-color': '#3e2723', 'text-halo-color': 'white', 'text-halo-width': 1.5 } });
       tapLayers.unshift({ id: 'tx-bridges', info: txInfo });
+    }
+
+    // ---------- Oklahoma (ODOT posted and closed bridges; Enid truck routes) ----------
+    // scripts/fetch_oklahoma.py -> data/ok-truck.geojson. k: bridge (a straight truck, b tractor-trailer, d doubles, tons; c = closed; w where, y county), route
+    function okInfo(p) {
+      if (p.k === 'route') {
+        return {
+          kind: 'va', badge: 'TRUCK', title: 'Enid truck route', name: p.n,
+          desc: 'In Enid, trucks stay on the truck routes. The state highways are truck routes too.\nWatch for low bridges: a truck route is not a height check.',
+          note: 'Source: City of Enid map (2019) and City Code 6-1-14. Follow the signs.'
+        };
+      }
+      const name = (p.n || 'Bridge') + (p.o ? ' over ' + p.o : '');
+      const where = (p.w ? [p.w + '.'] : []).concat(p.y ? [p.y + ' County.'] : []);
+      if (p.c) {
+        return {
+          kind: 'restrict', badge: 'CLOSED', title: 'Bridge closed', name: name,
+          desc: (/^(US|SH|I-)/.test(p.n || '') ? ['ODOT lists this bridge as closed. Traffic may be on the bridge next to it or on a detour.'] : []).concat(where).join('\n'),
+          note: 'Source: ODOT bridge list, December 2026.'
+        };
+      }
+      const same = p.a && p.a === p.b && p.b === p.d;
+      return {
+        kind: 'weight', badge: (p.b || p.a) + ' T', title: 'Bridge weight limit', name: name,
+        desc: (same || !p.b ? ['Any truck: ' + p.a + ' tons.']
+          : ['Straight truck: ' + p.a + ' tons.', 'Tractor-trailer: ' + p.b + ' tons.'].concat(p.d ? ['Doubles: ' + p.d + ' tons.'] : [])).concat(where).join('\n'),
+        note: 'Source: ODOT bridge list, December 2026. Go by the sign.'
+      };
+    }
+
+    async function loadOklahoma() {
+      let data;
+      try {
+        data = await loadFile('data/ok-truck.geojson', 'Oklahoma truck limits', loadOklahoma);
+      } catch (err) {
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      data.features.forEach(f => { if (f.properties.k === 'bridge') ownSpots.add(spotKey(...f.geometry.coordinates)); });
+      if (bridgesReady) drawBridges(cellsInView(BRIDGE_CELL));
+      map.addSource('ok', { type: 'geojson', data: data, attribution: 'ODOT, City of Enid' });
+      const kind = k => ['==', ['get', 'k'], k];
+      map.addLayer({ id: 'ok-route', type: 'line', source: 'ok', minzoom: 10, filter: kind('route'), layout: { 'line-cap': 'round' },
+        paint: { 'line-color': '#1f6fd1', 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 1.2, 14, 4] } });
+      map.addLayer({ id: 'ok-route-tap', type: 'line', source: 'ok', minzoom: 10, filter: kind('route'), paint: { 'line-width': 20, 'line-opacity': 0 } });
+      tapLayers.push({ id: 'ok-route-tap', info: okInfo, before: null });
+      const closed = ['has', 'c'];
+      map.addLayer({ id: 'ok-bridges', type: 'circle', source: 'ok', minzoom: 9, filter: kind('bridge'),
+        paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 2, 14, 8], 'circle-color': 'white',
+                 'circle-stroke-color': ['case', closed, '#d7191c', '#5d4037'], 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 9, 1.2, 12, 2] } });
+      map.addLayer({ id: 'ok-bridge-labels', type: 'symbol', source: 'ok', minzoom: 11, filter: kind('bridge'),
+        layout: { 'text-font': ['Noto Sans Bold'], 'text-field': ['case', closed, 'CLOSED', ['concat', ['to-string', ['coalesce', ['get', 'b'], ['get', 'a']]], ' T']],
+                  'text-size': 11, 'text-offset': [0, 1.3], 'text-anchor': 'top' },
+        paint: { 'text-color': '#3e2723', 'text-halo-color': 'white', 'text-halo-width': 1.5 } });
+      tapLayers.unshift({ id: 'ok-bridges', info: okInfo });
     }
 
     // ---------- North Carolina (NCDOT Road Characteristics: TrkRoute and PostedRoute) ----------

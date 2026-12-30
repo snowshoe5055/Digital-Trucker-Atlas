@@ -34,6 +34,7 @@ on:
       - scripts/fetch_dc.py
       - scripts/fetch_arizona.py
       - scripts/fetch_texas.py
+      - scripts/fetch_oklahoma.py
       - scripts/fetch_florida.py
       - scripts/fetch_california.py
       - scripts/fetch_weigh.py
@@ -139,7 +140,7 @@ jobs:
             osmium export --overwrite -f geojsonseq -x print_record_separator=false --geometry-types=linestring \
               /tmp/osm/tolls-$2.osm.pbf -o osm-results/tolls-$2.geojsonseq
           }
-          for st in new-york new-hampshire vermont maine delaware rhode-island connecticut virginia west-virginia north-carolina south-carolina ohio pennsylvania kentucky michigan georgia tennessee florida alabama california indiana alaska puerto-rico mississippi louisiana arkansas missouri iowa minnesota washington idaho utah wisconsin arizona texas; do
+          for st in new-york new-hampshire vermont maine delaware rhode-island connecticut virginia west-virginia north-carolina south-carolina ohio pennsylvania kentucky michigan georgia tennessee florida alabama california indiana alaska puerto-rico mississippi louisiana arkansas missouri iowa minnesota washington idaho utah wisconsin arizona texas oklahoma; do
             # Mississippi's numbered highways (ms-roads) were added after its first run: fetch it again once to cut them
             if [ -e osm-results/$st.done ] && ! { [ "$st" = mississippi ] && [ ! -e osm-results/ms-roads.geojsonseq ]; }; then
               # Saved before weigh stations were added: pick them out of an old saved copy if there is one,
@@ -337,6 +338,10 @@ jobs:
         id: texas
         continue-on-error: true
         run: python scripts/fetch_texas.py | tee data/raw/tx-report.txt
+      - name: Oklahoma posted bridges, low bridges, Enid truck routes, rest areas (ODOT, Enid)
+        id: oklahoma
+        continue-on-error: true
+        run: python scripts/fetch_oklahoma.py | tee data/raw/ok-report.txt
       - name: DC truck routes, posted heights and bridge weights (DDOT)
         id: dc
         continue-on-error: true

@@ -50,6 +50,7 @@ OSM_STATES = {'new-hampshire': 'NH', 'vermont': 'VT', 'maine': 'ME', 'delaware':
               'minnesota': 'MN',     # town bans; MnDOT, Minneapolis and St. Paul data are in data/mn-truck
               'idaho': 'ID',         # town bans; ITD data are in data/id-truck
               'arizona': 'AZ',       # town bans; ADOT data are in data/az-truck
+              'oklahoma': 'OK',      # town bans; ODOT and Enid data are in data/ok-truck
               'texas': 'TX',         # town bans; TxDOT and city truck routes are in data/tx-truck
               'wisconsin': 'WI',     # town bans; WisDOT and Madison data are in data/wi-truck
               'utah': 'UT',          # town bans; UDOT and Salt Lake City data are in data/ut-truck
@@ -82,7 +83,7 @@ RAW = 'data/raw/northeast'
 MA_NOT_A_BAN = {'1', '12'}   # 1 open to all vehicles, 12 a hazardous-cargo truck route (not an exclusion)
 MIN_PIECES = {'ma': 200, 'ct': 50, 'ctpk': 10, 'bal': 200,
               'osm-NH': 5, 'osm-VT': 5, 'osm-ME': 5, 'osm-DE': 5, 'osm-RI': 5, 'osm-CT': 5, 'osm-CTPK': 20, 'osm-VA': 5, 'osm-WV': 5, 'osm-NC': 5, 'osm-SC': 5,
-              'osm-OH': 5, 'osm-PA': 5, 'osm-KY': 5, 'osm-MI': 5, 'osm-GA': 5, 'osm-TN': 5, 'osm-FL': 5, 'osm-AL': 5, 'osm-CA': 5, 'osm-IN': 5, 'osm-AK': 1, 'osm-PR': 1, 'osm-MS': 5, 'osm-LA': 5, 'osm-AR': 5, 'osm-MO': 5, 'osm-IA': 5, 'osm-MN': 5, 'osm-WA': 5, 'osm-ID': 2, 'osm-UT': 2, 'osm-WI': 5, 'osm-AZ': 2, 'osm-TX': 5, 'osm-NY': 5, 'wv511': 5}
+              'osm-OH': 5, 'osm-PA': 5, 'osm-KY': 5, 'osm-MI': 5, 'osm-GA': 5, 'osm-TN': 5, 'osm-FL': 5, 'osm-AL': 5, 'osm-CA': 5, 'osm-IN': 5, 'osm-AK': 1, 'osm-PR': 1, 'osm-MS': 5, 'osm-LA': 5, 'osm-AR': 5, 'osm-MO': 5, 'osm-IA': 5, 'osm-MN': 5, 'osm-WA': 5, 'osm-ID': 2, 'osm-UT': 2, 'osm-WI': 5, 'osm-AZ': 2, 'osm-TX': 5, 'osm-OK': 2, 'osm-NY': 5, 'wv511': 5}
 
 
 def get(url, params, tries=3):
