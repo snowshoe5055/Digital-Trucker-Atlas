@@ -1920,18 +1920,55 @@
    "height": "14' 6\"",
    "trailer": "53 ft",
    "kpra": "Not set",
-   "doubles": "65 ft for both trailers together (not counting the tractor)",
-   "overall": "65 ft for combinations; single vehicle 40 ft",
-   "gross": "80,000 lb on Interstates; 94,000 lb on US and state routes",
+   "doubles": "65 ft for both trailers together, with the hitch (not counting the tractor)",
+   "overall": "No overall limit for a tractor with one semitrailer. Most other combinations: 65 ft. Single vehicle: 40 ft on the state's sheet",
+   "gross": "80,000 lb on Interstates. US and state routes: up to 94,000 lb if your axles fit the bridge table",
    "single": "20,000 lb",
    "tandem": "34,000 lb",
    "notes": [
-    "Single wheel 10,000 lb."
+    "Height: over 12 ft 6 in, the law makes the owner and driver pay for any overhead damage, even though 14 ft 6 in is legal.",
+    "Crossing a posted bridge over its tons: the law makes the truck's owner pay for the damage.",
+    "White dots with tons are posted bridges, about 3,100, mostly on county and township roads. Tap for the tons by kind of truck.",
+    "When the list has only one number, read the sign. On the state highway signs we checked (NE 16, NE 40, US 20) it is for a single truck, not a tractor-trailer. On small county and town bridges it can be for every truck.",
+    "Tractor-trailer limits on state roads: NE 12 near Verdel 19 tons, NE 91 east of Nickerson 31, NE 94 at Pender 32, NE 11 north of Wood River 34, NE 51 Decatur bridge 35.",
+    "SIGN and CHECK mean NDOT lists a restriction with no number. Two of those are on I-80 near Paxton.",
+    "Low spots in Lincoln: N 48th Street (railroad) 13 ft 6 in, Havelock Avenue westbound 13 ft 9 in, US 6 W O Street (railroad) 13 ft 10 in, under the Harris Overpass 12 ft 4 in.",
+    "Rest areas: 10 hours at most. The two Sidney rest areas closed for rebuilding in 2024. Check 511.nebraska.gov before you count on them.",
+    "Omaha: trucks must use the city's truck routes. We don't have permission to show that map yet, so follow the signs.",
+    "Over 80,000 lb on the Interstate needs a Conditional Interstate Use Permit."
    ],
    "sources": [
     [
      "NDOT legal sizes and weights",
      "https://dot.nebraska.gov/media/y1idsekz/legal-sizes-weights.pdf"
+    ],
+    [
+     "Neb. Rev. Stat. 60-6,290 (length)",
+     "https://nebraskalegislature.gov/laws/statutes.php?statute=60-6,290"
+    ],
+    [
+     "Neb. Rev. Stat. 60-6,294 (weight)",
+     "https://nebraskalegislature.gov/laws/statutes.php?statute=60-6,294"
+    ],
+    [
+     "Neb. Rev. Stat. 60-6,186 (speed)",
+     "https://nebraskalegislature.gov/laws/statutes.php?statute=60-6,186"
+    ],
+    [
+     "Neb. Rev. Stat. 60-6,250 (chains)",
+     "https://nebraskalegislature.gov/laws/statutes.php?statute=60-6,250"
+    ],
+    [
+     "Nebraska State Patrol scales",
+     "https://statepatrol.nebraska.gov/divisions/field-services/carrier-enforcement"
+    ],
+    [
+     "NDOT rest area rules",
+     "https://dot.nebraska.gov/media/5xvfqd5n/123861-z6-attachment-c-rest-area-rules-regs.pdf"
+    ],
+    [
+     "GAO-15-235SP: Nebraska",
+     "https://files.gao.gov/special.pubs/gao-15-235sp/ne.htm"
     ]
    ],
    "apu": {
@@ -1939,7 +1976,15 @@
     "rule": "Applies to gross and axle limits, for the equipment's weight.",
     "cite": "Neb. Rev. Stat. 60-6,294",
     "url": "https://afdc.energy.gov/fuels/laws/IR?state=ne"
-   }
+   },
+   "speed": "Go by the signs. Same as cars. State law allows up to 75 mph on rural Interstates, 70 on expressways, 65 on other state highways, 55 on paved county roads and 50 on gravel",
+   "lanes": "No truck-only rule. Everyone keeps right except to pass",
+   "idle": "No statewide limit found. Check city rules",
+   "chain": "Not required by season. Chains are allowed when snow or ice makes them needed",
+   "frost": "The state and counties can lower axle limits on their roads in spring. Follow the posted signs",
+   "credit": [
+    "NDOT"
+   ]
   },
   "NV": {
    "name": "Nevada",

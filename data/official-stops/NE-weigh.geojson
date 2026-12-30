@@ -1,0 +1,13 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","properties":{"n":"Waverly West weigh station","d":"I-80 westbound, mile 416","src":"Nebraska State Patrol, USGS aerial photos"},"geometry":{"type":"Point","coordinates":[-96.46082,40.92351]}},
+{"type":"Feature","properties":{"n":"Waverly East weigh station","d":"I-80 eastbound, mile 416","src":"Nebraska State Patrol, USGS aerial photos"},"geometry":{"type":"Point","coordinates":[-96.46036,40.92238]}},
+{"type":"Feature","properties":{"n":"North Platte weigh station","d":"I-80 eastbound, mile 181","src":"Nebraska State Patrol, USGS aerial photos"},"geometry":{"type":"Point","coordinates":[-100.69657,41.09989]}},
+{"type":"Feature","properties":{"n":"North Platte weigh station","d":"I-80 westbound, mile 181","src":"Nebraska State Patrol, USGS aerial photos"},"geometry":{"type":"Point","coordinates":[-100.68966,41.09968]}},
+{"type":"Feature","properties":{"n":"North Platte weigh station","d":"US 30, mile 181, east of North Platte, both directions","src":"Nebraska State Patrol, USGS aerial photos"},"geometry":{"type":"Point","coordinates":[-100.7045,41.1336]}},
+{"type":"Feature","properties":{"n":"Fremont weigh station","d":"US 77, mile 123.7, in the middle of the road, both directions","src":"Nebraska State Patrol, USGS aerial photos"},"geometry":{"type":"Point","coordinates":[-96.50215,41.57322]}},
+{"type":"Feature","properties":{"n":"Nebraska City weigh station","d":"NE 2, mile 501, in the middle of the road, both directions","src":"Nebraska State Patrol, USGS aerial photos"},"geometry":{"type":"Point","coordinates":[-95.9448,40.67483]}},
+{"type":"Feature","properties":{"n":"Hebron Expressway weigh station","d":"US 81, mile 6.5, in the middle of the road, both directions","src":"Nebraska State Patrol, USGS aerial photos"},"geometry":{"type":"Point","coordinates":[-97.61412,40.09644]}},
+{"type":"Feature","properties":{"n":"Hebron weigh station","d":"US 136, mile 129, both directions","src":"Nebraska State Patrol, USGS aerial photos"},"geometry":{"type":"Point","coordinates":[-97.5832,40.14693]}},
+{"type":"Feature","properties":{"n":"O'Neill weigh station","d":"US 20 and US 275 junction, southeast of Inman","src":"Nebraska State Patrol, USGS aerial photos"},"geometry":{"type":"Point","coordinates":[-98.455,42.33483]}},
+{"type":"Feature","properties":{"n":"Waverly weigh station","d":"US 6, mile 327, northeast of Waverly","src":"Nebraska State Patrol, USGS aerial photos"},"geometry":{"type":"Point","coordinates":[-96.5085,40.92655]}}
+]}

@@ -1,0 +1,8 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","properties":{"id":1,"inches":162,"road":"N 48th Street, Lincoln","over":"the BNSF railroad","sign":1,"d":"The sign says 13' 6\" (picture from April 2025). The city's own list says 13' 9\"."},"geometry":{"type":"Point","coordinates":[-96.65363,40.85113]}},
+{"type":"Feature","properties":{"id":2,"inches":166,"road":"US 6 (W O Street), west of Lincoln","over":"the railroad","sign":1,"d":"The sign on the bridge says 13' 10\" (picture from March 2025)."},"geometry":{"type":"Point","coordinates":[-96.80848,40.81367]}},
+{"type":"Feature","properties":{"id":3,"inches":148,"road":"the streets between Canopy Street and 8th Street, Lincoln","over":"the Harris Overpass (O Street)"},"geometry":{"type":"Point","coordinates":[-96.71274,40.81366]}},
+{"type":"Feature","properties":{"id":4,"inches":165,"road":"Havelock Avenue westbound, Lincoln","over":"the BNSF railroad"},"geometry":{"type":"Point","coordinates":[-96.64196,40.85724]}},
+{"type":"Feature","properties":{"id":5,"inches":177,"road":"US 6 (Cornhusker Highway), Lincoln","over":"N 14th Street"},"geometry":{"type":"Point","coordinates":[-96.7013,40.83916]}},
+{"type":"Feature","properties":{"id":6,"inches":116,"road":"Garfield Street, Lincoln","over":"the Rock Island trail bridge"},"geometry":{"type":"Point","coordinates":[-96.67707,40.79621]}}
+]}
