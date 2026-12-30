@@ -3591,7 +3591,7 @@
     let alabamaFederal = [];
     function alInfo(p) {
       return {
-        kind: 'weight', badge: p.b ? p.b + ' T' : 'POSTED', title: 'Bridge weight limit', name: p.n + ' over ' + p.o,
+        kind: 'weight', badge: p.b ? p.b + ' T' : 'LIMIT', title: 'Bridge weight limit', name: p.n + ' over ' + p.o,
         desc: [p.a ? 'Straight truck: ' + p.a + ' tons.' : '', p.b ? 'Tractor-trailer: ' + p.b + ' tons.' : '',
                p.a || p.b ? 'Read from the sign, December 2026.' : 'The state has a weight limit sign here, but its map doesn\'t give the tons. Read the sign before you cross.',
                'Mile ' + p.m + '. Bridge ' + p.bin + '.'].filter(x => x).join('\n'),
@@ -3614,7 +3614,7 @@
         paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 7, 4, 14, 8], 'circle-color': 'white',
                  'circle-stroke-color': '#5d4037', 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 7, 2, 12, 2.5] } });
       map.addLayer({ id: 'al-bridge-labels', type: 'symbol', source: 'al', minzoom: 9,
-        layout: { 'text-font': ['Noto Sans Bold'], 'text-field': ['case', ['has', 'b'], ['concat', ['to-string', ['get', 'b']], ' T'], 'POSTED'],
+        layout: { 'text-font': ['Noto Sans Bold'], 'text-field': ['case', ['has', 'b'], ['concat', ['to-string', ['get', 'b']], ' T'], 'LIMIT'],
                   'text-size': 11, 'text-offset': [0, 1.3], 'text-anchor': 'top' },
         paint: { 'text-color': '#3e2723', 'text-halo-color': 'white', 'text-halo-width': 1.5 } });
       tapLayers.unshift({ id: 'al-bridges', info: alInfo });
