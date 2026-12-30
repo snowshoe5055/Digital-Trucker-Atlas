@@ -1,0 +1,6 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","properties":{"n":"US 231 / AL 53","o":"a small creek, 3 miles north of the St. Clair County line, near Oneonta","m":248.9,"bin":"002844","fed":[-86.3732,33.92612]},"geometry":{"type":"Point","coordinates":[-86.3732,33.92612]}},
+{"type":"Feature","properties":{"n":"US 278 / AL 69 (3rd Street SE, Cullman)","o":"the CSX railroad","m":244.3,"bin":"007755","fed":[-86.84246,34.17538],"t":32},"geometry":{"type":"Point","coordinates":[-86.8424,34.17547]}},
+{"type":"Feature","properties":{"n":"AL 37 (Tank Hill Road, near Daleville)","o":"the Wiregrass Central railroad","m":0.7,"bin":"016258","fed":[-85.7332,31.31416],"t":29,"e":30},"geometry":{"type":"Point","coordinates":[-85.73317,31.31437]}},
+{"type":"Feature","properties":{"n":"AL 212 (West Bridge Street, Wetumpka)","o":"the Coosa River","m":0.8,"bin":"000928","fed":[-86.25226,32.59007],"t":30},"geometry":{"type":"Point","coordinates":[-86.20694,32.53841]}}
+]}

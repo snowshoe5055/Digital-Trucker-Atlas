@@ -89,7 +89,8 @@
     "Off Interstates police allow 10% over the axle and gross limits before writing a ticket; there is no tolerance on Interstates.",
     "Counties may set lower limits on county roads. If weighed on a portable scale, you may ask for a certified platform scale within 10 miles.",
     "Mobile: no trucks in the Bankhead Tunnel (US 98, 12 ft); no hazmat in the Wallace Tunnels (I-10): use the signed detour.",
-    "On the map: OpenStreetMap no-truck streets, federal bridges and hazmat routes. ALDOT publishes no truck route or restriction map data."
+    "State bridges with weight limit signs (ALDOT map, January 2026): US 278 / AL 69 in Cullman (sign: 32 tons), AL 212 in Wetumpka (30 tons), AL 37 near Daleville (29 tons) and US 231 / AL 53 near Oneonta (read the sign). County and city bridges come from the federal list.",
+    "On the map: OpenStreetMap no-truck streets, federal bridges and hazmat routes. ALDOT publishes no truck route map data."
    ],
    "sources": [
     [
@@ -133,6 +134,7 @@
    "chain": "None found: chains are allowed when needed for snow or ice, but not required.",
    "frost": "None found: no seasonal weight cuts. ALDOT and counties can post lower limits on roads and bridges.",
    "credit": [
+    "ALDOT",
     "OpenStreetMap contributors"
    ]
   },

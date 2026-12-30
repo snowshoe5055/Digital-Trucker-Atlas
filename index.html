@@ -864,6 +864,7 @@
         { file: 'data/az-truck.geojson', zoom: 6, box: [-114.9, 31.2, -109.0, 37.1], load: loadArizona },
         { file: 'data/tx-truck.geojson', zoom: 7, box: [-106.7, 25.8, -93.5, 36.6], load: loadTexas },
         { file: 'data/co-truck.geojson', zoom: 6, box: [-109.1, 36.95, -102.0, 41.05], load: loadColorado },
+        { file: 'data/al-truck.geojson', zoom: 7, box: [-88.6, 30.1, -84.8, 35.1], load: loadAlabama },
         { file: 'data/ks-truck.geojson', zoom: 7, box: [-102.1, 36.95, -94.55, 40.05], load: loadKansas },
         { file: 'data/ok-truck.geojson', zoom: 7, box: [-103.1, 33.6, -94.4, 37.1], load: loadOklahoma },
         { file: 'data/nm-truck.geojson', zoom: 6, box: [-109.1, 31.3, -103.0, 37.05], load: loadNewMexico },
@@ -1998,6 +1999,7 @@
       cells.forEach(c => (bridgeData.get(c.key) || []).forEach(r => {
         if (state.length && nearState(r[0], r[1])) return;
         if (onStateList(r[0], r[1])) return;
+        if (alabamaFederal.some(f => Math.abs(f[0] - r[0]) < 0.0003 && Math.abs(f[1] - r[1]) < 0.0003)) return;   // only that dot: Cullman has others a block away
         features.push({
           type: 'Feature',
           geometry: { type: 'Point', coordinates: [r[0], r[1]] },
@@ -3581,6 +3583,42 @@
                   'text-size': 11, 'text-offset': [0, 1.3], 'text-anchor': 'top' },
         paint: { 'text-color': ['case', chain, '#880e4f', '#3e2723'], 'text-halo-color': 'white', 'text-halo-width': 1.5 } });
       tapLayers.unshift({ id: 'co-dots', info: coInfo });
+    }
+
+    // ---------- Alabama (ALDOT's Posted State Bridges map, January 2026: four bridges) ----------
+    // data/al-truck.geojson, typed by hand from the map ALDOT's GIS manager sent; placed by bridge number (federal list), OpenStreetMap and USGS photos.
+    // n road, o what it crosses, m mile, bin bridge number, t tons on the sign and e tons for emergency vehicles, read in Street View, fed = its dot on the federal list, hidden here
+    let alabamaFederal = [];
+    function alInfo(p) {
+      return {
+        kind: 'weight', badge: p.t ? p.t + ' T' : 'LIMIT', title: 'Bridge weight limit', name: p.n + ' over ' + p.o,
+        desc: [p.t ? 'The sign says ' + p.t + ' tons (' + (p.t * 2000).toLocaleString() + ' lb).' + (p.e ? ' Emergency vehicles: ' + p.e + ' tons.' : '') + ' Seen in Street View, December 2026.'
+                 : 'The state has a weight limit sign here, but its map doesn\'t give the tons. Read the sign before you cross.',
+               p.t ? 'An 80,000 lb tractor-trailer is 40 tons, so it is over this limit.' : '',
+               'Mile ' + p.m + '. Bridge ' + p.bin + '.'].filter(x => x).join('\n'),
+        note: 'Source: ALDOT Posted State Bridges map, January 2026. ALDOT, the State of Alabama and their employees give no warranty and take no liability for the accuracy, completeness or usefulness of this data.'
+      };
+    }
+
+    async function loadAlabama() {
+      let data;
+      try {
+        data = await loadFile('data/al-truck.geojson', 'Alabama posted bridges', loadAlabama);
+      } catch (err) {
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      alabamaFederal = data.features.map(f => f.properties.fed);
+      if (bridgesReady) drawBridges(cellsInView(BRIDGE_CELL));
+      map.addSource('al', { type: 'geojson', data: data, attribution: 'ALDOT' });
+      map.addLayer({ id: 'al-bridges', type: 'circle', source: 'al', minzoom: 7,
+        paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 7, 4, 14, 8], 'circle-color': 'white',
+                 'circle-stroke-color': '#5d4037', 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 7, 2, 12, 2.5] } });
+      map.addLayer({ id: 'al-bridge-labels', type: 'symbol', source: 'al', minzoom: 9,
+        layout: { 'text-font': ['Noto Sans Bold'], 'text-field': ['case', ['has', 't'], ['concat', ['to-string', ['get', 't']], ' T'], 'LIMIT'],
+                  'text-size': 11, 'text-offset': [0, 1.3], 'text-anchor': 'top' },
+        paint: { 'text-color': '#3e2723', 'text-halo-color': 'white', 'text-halo-width': 1.5 } });
+      tapLayers.unshift({ id: 'al-bridges', info: alInfo });
     }
 
     // ---------- Kansas (KDOT posted and closed state bridges; Topeka truck routes) ----------
