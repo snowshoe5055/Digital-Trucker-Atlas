@@ -19,24 +19,17 @@ import time,subprocess,html
 def raw(u):
     try: return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=60).read()
     except Exception as e: print('RAW',u,str(e)[:150]);return b''
-for i in range(3):
-    e=get(A+'/agohub')
-    if e.get('services'): break
-    time.sleep(8)
-print('AGOHUB',e.get('error'),[x['name'].split('/')[-1] for x in e.get('services',[])])
-d=get(A);print('ROOT',d.get('error'),d.get('folders'))
-for f in d.get('folders') or []:
-    e=get(A+'/'+f);print('FOLDER',f,[x['name'].split('/')[-1] for x in e.get('services',[])][:70])
-e=get('https://services5.arcgis.com/0pgGLzT0Nh7FVjon/arcgis/rest/services');L=[x['name'] for x in e.get('services',[])];print('ORG',len(L),[x for x in L if re.search('truck|long|length|class|post|frozen|thaw|weight|clear|height|bridge|struct|weigh|enforce|permit|osow|route|highway|sth|restrict|closure|detour',x,re.I)])
-W=A+'/agohub/WEIGHT_RESTRICTED_BRIDGES/MapServer/0'
-cnt(W,'BRIDGECATEGORY');cnt(W,'CURRENTLOADPOSTING');cnt(W,'STRUCTURESTATUSCODE');cnt(W,'OWNER',"CURRENTLOADPOSTING IS NOT NULL")
-cnt(A+'/agohub/STRUCTURES_INVENTORY/MapServer/0','STRUCTURESTATUSCODE');cnt(A+'/agohub/STRUCTURES_INVENTORY/MapServer/0','CURRENTLOADPOSTING')
-M='https://maps.cityofmadison.com/arcgis/rest/services/';cnt(M+'Public/OPEN_DATA_TE/MapServer/27','TruckRoute')
-for u in('https://wisconsindot.gov/Pages/dmv/com-drv-vehs/mtr-car-trkr/ssnl-wt-rsrctns/postedroads.aspx','https://wisconsindot.gov/Pages/dmv/com-drv-vehs/mtr-car-trkr/truck-routes.aspx','https://wisconsindot.gov/pages/dmv/com-drv-vehs/mtr-car-trkr/osowgeneral.aspx','https://wisconsindot.gov/Pages/about-wisdot/who-we-are/dsp/scale-locations.aspx'):
-    t=raw(u).decode('utf8','replace');print('PAGE',u,len(t));print('  LINKS',sorted(set(x for x in re.findall(r'(?:href|src)="([^"]+)"',t) if re.search('pdf|arcgis|map|bridge|clear|truck|osow|scale',x,re.I)))[:60])
-t=raw('https://www.law.cornell.edu/regulations/wisconsin/Wis-Admin-Code-SS-Trans-276-065').decode('utf8','replace');print('RULE',len(t))
-for r in re.findall(r'<tr.*?</tr>',t,re.S): print('T',' | '.join(re.sub(r'\s+',' ',html.unescape(re.sub('<[^>]+>','',c))).strip() for c in re.findall(r'<t[dh].*?</t[dh]>',r,re.S)))
-t=raw('https://docs.legis.wisconsin.gov/code/admin_code/trans/276.pdf');open('/tmp/r.pdf','wb').write(t)
-print(subprocess.run('sudo apt-get install -y -qq poppler-utils >/dev/null 2>&1; pdftotext -layout /tmp/r.pdf - | sed -n "/276.065 Designated/,/276.07 Designated long/p"',shell=True,capture_output=True,text=True).stdout[:14000])
-for n in('truck-routes','ltr-nw','ltr-se','ltr-sw','ltr-ne','ltr-nc'):
-    b=raw('https://wisconsindot.gov/Documents/dmv/shared/%s.pdf'%n);open('/tmp/%s.pdf'%n,'wb').write(b);print('PDF',n,len(b),subprocess.run('pdfinfo /tmp/%s.pdf | egrep "Page|Creat|Prod|Mod"; pdfimages -list /tmp/%s.pdf | head -5'%(n,n),shell=True,capture_output=True,text=True).stdout.replace('\n',' ; '))
+
+O='https://services5.arcgis.com/0pgGLzT0Nh7FVjon/arcgis/rest/services/'
+for n in('WeightRestrictionsData','Truck_Parking_511_Public','Connecting_Highways'):
+    e=get(O+n+'/FeatureServer');print('SVC',n,e.get('error'),[(l['id'],l['name']) for l in e.get('layers',[])],(e.get('serviceDescription')or'')[:300])
+    for l in e.get('layers',[])[:8]: show(O+n+'/FeatureServer/%d'%l['id'],2)
+for n in('SAFETY_WEIGHT_ENFORCEMENT_FACILITIES','PARKING_TURNOUTS','WAYSIDES'):
+    u=A+'/agohub/'+n+'/MapServer/0';show(u,1)
+    for x in get(u+'/query',where='1=1',outFields='*',returnGeometry='false').get('features',[])[:60]: print('  P',[v for k,v in x['attributes'].items() if v not in(None,'',' ') and not re.search('BOX|OBJECTID|PICNIC|HCP|HANDI|RESTROOM|PET|WIFI|VEND|PLAY|DRINK',k)])
+for x in get(A+'/agohub/SAFETY_REST_AREAS/MapServer/0/query',where='1=1',outFields='*',returnGeometry='false').get('features',[]):
+    a=x['attributes'];print('REST',a['PROPERTY_NAME'],'|',a['STATUS'],'|',a['HIGHWAY'],'|',a['LATITUDE'],a['LONGITUDE'],a['TRUCK_PARKING_SPACES'])
+subprocess.run('sudo apt-get install -y -qq poppler-utils >/dev/null 2>&1',shell=True)
+for n in('shared/height-clearance','shared/bridges-ht','shared/bridges-posted','com-drv-vehs/mtr-car-trkr/ssnl-wt-rsrctns/postedroadslist'):
+    b=raw('https://wisconsindot.gov/Documents/dmv/%s.pdf'%n);open('/tmp/x.pdf','wb').write(b);t=subprocess.run('pdftotext -layout /tmp/x.pdf -',shell=True,capture_output=True,text=True).stdout;print('DOC',n,len(b),len(t.splitlines()),'lines');print('\n'.join(re.sub(' {3,}','  ',l) for l in t.splitlines() if l.strip()))
+t=raw('https://wisconsindot.gov/Pages/dmv/com-drv-vehs/mtr-car-trkr/mc-safety/scale-locations.aspx').decode('utf8','replace');print('SCALES',re.sub(r'\s+',' ',html.unescape(re.sub('<[^>]+>',' ',t[t.find('ontent_Area3') if 'ontent_Area3' in t else 0:])))[-6000:])
