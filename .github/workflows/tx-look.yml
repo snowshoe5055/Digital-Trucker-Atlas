@@ -1,0 +1,19 @@
+name: Texas look (branch only)
+on:
+  push:
+    branches: [tx-look]
+    paths: [.github/workflows/tx-look.yml, scripts/look.py]
+permissions:
+  contents: write
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: tx-look }
+      - run: sudo apt-get install -y -qq poppler-utils >/dev/null; python3 scripts/look.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw/tx && git commit -qm "TX look" && git pull -q --rebase origin tx-look && git push -q origin HEAD:tx-look
