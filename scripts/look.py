@@ -19,3 +19,4 @@ for nm,L,w,per in (('st',A,.010,12),('br',B,.005,12)):
         for i,t in enumerate(g): s.paste(t,((i%4)*(W+4),(i//4)*(HT+4)))
         s.save('data/raw/ks/sheet_%s%d.jpg'%(nm,k//per),quality=88); print('SHEET',nm,k//per)
 # 2b
+# 3
