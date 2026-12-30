@@ -279,7 +279,7 @@ def bridges():
         # 40, 10 and 17 tons are the ordinary legal weights: only lower limits matter
         if not closed and not (0 < tons.get('g', 99) < 40 or 0 < tons.get('a', 99) < 10 or 0 < tons.get('t', 99) < 17):
             continue
-        where = tidy(p.get('L11_BRDG_LOCN'))
+        where = re.sub(r'\b(Mi|Of|From|And|To)\b', lambda m: m[0].lower(), tidy(p.get('L11_BRDG_LOCN')))
         out.append(feature('Point', [round(x, 5) for x in g['coordinates'][:2]],
                            dict({k: (int(v) if v == int(v) else v) for k, v in tons.items() if not closed}, k='bridge', n=tidy(p.get('FACLTY_CARRD_BY_STRUC')), o=tidy(p.get('FEAT_CROSSED')),
                                 w=where, y=(p.get('TXDOT_CNTY_DESC') or '').title(), c=1 if closed else 0)))

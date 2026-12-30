@@ -3391,7 +3391,7 @@
       };
       const kind = k => ['==', ['get', 'k'], k];
       line('tx-route', 10, kind('route'), '#1f6fd1', 4);
-      line('tx-lane', 9, kind('lane'), '#00897b', 4, [3, 1.5]);
+      line('tx-lane', 9, kind('lane'), '#00897b', 4, [3, 1.5], 'tx-route-tap');
       line('tx-load', 8, kind('load'), '#5d4037', 4, [2, 1.5], 'osmsq-tap');
       const closed = ['has', 'c'];
       map.addLayer({ id: 'tx-bridges', type: 'circle', source: 'tx', minzoom: 9, filter: ['any', kind('bridge'), kind('low')],
