@@ -1,0 +1,20 @@
+name: Colorado look (branch only)
+on:
+  push:
+    branches: [co-look]
+    paths: [.github/workflows/co-look.yml, scripts/look.py]
+permissions:
+  contents: write
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: co-look }
+      - run: pip install -q pillow
+      - run: python3 scripts/look.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/raw/co && git commit -qm "Colorado data" && git pull -q --rebase origin co-look && git push -q origin HEAD:co-look
