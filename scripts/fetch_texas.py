@@ -7,7 +7,8 @@ Writes data/tx-truck.geojson         k load = road with a low weight limit (g gr
        data/official-stops/TX-rest.geojson and TX-weigh.geojson
 
 TxDOT publishes heights only as ranges (vertical clearance layer). HEIGHTS, typed by hand in December 2026, gives the exact number for
-each bridge on its "less than 14 feet" list: the sign as OpenStreetMap's volunteers mapped it (sign), or else FHWA's bridge inventory (fed).
+each bridge on its "less than 14 feet" list: the sign as OpenStreetMap's volunteers mapped it (sign), or as the atlas's owner read it in
+Street View (read), or else FHWA's bridge inventory (fed).
 WEIGH was placed on the lots in USGS aerial photos. Load limits: TxDOT's 2019 roadway inventory, the last one that lists them.
 Run offline: python scripts/fetch_texas.py FOLDER (with the LAYERS as .geojson files in it).
 """
@@ -42,7 +43,7 @@ LAYERS = {
     'longviewB_31': ('https://cloud.longviewtexas.gov/arcgis/rest/services/WebMaps/WebMapServices/MapServer/31', 'TRUCK_ROUTE=1', 'OBJECTID,FULLNAME,TRUCK_ROUTE'),
 }
 
-# TxDOT's bridge number(s): road, what's above, inches (0 = no exact height found), sign|fed, extra words
+# TxDOT's bridge number(s): road, what's above, inches (0 = no exact height found), sign|read|fed, extra words
 TURN = 'U-turn lane at '
 HEIGHTS = [
     ('120800002708092', 'the street', 'US 90A at the Brazos River, Richmond', 155, 'fed', ''),
@@ -65,7 +66,7 @@ HEIGHTS = [
     ('070530014013291', 'the oilfield road, Crockett County', 'I-10', 0, '', ''),
     ('240720000104066', 'Corona Ave, El Paso', 'US 62', 159, 'sign', ''),
     ('072260007709044 072260007709133', 'Veterans Memorial Dr, San Angelo', 'Business 67', 159, 'fed', ''),
-    ('240220002011042', 'US 67 and US 90, Alpine', 'the railroad', 0, '', ''),
+    ('240220002011042', 'US 67 and US 90, Alpine', 'the railroad', 163, 'read', ''),
     ('150150007212042', 'W Poplar St, San Antonio', 'I-10', 0, '', ''),
     ('170260095501002', 'FM 166, near Caldwell', 'the railroad', 0, '', ''),
     ('172390033808091', 'FM 390, near Burton', 'the railroad', 0, '', ''),
@@ -87,12 +88,12 @@ HEIGHTS = [
     ('150150001709121', TURN + 'Theo Ave and Malone Ave, San Antonio', 'I-35', 0, '', ''),
     ('041910016809069 041910016809027', TURN + 'Parker St, Amarillo', 'I-27', 0, '', ''),
     ('180570000911203', 'Hunnicut Rd, Dallas', 'I-30', 166, 'fed', ''),
-    ('191030191902005', 'FM 1997, near Marshall', 'the railroad', 0, '', ''),
-    ('010920004502008', 'SH 56, Whitesboro', 'the railroad', 0, '', ''),
+    ('191030191902005', 'FM 1997, near Marshall', 'the railroad', 128, 'read', ''),
+    ('010920004502008', 'SH 56, Whitesboro', 'the railroad', 0, '', 'No height sign seen in Street View, December 2026.'),
     ('051520013108008 051520013108009', 'Park Road 18, Lubbock', 'the highway bridge', 0, '', ''),
     ('191550006205035', 'Clay St, Jefferson', 'US 59', 150, 'fed', ''),
     ('191550022301007', 'SH 49, Jefferson', 'the railroad', 163, 'sign', ''),
-    ('102010059201001', 'SH 323, Overton', 'the railroad', 0, '', ''),
+    ('102010059201001', 'SH 323, Overton', 'the railroad', 165, 'read', ''),
     ('021120333501001', 'W Wedgefield Rd, Hood County', 'FM 3210', 116, 'fed', ''),
     ('180570237402093', 'Elam Rd, Dallas', 'I-635', 166, 'fed', ''),
     ('180570009201327', TURN + 'US 175, Dallas', 'the highway', 0, '', ''),
@@ -330,9 +331,9 @@ def heights():
         if not spot:
             print('   gone from the list of low bridges: %s' % on)
         elif inches:
-            low.append(feature('Point', spot, {'id': keys.split()[0], 'inches': inches, 'road': on, 'over': over, 'sign': 1 if source == 'sign' else 0, 'd': words}))
+            low.append(feature('Point', spot, {'id': keys.split()[0], 'inches': inches, 'road': on, 'over': over, 'sign': {'sign': 1, 'read': 2}.get(source, 0), 'd': words}))
         else:
-            unknown.append(feature('Point', spot, {'k': 'low', 'n': on[0].upper() + on[1:] + ', under ' + over}))
+            unknown.append(feature('Point', spot, {'k': 'low', 'n': on[0].upper() + on[1:] + ', under ' + over, 'd': words}))
     new = sorted(set(at) - known)
     for k in new:
         unknown.append(feature('Point', at[k][0], {'k': 'low', 'n': 'Low bridge'}))
