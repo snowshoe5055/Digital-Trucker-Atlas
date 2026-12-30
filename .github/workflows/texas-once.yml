@@ -1,0 +1,43 @@
+name: Texas first download (branch only)
+on:
+  push:
+    branches: [texas]
+    paths: [.github/workflows/texas-once.yml, scripts/fetch_texas.py, scripts/fetch_northeast.py]
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: texas }
+      - name: TxDOT
+        continue-on-error: true
+        shell: bash
+        run: python3 scripts/fetch_texas.py 2>&1 | tee data/raw/tx-report.txt
+      - name: OpenStreetMap, Texas only
+        continue-on-error: true
+        shell: bash
+        run: |
+          [ -n "$(ls data/osm-truck/ | xargs -I{} grep -l '"TX"' data/osm-truck/{} 2>/dev/null)" ] && exit 0
+          python3 - <<'P'
+          import re, yaml
+          steps = yaml.safe_load(open('.github/workflows/map-data.yml'))['jobs']
+          run = next(s['run'] for j in steps.values() for s in j['steps'] if s.get('id') == 'osm')
+          open('/tmp/osm.sh', 'w').write(re.sub(r'for st in [a-z \-]+; do', 'for st in texas; do', run))
+          P
+          bash -e /tmp/osm.sh
+          python3 scripts/fetch_northeast.py | tee /tmp/ne.txt
+          python3 scripts/build_stops.py | tee /tmp/stops.txt
+          git checkout -- data/ne-restrictions.geojson data/raw/northeast 2>/dev/null || true
+      - name: Save to the branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for p in data/tx-truck.geojson data/tx-clearances.geojson data/raw/tx-report.txt data/osm-truck data/*.geojson data/official-stops; do [ -e "$p" ] && git add "$p"; done
+          git diff --cached --quiet && exit 0
+          git commit -qm "Texas data (first download)"
+          git stash -q -u || true
+          git pull -q --rebase origin texas
+          git push -q origin HEAD:texas
