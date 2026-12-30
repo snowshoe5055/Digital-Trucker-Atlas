@@ -9,7 +9,7 @@ Sources
   City of Madison truck routes: TruckRoute 1 city street, 2 county highway, 3 state or US highway
 
 Writes data/wi-truck.geojson: lines k=len65 | spring | route; points k=bridge (as in Iowa: n, x, s P|K, one = tons for every truck)
-Writes data/wi-clearances.geojson: points id, inches, road, over, deck, w (weight limit on the same bridge)
+Writes data/wi-clearances.geojson: points id, inches, road, over, deck, w (weight limit on the same bridge), z (inside the I-94 rebuild), local (Milwaukee area city street)
 Writes data/official-stops/WI-rest.geojson and WI-weigh.geojson
 """
 import collections
@@ -33,6 +33,40 @@ SHOW = 180      # inches: 15 ft
 # Marquette Ave, South Milwaukee 12 FT; Kinnickinnic Ave at Stewart St, Milwaukee 12'-9"
 # Read by the owner, December 2026: the two Kinnickinnic Ave railroad bridges by 43.0094 12'-10", Milwaukee St 13'-3"
 SIGNS = {'B400942': 144, 'B400946': 153, 'B400949': 154, 'B400948': 154, 'B400950': 159}
+# Milwaukee area city streets, which are not on WisDOT's lists: the height signs volunteers mapped in OpenStreetMap, December 2026 (inches, spot, street).
+# E National Avenue's sign was also read in Street View (picture from 2014).
+LOCAL = [
+    (138, -88.05264, 43.08939, 'N Menomonee River Parkway'),
+    (138, -88.02774, 43.05538, 'N Swan Boulevard'),
+    (144, -87.90857, 43.02014, 'E Washington Street'),
+    (144, -87.86401, 42.92342, 'Oak Creek Parkway'),
+    (145, -87.90995, 43.02733, 'E Florida Street'),
+    (146, -87.97873, 43.03112, 'N General Mitchell Boulevard'),
+    (148, -87.91149, 43.02939, 'W Pittsburgh Avenue'),
+    (148, -87.90838, 43.02322, 'E National Avenue'),
+    (153, -87.91124, 43.02836, 'W Oregon Street'),
+    (153, -87.90350, 43.05364, 'N Water Street'),
+    (153, -87.85602, 42.87727, 'E American Avenue'),
+    (156, -88.04953, 43.06743, 'W Center Street'),
+    (156, -87.95324, 43.08113, 'W Townsend Street'),
+    (161, -87.90873, 43.01703, 'E Greenfield Avenue'),
+    (162, -87.99279, 43.00880, 'W Becher Place'),
+    (162, -87.96772, 43.00034, 'S 43rd Street'),
+    (162, -87.91899, 42.99271, 'S 6th Street'),
+    (165, -87.95290, 43.10579, 'N 32nd Street'),
+    (166, -87.95461, 43.10465, 'W Hampton Avenue'),
+    (167, -88.06745, 43.01015, 'S 124th Street'),
+    (167, -87.91261, 43.02790, 'S 2nd Street'),
+    (168, -87.98325, 43.04364, 'W State Street'),
+    (168, -87.89939, 42.98303, 'S Pine Avenue'),
+    (170, -88.03827, 42.99878, 'W National Avenue'),
+    (170, -87.95291, 43.07521, 'W Burleigh Street'),
+    (170, -87.91293, 43.13252, 'N Port Washington Road'),
+    (171, -87.91366, 43.13231, 'N Jean Nicolet Road'),
+    (172, -88.04960, 43.05956, 'W North Avenue'),
+]
+# I-94 is being rebuilt between 16th and 70th Street in Milwaukee, Stadium Interchange included, until about 2033 (94eastwest.wisconsindot.gov)
+REBUILD = (-87.9995, 43.0290, -87.9330, 43.0352)
 # On the height list but not on the structure list, and the row's columns run together: (road on top, road below)
 NAMES = {'B400360': ('CTH EE-W HAMPTON AVE', 'IH 41 NB/USH 45 NB'), 'B050149': ('STH 172', 'STH 57-RIVERSIDE DR')}
 
@@ -165,6 +199,16 @@ def heights(limits):
     return out
 
 
+def milwaukee(spots):
+    """Mark the spots inside the I-94 work (z), and add the city streets (local)."""
+    west, south, east, north = REBUILD
+    for f in spots:
+        x, y = f['geometry']['coordinates']
+        if west < x < east and south < y < north:
+            f['properties']['z'] = 1
+    return spots + [point(x, y, {'id': 'mke%d' % (i + 1), 'inches': h, 'road': n, 'local': 1}) for i, (h, x, y, n) in enumerate(LOCAL)]
+
+
 def lines():
     out = json.load(open('data/raw/wi-65ft.geojson'))['features']
     for a, g in rows(SPRING, shapes='true'):
@@ -215,7 +259,7 @@ def save(path, feats):
 def main():
     limits, tons = bridges()
     truck = lines() + limits
-    clear = heights(tons)
+    clear = milwaukee(heights(tons))
     rest, weigh = stops()
     counts = collections.Counter(f['properties']['k'] for f in truck)
     counts.update({'clear': len(clear), 'rest': len(rest), 'weigh': len(weigh)})

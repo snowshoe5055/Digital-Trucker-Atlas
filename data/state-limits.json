@@ -3365,10 +3365,12 @@
     "Up to 15 miles off designated routes is allowed for fuel, food, repairs and loading. That does not work from a 75 ft road.",
     "Class B roads: many county, town and city roads carry only 60 percent of the normal weights, except for pickup and delivery there. Look for the signs.",
     "Bridges: 485 posted or closed, state and local, most with one limit for every truck.",
-    "Low bridges: about 130 spots under 15 ft on state highways. Local roads are not on WisDOT's list. The railroad bridge over WIS 32 (Marquette Ave) in South Milwaukee is signed 12 ft, though WisDOT lists 13 ft 1 in. Signs can be lower than the list, so go by the sign.",
-    "I-43 and I-94 in Milwaukee: WisDOT lists 13 ft 6 in under Chase Avenue and 13 ft 9 in at the Stadium Interchange.",
+    "Low bridges: about 130 spots under 15 ft on state highways. Local roads are not on WisDOT's list; for Milwaukee we added 28 city streets from their mapped signs, like E National Avenue 12 ft 4 in. The railroad bridge over WIS 32 (Marquette Ave) in South Milwaukee is signed 12 ft, though WisDOT lists 13 ft 1 in. Signs can be lower than the list, so go by the sign.",
+    "I-43 and I-94 in Milwaukee: WisDOT lists 13 ft 6 in under Chase Avenue and 13 ft 9 in at the Stadium Interchange. I-94 is being rebuilt between 16th and 70th Street, Stadium Interchange included, until about 2033. As of December 2026, Hawley Road is closed at I-94 until late 2028 and the 27th Street bridge until summer 2027. Heights and lanes can change too: check 511wi.gov.",
     "Weigh stations: over 10,000 lb must stop when open. 13 on the map.",
-    "Madison: truck routes in blue. No Milwaukee truck route data found; heavy trucks there go by the signs.",
+    "Madison: truck routes in blue.",
+    "Milwaukee: trucks of 3 tons and over may not use residential streets, except connecting state highways and through streets where heavy trucks are allowed. The city keeps the street list in its council records, not on a map, so follow the signs. Stopping for a delivery is allowed where heavy trucks may not park.",
+    "Milwaukee city permit: over 8 ft 6 in wide, 13 ft 6 in high, 75 ft long or 80,000 lb also needs a permit from the city, even with a state permit.",
     "Permits and length questions: WisDOT, 608-266-7320."
    ],
    "sources": [
@@ -3411,6 +3413,14 @@
     [
      "APU and natural gas weight (U.S. DOE)",
      "https://afdc.energy.gov/fuels/laws/IR?state=wi"
+    ],
+    [
+     "Milwaukee Traffic Code 101-18, 101-5.5",
+     "https://city.milwaukee.gov/ImageLibrary/Groups/ccClerk/Ordinances/Volume-1/CH101.pdf"
+    ],
+    [
+     "WisDOT I-94 East-West project",
+     "https://www.94eastwest.wisconsindot.gov/construction"
     ]
    ]
   },
