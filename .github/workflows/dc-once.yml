@@ -1,0 +1,19 @@
+name: DC look (branch only)
+on:
+  push:
+    branches: [dc]
+    paths: [.github/workflows/dc-once.yml, scripts/look.py]
+permissions:
+  contents: write
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: dc }
+      - run: sudo apt-get install -y -qq poppler-utils >/dev/null; python3 scripts/look.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw/dc && git commit -qm "DC look" && git pull -q --rebase origin dc && git push -q origin HEAD:dc
