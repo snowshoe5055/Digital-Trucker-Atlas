@@ -23,13 +23,15 @@ NC                  8          52      29           0           48            16
 PR                  0           3       2           0            0            10
 RI                  0           4       0           0            1             0
 TN                  8          30      54           0           71             5
+UT                  1          48      21           0           31            16
 VT                  2          23       2           0            1             4
 VA                  8          38      23           0           46            10
 WA                  8          55      12           0           30             6
 WV                  2          16       3           0            6            11
-Kept from the last run (no file this run): AZ, CO, IL, KS, MA, MD, MT, ND, NE, NJ, NM, NV, OH, OK, OR, PA, SC, SD, TX, UT, WI, WY
-Weigh stations: 78 OpenStreetMap ones left out (truck stop pay scales, private yards)
-Federal weigh stations: 141 sites; 7 OpenStreetMap ones left out as duplicates
+WI                  9          62      25           0           35             0
+Kept from the last run (no file this run): AZ, CO, IL, KS, MA, MD, MT, ND, NE, NJ, NM, NV, OH, OK, OR, PA, SC, SD, TX, WY
+Weigh stations: 82 OpenStreetMap ones left out (truck stop pay scales, private yards)
+Federal weigh stations: 141 sites; 8 OpenStreetMap ones left out as duplicates
 AK weigh: 9 from the state's own data (OpenStreetMap left out)
 AR weigh: 8 from the state's own data (OpenStreetMap left out)
 CA weigh: 69 from the state's own data (OpenStreetMap left out)
@@ -56,7 +58,8 @@ SC weigh: 9 from the state's own data (OpenStreetMap left out)
 UT weigh: 12 from the state's own data (OpenStreetMap left out)
 VA weigh: 20 from the state's own data (OpenStreetMap left out)
 WA weigh: 61 from the state's own data (OpenStreetMap left out)
-Federal rest areas: 1759 sites; 604 OpenStreetMap ones left out as duplicates
+WI weigh: 13 from the state's own data (OpenStreetMap left out)
+Federal rest areas: 1759 sites; 642 OpenStreetMap ones left out as duplicates
 CA rest: 87 from the state's own data (OpenStreetMap left out)
 FL rest: 84 from the state's own data (OpenStreetMap left out)
 IA rest: 52 from the state's own data (OpenStreetMap left out)
@@ -67,10 +70,11 @@ MI rest: 74 from the state's own data (OpenStreetMap left out)
 MN rest: 60 from the state's own data (OpenStreetMap left out)
 NY rest: 86 from the state's own data (OpenStreetMap left out)
 WA rest: 46 from the state's own data (OpenStreetMap left out)
+WI rest: 28 from the state's own data (OpenStreetMap left out)
 Listed under two states, kept once: 2
-Rest areas moved onto their lot: 335 of 342
-  no longer at the old spot: ID Cotterell W I-84W; ID Bliss E I-84E; ID Blacks Creek E I-84E; ID Snake River View I-84; ID Lenore US12; ID Huetter E I-90E; ID Huetter W I-90W
-Weigh stations put right: 18
+Rest areas moved onto their lot: 321 of 342
+  no longer at the old spot: ID Cotterell W I-84W; ID Bliss E I-84E; ID Blacks Creek E I-84E; ID Snake River View I-84; ID Lenore US12; ID Huetter E I-90E; ID Huetter W I-90W; WI Rest Area #22 I-39N/I-90W; WI Rest Area #106 US51/161; WI Rest Area #14 I-94W; WI Rest Area #9 I-90/I-94E; WI Rest Area #31 I-90E; WI Rest Area #16 I-90W; WI Rest Area #82 I-39N; WI Rest Area #81 I-39S; WI Rest Area #54 I-94W; WI Rest Area #52 I-43N; WI Rest Area #33 US53S; WI Rest Area #23 US2E/53S; WI Rest Area #26 I-94W; WI Rest Area #53 I-94E
+Weigh stations put right: 17
 Weigh stations with a truck parking rule: 142
 AL ramp: 2 from the state's own data (OpenStreetMap left out)
 AR ramp: 2 from the state's own data (OpenStreetMap left out)
@@ -104,4 +108,4 @@ VT ramp: 4 from the state's own data (OpenStreetMap left out)
 WA ramp: 6 from the state's own data (OpenStreetMap left out)
 WV ramp: 11 from the state's own data (OpenStreetMap left out)
 WY ramp: 10 from the state's own data (OpenStreetMap left out)
-Total: 537 weigh stations, 2022 rest areas, plazas and parking, 1015 truck stops, 222 escape ramps
+Total: 537 weigh stations, 2022 rest areas, plazas and parking, 1050 truck stops, 222 escape ramps
