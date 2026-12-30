@@ -24,21 +24,30 @@ def grab(name,url,where='1=1',keep=None,page=2000):
     print('##',name,len(out),json.dumps(out[0]['properties'])[:1800] if out else '')
     json.dump({'type':'FeatureCollection','features':out},open('data/raw/tx/%s.geojson'%name,'w'),separators=(',',':'))
     return out
-d=J(T+'?f=json'); N=[x['name'] for x in d.get('services',[])]; print('INV',[x for x in N if re.search('invent|rhino|roadway|pavement|RDBD|control',x,re.I)])
-for s in ('BRIDGE_LRBM','TXDOT_BRIDGES_LRBM','TxDOT_Vertical_Clearances','TxDOT_Bridges','TxDOT_Bridges_SNBI'):
-    m=ok(T+'/'+s+'/FeatureServer/0'); print('DATE',s,m.get('editingInfo'),[(f['name'],f.get('alias')) for f in m.get('fields',[]) if re.search('clr|vert|post|BRKEY|NBR|rstr',f['name'],re.I)][:60])
-for s in [x for x in N if re.search('roadway_invent|rhino',x,re.I)]:
-    m=ok(T+'/'+s+'/FeatureServer'); print('RINV',s,[(l['id'],l['name']) for l in m.get('layers',[])])
-    for l in m.get('layers',[])[:2]:
-        u=T+'/'+s+'/FeatureServer/%d'%l['id']; q=ok(u); fs=[f['name'] for f in q.get('fields',[])]; print(l['id'],q.get('editingInfo'),fs)
-        for c in ('LOAD_GROSS','LOAD_AXLE','LOAD_TAND'):
-            if c in fs: print(c,json.dumps(J(u+'/query?'+urllib.parse.urlencode({'where':c+'>0','groupByFieldsForStatistics':c,'outStatistics':json.dumps([{'statisticType':'count','onStatisticField':'OBJECTID','outStatisticFieldName':'n'}]),'f':'json'})).get('features'))[:1500])
-K=sorted(set(json.load(open('data/raw/tx/keys.json'))))
-for svc in ('TxDOT_Bridges','TxDOT_Bridges_SNBI'):
-    m=ok(T+'/'+svc+'/FeatureServer/0'); fs=[f['name'] for f in m.get('fields',[])]
-    for kf in [f for f in fs if re.search('BRKEY|STRUCTURE_N|ID01|BRDG_NBR|STRC_NBR|STRUC_NBR',f,re.I)]:
-        got=[]
-        for a in range(0,len(K),40):
-            got+=J(T+'/'+svc+'/FeatureServer/0/query?'+urllib.parse.urlencode({'where':kf+" IN ('"+"','".join(K[a:a+40])+"')",'outFields':'*','outSR':4326,'f':'geojson'})).get('features',[])
-        print('MATCH',svc,kf,len(got),json.dumps(got[0]['properties'])[:4000] if got else '')
-        if got: json.dump({'type':'FeatureCollection','features':got},open('data/raw/tx/%s_low.geojson'%svc,'w')); break
+d=J(T+'?f=json'); N=[x['name'] for x in d.get('services',[])]; print('LZ',[x for x in N if re.search('load|zone|restrict|weight|lrbm|clear|truck|freight|ramp|weigh|scale|enforce|tunnel',x,re.I)])
+u=T+'/TxDOT_Bridges_SNBI/FeatureServer/0'
+def pages(u,where,out='*',n=1000,geom='true',prec=6):
+    got=[]; o=0
+    while 1:
+        r=J(u+'/query?'+urllib.parse.urlencode({'where':where,'outFields':out,'outSR':4326,'f':'geojson','resultOffset':o,'resultRecordCount':n,'orderByFields':'OBJECTID','geometryPrecision':prec,'returnGeometry':geom})); f=r.get('features',[]); got+=f; o+=len(f)
+        if not f or not (r.get('exceededTransferLimit') or (r.get('properties')or{}).get('exceededTransferLimit') or len(f)==n): return got
+for w in ('MIN_VERT_CLRNC>0 AND MIN_VERT_CLRNC<14.6','H13_HWY_MIN_VERT_CLRNC>0 AND H13_HWY_MIN_VERT_CLRNC<14.6'):
+    try:
+        g=pages(u,w); print('LOW',w,len(g)); json.dump({'type':'FeatureCollection','features':g},open('data/raw/tx/snbi_%s.geojson'%w[:3],'w'))
+    except Exception as e: print('FAILLOW',w,e)
+u=T+'/TxDOT_Roadway_Inventory_2019/FeatureServer/0'
+g=pages(u,'LOAD_GROSS>0 OR LOAD_AXLE>0 OR LOAD_TAND>0','OBJECTID,RIA_RTE_ID,FRM_DFO,TO_DFO,HWY,LOAD_GROSS,LOAD_AXLE,LOAD_TAND,CO,RDBD_ID',1000,'true',5); print('LOADS',len(g)); json.dump({'type':'FeatureCollection','features':g},open('data/raw/tx/loads19.geojson','w'))
+for s in ('TruckRoutesStreets','TruckRoutesFrwys'):
+    m=ok('https://services2.arcgis.com/rwnOSbfKSwyTBcwN/arcgis/rest/services/'+s+'/FeatureServer'); print('DAL',s,[(l['id'],l['name']) for l in m.get('layers',[])])
+    for l in m.get('layers',[]):
+        q='https://services2.arcgis.com/rwnOSbfKSwyTBcwN/arcgis/rest/services/%s/FeatureServer/%d'%(s,l['id']); g=pages(q,'1=1'); print(l['name'],len(g),g[0]['properties'] if g else '',ok(q).get('editingInfo')); json.dump({'type':'FeatureCollection','features':g},open('data/raw/tx/%s_%d.geojson'%(s,l['id']),'w'))
+for nm,q in (('odessa','https://services6.arcgis.com/96XBo0KviQ3nV6zg/arcgis/rest/services/Truck_Routes_(public_view)/FeatureServer'),('laporte','https://services3.arcgis.com/K8W2oZWmBOVHwjhP/arcgis/rest/services/REGULAR_TRUCK_ROUTE_Web_AppBuilder_Single_Services/FeatureServer'),('laporteH','https://services3.arcgis.com/K8W2oZWmBOVHwjhP/arcgis/rest/services/HIGH_FREQUENCY_TRUCK_ROUTE_Web_AppBuilder_Single_Services/FeatureServer'),('laporteZ','https://services3.arcgis.com/K8W2oZWmBOVHwjhP/arcgis/rest/services/HAZARDOUS_CARGO_TRUCK_ROUTE_Web_AppBuilder_Single_Services/FeatureServer')):
+    m=ok(q); 
+    for l in m.get('layers',[]):
+        qq=q+'/%d'%l['id']; mm=ok(qq); g=pages(qq,'1=1') if mm.get('geometryType') else []; xs=[c for f in g[:1] if f['geometry'] for c in [json.dumps(f['geometry']['coordinates'])[:60]]]; print('CITY',nm,l['id'],l['name'],mm.get('geometryType'),len(g),g[0]['properties'] if g else '',xs,mm.get('editingInfo')); json.dump({'type':'FeatureCollection','features':g},open('data/raw/tx/%s_%d.geojson'%(nm,l['id']),'w'))
+def find(q,own=''):
+    r=ok('https://www.arcgis.com/sharing/rest/search?'+urllib.parse.urlencode({'q':q+' AND (type:"Feature Service" OR type:"Map Service")','num':12,'f':'json'}))
+    for x in r.get('results',[]): print('Q',q,'|',x['title'],'|',x['owner'],'|',x.get('url'))
+for c in ('Austin','Houston','San Antonio','El Paso','Laredo','Corpus Christi','Lubbock','Amarillo','Waco','Killeen','Midland','Beaumont','Brownsville','McAllen','Tyler','Abilene','Wichita Falls','Pasadena','Arlington','College Station','Round Rock','Georgetown','New Braunfels','Temple','Conroe','Baytown','Longview'):
+    find('"truck route" AND '+c)
+find('title:"truck routes" AND texas'); find('hazmat route AND texas'); find('load zoned roads texas'); find('title:"load zone" AND txdot'); find('DPS weigh station texas')
