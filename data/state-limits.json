@@ -2009,29 +2009,72 @@
   },
   "NM": {
    "name": "New Mexico",
-   "width": "102 in",
+   "width": "8 ft 6 in",
    "height": "14 ft",
-   "trailer": "57' 6\"",
-   "kpra": "Not checked yet",
-   "doubles": "Not checked yet",
-   "overall": "Not checked yet",
-   "gross": "80,000 lb",
-   "single": "20,000 lb on Interstates (federal)",
-   "tandem": "34,000 lb on Interstates (federal)",
-   "notes": [],
-   "basic": 1,
-   "sources": [
-    [
-     "GAO-15-235SP (Feb 2015): New Mexico",
-     "https://files.gao.gov/special.pubs/gao-15-235sp/nm.htm"
-    ]
-   ],
+   "trailer": "57 ft 6 in on the National Network",
+   "kpra": "None found",
+   "doubles": "28 ft 6 in each trailer on the National Network",
+   "overall": "No limit for a tractor-trailer on the National Network, and up to 20 miles off it for a stop. Other roads: 65 ft. Single truck: 40 ft",
+   "gross": "80,000 lb on Interstates is the federal limit. State law goes up to 86,400 lb with enough axles and length",
+   "single": "21,600 lb",
+   "tandem": "34,320 lb (axles 4 ft apart)",
+   "speed": "Go by the signs. US 82 west of Cloudcroft: trucks 35 mph downhill",
+   "lanes": "Signs: trucks use the right lane on much of I-40. No trucks in the left lane on I-10 between miles 146 and 156 (Las Cruces to Anthony)",
+   "idle": "None found",
+   "chain": "No statewide rule found. Signs ask for chains on NM 518, NM 150 and NM 475 when icy",
+   "frost": "None found",
    "apu": {
     "amount": "400 lb",
     "rule": "Over gross and axle limits, for the equipment's weight.",
     "cite": "N.M. Stat. 66-7-410",
     "url": "https://afdc.energy.gov/fuels/laws/IR?state=nm"
-   }
+   },
+   "notes": [
+    "US 82 Artesia to Alamogordo: no trucks over 65 ft. Alamogordo to Cloudcroft: over 11 tons you need a retarder brake. 6% grade for 16 miles, two runaway ramps going down.",
+    "US 380 Carrizozo to Hondo: no trucks over 65 ft.",
+    "NM 14 Tijeras to Santa Fe: 55 ft limit. Longer needs a permit.",
+    "NM 112, NM 126, NM 165 and NM 503: closed to through or heavy trucks. Red dashes (NM 4, NM 15, NM 78, NM 152, NM 159): mountain roads the signs tell big trucks to avoid.",
+    "Albuquerque: no trucks over 3 tons on Tramway (NM 556), over 5 tons on Paseo del Norte (NM 423) from Coors to 2nd St, or on Montano Rd.",
+    "Las Cruces: signs ban trucks with more than 6 wheels from many city streets. Roswell: no through trucks on Main St between College and McGaffey.",
+    "Low spots: NM 395 bridge at Hondo 12 ft 8 in, Acoma St Gallup 13 ft 2 in, NM 118 west of Gallup and NM 124 McCartys 13 ft 6 in, US 70 Lordsburg 13 ft 8 in, Central Ave Albuquerque 13 ft 11 in.",
+    "Dots are real signs from the state's photos of 2023 and 2024: red = no trucks, brown = weight limit, blue = truck route, green = truck lane, orange = rollover curve.",
+    "A no-trucks sign can be for the side street. Read the sign before you turn.",
+    "Ports of entry: hours are in each one's box. Anthony, Gallup, Lordsburg and San Jon are open 24/7."
+   ],
+   "sources": [
+    [
+     "66-7-404 (height, length)",
+     "https://law.justia.com/codes/new-mexico/2020/chapter-66/article-7/part-5/section-66-7-404/"
+    ],
+    [
+     "66-7-410 (gross weight)",
+     "https://law.justia.com/codes/new-mexico/2021/chapter-66/article-7/part-5/section-66-7-410/"
+    ],
+    [
+     "66-7-409 (axles)",
+     "https://law.justia.com/codes/new-mexico/2018/chapter-66/article-7/section-66-7-409/"
+    ],
+    [
+     "18.19.8 NMAC (20 miles off the network)",
+     "https://www.srca.nm.gov/parts/title18/18.019.0008.html"
+    ],
+    [
+     "NMDOT ports of entry",
+     "https://www.dot.nm.gov/multimodal-planning-and-programs/ports-of-entry/"
+    ],
+    [
+     "NMDOT sign list",
+     "https://services.arcgis.com/hOpd7wfnKm16p9D9/arcgis/rest/services/Sign/FeatureServer"
+    ],
+    [
+     "GAO-15-235SP (Feb 2015): New Mexico",
+     "https://files.gao.gov/special.pubs/gao-15-235sp/nm.htm"
+    ]
+   ],
+   "credit": [
+    "NMDOT",
+    "City of Santa Fe"
+   ]
   },
   "NY": {
    "name": "New York",
