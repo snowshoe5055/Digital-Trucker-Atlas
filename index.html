@@ -863,6 +863,7 @@
         { file: 'data/az-truck.geojson', zoom: 6, box: [-114.9, 31.2, -109.0, 37.1], load: loadArizona },
         { file: 'data/tx-truck.geojson', zoom: 7, box: [-106.7, 25.8, -93.5, 36.6], load: loadTexas },
         { file: 'data/ok-truck.geojson', zoom: 7, box: [-103.1, 33.6, -94.4, 37.1], load: loadOklahoma },
+        { file: 'data/nm-truck.geojson', zoom: 6, box: [-109.1, 31.3, -103.0, 37.05], load: loadNewMexico },
         { file: 'data/wi-truck.geojson', zoom: 6, box: [-92.9, 42.4, -86.7, 47.1], load: loadWisconsin },
         { file: 'data/ut-truck.geojson', zoom: 6, box: [-114.1, 36.9, -109.0, 42.1], load: loadUtah },
         { file: 'data/wa-truck.geojson', zoom: 6, box: [-124.9, 45.5, -116.9, 49.1], load: loadWashington },
@@ -1617,6 +1618,13 @@
                    p.sign && Number(p.sign) !== Number(p.post) && Number(p.sign) !== Number(p.read) ? 'Sign as mapped by volunteers: ' + feetLabel(Number(p.sign)) + '.' : '',
                    p.min && !p.post && !p.sign ? 'Measured by ODOT: ' + feetLabel(Number(p.min)) + '. A sign is mostly a few inches lower.' : ''].filter(x => x).join('\n'),
           source: String(p.id)[0] === 'L' ? 'ODOT restriction list, December 18, 2026' : 'ODOT bridge list, December 2026' + (p.read ? '; the sign, checked December 2026' : p.sign ? '; OpenStreetMap' : '')
+        }) },
+      { file: 'data/nm-clearances.geojson', box: [-109.1, 31.3, -103.0, 37.05], name: 'New Mexico low clearances', spot: p => ({
+          id: 'nm' + p.id,
+          inches: Number(p.inches),   // the number on the sign
+          where: 'On ' + p.road + (p.over ? ', under ' + p.over : ''),
+          detail: ['On the sign: ' + feetLabel(Number(p.inches)) + '.', p.d || ''].filter(x => x).join('\n'),
+          source: 'NMDOT sign list, photographed 2023-2024'
         }) },
       { file: 'data/az-clearances.geojson', box: [-114.9, 31.2, -109.0, 37.1], name: 'Arizona low clearances', spot: p => ({
           id: 'az' + p.id,
@@ -3479,6 +3487,74 @@
                   'text-size': 11, 'text-offset': [0, 1.3], 'text-anchor': 'top' },
         paint: { 'text-color': '#3e2723', 'text-halo-color': 'white', 'text-halo-width': 1.5 } });
       tapLayers.unshift({ id: 'ok-bridges', info: okInfo });
+    }
+
+    // ---------- New Mexico (NMDOT's list of every sign it photographed: no trucks, weight limits, truck routes, lanes; Santa Fe truck streets) ----------
+    // scripts/fetch_new_mexico.py -> data/nm-truck.geojson. Lines: rule (h = h rule or a advice, q badge, n name, t words), route / ban (c Santa Fe).
+    // Points: no, wt, route, lane, roll (t words on the sign, a b d tons, r road, m year photographed)
+    function nmInfo(p) {
+      if (p.k === 'rule') {
+        return {
+          kind: 'restrict', badge: p.q, title: p.h === 'h' ? 'Truck limit on this road' : 'Bad road for big trucks', name: p.n, desc: p.t,
+          note: 'Source: the road signs, on the NMDOT sign list (2023-2024). Follow the signs.'
+        };
+      }
+      if (p.c) {
+        return p.k === 'ban' ? {
+          kind: 'restrict', badge: 'NO', title: 'No trucks: Santa Fe', name: p.n, desc: 'The city lists this street as closed to trucks.\nCheck the signs for local deliveries.', note: 'Source: City of Santa Fe map. Follow the signs.'
+        } : {
+          kind: 'va', badge: 'TRUCK', title: 'Santa Fe truck route', name: p.n, desc: 'Watch for low bridges: a truck route is not a height check.', note: 'Source: City of Santa Fe map. Follow the signs.'
+        };
+      }
+      const says = p.t ? 'The sign says: "' + p.t + '"' : '', where = p.r ? 'On ' + p.r + '.' : '';
+      const note = 'Source: NMDOT sign list' + (p.m ? ', photographed ' + p.m : '') + '. Follow the signs.';
+      if (p.k === 'wt') {
+        return {
+          kind: 'weight', badge: (p.b || p.a) + ' T', title: 'Weight limit sign', name: p.b ? 'Straight truck ' + p.a + ' tons, tractor-trailer ' + p.b + ' tons' + (p.d ? ', longer ' + p.d + ' tons' : '') : /AXLE/.test(p.t || '') && !/GROSS/.test(p.t) ? p.a + ' tons on an axle' : p.a + ' tons',
+          desc: [says, where, 'It can be for this road or the side street.'].filter(x => x).join('\n'), note: note
+        };
+      }
+      if (p.k === 'lane') return { kind: 'va', badge: 'LANE', title: 'Truck lane sign', name: p.r || 'Truck lane', desc: says, note: note };
+      if (p.k === 'route') return { kind: 'va', badge: 'TRUCK', title: 'Truck route sign', name: p.r || 'Truck route', desc: says || 'Truck route sign.', note: note };
+      if (p.k === 'roll') return { kind: 'weight', badge: 'CURVE', title: 'Truck rollover curve', name: p.r || 'Curve or ramp', desc: ['Sign: trucks can tip over in this curve. Slow down.', says].filter(x => x).join('\n'), note: note };
+      const rule = /OVER 65|RETARDER|TURN FOR|TURN EXCEPT|LEFT TURN|TURNING|NO RIGHT|NO LEFT/.test(p.t || '');
+      return {
+        kind: 'restrict', badge: /OVER 65/.test(p.t || '') ? '65 FT' : p.a ? p.a + ' T' : 'NO', title: rule ? 'Truck rule sign' : p.a ? 'No trucks over ' + p.a + ' tons' : 'No trucks sign', name: p.r || 'Local street',
+        desc: [says || 'The sign: a truck with a red slash.', rule ? '' : 'It can be for this road or the side street.'].filter(x => x).join('\n'), note: note
+      };
+    }
+
+    async function loadNewMexico() {
+      let data;
+      try {
+        data = await loadFile('data/nm-truck.geojson', 'New Mexico truck limits', loadNewMexico);
+      } catch (err) {
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      map.addSource('nm', { type: 'geojson', data: data, attribution: 'NMDOT, City of Santa Fe' });
+      const line = (id, zoom, filter, color, width, dash, before) => {
+        map.addLayer({ id: id, type: 'line', source: 'nm', minzoom: zoom, filter: filter, layout: { 'line-cap': dash ? 'butt' : 'round' },
+          paint: Object.assign({ 'line-color': color, 'line-width': ['interpolate', ['linear'], ['zoom'], zoom, 1.5, 14, width] }, dash ? { 'line-dasharray': dash } : {}) });
+        map.addLayer({ id: id + '-tap', type: 'line', source: 'nm', minzoom: zoom, filter: filter, paint: { 'line-width': 20, 'line-opacity': 0 } });
+        tapLayers.push({ id: id + '-tap', info: nmInfo, before: before || null });
+      };
+      const city = k => ['all', ['==', ['get', 'k'], k], ['has', 'c']];
+      line('nm-route', 11, city('route'), '#1f6fd1', 4);
+      line('nm-ban', 11, city('ban'), '#d7191c', 4, null, 'osmsq-tap');
+      line('nm-advice', 6, ['all', ['==', ['get', 'k'], 'rule'], ['==', ['get', 'h'], 'a']], '#d7191c', 4, [1, 1.5], 'osmsq-tap');
+      line('nm-rule', 6, ['all', ['==', ['get', 'k'], 'rule'], ['==', ['get', 'h'], 'h']], '#d7191c', 5, null, 'osmsq-tap');
+      const dot = ['all', ['==', ['geometry-type'], 'Point'], ['match', ['get', 'k'], ['no', 'wt', 'route', 'lane', 'roll'], true, false]];
+      const color = ['match', ['get', 'k'], 'no', '#d7191c', 'wt', '#5d4037', 'route', '#1f6fd1', 'lane', '#00897b', '#e07b00'];
+      map.addLayer({ id: 'nm-signs', type: 'circle', source: 'nm', minzoom: 10, filter: dot,
+        paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 2.5, 15, 8], 'circle-color': 'white', 'circle-stroke-color': color, 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 10, 1.5, 14, 3] } });
+      map.addLayer({ id: 'nm-sign-labels', type: 'symbol', source: 'nm', minzoom: 13, filter: dot,
+        layout: { 'text-font': ['Noto Sans Bold'],
+                  'text-field': ['match', ['get', 'k'], 'route', 'TRUCK ROUTE', 'lane', 'TRUCK LANE', 'roll', 'CURVE', 'wt', ['concat', ['to-string', ['coalesce', ['get', 'b'], ['get', 'a']]], ' T'],
+                                 ['case', ['has', 'a'], ['concat', 'NO TRUCKS OVER ', ['to-string', ['get', 'a']], ' T'], 'NO TRUCKS']],
+                  'text-size': 11, 'text-offset': [0, 1.2], 'text-anchor': 'top', 'text-max-width': 8 },
+        paint: { 'text-color': '#3e2723', 'text-halo-color': 'white', 'text-halo-width': 1.5 } });
+      tapLayers.unshift({ id: 'nm-signs', info: nmInfo });
     }
 
     // ---------- North Carolina (NCDOT Road Characteristics: TrkRoute and PostedRoute) ----------
