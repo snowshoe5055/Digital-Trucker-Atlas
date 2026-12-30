@@ -3168,7 +3168,7 @@
       if (p.k === 'len65') {
         return {
           kind: 'restrict', badge: '65 FT', title: '65 ft limit, no 53 ft trailers', name: p.n,
-          desc: 'Whole truck: 65 ft at most.\nSemitrailer: 48 ft at most. No doubles.' + (p.sp ? '\nParts of this road also get a spring weight limit (red dots).' : ''),
+          desc: 'Whole truck: 65 ft at most.\nSemitrailer: 48 ft at most. No doubles.' + (p.sp ? '\nIn spring, parts of this road (red dots) can be posted at 6 tons an axle, 10 a tandem, 24 gross.' : ''),
           note: 'Source: Wisconsin rule Trans 276.065. Follow the signs. Questions: WisDOT, 608-266-7320.'
         };
       }
@@ -3222,8 +3222,8 @@
         tapLayers.push({ id: id + '-tap', info: wiInfo, before: before || null });
       };
       line('wi-route', 11, 'route', '#1f6fd1', 4);
-      line('wi-len65', 7, 'len65', '#5d4037', 5, [2, 1.5]);
-      line('wi-spring', 8, 'spring', '#d7191c', 3, [1, 2]);     // on top of the brown dashes: some roads have both
+      line('wi-len65', 7, 'len65', '#5d4037', 5, [2, 1.5], 'osmsq-tap');
+      line('wi-spring', 8, 'spring', '#d7191c', 3, [1, 2], 'osmsq-tap');     // on top of the brown dashes: some roads have both
       const shut = ['==', ['get', 's'], 'K'];
       map.addLayer({
         id: 'wi-bridges',
