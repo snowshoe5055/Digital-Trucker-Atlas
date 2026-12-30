@@ -614,6 +614,7 @@
 {"type":"Feature","properties":{"s":"LA","n":"Kentwood Rest Area","r":"I-55S","m":"1","c":"Kentwood","p":20,"src":"fhwa","k":"rest"},"geometry":{"type":"Point","coordinates":[-90.51021,30.98312]}},
 {"type":"Feature","properties":{"s":"LA","n":"Mound Rest Area","r":"I-20W","m":"185","c":"Mound","p":13,"src":"fhwa","k":"rest"},"geometry":{"type":"Point","coordinates":[-90.98968,32.32552]}},
 {"type":"Feature","properties":{"s":"LA","n":"Greenwood Rest Area","r":"I-20E","m":"2","c":"Greenwood","p":25,"src":"fhwa","k":"rest"},"geometry":{"type":"Point","coordinates":[-94.0013,32.45066]}},
+{"type":"Feature","properties":{"s":"LA","src":"osm","k":"rest","n":"Texas Travel Information Center at Waskom","o":"Texas Department of Transportation"},"geometry":{"type":"Point","coordinates":[-94.04497,32.46298]}},
 {"type":"Feature","properties":{"s":"LA","n":"Tremont EB Rest Area","r":"I-20W","m":"97","c":"Tremont","p":46,"src":"fhwa","k":"rest"},"geometry":{"type":"Point","coordinates":[-92.44838,32.52967]}},
 {"type":"Feature","properties":{"s":"LA","n":"Tremont WB Rest Area","r":"I-20E","m":"95","c":"Tremont","p":47,"src":"fhwa","k":"rest"},"geometry":{"type":"Point","coordinates":[-92.4739,32.53209]}},
 {"type":"Feature","properties":{"s":"MA","n":"Cape Cod Visitor Center EB","r":"US 6","m":"70.6","c":"Barnstable","p":11,"src":"fhwa","k":"rest"},"geometry":{"type":"Point","coordinates":[-70.28829,41.68656]}},
