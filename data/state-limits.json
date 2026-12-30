@@ -2674,33 +2674,92 @@
   },
   "TX": {
    "name": "Texas",
-   "width": "102 in (8' 6\")",
+   "width": "8 ft 6 in",
    "height": "14 ft",
    "trailer": "59 ft",
-   "kpra": "Not set",
-   "doubles": "28' 6\" each trailer",
-   "overall": "No limit for truck-tractor combinations; 65 ft for other 2- and 3-vehicle combinations; single vehicle 45 ft",
-   "gross": "80,000 lb",
+   "kpra": "None found",
+   "doubles": "28 ft 6 in each trailer",
+   "overall": "No limit for a tractor with a semitrailer. Truck and trailer: 65 ft. Single truck: 45 ft",
+   "gross": "80,000 lb. Many farm roads: 58,420 lb (see below)",
    "single": "20,000 lb",
    "tandem": "34,000 lb",
-   "notes": [],
-   "sources": [
-    [
-     "TxDMV Texas size and weight limits",
-     "https://www.txdmv.gov/motor-carriers/oversize-overweight-permits/texas-size-weight-limits"
-    ],
-    [
-     "Texas truck parking study",
-     "https://ftp.dot.state.tx.us/pub/txdot/move-texas-freight/studies/truck-parking/technical-memos/6.pdf"
-    ]
-   ],
+   "speed": "Same as cars: up to 75 mph on many highways, 85 mph on part of the SH 130 toll road",
+   "lanes": "No statewide rule. Signs ban trucks with 3 or more axles from the left lane on some freeways around Dallas, Fort Worth and Houston",
+   "idle": "No statewide limit. 5 minutes over 14,000 lb in cities and counties that signed up with the state, such as Austin. 2008 or newer clean idle certified engines are exempt",
+   "chain": "None found",
+   "frost": "None found",
    "apu": {
     "amount": "550 lb",
     "rule": "Prove it works and that the extra weight is only the idle reduction equipment.",
     "cite": "Tex. Transp. Code 622.955",
     "url": "https://afdc.energy.gov/fuels/laws/IR?state=tx"
    },
-   "weighpark": "Not allowed unless enforcement makes you stop (Texas truck parking study, undated)."
+   "notes": [
+    "Brown dashes: about 16,000 miles of road, mostly FM and RM roads, with a low weight limit. Nearly all are 58,420 lb for the whole truck. The list is from 2019 and some roads were rebuilt since, so go by the sign.",
+    "That road limit does not apply to trucks delivering groceries, farm products or propane.",
+    "White dots with tons: posted bridges. Many Texas signs limit only the axles, for example 12 tons on a tandem.",
+    "Low bridges: 86 places where TxDOT lists under 14 ft. A red LOW dot means TxDOT gives no exact height, so read the sign. Watch the U-turn lanes under freeways: many are 13 ft 6 in or less.",
+    "Low spots on main routes: US 67 Texarkana 13 ft 4 in, SH 63 Sabine River bridge 12 ft 3 in, FM 60 Burleson County 13 ft 3 in, US 90 near Harwood 13 ft 7 in, SH 7 Crockett 13 ft 8 in, Landa St New Braunfels 11 ft 8 in.",
+    "Blue streets are truck routes from Dallas, Fort Worth and about 100 other North Texas towns, plus Odessa, Longview, Pasadena and La Porte.",
+    "San Antonio: over 18,000 lb, stay on numbered highways except to reach a stop.",
+    "Houston: a truck route plan was proposed in 2023. We could not find it in force. Austin bans trucks only where signs are posted.",
+    "Houston: through hazmat loads must use the I-610 loop. Washburn Tunnel under the Ship Channel: trucker guides say no hazmat, heavy or oversize loads. We could not check that with the toll road authority, so read the signs.",
+    "Dallas: no placarded hazmat in the Woodall Rodgers tunnel (Klyde Warren Park).",
+    "Weigh stations: 15 spots checked on aerial photos. Seguin (I-10), San Marcos (I-35) and Abernathy (I-27) also have stations, but we could not find the exact spot."
+   ],
+   "weighpark": "Not allowed unless enforcement makes you stop (Texas truck parking study, undated).",
+   "sources": [
+    [
+     "TxDMV size and weight limits",
+     "https://www.txdmv.gov/motor-carriers/oversize-overweight-permits/texas-size-weight-limits"
+    ],
+    [
+     "TxDMV size and weight tips",
+     "https://www.txdmv.gov/sites/default/files/body-files/truck-tips.pdf"
+    ],
+    [
+     "TxDOT load posting manual (58,420 lb roads)",
+     "https://www.txdot.gov/manuals/brg/ins/chapter-6-load-ratings-and-load-postings/section-2-legal-loads-and-load-posting.html"
+    ],
+    [
+     "Transp. Code 621.102 (load limited roads)",
+     "https://texas.public.law/statutes/tex._transp._code_section_621.102"
+    ],
+    [
+     "North Texas truck lane rules",
+     "https://www.nctcog.org/trans/plan/freight/truck-lane-restrictions"
+    ],
+    [
+     "TCEQ idling rule",
+     "https://www.tceq.texas.gov/airquality/mobilesource/vehicleidling.html"
+    ],
+    [
+     "San Antonio City Code, chapter 19",
+     "https://library.municode.com/tx/san_antonio/codes/code_of_ordinances?nodeId=PTIICO_CH19MOVETR_ARTVIIIMIDRRU"
+    ],
+    [
+     "Houston Police hazmat route",
+     "https://www.houstontx.gov/police/teu/haz-mat"
+    ],
+    [
+     "Austin City Code 12-1-29",
+     "http://austin-tx.elaws.us/code/coor_title12_ch12-1_art3_sec12-1-29"
+    ],
+    [
+     "Texas truck parking study",
+     "https://ftp.dot.state.tx.us/pub/txdot/move-texas-freight/studies/truck-parking/technical-memos/6.pdf"
+    ]
+   ],
+   "credit": [
+    "TxDOT",
+    "NCTCOG",
+    "City of Dallas",
+    "City of Odessa",
+    "City of Longview",
+    "City of Pasadena",
+    "City of La Porte",
+    "OpenStreetMap contributors"
+   ]
   },
   "UT": {
    "name": "Utah",

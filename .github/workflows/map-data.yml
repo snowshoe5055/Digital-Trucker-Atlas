@@ -33,6 +33,7 @@ on:
       - scripts/fetch_wisconsin.py
       - scripts/fetch_dc.py
       - scripts/fetch_arizona.py
+      - scripts/fetch_texas.py
       - scripts/fetch_florida.py
       - scripts/fetch_california.py
       - scripts/fetch_weigh.py
@@ -332,6 +333,10 @@ jobs:
         id: arizona
         continue-on-error: true
         run: python scripts/fetch_arizona.py | tee data/raw/az-report.txt
+      - name: Texas low weight limit roads, posted bridges, low bridges, city truck routes, rest areas (TxDOT, NCTCOG, cities)
+        id: texas
+        continue-on-error: true
+        run: python scripts/fetch_texas.py | tee data/raw/tx-report.txt
       - name: DC truck routes, posted heights and bridge weights (DDOT)
         id: dc
         continue-on-error: true

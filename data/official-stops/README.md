@@ -107,3 +107,5 @@ Utah (Dec 29, 2026): `UT-weigh` is by hand: UDOT's ports of entry layer and truc
 Wisconsin (Dec 29, 2026): `WI-rest` and `WI-weigh` are written by `scripts/fetch_wisconsin.py` from WisDOT's rest area and SWEF layers. WisDOT has the two Menomonie rest areas (61 eastbound, 62 westbound) on each other's lot; the script puts them right (USGS aerial photo).
 
 Arizona (Dec 29, 2026): `AZ-rest` and `AZ-weigh` are written by `scripts/fetch_arizona.py`. Rest areas: ADOT's layer. Ports of entry: ADOT's port page for names and hours, highway lots placed by hand on USGS aerial photos.
+
+Texas (Dec 30, 2026): `TX-rest` and `TX-weigh` are written by `scripts/fetch_texas.py`. Rest areas: TxDOT's safety rest area layer, truck spaces from TxDOT's truck parking inventory. Weigh stations: no official list exists, so the 15 lots were placed by hand on USGS aerial photos.
