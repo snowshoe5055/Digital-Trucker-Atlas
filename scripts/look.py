@@ -13,31 +13,25 @@ def ok(u): return J(u+'?f=json')
 def find(q,n=25):
     r=J('https://www.arcgis.com/sharing/rest/search?'+urllib.parse.urlencode({'q':q+' AND (type:"Feature Service" OR type:"Map Service")','num':n})+'&f=json&z=1')
     for x in r.get('results',[]): print('Q',q[:45],'|',x['title'],'|',x['owner'],'|',x.get('url'))
-import concurrent.futures as cf
-def layers(u):
-    m=ok(u); out=[]
-    for l in (m.get('layers') or []):
-        if l.get('subLayerIds'): continue
-        x=ok('%s/%s'%(u,l['id'])); c=J('%s/%s/query?where=1%%3D1&returnCountOnly=true&f=json'%(u,l['id']))
-        out.append('L %s/%s | %s | %s | n=%s | %s'%(u.split('/rest/services/')[-1],l['id'],l['name'],(x.get('geometryType') or '')[12:],c.get('count'),','.join(f['name'] for f in (x.get('fields') or []))[:420]))
-    return out
-KEY=re.compile(r'truck|freight|bridg|clear|weight|post|port|rest|weigh|restrict|height|load|ramp|park|tunnel|overs|chain|haul|poe|sign|lane|haz|NHS|network',re.I)
-todo=[]
-O='https://services.arcgis.com/hOpd7wfnKm16p9D9/arcgis/rest/services'
-s=[x['name'] for x in ok(O).get('services',[])]; print('ORG',len(s),' '.join(s))
-todo+=['%s/%s/FeatureServer'%(O,n) for n in s if KEY.search(n)]
-for G in ('https://gis.dot.nm.gov/epermit/rest/services','https://gis.dot.nm.gov/arcgis/rest/services','https://gis.dot.nm.gov/server/rest/services'):
-    r=ok(G); print('SRV',G,[x['name'] for x in r.get('services',[])],r.get('folders'))
-    for f in r.get('folders') or []:
-        q=ok(G+'/'+f); print('  F',f,[x['name']+':'+x['type'] for x in q.get('services',[])])
-        todo+=['%s/%s/%s'%(G,x['name'],x['type']) for x in q.get('services',[]) if KEY.search(x['name']) and x['type'] in('MapServer','FeatureServer')]
-with cf.ThreadPoolExecutor(8) as e:
-    for o in e.map(layers,todo[:90]):
-        for l in o: print(l)
-for q in ('New Mexico truck route','NMDOT truck restriction','Albuquerque truck route','Las Cruces truck route','Santa Fe truck route','Roswell truck route','Farmington truck route','Rio Rancho truck route','Hobbs truck route','Carlsbad New Mexico truck','New Mexico port of entry','New Mexico rest area','NMDOT vertical clearance','New Mexico posted bridge','NMDOT freight','Clovis New Mexico truck route'): find(q,12)
-for u in ('https://www.dot.nm.gov/multimodal-planning-and-programs/ports-of-entry/','https://www.dot.nm.gov/travel-information/rest-areas/','https://www.dot.nm.gov/'):
-    b=get(u); print('PAGE',u,len(b)); t=re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',re.sub(r'(?s)<(script|style).*?</\1>','',b.decode('utf8','ignore'))));
-    if 'ports' in u or 'rest-' in u: print(t[:7000])
-    for h in sorted(set(re.findall(r'href="([^"]+)"',b.decode('utf8','ignore')))):
-        if KEY.search(h): print('  H',h)
-open('data/raw/nm/log.txt','w').write('done')
+
+O='https://services.arcgis.com/hOpd7wfnKm16p9D9/arcgis/rest/services/'
+S=O+'Sign/FeatureServer/0'
+m=ok(S); print('SIGN',m.get('description','')[:900],m.get('maxRecordCount'),m.get('editingInfo'),[f['name'] for f in m['fields']])
+r=J(S+'/query?'+urllib.parse.urlencode({'where':'1=1','groupByFieldsForStatistics':'MUTCDCODE,MUTCDNAME','outStatistics':json.dumps([{'statisticType':'count','onStatisticField':'OBJECTID','outStatisticFieldName':'n'}]),'f':'json','resultRecordCount':2000}))
+for f in sorted(r.get('features',[]),key=lambda f:-f['attributes']['n']): a=f['attributes']; print('C',a['MUTCDCODE'],'|',a['MUTCDNAME'],'|',a['n'])
+W=" OR ".join("UPPER(SIGNTEXT) LIKE '%%%s%%'"%w for w in ('TRUCK','CLEARANCE','TONS','WEIGHT','AXLE','SEMI','TRAILER','HAZARDOUS','HAZMAT','CHAIN','GRADE','RUNAWAY','LENGTH','WEIGH ','PORT OF ENTRY','VEHICLES OVER','COMMERCIAL','REST AREA','LBS'))+" OR MUTCDCODE LIKE 'W12%' OR MUTCDCODE LIKE 'R12%' OR MUTCDCODE LIKE 'R5-2%' OR MUTCDCODE LIKE 'R14%' OR MUTCDCODE LIKE 'W7%' OR MUTCDCODE LIKE 'W1-13%' OR MUTCDCODE LIKE 'M4-4%' OR MUTCDCODE LIKE 'W10-5%'"
+keep='OBJECTID,COUNTY,ROUTENAME,ROUTEID,DIRECTION,MEASURE,MUTCDNAME,MUTCDCODE,MUTCDCATEGORY,SIGNTEXT,MILE_POST,FACING_DIRECTION,MOUNTING_LOCATION,CONDITION,COMMENTS,LATITUDE,LONGITUDE,COLLECTION_DATE'
+have=[f['name'] for f in m['fields']]; keep=','.join(k for k in keep.split(',') if k in have)
+m,g=pages(S,W,keep); print('GOT',len(g)); json.dump({'type':'FeatureCollection','features':g},open('data/raw/nm/signs.geojson','w'),separators=(',',':'))
+for n in ('Bridges/FeatureServer/0','National_Bridge_Inventory/FeatureServer/0','NMDOT_Rest_Areas/FeatureServer/0','Ports_of_Entry/FeatureServer/0','I40_Truck_Parking/FeatureServer/0','I40_Geometric_Climbing_Lanes/FeatureServer/0'):
+    if 'National' in n: continue
+    m,g=pages(O+n); print('GET',n,len(g),(m.get('description') or '')[:300]); json.dump({'type':'FeatureCollection','features':g},open('data/raw/nm/%s.geojson'%n.split('/')[0],'w'),separators=(',',':'))
+for u in ('TruckRoutes_1','TruckBannedRoads_1'):
+    m,g=pages('https://services7.arcgis.com/p0Gk2nDbPs7KEqSZ/arcgis/rest/services/%s/FeatureServer/0'%u); print('WSP',u,len(g),m.get('extent'),[f['properties'] for f in g[:2]])
+q=ok(O.rstrip('/')); print('ALLSVC',' '.join(x['name'] for x in q['services']))
+qs={'x':'nwr["highway"~"^(services|rest_area)$"](31.3,-109.06,37.01,-103.0);','h':'nwr["maxheight"](31.3,-109.06,37.01,-103.0);','w':'way["maxweight"](31.3,-109.06,37.01,-103.0);','p':'nwr["highway"="weigh_station"](31.3,-109.06,37.01,-103.0);way["service"="weigh_station"](31.3,-109.06,37.01,-103.0);'}
+for k,q in qs.items():
+    for srv in ('https://maps.mail.ru/osm/tools/overpass/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass-api.de/api/interpreter')*2:
+        try:
+            r=json.load(urllib.request.urlopen(urllib.request.Request(srv,urllib.parse.urlencode({'data':'[out:json][timeout:170];('+q+');out center tags;'}).encode(),{'User-Agent':'Digital Trucker Atlas'}),timeout=200)); json.dump(r['elements'],open('data/raw/nm/osm_%s.json'%k,'w')); print('OP',k,len(r['elements'])); break
+        except Exception as e: print('OPFAIL',srv,e); time.sleep(5)
