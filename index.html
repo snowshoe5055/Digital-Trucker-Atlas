@@ -859,6 +859,7 @@
         { file: 'data/la-truck.geojson', zoom: 7, box: [-94.2, 28.8, -88.7, 33.2], load: loadLouisiana },
         { file: 'data/mo-truck.geojson', zoom: 6, box: [-95.8, 35.9, -89.0, 40.7], load: loadMissouri },
         { file: 'data/id-truck.geojson', zoom: 6, box: [-117.3, 41.9, -111.0, 49.1], load: loadIdaho },
+        { file: 'data/wi-truck.geojson', zoom: 6, box: [-92.9, 42.4, -86.7, 47.1], load: loadWisconsin },
         { file: 'data/ut-truck.geojson', zoom: 6, box: [-114.1, 36.9, -109.0, 42.1], load: loadUtah },
         { file: 'data/wa-truck.geojson', zoom: 6, box: [-124.9, 45.5, -116.9, 49.1], load: loadWashington },
         { file: 'data/mn-truck.geojson', zoom: 6, box: [-97.3, 43.4, -89.4, 49.5], load: loadMinnesota },
@@ -1593,6 +1594,13 @@
           where: 'On ' + (p.route || 'a state road') + (p.county ? ', ' + p.county + (/city/i.test(p.county) ? '' : ' County') : ''),
           detail: p.over ? 'Under: ' + p.over + '.' : '',
           source: 'MoDOT vertical clearance map'
+        }) },
+      { file: 'data/wi-clearances.geojson', box: [-92.9, 42.4, -86.7, 47.1], name: 'Wisconsin low clearances', spot: p => ({
+          id: 'wi' + p.id,
+          inches: Number(p.inches),   // the lower of the two directions on WisDOT's list, or the sign when it's lower
+          where: 'On ' + p.road + (p.deck ? (p.over ? ', over ' + p.over : '') + ' (overhead part of the bridge)' : p.over ? ', under ' + p.over : ''),
+          detail: [p.sign ? 'On the sign: ' + feetLabel(Number(p.sign)) : '', 'WisDOT\'s list: ' + p.feet + ' ft. ' + (p.sign ? 'Go by the sign.' : 'One direction or lane can be higher, and the sign can be lower.'), p.w ? 'Weight limit: ' + p.w + '.' : ''].filter(x => x).join('\n'),
+          source: 'WisDOT height list, state highways only' + (p.date ? ' (' + p.date + ')' : '')
         }) },
       { file: 'data/ut-clearances.geojson', box: [-114.1, 36.9, -109.0, 42.1], name: 'Utah low clearances', spot: p => ({
           id: 'ut' + p.id,
@@ -3151,6 +3159,96 @@
         }
       });
       tapLayers.unshift({ id: 'ut-signs', info: utInfo });   // a point beats the line under it
+    }
+
+    // ---------- Wisconsin (WisDOT 65 ft routes, posted bridges, spring limits; Madison truck routes) ----------
+    // scripts/fetch_wisconsin.py -> data/wi-truck.geojson. k: len65, spring, route (Madison, t = 1 city street, 2 county, 3 state),
+    // bridge (as in Iowa, plus all = tons for every truck)
+    function wiInfo(p) {
+      if (p.k === 'len65') {
+        return {
+          kind: 'restrict', badge: '65 FT', title: '65 ft limit, no 53 ft trailers', name: p.n,
+          desc: 'Whole truck: 65 ft at most.\nSemitrailer: 48 ft at most. No doubles.' + (p.sp ? '\nIn spring, parts of this road (red dots) can be posted at 6 tons an axle, 10 a tandem, 24 gross.' : ''),
+          note: 'Source: Wisconsin rule Trans 276.065. Follow the signs. Questions: WisDOT, 608-266-7320.'
+        };
+      }
+      if (p.k === 'spring') {
+        return {
+          kind: 'weight', badge: 'SPRING', title: 'Spring weight limit', name: p.n,
+          desc: 'When posted: 6 tons an axle, 10 tons a tandem, 24 tons gross.\nUsually from the second week of March to late April or early May.\n' + p.d,
+          note: 'Source: WisDOT posted roads. Look for the signs or call 608-266-8417.'
+        };
+      }
+      if (p.k === 'route') {
+        return {
+          kind: 'va', badge: 'TRUCK', title: 'Madison truck route', name: '',
+          desc: p.t === '1' ? 'City street on Madison\'s truck route list.' : p.t === '2' ? 'County highway on Madison\'s truck route map.' : 'State or US highway on Madison\'s truck route map.',
+          note: 'Source: City of Madison. Outside the city, go by the local signs.'
+        };
+      }
+      const info = iaInfo(p);
+      if (p.all) {
+        info.badge = p.all + ' T';
+        info.kind = 'weight';
+        info.desc = 'Every truck: ' + p.all + ' tons (' + (p.all * 2000).toLocaleString() + ' lb)\n' + info.desc.split('\n').filter(x => !/list doesn't give/.test(x)).join('\n');
+      }
+      info.desc = info.desc.replace('Bridge no. ', 'State bridge no. ') + (p.l ? '\nOne lane.' : '') + (p.c ? '\n' + p.c + ' County' : '');
+      info.note = 'Source: WisDOT weight restricted bridges (state and local), copied monthly. Check the sign at the bridge.';
+      return info;
+    }
+
+    async function loadWisconsin() {
+      let data;
+      try {
+        data = await loadFile('data/wi-truck.geojson', 'Wisconsin truck limits', loadWisconsin);
+      } catch (err) {
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      const spring = new Set(data.features.filter(f => f.properties.k === 'spring').map(f => f.properties.n));
+      data.features.forEach(f => {
+        if (f.properties.k === 'len65' && spring.has(f.properties.n)) f.properties.sp = 1;
+        if (f.properties.k !== 'bridge') return;
+        f.properties.m = f.properties.s === 'K' ? 0 : f.properties.all || iaTons(f.properties);
+        ownSpots.add(spotKey(...f.geometry.coordinates));
+      });
+      if (bridgesReady) drawBridges(cellsInView(BRIDGE_CELL));
+      map.addSource('wi', { type: 'geojson', data: data, attribution: 'WisDOT, City of Madison' });
+      const kind = k => ['==', ['get', 'k'], k];
+      const line = (id, zoom, k, color, width, dash, before) => {
+        map.addLayer({ id: id, type: 'line', source: 'wi', minzoom: zoom, filter: kind(k), layout: { 'line-cap': dash ? 'butt' : 'round' },
+          paint: Object.assign({ 'line-color': color, 'line-width': ['interpolate', ['linear'], ['zoom'], zoom, 1.5, 14, width] }, dash ? { 'line-dasharray': dash } : {}) });
+        map.addLayer({ id: id + '-tap', type: 'line', source: 'wi', minzoom: zoom, filter: kind(k), paint: { 'line-width': 20, 'line-opacity': 0 } });
+        tapLayers.push({ id: id + '-tap', info: wiInfo, before: before || null });
+      };
+      line('wi-route', 11, 'route', '#1f6fd1', 4);
+      line('wi-len65', 7, 'len65', '#5d4037', 5, [2, 1.5], 'osmsq-tap');
+      line('wi-spring', 8, 'spring', '#d7191c', 3, [1, 2], 'osmsq-tap');     // on top of the brown dashes: some roads have both
+      const shut = ['==', ['get', 's'], 'K'];
+      map.addLayer({
+        id: 'wi-bridges',
+        type: 'circle',
+        source: 'wi',
+        minzoom: 8,
+        filter: kind('bridge'),
+        paint: {
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, 2.5, 14, 8],
+          'circle-color': ['case', shut, '#d7191c', 'white'],
+          'circle-stroke-color': ['case', shut, 'white', '#5d4037'],
+          'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 8, 1, 13, 2]
+        }
+      });
+      map.addLayer({
+        id: 'wi-bridge-labels',
+        type: 'symbol',
+        source: 'wi',
+        minzoom: 11,
+        filter: ['all', kind('bridge'), ['>', ['get', 'm'], 0]],
+        layout: { 'text-font': ['Noto Sans Bold'], 'text-field': ['concat', ['to-string', ['get', 'm']], ' T'], 'text-size': 11, 'text-offset': [0, 1.3],
+                  'text-anchor': 'top', 'text-allow-overlap': false },
+        paint: { 'text-color': '#3e2723', 'text-halo-color': 'white', 'text-halo-width': 1.5 }
+      });
+      tapLayers.unshift({ id: 'wi-bridges', info: wiInfo });   // a point beats the line under it
     }
 
     // ---------- North Carolina (NCDOT Road Characteristics: TrkRoute and PostedRoute) ----------

@@ -1,0 +1,15 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","properties":{"p":11,"n":"Coloma weigh station (no. 44)","d":"I-39, mile 127, both directions","src":"WisDOT"},"geometry":{"type":"Point","coordinates":[-89.53537,44.07736]}},
+{"type":"Feature","properties":{"p":17,"n":"Madison weigh station (no. 16)","d":"I-39/90, mile 145, southbound","src":"WisDOT"},"geometry":{"type":"Point","coordinates":[-89.22351,43.00871]}},
+{"type":"Feature","properties":{"p":19,"n":"Beloit weigh station (no. 19)","d":"I-39/90, mile 180, northbound","src":"WisDOT"},"geometry":{"type":"Point","coordinates":[-88.9808,42.59898]}},
+{"type":"Feature","properties":{"p":4,"n":"Wrightstown weigh station (no. 34)","d":"I-41, mile 153, northbound","src":"WisDOT"},"geometry":{"type":"Point","coordinates":[-88.20039,44.34097]}},
+{"type":"Feature","properties":{"p":10,"n":"Newton weigh station (no. 35)","d":"I-43, mile 141, southbound","src":"WisDOT"},"geometry":{"type":"Point","coordinates":[-87.73647,43.97082]}},
+{"type":"Feature","properties":{"p":26,"n":"Sparta weigh station (no. 54)","d":"I-90, mile 22, eastbound","src":"WisDOT"},"geometry":{"type":"Point","coordinates":[-90.86853,43.91087]}},
+{"type":"Feature","properties":{"p":25,"n":"Racine weigh station (no. 22)","d":"I-94, mile 327.3, southbound","src":"WisDOT"},"geometry":{"type":"Point","coordinates":[-87.95398,42.79511]}},
+{"type":"Feature","properties":{"p":26,"n":"Kenosha weigh station (no. 21)","d":"I-94, mile 349.8, northbound","src":"WisDOT"},"geometry":{"type":"Point","coordinates":[-87.9504,42.50014]}},
+{"type":"Feature","properties":{"p":10,"n":"Menomonie weigh station (no. 63)","d":"I-94, mile 48, westbound","src":"WisDOT"},"geometry":{"type":"Point","coordinates":[-91.79946,44.90467]}},
+{"type":"Feature","properties":{"p":30,"n":"Hudson weigh station (no. 61)","d":"I-94, mile 8, eastbound","src":"WisDOT"},"geometry":{"type":"Point","coordinates":[-92.61062,44.95995]}},
+{"type":"Feature","properties":{"p":21,"n":"Superior weigh station (no. 72)","d":"US 2/53, mile 225, both directions","src":"WisDOT"},"geometry":{"type":"Point","coordinates":[-91.94239,46.61883]}},
+{"type":"Feature","properties":{"p":11,"n":"Abrams weigh station (no. 41)","d":"US 41/141, mile 183, both directions","src":"WisDOT"},"geometry":{"type":"Point","coordinates":[-88.05174,44.74235]}},
+{"type":"Feature","properties":{"p":10,"n":"Dickeyville weigh station (no. 11)","d":"US 61/151, both directions","src":"WisDOT"},"geometry":{"type":"Point","coordinates":[-90.60742,42.52047]}}
+]}
