@@ -1,12 +1,13 @@
 import json,urllib.request,urllib.parse,os
 os.makedirs('data/raw/al',exist_ok=True)
-Q={'wet':'way["highway"]["bridge"](32.50,-86.27,32.62,-86.18);','cul':'way["highway"~"trunk|primary|secondary|motorway"]["bridge"](34.16,-86.86,34.19,-86.82);','one':'way["highway"~"trunk|primary"]["bridge"](33.90,-86.40,33.95,-86.34);','dal':'way["highway"]["bridge"](31.29,-85.76,31.34,-85.71);'}
+Q={'b50':'way["ref"~"AL 50"]["bridge"];','wind':'way["waterway"]["name"~"Wind Creek|Tallapoosa River"](32.55,-86.05,32.85,-85.55);','all50':'way["ref"~"AL 50(;|$)"];'}
 for k,q in Q.items():
     for h in ('https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'):
         try:
             r=json.load(urllib.request.urlopen(urllib.request.Request(h,urllib.parse.urlencode({'data':'[out:json][timeout:60];(%s);out geom tags;'%q}).encode(),{'User-Agent':'Digital Trucker Atlas'}),timeout=90))
+            json.dump(r['elements'],open('data/raw/al/%s.json'%k,'w'))
             for e in r['elements']:
-                g=e['geometry']; t=e['tags']; print('WAY',k,e['id'],t.get('ref'),t.get('name'),t.get('highway'),t.get('maxweight'),{a:b for a,b in t.items() if 'weight' in a or 'bridge' in a},round((g[0]['lat']+g[-1]['lat'])/2,5),round((g[0]['lon']+g[-1]['lon'])/2,5),len(g))
+                g=e['geometry']; t=e['tags']; print('WAY',k,round(min(p['lat'] for p in g),4),round(max(p['lat'] for p in g),4),round(min(p['lon'] for p in g),4),round(max(p['lon'] for p in g),4),e['id'],t.get('ref'),t.get('name'),t.get('highway'),t.get('maxweight'),{a:b for a,b in t.items() if 'weight' in a or 'bridge' in a},round((g[0]['lat']+g[-1]['lat'])/2,5),round((g[0]['lon']+g[-1]['lon'])/2,5),len(g))
             break
         except Exception as x: print('ERRO',k,h,x)
 import urllib.request,io,os,time,concurrent.futures as cf
