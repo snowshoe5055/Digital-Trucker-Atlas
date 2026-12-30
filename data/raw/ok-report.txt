@@ -1,1 +1,12 @@
-python3: can't open file '/home/runner/work/Digital-Trucker-Atlas/Digital-Trucker-Atlas/scripts/fetch_oklahoma.py': [Errno 2] No such file or directory
+Traceback (most recent call last):
+  File "/home/runner/work/Digital-Trucker-Atlas/Digital-Trucker-Atlas/scripts/fetch_oklahoma.py", line 426, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/Digital-Trucker-Atlas/Digital-Trucker-Atlas/scripts/fetch_oklahoma.py", line 413, in main
+    all_bridges = list(service(BRIDGES))
+  File "/home/runner/work/Digital-Trucker-Atlas/Digital-Trucker-Atlas/scripts/fetch_oklahoma.py", line 308, in service
+    for f in get(name):
+             ~~~^^^^^^
+  File "/home/runner/work/Digital-Trucker-Atlas/Digital-Trucker-Atlas/scripts/fetch_oklahoma.py", line 209, in get
+    raise RuntimeError(str(page)[:200])
+RuntimeError: {'error': {'code': 400, 'message': '', 'details': ["'outFields' parameter is invalid"]}}
