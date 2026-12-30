@@ -41,7 +41,7 @@ Every state has the federal layers (STAA truck routes, low bridge clearances, we
 
 | Flag | State | State and city data on the map |
 |:---:|---|---|
-| <img src="docs/flags/AL.png" height="22" alt="Alabama flag"> | Alabama | The four state bridges with posted weight limits (ALDOT, January 2026; the map gives no tons), OpenStreetMap no-truck streets |
+| <img src="docs/flags/AL.png" height="22" alt="Alabama flag"> | Alabama | The four state bridges with posted weight limits (ALDOT, January 2026; tons read from the signs), OpenStreetMap no-truck streets |
 | <img src="docs/flags/AK.png" height="22" alt="Alaska flag"> | Alaska | OpenStreetMap no-truck streets, weigh stations and rest areas (DOT&PF publishes no truck route or restriction map); full Limits panel with spring breakup weights, long-combination routes and the Whittier Tunnel rules |
 | <img src="docs/flags/AZ.png" height="22" alt="Arizona flag"> | Arizona | Mountain roads with 40 and 50 ft limits, posted heights of 14 ft or less, ports of entry with hours, rest areas; Phoenix through truck routes; OpenStreetMap no-truck streets |
 | <img src="docs/flags/AR.png" height="22" alt="Arkansas flag"> | Arkansas | ARDOT weight-restricted highways, posted and closed bridges with the tons by truck type, no-truck, truck route and no-hazmat signs, posted low clearances, Highway Police weigh stations, OpenStreetMap no-truck streets |
