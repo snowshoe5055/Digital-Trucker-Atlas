@@ -41,7 +41,7 @@ WEIGHTS = [('S 473', 0.0, 10.03, 'AZ 473, Hawley Lake', 10, "ADOT's road table l
 HEIGHTS = [
     ('SB010', 305.80, 'Business I-10, Benson', 'AZ 80 and the railroad', 168, "Both directions: 14' 0\".\nTwo bridges close together.", 'b10'),
     ('SB040', 195.96, 'Business I-40, Flagstaff', 'the railroad', 165, "13' 9\"", 'b40-rr'),
-    ('S 084', 177.66, 'AZ 84, Casa Grande', 'the railroad', 159, "Eastbound: 13' 3\". Westbound: 14' 0\".\nADOT noted 13' 7\" for eastbound after work in February 2024. Go by the sign.", '84-rr'),
+    ('S 084', 177.66, 'AZ 84, Casa Grande', 'the railroad', 163, "Eastbound sign: 13' 7\". Westbound: 14' 0\".\nADOT's table still says 13' 3\" for eastbound, from before the road work in February 2024.", '84-rr'),   # sign read by the owner, December 2026
     ('U 060', 110.24, 'US 60, Wickenburg', 'Washington St, the railroad and Frontier St', 163, "Westbound: 13' 7\". Eastbound: 13' 10\".\nThree bridges close together.", '60-110'),
     ('S 288', 262.44, 'AZ 288, over the Salt River', '', 147, "12' 3\" (steel over the bridge)", '288'),
     ('S 088', 209.62, 'AZ 88, over First Water Creek', '', 168, "14' 0\" (steel over the bridge)", '88-209'),
@@ -72,9 +72,9 @@ PORTS = [
     (-114.29472, 34.15621, 'Parker Port of Entry', '310 California Ave. Hours: Tue to Fri 7 am to 5 pm', 1),
 ]
 # truck spaces: the federal truck parking survey (2019) and ADOT news (January 2026) for Sunset Point
-SPACES = {'Sunset Point': 46, 'Haviland': 7, 'Meteor Crater': 32, 'Painted Cliffs': 11, 'Salt River Canyon': 2, 'Mohawk': 10, 'Sentinel': 12,
+SPACES = {'Sunset Point': 46, 'Haviland': 7, 'Meteor Crater': 32, 'Painted Cliffs': 11, 'Salt River Canyon': 2, 'Mohawk': 10,
           'Burnt Well': 30, 'Bouse Wash': 12, 'Ehrenberg': 15, 'Sacaton': 15, 'Texas Canyon': 22, 'San Simon': 17, 'McGuireville': 20, 'Canoa': 14}
-NOTES = {'Parks': 'For trucks only: 39 spaces, both sides together', 'Christensen': 'For trucks only: 21 spaces, both sides together', 'Sentinel': "ADOT's map lists it as out of service. Check az511.gov"}
+NOTES = {'Parks': 'For trucks only: 39 spaces, both sides together', 'Christensen': 'For trucks only: 21 spaces, both sides together', 'Sentinel': "Probably closed: ADOT's map lists it as out of service. Check az511.gov"}
 WAYS = {'EB': 'eastbound', 'WB': 'westbound', 'NB': 'northbound', 'SB': 'southbound'}
 ONE_LOT = {'Sunset Point': 'both directions', 'Salt River Canyon': 'both directions', 'Hassayampa': 'both directions', 'Navajo Bridge': 'both directions'}
 

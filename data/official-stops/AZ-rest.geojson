@@ -26,9 +26,9 @@
 {"type":"Feature","properties":{"k":"rest","n":"Meteor Crater Rest Area","d":"I-40 westbound, mile 235","p":32,"src":"ADOT"},"geometry":{"type":"Point","coordinates":[-110.99233,35.10422]}},
 {"type":"Feature","properties":{"k":"rest","n":"Painted Cliffs Rest Area","d":"I-40 westbound, mile 358","p":11,"src":"ADOT"},"geometry":{"type":"Point","coordinates":[-109.05788,35.35312]}},
 {"type":"Feature","properties":{"k":"rest","n":"Mohawk Rest Area","d":"I-8 eastbound, mile 56","p":10,"src":"ADOT"},"geometry":{"type":"Point","coordinates":[-113.71696,32.72973]}},
-{"type":"Feature","properties":{"k":"rest","n":"Sentinel Rest Area","d":"I-8 eastbound, mile 83. ADOT's map lists it as out of service. Check az511.gov","p":12,"src":"ADOT"},"geometry":{"type":"Point","coordinates":[-113.26473,32.84917]}},
+{"type":"Feature","properties":{"k":"rest","n":"Sentinel Rest Area","d":"I-8 eastbound, mile 83. Probably closed: ADOT's map lists it as out of service. Check az511.gov","src":"ADOT"},"geometry":{"type":"Point","coordinates":[-113.26473,32.84917]}},
 {"type":"Feature","properties":{"k":"rest","n":"Mohawk Rest Area","d":"I-8 westbound, mile 56","p":10,"src":"ADOT"},"geometry":{"type":"Point","coordinates":[-113.71549,32.73193]}},
-{"type":"Feature","properties":{"k":"rest","n":"Sentinel Rest Area","d":"I-8 westbound, mile 83. ADOT's map lists it as out of service. Check az511.gov","p":12,"src":"ADOT"},"geometry":{"type":"Point","coordinates":[-113.25327,32.85496]}},
+{"type":"Feature","properties":{"k":"rest","n":"Sentinel Rest Area","d":"I-8 westbound, mile 83. Probably closed: ADOT's map lists it as out of service. Check az511.gov","src":"ADOT"},"geometry":{"type":"Point","coordinates":[-113.25327,32.85496]}},
 {"type":"Feature","properties":{"k":"rest","n":"Hassayampa Rest Area","d":"US 60 both directions, mile 116","src":"ADOT"},"geometry":{"type":"Point","coordinates":[-112.67473,33.90862]}},
 {"type":"Feature","properties":{"k":"rest","n":"Salt River Canyon Rest Area","d":"US 60 both directions, mile 292.8","p":2,"src":"ADOT"},"geometry":{"type":"Point","coordinates":[-110.50307,33.79723]}},
 {"type":"Feature","properties":{"k":"rest","n":"Navajo Bridge Rest Area","d":"US 89A both directions, mile 538","src":"ADOT"},"geometry":{"type":"Point","coordinates":[-111.63334,36.81822]}}
