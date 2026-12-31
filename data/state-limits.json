@@ -2582,16 +2582,67 @@
    "name": "Oregon",
    "width": "102 in",
    "height": "14 ft",
-   "trailer": "53 ft",
-   "kpra": "Not checked yet",
-   "doubles": "Not checked yet",
-   "overall": "Not checked yet",
-   "gross": "80,000 lb",
-   "single": "20,000 lb on Interstates (federal)",
-   "tandem": "34,000 lb on Interstates (federal)",
-   "notes": [],
-   "basic": 1,
+   "trailer": "53 ft on ODOT's green and brown roads (the Interstates and most main highways). The violet roads on the map have shorter limits",
+   "kpra": "None found in ODOT's length tables",
+   "doubles": "40 ft each. On main roads, 68 ft at most from the front of the first trailer to the back of the second",
+   "overall": "Tractor and semitrailer: no limit on green and brown roads. On violet roads 60 or 65 ft overall, some with a 40 ft trailer. Truck and trailer: 75 ft, less on some roads",
+   "gross": "80,000 lb. Up to 105,500 lb with a permit",
+   "single": "20,000 lb",
+   "tandem": "34,000 lb",
+   "notes": [
+    "OR 242 (McKenzie Pass, red line): 35 ft overall at most, so no tractor-trailers. Use US 20 or OR 126.",
+    "Violet dashes: roads where a tractor with a 53 ft trailer is held to 60 or 65 ft overall, or to a 40 ft trailer. You can go up to a mile off the green roads for services and stops unless a sign says no.",
+    "Weigh stations: 76 scales on the map, 6 of them ports of entry (Ashland, Cascade Locks, Farewell Bend, Klamath Falls, Umatilla, Woodburn). Some are placed by milepost.",
+    "Posted bridges with the tons: 157, such as OR 43 at Oregon City (40 tons for a tractor-trailer), Hood River Bridge (32), Bridge of the Gods (40), OR 131 Trask River (14 for every truck) and Multnomah Falls Viaduct (11). Other posted county bridges show as brown dots without the tons.",
+    "Low spots: 116 from ODOT, 9 counties and Portland. ODOT's list is from 2016. The lowest are 6 ft 9 in on Love Lake Road by Junction City and 8 ft 11 in on Possetti Road by Tillamook.",
+    "Tunnels on OR 58, OR 126, OR 38 and US 26: loads over 14 ft high and over 10 ft wide must stop traffic and use the middle of the road.",
+    "Portland: blue lines are the city's truck streets, red dots are no-truck and truck length signs.",
+    "Marion County keeps through trucks off Butteville Road from Donald to OR 219, 52nd and 54th Avenues, and Tacoma and Tango Streets NE. These are not on the map yet.",
+    "Siskiyou Rest Area on I-5 northbound, mile 12.7: no trucks over 20,000 lb.",
+    "Tire limit: 600 lb per inch of width.",
+    "Electric and natural gas trucks: up to 2,000 lb extra."
+   ],
    "sources": [
+    [
+     "ODOT Route Map 7 and Group Map 1 (lengths)",
+     "https://www.oregon.gov/odot/MCT/Pages/Oregon-Route-Maps.aspx"
+    ],
+    [
+     "ODOT legal weights",
+     "https://www.oregon.gov/odot/mct/pages/permittable-vehicle-dimensions-weight-tables.aspx"
+    ],
+    [
+     "ORS 811.111 (speed)",
+     "https://oregon.public.law/statutes/ors_811.111"
+    ],
+    [
+     "OAR 734-020-0011 (Interstate speeds)",
+     "https://www.law.cornell.edu/regulations/oregon/Or-Admin-Code-SS-734-020-0011"
+    ],
+    [
+     "ORS 811.325 (right lane)",
+     "https://codes.findlaw.com/or/title-59-oregon-vehicle-code/or-rev-st-sect-811-325/"
+    ],
+    [
+     "ORS 825.605 (idling)",
+     "https://afdc.energy.gov/laws/9554"
+    ],
+    [
+     "OAR 734-017-0010 (chains)",
+     "https://www.law.cornell.edu/regulations/oregon/Or-Admin-Code-SS-734-017-0010"
+    ],
+    [
+     "ODOT chains for trucks",
+     "https://www.oregon.gov/odot/Pages/Winter-Commercial-Vehicles.aspx"
+    ],
+    [
+     "ODOT weigh stations",
+     "https://www.oregon.gov/odot/MCT/Pages/Oregon-Weigh-Stations.aspx"
+    ],
+    [
+     "ORS 818.030 (extra weight)",
+     "https://oregon.public.law/statutes/ors_818.030"
+    ],
     [
      "GAO-15-235SP (Feb 2015): Oregon",
      "https://files.gao.gov/special.pubs/gao-15-235sp/or.htm"
@@ -2600,9 +2651,18 @@
    "apu": {
     "amount": "550 lb",
     "rule": "The idle reduction system must work.",
-    "cite": "ORS 818.030",
+    "cite": "ORS 818.030(10)",
     "url": "https://afdc.energy.gov/fuels/laws/IR?state=or"
-   }
+   },
+   "speed": "Lower than cars. Trucks: 65 on I-84 east of The Dalles, I-82 and US 95; 60 on most of I-5, I-84 west of The Dalles, US 97, US 20 from Bend to Ontario, US 26 from John Day to Vale and some other eastern roads; 55 elsewhere. A posted sign wins",
+   "lanes": "10,000 lb and up: stay in the right lane where there are two or more lanes your way, except to pass, turn left, let traffic merge, or follow a sign (ORS 811.325)",
+   "idle": "5 minutes in any 60, statewide. An APU doesn't count. Up to 30 minutes while loading or unloading. Other exceptions are in ORS 825.610",
+   "chain": "Over 10,000 lb: carry chains whenever snow zone signs are up or the road may need them, all winter and on every highway. Tandem-drive tractor and semitrailer: 6 chained tires, 4 on the drive axles and one on each side of a trailer axle. The fine is $880",
+   "frost": "No statewide season found. Go by the signs",
+   "credit": [
+    "ODOT",
+    "City of Portland"
+   ]
   },
   "PA": {
    "name": "Pennsylvania",

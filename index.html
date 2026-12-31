@@ -869,6 +869,7 @@
         { file: 'data/az-truck.geojson', zoom: 6, box: [-114.9, 31.2, -109.0, 37.1], load: loadArizona },
         { file: 'data/tx-truck.geojson', zoom: 7, box: [-106.7, 25.8, -93.5, 36.6], load: loadTexas },
         { file: 'data/ma-truck.geojson', zoom: 7, box: [-73.55, 41.2, -69.85, 42.9], load: loadMassachusetts },
+        { file: 'data/or-truck.geojson', zoom: 6, box: [-124.7, 41.95, -116.4, 46.35], load: loadOregon },
         { file: 'data/nv-truck.geojson', zoom: 6, box: [-120.05, 34.95, -114.0, 42.05], load: loadNevada },
         { file: 'data/wy-truck.geojson', zoom: 6, box: [-111.1, 40.95, -104.0, 45.05], load: loadWyoming },
         { file: 'data/neb-truck.geojson', zoom: 7, box: [-104.1, 39.95, -95.25, 43.05], load: loadNebraska },
@@ -1658,6 +1659,13 @@
           detail: [p.sign ? (p.sign === 2 ? 'On the sign: ' : 'Sign, as mapped by volunteers: ') + feetLabel(Number(p.inches)) + '.' : 'From the federal bridge list. The sign can be lower.', p.d || '',
                    Number(p.inches) < 168 ? 'TxDOT also lists it as under 14 ft.' : 'TxDOT lists it as under 14 ft.'].filter(x => x).join('\n'),
           source: 'TxDOT low bridge list (2025); height from ' + (p.sign === 2 ? 'the sign in Street View, checked December 2026' : p.sign ? 'OpenStreetMap' : 'the FHWA National Bridge Inventory')
+        }) },
+      { file: 'data/or-clearances.geojson', box: [-124.7, 41.95, -116.4, 46.35], name: 'Oregon low clearances', spot: p => ({
+          id: 'or' + p.id,
+          inches: Number(p.inches),
+          where: 'On ' + p.road + ', ' + (/Covered Bridge$/.test(p.over) ? 'at the ' : /Tunnel$|Bridge|Arch$|River$/.test(p.over) ? 'at ' : 'under ') + p.over + ' (' + p.where + ')' + (p.dir ? ', ' + p.dir : ''),
+          detail: [p.t, /ODOT, 2016/.test(p.src) ? 'This list is from 2016. Go by the sign.' : 'Go by the sign.'].filter(x => x).join('\n'),
+          source: 'Low clearance list: ' + p.src
         }) },
       { file: 'data/nv-clearances.geojson', box: [-120.05, 34.95, -114.0, 42.05], name: 'Nevada low clearances', spot: p => ({
           id: 'nv' + p.id,
@@ -3701,6 +3709,80 @@
           paint: { 'text-color': '#3e2723', 'text-halo-color': 'white', 'text-halo-width': 1.5 } });
         tapLayers.unshift({ id: id, info: maInfo });
       });
+    }
+
+    // ---------- Oregon (length-limited roads, OR 242, posted bridges, Portland truck streets and signs) ----------
+    // scripts/fetch_oregon.py -> data/or-truck.geojson. Its fields are explained in the script.
+    const OR_LENGTH = {
+      Red: '60 ft overall, with a trailer up to 53 ft.', Blue: '60 ft overall, with a trailer up to 53 ft.', Black: '65 ft overall, with a trailer up to 53 ft.',
+      Purple: '65 ft overall with a trailer over 48 ft, up to 53 ft.\nWith a trailer up to 48 ft: no overall limit.', Short: '60 ft overall, with a trailer up to 40 ft.\nParts can be signed for less.'
+    };
+    const OR_CITY = { RT: 'Regional Truckway', PT: 'Priority Truck Street', MT: 'Major Truck Street' };
+    function orInfo(p) {
+      if (p.k === 'ban') {
+        return { kind: 'restrict', badge: '35 FT', title: 'No trucks over 35 ft overall', name: p.n,
+          desc: 'Truck and trailer together can\'t be over 35 ft, so no tractor-trailers. Use US 20 or OR 126.', note: 'Source: ODOT Route Map 7, December 2025. Obey posted signs.' };
+      }
+      if (p.k === 'length') {
+        return { kind: 'restrict', badge: p.q, title: p.c === 'Short' ? '40 ft trailer limit' : 'Short trucks only', name: p.n, desc: 'Tractor and semitrailer: ' + OR_LENGTH[p.c] + '\nLonger needs a permit.',
+          note: 'Source: ODOT Route Map 7 (December 2025)' + (p.c === 'Red' || p.c === 'Short' ? ' and Group Map 1 (April 2026)' : '') + '. Obey posted signs.' };
+      }
+      if (p.k === 'city') {
+        return { kind: 'va', badge: 'TRUCK', title: 'Portland truck street', name: p.n, desc: OR_CITY[p.r] + ' on the city\'s freight map.\nLow bridges and weight limits still count here.', note: 'Source: City of Portland freight classifications. Obey posted signs.' };
+      }
+      if (p.k === 'sign') {
+        const long = /ft/.test(p.t);
+        return { kind: 'restrict', badge: long ? p.t.match(/\d+/)[0] + ' FT' : 'NO', title: p.t, name: p.n ? 'Near ' + p.n : 'Portland',
+          desc: 'This is where the sign stands. ' + (long ? 'Look for it at the corner.' : 'It keeps out trucks passing through. The list doesn\'t say which street it is for, so look for it at the corner.'),
+          note: 'Source: City of Portland sign inventory, December 2026. Obey posted signs.' };
+      }
+      const single = ['S4', 'S5', 'S6', 'S7'].filter(x => p[x]);
+      const tons = [p.g ? 'Every truck: ' + p.g + ' tons.' : '', p.TS ? 'Tractor-trailer, 5 axles: ' + p.TS + ' tons.' : '', p.TT ? 'Truck and trailer, 6 axles: ' + p.TT + ' tons.' : '',
+        p.T ? 'Truck with 3 axles: ' + p.T + ' tons.' : '', single.length ? 'Truck with ' + single.map(x => x[1]).join('/') + ' axles: ' + single.map(x => p[x]).join('/') + ' tons.' : '',
+        !p.g && !p.TS ? 'No number for tractor-trailers on this list.' : ''];
+      return { kind: 'weight', badge: orLow(p) + ' T', title: 'Bridge weight limit', name: p.n + (p.b ? ', ' + p.b : ''), desc: tons.filter(x => x).join('\n'), note: 'Source: ' + p.src + '. Go by the sign.' };
+    }
+    function orLow(p) { return p.g || p.TS || Math.min(...['T', 'TT', 'S4', 'S5', 'S6', 'S7'].map(x => p[x] || 999)); }
+
+    async function loadOregon() {
+      let data;
+      try {
+        data = await loadFile('data/or-truck.geojson', 'Oregon truck limits', loadOregon);
+      } catch (err) {
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      data.features.forEach(f => {
+        if (f.properties.k !== 'bridge') return;
+        f.properties.low = orLow(f.properties);
+        ownSpots.add(spotKey(...f.geometry.coordinates));
+      });
+      if (bridgesReady) drawBridges(cellsInView(BRIDGE_CELL));
+      map.addSource('or', { type: 'geojson', data: data, attribution: 'ODOT; City of Portland' });
+      const line = (id, filter, zoom, color, width, dash, under) => {
+        map.addLayer({ id: 'or-' + id, type: 'line', source: 'or', minzoom: zoom, filter: filter, layout: { 'line-cap': dash ? 'butt' : 'round', 'line-join': 'round' },
+          paint: Object.assign({ 'line-color': color, 'line-width': ['interpolate', ['linear'], ['zoom'], zoom, 1.5, 14, width] }, dash ? { 'line-dasharray': dash } : {}) }, under && map.getLayer('staa-lines') ? 'staa-lines' : undefined);
+        map.addLayer({ id: 'or-' + id + '-tap', type: 'line', source: 'or', minzoom: zoom, filter: filter, paint: { 'line-width': 20, 'line-opacity': 0 } });
+        tapLayers.push({ id: 'or-' + id + '-tap', info: orInfo });
+      };
+      const kind = (key, value) => ['==', ['get', key], value], length = kind('k', 'length'), short = kind('c', 'Short');
+      line('ban', kind('k', 'ban'), 6, '#d7191c', 5);
+      line('short', ['all', length, short], 7, '#8000ff', 5, [1.5, 1], true);      // before the 60 ft lines it runs on, so a tap says the shorter limit
+      line('length', ['all', length, ['!', short]], 7, '#8000ff', 5, [3, 1.5], true);
+      line('city', kind('k', 'city'), 10, '#1f6fd1', 5, null, true);
+      const bridge = kind('k', 'bridge'), sign = kind('k', 'sign');
+      map.addLayer({ id: 'or-signs', type: 'circle', source: 'or', minzoom: 12, filter: sign,
+        paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 12, 2.5, 16, 8], 'circle-color': 'white', 'circle-stroke-color': '#d7191c', 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 12, 1.2, 16, 3] } });
+      map.addLayer({ id: 'or-sign-labels', type: 'symbol', source: 'or', minzoom: 14.5, filter: sign,
+        layout: { 'text-font': ['Noto Sans Bold'], 'text-field': ['case', ['in', '45 ft', ['get', 't']], 'NO TRUCKS OVER 45 FT', ['in', '50 ft', ['get', 't']], 'OVER 50 FT NO TURNS', 'NO TRUCKS'], 'text-size': 11, 'text-offset': [0, 1.3], 'text-anchor': 'top' },
+        paint: { 'text-color': '#8b0000', 'text-halo-color': 'white', 'text-halo-width': 1.5 } });
+      map.addLayer({ id: 'or-sign-tap', type: 'circle', source: 'or', minzoom: 12, filter: sign, paint: { 'circle-radius': 14, 'circle-opacity': 0 } });
+      map.addLayer({ id: 'or-dots', type: 'circle', source: 'or', minzoom: 7, filter: bridge,
+        paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 7, 3, 14, 8], 'circle-color': 'white', 'circle-stroke-color': '#5d4037', 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 7, 1.2, 12, 2.5] } });
+      map.addLayer({ id: 'or-dot-labels', type: 'symbol', source: 'or', minzoom: 9, filter: bridge,
+        layout: { 'text-font': ['Noto Sans Bold'], 'text-field': ['concat', ['to-string', ['get', 'low']], ' T'], 'text-size': 11, 'text-offset': [0, 1.3], 'text-anchor': 'top' },
+        paint: { 'text-color': '#3e2723', 'text-halo-color': 'white', 'text-halo-width': 1.5 } });
+      tapLayers.unshift({ id: 'or-dots', info: orInfo }, { id: 'or-sign-tap', info: orInfo });
     }
 
     // ---------- Nevada (SR 342 truck ban, roads closed to combinations over 70 ft, Las Vegas area and Sparks truck routes) ----------
