@@ -31,7 +31,7 @@ def main():
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch(args=['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'])
-            page = browser.new_page(viewport={'width': 900, 'height': 700})
+            page = browser.new_page(viewport={'width': 900, 'height': 700}, bypass_csp=True)   # the waits below need eval, which the page's own rules block
             page.goto('http://localhost:%d/index.html' % PORT)
             page.evaluate("""keys => {
                 const v = document.querySelector('script') && (window.TERMS_VERSION || null);

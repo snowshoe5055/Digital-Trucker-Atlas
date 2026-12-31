@@ -26,7 +26,6 @@ import urllib.request
 OUT = 'data/manual-restrictions.geojson'
 # Tried in turn: one server's bad gateway (502) or busy reply shouldn't fail the whole step
 OVERPASS_SERVERS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter',
-                    'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
                     'https://overpass.private.coffee/api/interpreter']
 
 # Southwest Detroit truck ban (City of Detroit, effective Oct 6, 2025): https://detroitmi.gov/node/98251

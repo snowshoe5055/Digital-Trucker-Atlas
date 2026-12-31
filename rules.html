@@ -4,6 +4,9 @@
      Summaries only. The UN/NA lookup reads data/hmt.json (49 CFR 172.101, refreshed monthly by .github/workflows/hmt.yml). -->
 <head>
 <meta charset="utf-8">
+  <!-- Which places this page may load from. Anything else is blocked by the browser, so add a new map server here too.
+       Code inside HTML attributes (onclick="") never runs: use addEventListener. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Truck rules</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -522,7 +525,7 @@
         const e = d && d.parts[p];
         const cur = '<a class="cur erg" href="https://www.ecfr.gov/current/title-49/part-' + p + '" target="_blank" rel="noopener">Current</a>';
         return '<li><span class="pt"><b>Part ' + p + '</b>' + (e ? esc(e.name) : '') + '</span>' +
-          (e ? '<a class="pdf" href="' + e.url + '" target="_blank" rel="noopener">PDF</a>' : '') + cur + '</li>';
+          (e && /^https:\/\/www\.govinfo\.gov\/[^"<>\s]*$/.test(e.url) ? '<a class="pdf" href="' + e.url + '" target="_blank" rel="noopener">PDF</a>' : '') + cur + '</li>';
       }).join('');
     });
     if (d) document.querySelectorAll('.pdf-asof').forEach(el => { el.textContent = ', as of October 1, ' + d.edition; });

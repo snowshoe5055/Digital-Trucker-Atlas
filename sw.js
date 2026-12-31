@@ -1,6 +1,6 @@
 // Saves the app and everything you look at, so the atlas still works with no signal.
 // Change VERSION when the app's own files change in a way that needs a fresh copy.
-const VERSION = 'v42';
+const VERSION = 'v43';
 const SHELL = 'atlas-shell-' + VERSION;
 const TILES = 'atlas-map-tiles';
 const DATA = 'atlas-route-data';
@@ -17,8 +17,8 @@ const SHELL_FILES = [
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
-  'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js',
-  'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css'
+  './maplibre/maplibre-gl.js',
+  './maplibre/maplibre-gl.css'
 ];
 
 // Route and clearance servers: always try for fresh data, fall back to the saved copy
@@ -26,10 +26,9 @@ const DATA_HOSTS = [
   'services.arcgis.com',
   'overpass-api.de',
   'overpass.kumi.systems',
-  'maps.mail.ru',
   'overpass.private.coffee'
 ];
-const OVERPASS_HOSTS = ['overpass-api.de', 'overpass.kumi.systems', 'maps.mail.ru', 'overpass.private.coffee'];
+const OVERPASS_HOSTS = ['overpass-api.de', 'overpass.kumi.systems', 'overpass.private.coffee'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(SHELL).then(cache => cache.addAll(SHELL_FILES)).then(() => self.skipWaiting()));
@@ -63,8 +62,6 @@ self.addEventListener('fetch', event => {
   if (url.origin === self.location.origin) {
     // The app itself: fresh copy when there's signal, saved copy when not
     event.respondWith(networkFirst(request, SHELL, request, 4000, { ignoreSearch: true }));
-  } else if (url.hostname === 'unpkg.com') {
-    event.respondWith(cacheFirst(request, SHELL, 0));
   } else if (url.hostname === 'tiles.openfreemap.org') {
     // Style descriptions can change; map pieces (tiles, fonts, icons) don't
     if (url.pathname.endsWith('.json') || url.pathname.startsWith('/styles/')) {
