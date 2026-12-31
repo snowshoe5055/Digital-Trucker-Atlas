@@ -3720,7 +3720,7 @@
       }
       const [words, code] = NV_CITY[p.c], strip = p.c === 'Clark County';
       return p.r === 'no'
-        ? { kind: 'restrict', badge: 'NO TRUCKS', title: 'No through trucks', name: p.n + ', ' + p.c,
+        ? { kind: 'restrict', badge: 'NO', title: 'No through trucks', name: p.n + ', ' + p.c,
             desc: strip ? 'Sahara Avenue to Tropicana Avenue: commercial vehicles only for a stop that no truck route reaches.' : 'Not a truck route. Only for a stop on this street.', note: 'Source: ' + code + '. Obey posted signs.' }
         : { kind: 'va', badge: 'TRUCK', title: p.c + ' truck route', name: p.n, desc: words, note: 'Source: ' + code + ', drawn on OpenStreetMap streets. Obey posted signs.' };
     }

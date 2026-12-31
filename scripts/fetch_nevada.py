@@ -85,7 +85,7 @@ def heights():
 
 def truck():
     data = json.load(open('data/raw/nv-lines.json'))
-    out = [line(data['state']['342'], {'k': 'limit', 'h': 'ban', 'q': 'NO TRUCKS', 'n': 'SR 342, Silver City, Gold Hill and Virginia City',
+    out = [line(data['state']['342'], {'k': 'limit', 'h': 'ban', 'q': 'NO', 'n': 'SR 342, Silver City, Gold Hill and Virginia City',
                                        't': 'The signs say: steep grades, trucks, buses and RVs prohibited. Use SR 341, the signed truck route.'})]
     out += [line(data['state'][k], {'k': 'limit', 'h': 'long', 'q': '70 FT', 'n': n}) for k, n in LONG.items()]
     return out + [line(paths, {'k': 'city', 'c': city, 'n': name, 'r': 'no' if kind == 'n' else 'route'}) for city, kind, name, paths in data['city']]
