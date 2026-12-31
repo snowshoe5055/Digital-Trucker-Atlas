@@ -13,34 +13,26 @@ def grab(name, u, where='1=1'):
         json.dump(out, open(D + name + '.json', 'w'), separators=(',', ':')); print('   ', len(ids), len(out), json.dumps(out[0]['p'])[:700] if out else '')
     except Exception as e: print('##', name, u, e)
 A = 'https://gis.odot.state.or.us/arcgis1006/rest/services/'
-for s in ('agol/CCD_Routemaps/MapServer', 'transgis/catalog/MapServer', 'agol/CCD_Routemaps_Display/MapServer'):
+grab('rest', 'https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Rest_Areas/FeatureServer/0')
+for u in ('https://www.portlandmaps.com/arcgis/rest/services/Public', 'https://www.portlandmaps.com/od/rest/services', 'https://www.portlandmaps.com/arcgis/rest/services', 'https://gis.odot.state.or.us/arcgis1006/rest/services', A + 'agol', A + 'transgis', 'https://gis.eugene-or.gov/arcgis/rest/services', 'https://gis.cityofsalem.net/arcgis/rest/services', 'https://gis.oregonmetro.gov/arcgis/rest/services', 'https://services.arcgis.com/quVN97tn06YNGj9s/ArcGIS/rest/services', 'https://services2.arcgis.com/McQ0OlIABe29rJJy/arcgis/rest/services'):
     try:
-        m = json.loads(get(A + s, {'f': 'json'})); print('==', s, m.get('copyrightText')); print([(l['id'], l['name']) for l in m['layers']])
-        if 'CCD_Routemaps/' in s: ccd = [l for l in m['layers'] if not l.get('subLayerIds')]
-    except Exception as e: print(s, e)
-for l in ccd: grab('ccd_%d' % l['id'], A + 'agol/CCD_Routemaps/MapServer/%d' % l['id'])
-for i, n in ((106, 'weightbr'), (107, 'posted'), (108, 'lowclr'), (111, 'tunnels')): grab(n, A + 'transgis/catalog/MapServer/%d' % i)
-grab('multco', 'https://services5.arcgis.com/x7DNZL1YqNQVNykA/ArcGIS/rest/services/Bridge_Restrictions/FeatureServer/0')
-P = {'c20': 'odot/Forms/Motcarr/4020.pdf', 'c26': 'odot/Forms/Motcarr/4026.pdf', 'rm8list': 'odot/Forms/Motcarr/8121List.pdf', 'rm7': 'odot/MCT/Documents/RouteMap07Legend.pdf', 'div71': 'odot/MCT/Documents/Div71tables.pdf', 'gm1': 'odot/Forms/Motcarr/8100.pdf'}
-for i in range(4000, 4040): P['f%d' % i] = 'odot/Forms/Motcarr/%d.pdf' % i
-for n, p in P.items():
+        m = json.loads(get(u, {'f': 'json'})); print('==', u, m.get('folders')); print('   ', [s['name'] for s in m.get('services', []) if len(m.get('services', [])) < 90 or re.search('freight|truck|bridge|weigh|height|clear|rest|traffic|transport', s['name'], re.I)])
+    except Exception as e: print('==', u, str(e)[:90])
+def walk(u):
     try:
-        b = get('https://www.oregon.gov/' + p); open(D + n + '.pdf', 'wb').write(b) if b[:4] == b'%PDF' else None; print('pdf', n, len(b), b[:4])
-    except Exception as e: print('pdf', n, str(e)[:60])
-for u in ('https://www.oregon.gov/odot/MCT/Pages/Oregon-Route-Maps.aspx', 'https://www.oregon.gov/odot/MCT/Pages/Weigh-Stations.aspx', 'https://www.portland.gov/transportation/permitting/bridgeandtruckmap'):
-    try: h = get(u).decode('utf8', 'replace'); print('page', u, len(h)); print(sorted(set(re.findall(r'(?:href|src)="([^"]*(?:pdf|arcgis|weigh|truck|freight)[^"]*)"', h, re.I)))[:90])
-    except Exception as e: print('page', u, e)
-for q in ('Portland truck restrictions', 'Portland freight truck streets', 'Oregon weigh stations ODOT', 'Oregon rest areas ODOT', 'Oregon chain up areas', 'Eugene truck routes', 'Salem Oregon truck routes', 'Bend Oregon truck routes', 'Medford truck routes', 'Portland height clearance bridge'):
+        m = json.loads(get(u, {'f': 'json'}))
+        for l in m.get('layers', []):
+            if re.search('freight|truck|weigh|height|clearance|load|restric|rest area|chain', l['name'], re.I): print('    L', u, l['id'], l['name'])
+    except Exception as e: print('    L', u, str(e)[:60])
+for i in ('41ce389d32e74140bbf7f53702cfc7bd',):
     try:
-        j = json.loads(get('https://www.arcgis.com/sharing/rest/search', {'f': 'json', 'num': 20, 'q': q + ' (type:"Feature Service" OR type:"Map Service")'})); print('--', q); [print('   ', r['title'], '|', r['owner'], '|', r.get('url')) for r in j['results']]
+        d = get('https://www.arcgis.com/sharing/rest/content/items/' + i + '/data', {'f': 'json'}).decode(); print('exp', i, sorted(set(re.findall(r'https?://[^"\\ ]*rest/services[^"\\ ]*|"itemId":"[0-9a-f]{32}"', d)))[:40])
+        for w in sorted(set(re.findall(r'"itemId":"([0-9a-f]{32})"', d))):
+            try:
+                x = get('https://www.arcgis.com/sharing/rest/content/items/' + w + '/data', {'f': 'json'}).decode(); print('   ', w, sorted(set(re.findall(r'https?://[^"\\ ]*rest/services[^"\\ ]*', x)))[:30])
+            except Exception as e: print('   ', w, e)
+    except Exception as e: print('exp', e)
+for q in ('owner:PortlandPBOT freight', 'PBOT truck', 'City of Portland Oregon freight classification', 'PBOT bridge weight', 'Portland Oregon over dimensional', 'ODOT weigh station scale Oregon motor carrier', 'Oregon port of entry scales', 'Metro regional freight network', 'Salem truck route Oregon', 'Eugene freight', 'Gresham truck', 'Beaverton truck route', 'Hillsboro truck route', 'Bend truck route', 'Medford truck route', 'Clackamas County truck', 'Washington County Oregon truck through routes', 'Oregon no through trucks'):
+    try:
+        j = json.loads(get('https://www.arcgis.com/sharing/rest/search', {'f': 'json', 'num': 15, 'bbox': '-124.7,41.9,-116.4,46.3', 'q': q})); print('--', q); [print('   ', r['title'], '|', r['owner'], '|', r['type'], '|', r['id'], '|', r.get('url')) for r in j['results']]
     except Exception as e: print(q, e)
-H = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter']
-ar = 'area["ISO3166-2"="US-OR"]["admin_level"="4"]->.a;'
-Q = {'osmsigns': ar + '(way(area.a)["maxheight"]["highway"];way(area.a)["highway"]["hgv"];way(area.a)["highway"]["maxlength"];way(area.a)["highway"="escape"];nwr(area.a)["amenity"="weighbridge"];);out tags geom;'}
-for n, q in Q.items():
-    for k in range(9):
-        try:
-            j = json.loads(get(H[k % 3], t=240, post={'data': '[out:json][timeout:220];' + q}))
-            if j.get('remark') or not j['elements']: raise RuntimeError(j.get('remark'))
-            json.dump(j['elements'], open(D + n + '.json', 'w'), separators=(',', ':')); print(n, len(j['elements'])); break
-        except Exception as e: print(H[k % 3], str(e)[:90]); time.sleep(8)

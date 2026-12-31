@@ -1,0 +1,280 @@
+                                         Group Map 1
+                                  Designations List and Legend
+The Group Map 1 Designations List and Legend (form 8100) must be reviewed prior to movement for
+any permit that references Group Map 1. A color version of ODOT GIS Group Map 1 is available online.
+This document is an acceptable form of Group Map 1 and must be displayed at the request of an
+enforcement officer.
+Group 3 (Red) Designation
+Highway                                        From                      To
+OR27                                           mp6.00                    US20
+OR46                                           mp13.26                   mp19.33
+OR103                                          All
+OR202                                          mp10.00                   mp27.87
+OR229                                          mp9.10                    mp15.23
+OR241                                          mp15.05                   mp19.15
+OR242                                          OR126                     mp84.14
+OR273                                          mp0.00                    mp12.42
+OR413                                          mp0.00                    mp5.68
+Historic Columbia River Highway #100           mp11.60                   mp22.30
+
+Group 2 (Blue) Designation
+Highway                                        From                      To
+US30                                           mp56.91 (Moiser)          mp72.37 (The Dalles)
+                                               mp18.74 (The Dalles)      US197
+OR36                                           mp8.14                    mp26.51
+OR47                                           mp2.13                    OR202
+OR53                                           All
+OR66                                           mp9.18                    mp30.36
+OR153                                          OR18                      mp2.00
+OR153                                          mp4.57                    OR99W
+OR180                                          All
+OR202                                          mp27.87                   OR103
+OR214                                          mp22.06                   mp28
+OR216                                          US26                      mp13.34
+OR218                                          US97                      OR293
+OR218                                          mp23.14                   OR19
+OR219                                          mp10.05                   OR99W
+OR241                                          mp3.89                    mp15.05
+OR250                                          All
+OR255                                          mp341.22                  mp361
+
+
+Group Map 1 Designations List and Legend      page 1 of 6                           Form 735-8100 (4-26)
+Highway                                                   From                        To
+OR281                                                     US30                        mp2.48
+OR451                                                     mp0.74                      mp10.39
+OR452                                                     OR201                       ID Border
+OR453                                                     OR454                       ID Border
+OR454                                                     OR452                       ID Border
+OR540                                                     mp8.94                      mp10.94
+
+Group 1 (Black) Designation
+Highway                                                   From                        To
+All highways not Group 3 or Group 2.
+
+
+                                           Group Map 1 Legend
+Group Map 1 displays the maximum allowable lengths except when operating under authority of special
+permit. In a few cases, it is used to determine the number of pilot vehicle(s) required for movement of
+an overwidth load under a single-trip permit.
+No single vehicle in a combination shall exceed 40 feet in length except as indicated.
+Portions of Group 2 and Group 3 Highways may be posted for shorter vehicle or combination lengths.
+The vehicle axle arrangements shown were selected for simplicity. Trucks, truck-tractors, trailers, or
+semitrailers may be equipped with more or fewer axles than shown.
+
+Type Of Vehicle or Combination                             Group 1            Group 2             Group 3
+
+1                                                          75 feet overall.   65 feet overall.    60 feet overall.
+                                                           53 foot trailer.   40 foot trailer.    40 foot trailer.
+                                                           See Additional Information A below.
+    Motor Truck and Trailer
+
+
+
+
+    Motor Truck and Stinger-Steered Balance
+    Trailer
+    Truck and Trailer combinations having a trailer
+    not more than 40 feet in length with a front axle
+    that is steerable by a turntable or converter dolly
+    may be 80 feet overall on Group 1 Highways.
+
+
+
+
+Group Map 1 Designations List and Legend              page 2 of 6                                 Form 735-8100 (4-26)
+Type Of Vehicle or Combination                     Group 1             Group 2             Group 3
+2                                                  75 feet overall.   65 feet overall.    60 feet overall.
+                                                   40 foot trailer.   40 foot trailer.    40 foot trailer.
+                                                   See Route Map
+    Truck-Tractor (or Dromedary Truck-             7 for Designated
+    Tractor) and Semitrailer drawing one           Routes and
+    Trailer or Semitrailer (Doubles)               Restrictions on
+                                                   Overall Lengths.
+                                                   See Additional Information A, B, E, H below.
+
+
+    Truck-Tractor (or Dromedary Truck-
+    Tractor) with Semitrailer and Semitrailer
+    (B-Train Doubles)
+
+3                                                  60 feet overall.   60 feet overall.    60 feet overall.
+                                                   53 foot trailer.   40 foot trailer.    40 foot trailer.
+                                                   See Route Map
+    Truck-Tractor and Semitrailer                  7 for Designated
+                                                   Routes and
+                                                   Restrictions on
+                                                   Overall Lengths.
+
+    Dromedary Truck-Tractor and Semitrailer See Additional Information A, B below.
+
+4                                                  75 feet overall.   65 feet overall.    60 feet overall.
+                                                   53 foot trailer.   45 foot trailer.    40 foot trailer.
+
+                                                   See Additional Information A, B, C, H below.
+    Truck-Tractor (or Dromedary Truck-
+    Tractor) and Stinger-Steered Semitrailer
+
+
+
+
+    Truck-Tractor (or Dromedary Truck-
+    Tractor) and Balance Trailer
+
+5                                                  75 feet overall.   60 feet overall.    60 feet overall.
+                                                   40 foot trailer.   40 foot trailer.    40 foot trailer.
+
+                                                   See Additional Information A, B, D, H below.
+    Truck-Tractor (or Dromedary Truck-
+    Tractor) and Semitrailer Towing a Dolly or
+    Utility Trailer
+
+6                                                  75 feet overall.   60 feet overall.    60 feet overall.
+                                                   40 foot trailer.   40 foot trailer.    40 foot trailer.
+                                                   See Route Map
+    Truck-Tractor (or Dromedary Truck-             7 for Designated
+    Tractor) and Semitrailer Towing a              Routes and
+    Passenger or Light Vehicle                     Restrictions on
+                                                   Overall Lengths.
+                                                   See Additional Information A, B below.
+
+Group Map 1 Designations List and Legend        page 3 of 6                                Form 735-8100 (4-26)
+Type Of Vehicle or Combination                           Group 1             Group 2             Group 3
+
+7                                                        75 feet overall.   65 feet overall.    65 feet overall.
+
+
+
+     Log Truck and Pole Trailer
+     (Stinger-Steered)
+     Load length controlled by allowable overall
+     length. Load not to extend forward of rear of cab
+     of power unit.
+
+8                                                        65 feet overall.   65 feet overall.    60 feet overall.
+                                                         45 feet RV.        45 feet RV.         45 feet RV.
+
+
+     Passenger Vehicle and Recreational
+     Vehicle
+
+
+
+
+     Recreational Vehicle and Passenger
+     Vehicle
+8a Pickup Truck and Trailer                              60 feet overall.   60 feet overall.    60 feet overall.
+   (excluding Recreational Vehicles)                     53 foot trailer.   40 foot trailer.    40 foot trailer.
+                                                         See Additional Information A, B, F below.
+8b Pickup Truck drawing two Trailers                     75 feet overall.   60 feet overall.    60 feet overall.
+   (Tow-Away Trailer Transporter                         40 foot trailer.   40 foot trailer.    40 foot trailer.
+   Operations Only)
+                                                         See Additional Information F below.
+
+9                                                        No limit to        65 feet overall.    60 feet overall.
+                                                         overall length.    40 foot trailer.    40 foot trailer.
+                                                         40 foot trailer.   60 feet             60 feet
+                                                         60 feet            loadspace.          loadspace.
+                                                         loadspace.
+                                                         See Additional Information A, B, E below.
+     Truck-Tractor (or Dromedary Truck-
+     Tractor) and Semitrailer drawing one
+     Trailer or Semitrailer (Doubles)
+
+10                                                       75 feet overall.   65 feet overall.    60 feet overall.
+                                                         40 foot trailer.   40 foot trailer.    40 foot trailer.
+                                                         68 feet
+                                                         loadspace.
+                                                         See Route Map
+                                                         7 for Designated
+     Truck-Tractor (or Dromedary Truck-                  Routes and
+     Tractor) and Semitrailer drawing one                Restrictions on
+     Trailer or Semitrailer (Doubles)                    Overall Lengths.
+                                                         See Additional Information A, B, H below.
+
+
+Group Map 1 Designations List and Legend             page 4 of 6                                 Form 735-8100 (4-26)
+Type Of Vehicle or Combination                      Group 1            Group 2             Group 3
+
+11                                                  75 feet overall.   65 feet overall.   65 feet overall.
+                                                    40 foot trailer.   40 foot trailer.   40 foot trailer.
+     Log Truck-Pole Trailer Stinger Steered         68 feet
+     and Full Trailer                               loadspace.
+                                                    See Route Map
+                                                    7 for designated
+                                                    routes and
+     Log Truck-Pole Trailer and Two Stinger         restrictions on
+     Steered Pole Trailers                          overall lengths.
+                                                    See Additional Information G below.
+
+12                                                  75 feet overall. 60 feet overall.     60 feet overall.
+                                                    Saddle Mount
+                                                    combinations
+     Double Saddle Mount                            are allowed an
+                                                    overall length of
+                                                    97 feet on all
+                                                    National
+                                                    Network
+     Triple Saddle Mount                            Highways,
+                                                    shown as green
+                                                    route on Route
+                                                    Map 7.
+     Truck-Tractor Drawing Two Motor
+     Vehicles by Single Saddle Mount and
+     Drawbar Method
+
+Additional Reference Information
+A Legal load length is 40 feet. A load length of 40 feet or less may extend forward of the rear of the
+  cab of the power unit.
+B A load length over 40 feet is allowed providing the load does not extend beyond the rear of the
+  semitrailer by more than 5 feet or extend forward of the rear of the cab of the power unit.
+C "Stinger steered" means the coupling device is located behind the tread of the last axle of the
+  towing unit.
+D Utility trailer shall not exceed 15 feet in length or a gross weight in excess of 8,000 pounds.
+E    No limit on overall length of combination provided the distance measured from the front of the first
+     semitrailer to the end of the second semitrailer or trailer does not exceed 60 feet. The 60 foot
+     dimension may be exceeded provided the overall length does not exceed 75 feet or the lengths
+     allowed on the reverse of Route Map 7. Semitrailer length shall not exceed 40 feet. Load length
+     over 40 feet is allowed provided the load does not extend beyond the rear of the semitrailer or
+     trailer by more than 5 feet
+F    Pickup truck cannot carry a load other than the towed vehicle(s); the coupling device for the trailer
+     is a ball to socket hitch located above and not behind the tire tread of the rearmost axle of the
+     pickup truck; the trailer(s) has operating brakes on all wheels.
+G The 68 feet of load space is measured from the first bunk to the end of the last trailer. May not
+  travel unladen
+H Dromedary Box, Plate or Deck may not exceed 12 feet 6 inches in length including any load
+  overhang.
+
+
+Group Map 1 Designations List and Legend         page 5 of 6                               Form 735-8100 (4-26)
+Height
+Legal height is 14 feet 0 inches. Loads or vehicles exceeding this height must be moved under special
+permit.
+
+Width
+Legal width is 8 feet 6 inches.
+Allowances are provided for up to 2 inches additional width on each side of the vehicle for flaps, tire
+bulge, clearance lights and certain other vehicle appurtenances
+Maximum of 5 inches allowed each side for rear view mirrors.
+
+Front Overhang
+Front overhang is measured from the front of the vehicle to the extreme front of the load
+
+Rear Overhang
+Rear overhang is based on the total wheel base and is measured from the center of the last axle to the
+extreme end of the vehicle or load.
+    • Solo Vehicles are allowed 3/4 wheelbase.
+    • Combination of vehicles are allowed 1/3 wheelbase, provided the trailer length does not exceed
+       40 feet, load length does not exceed 40 feet, and overall length does not exceed 60 feet.
+    • Travel trailers and glider aircraft are allowed 1/2 wheelbase.
+
+
+
+
+                Commerce and Compliance Division | Oregon Over-Dimension Operations
+
+
+
+
+Group Map 1 Designations List and Legend         page 6 of 6                              Form 735-8100 (4-26)
+
