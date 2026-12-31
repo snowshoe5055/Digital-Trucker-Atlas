@@ -848,6 +848,7 @@
         { file: 'data/dc-routes.geojson', zoom: 8, box: [-77.2, 38.7, -76.8, 39.1], load: loadDcRoutes },
         { file: 'data/fl-truck.geojson', zoom: 5, box: [-87.8, 24.3, -79.8, 31.2], load: loadFlTruck },
         { file: 'data/ny-posted-bridges.geojson', zoom: 8, box: [-79.9, 40.4, -71.7, 45.2], load: loadStateBridges },
+        { file: 'data/nj-newark.geojson', zoom: 10, box: [-74.24, 40.68, -74.1, 40.77], load: loadNewark },
         { file: 'data/nj-truck-network.geojson', zoom: 6, box: [-75.7, 38.8, -73.8, 41.5], load: loadNjNetwork },
         { file: 'data/in-heavy-duty.geojson', zoom: 7, box: [-88.2, 37.7, -84.7, 41.9], load: loadInHeavyDuty },
         { file: 'data/in-truck.geojson', zoom: 10, box: [-88.2, 37.7, -84.7, 41.9], load: loadInTruck },
@@ -1360,6 +1361,10 @@
     // Santa Rosa, NM, old Route 66 under the railroad: NMDOT's sign photos (April 2024) read 17' 6" and 17' 5", tagged as 3.50
     // SR 380, McMinnville, TN: a mapper put 11 on the whole road "to prevent through truck traffic", so it isn't a sign (null = skip)
     const OSM_FIXES = { 52494668: { was: '3.50', inches: 209 }, 226667254: { was: '3.50', inches: 209 } };
+    // East Mountain Road, Westfield, MA and Main Street, Springfield, MA: the signs read in Street View, December 2026
+    OSM_FIXES[1210625958] = { was: '9\'6"', inches: 126 };
+    OSM_FIXES[1210625959] = { was: '10\'6"', inches: 120 };
+    OSM_FIXES[9322210] = { was: '12\'8"', inches: 170 };
     [19649826, 19650289, 19651771, 19652372, 19652517, 19654033, 1182701358, 1182701359, 1566573723]
       .forEach(id => { OSM_FIXES[id] = { was: '11', inches: null }; });
 
@@ -1817,6 +1822,9 @@
       osmway1078314071: 'No height sign was seen here in Street View, December 2026. The federal list measures 14\' 4" near here.',
       osmway1389285848: 'No height sign was seen here in Street View, December 2026. The state lists 14\' 3".',
       osmway1389285850: 'No height sign was seen here in Street View, December 2026. The state lists 14\' 3".',
+      osmway1210625958: 'The signs here say 10\' 6" in Street View (picture from May 2025). The railroad bridge just south is lower: 10\' 0".',
+      osmway1210625959: 'The sign on the railroad bridge says 10\' 0" in Street View, December 2026.',
+      osmway9322210: 'The sign in the U-turn lane says 14\' 2" in Street View, December 2026. The main lanes look a little higher.',
       osmway24170979: 'This is the center of the road. The sign near the shoulder says 12\' 6".'
     };
 
@@ -2168,6 +2176,40 @@
         paint: { 'line-width': 24, 'line-opacity': 0 }
       });
       tapLayers.push({ id: 'nj-restricted-tap', info: njInfo }, { id: 'nj-access-tap', info: njInfo });
+    }
+
+    // ---------- Newark, NJ truck streets (Revised General Ordinances, chapter 23:4) ----------
+    // data/nj-newark.geojson, typed from the city code and drawn along OpenStreetMap streets, December 2026.
+    // k: route (n street, f from, t to, d direction, o = also for 80,000 to 128,000 lb), ban = no trucks over 10 tons
+    function newarkInfo(p) {
+      const where = p.f ? 'From ' + p.f + ' to ' + p.t + '.' : 'The whole street.';
+      if (p.k === 'ban') {
+        return { kind: 'restrict', badge: '10 T', title: 'No trucks over 10 tons', name: p.n + ', Newark', desc: where + '\nDeliveries on the street are allowed.', note: 'Source: Newark city code 23:4-1.1. Obey posted signs.' };
+      }
+      return {
+        kind: 'va', badge: 'TRUCK', title: 'Newark truck route', name: p.n,
+        desc: [where, p.d ? p.d + '.' : '', 'Over 4 tons: stay on the truck routes, except to pick up or deliver. State and county roads are not on the city\'s list.',
+               p.o ? 'Also the city\'s route for loads from 80,000 to 128,000 lb.' : ''].filter(x => x).join('\n'),
+        note: 'Source: Newark city code 23:4-1' + (p.o ? ' and 23:4-1.2' : '') + '. Obey posted signs.'
+      };
+    }
+
+    async function loadNewark() {
+      let data;
+      try {
+        data = await loadFile('data/nj-newark.geojson', 'Newark truck routes', loadNewark);
+      } catch (err) {
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      map.addSource('newark', { type: 'geojson', data: data, attribution: 'City of Newark code, © OpenStreetMap contributors' });
+      const ban = ['==', ['get', 'k'], 'ban'], width = ['interpolate', ['linear'], ['zoom'], 10, 1.5, 14, 5];
+      map.addLayer({ id: 'newark-route', type: 'line', source: 'newark', minzoom: 10, filter: ['!', ban],
+        layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#1f6fd1', 'line-width': width, 'line-opacity': 0.85 } }, map.getLayer('staa-lines') ? 'staa-lines' : undefined);
+      map.addLayer({ id: 'newark-ban', type: 'line', source: 'newark', minzoom: 10, filter: ban,
+        paint: { 'line-color': '#d7191c', 'line-width': width, 'line-dasharray': [2, 1.5] } });
+      map.addLayer({ id: 'newark-tap', type: 'line', source: 'newark', minzoom: 10, paint: { 'line-width': 22, 'line-opacity': 0 } });
+      tapLayers.push({ id: 'newark-tap', info: newarkInfo });
     }
 
     // ---------- New York: NYC truck routes and the parkway truck ban ----------
