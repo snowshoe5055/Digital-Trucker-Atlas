@@ -869,6 +869,7 @@
         { file: 'data/az-truck.geojson', zoom: 6, box: [-114.9, 31.2, -109.0, 37.1], load: loadArizona },
         { file: 'data/tx-truck.geojson', zoom: 7, box: [-106.7, 25.8, -93.5, 36.6], load: loadTexas },
         { file: 'data/ma-truck.geojson', zoom: 7, box: [-73.55, 41.2, -69.85, 42.9], load: loadMassachusetts },
+        { file: 'data/nv-truck.geojson', zoom: 6, box: [-120.05, 34.95, -114.0, 42.05], load: loadNevada },
         { file: 'data/wy-truck.geojson', zoom: 6, box: [-111.1, 40.95, -104.0, 45.05], load: loadWyoming },
         { file: 'data/neb-truck.geojson', zoom: 7, box: [-104.1, 39.95, -95.25, 43.05], load: loadNebraska },
         { file: 'data/co-truck.geojson', zoom: 6, box: [-109.1, 36.95, -102.0, 41.05], load: loadColorado },
@@ -1368,6 +1369,7 @@
     OSM_FIXES[1210625958] = { was: '9\'6"', inches: 126 };
     OSM_FIXES[1210625959] = { was: '10\'6"', inches: 120 };
     OSM_FIXES[9322210] = { was: '12\'8"', inches: 170 };
+    [281403363, 1442026267, 1545485233].forEach(id => { OSM_FIXES[id] = { was: '8\'8"', inches: null }; });   // N 4th Street under I-11, Las Vegas: far higher than 8' 8" in Street View
     OSM_FIXES[1531013305] = { was: '14\'0"', inches: 174 };      // N Main Street, Buffalo, WY: both signs say 14' 6"
     OSM_FIXES[1531013306] = { was: '14\'0"', inches: 174 };
     [19649826, 19650289, 19651771, 19652372, 19652517, 19654033, 1182701358, 1182701359, 1566573723]
@@ -1656,6 +1658,13 @@
           detail: [p.sign ? (p.sign === 2 ? 'On the sign: ' : 'Sign, as mapped by volunteers: ') + feetLabel(Number(p.inches)) + '.' : 'From the federal bridge list. The sign can be lower.', p.d || '',
                    Number(p.inches) < 168 ? 'TxDOT also lists it as under 14 ft.' : 'TxDOT lists it as under 14 ft.'].filter(x => x).join('\n'),
           source: 'TxDOT low bridge list (2025); height from ' + (p.sign === 2 ? 'the sign in Street View, checked December 2026' : p.sign ? 'OpenStreetMap' : 'the FHWA National Bridge Inventory')
+        }) },
+      { file: 'data/nv-clearances.geojson', box: [-120.05, 34.95, -114.0, 42.05], name: 'Nevada low clearances', spot: p => ({
+          id: 'nv' + p.id,
+          inches: Number(p.inches),
+          where: 'On ' + p.road + ', under ' + p.over + ' (' + p.where + ')' + (p.dir ? ', ' + p.dir : ''),
+          detail: (p.sign ? 'The sign says ' + feetLabel(p.sign) + '. ' : '') + 'NDOT measured ' + feetLabel(p.m) + ' at the lowest point in ' + p.yr + (p.low ? ', and marks this one as less certain' : '') + '. Go by the sign.',
+          source: 'NDOT vertical clearance measurements, Clark County'
         }) },
       { file: 'data/wy-clearances.geojson', box: [-111.1, 40.95, -104.0, 45.05], name: 'Wyoming low clearances', spot: p => ({
           id: 'wy' + p.id,
@@ -3692,6 +3701,50 @@
           paint: { 'text-color': '#3e2723', 'text-halo-color': 'white', 'text-halo-width': 1.5 } });
         tapLayers.unshift({ id: id, info: maInfo });
       });
+    }
+
+    // ---------- Nevada (SR 342 truck ban, roads closed to combinations over 70 ft, Las Vegas area and Sparks truck routes) ----------
+    // scripts/fetch_nevada.py -> data/nv-truck.geojson. Its fields are explained in the script.
+    const NV_CITY = {
+      'North Las Vegas': ['Over 6,000 lb: use the truck routes. Leave them only by the shortest way to your stop.', 'North Las Vegas code 10.44.020'],
+      'Henderson': ['Over 8,000 lb empty: use the truck routes. Combinations over 70 ft must stay on them.', 'Henderson code 10.60.100'],
+      'Sparks': ['Trucks use these streets, any street south of I-80 (except the red ones), and any street east of Sparks Boulevard and south of E Prater Way.', 'Sparks code 10.52.010'],
+      'Clark County': ['County roads outside the cities: commercial vehicles use the truck routes, except by the shortest way to a stop.', 'Clark County code 14.46']
+    };
+    function nvInfo(p) {
+      if (p.k === 'limit') {
+        const ban = p.h === 'ban';
+        return { kind: 'restrict', badge: p.q, title: ban ? 'No trucks' : 'No combinations over 70 ft', name: p.n,
+          desc: ban ? p.t : 'The state keeps doubles, triples and other combinations over 70 ft off this road, and limits permit loads. The 70 ft limit doesn\'t count for a tractor with one trailer up to 53 ft.',
+          note: ban ? 'Source: the state\'s signs in Street View, 2023 and 2024.' : 'Source: NDOT Instruction 3-09 (2009). Obey posted signs.' };
+      }
+      const [words, code] = NV_CITY[p.c], strip = p.c === 'Clark County';
+      return p.r === 'no'
+        ? { kind: 'restrict', badge: 'NO TRUCKS', title: 'No through trucks', name: p.n + ', ' + p.c,
+            desc: strip ? 'Sahara Avenue to Tropicana Avenue: commercial vehicles only for a stop that no truck route reaches.' : 'Not a truck route. Only for a stop on this street.', note: 'Source: ' + code + '. Obey posted signs.' }
+        : { kind: 'va', badge: 'TRUCK', title: p.c + ' truck route', name: p.n, desc: words, note: 'Source: ' + code + ', drawn on OpenStreetMap streets. Obey posted signs.' };
+    }
+
+    async function loadNevada() {
+      let data;
+      try {
+        data = await loadFile('data/nv-truck.geojson', 'Nevada truck limits', loadNevada);
+      } catch (err) {
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      map.addSource('nv', { type: 'geojson', data: data, attribution: 'NDOT' });
+      const line = (id, filter, zoom, color, width, dash, under) => {
+        map.addLayer({ id: 'nv-' + id, type: 'line', source: 'nv', minzoom: zoom, filter: filter, layout: { 'line-cap': dash ? 'butt' : 'round', 'line-join': 'round' },
+          paint: Object.assign({ 'line-color': color, 'line-width': ['interpolate', ['linear'], ['zoom'], zoom, 1.5, 14, width] }, dash ? { 'line-dasharray': dash } : {}) }, under && map.getLayer('staa-lines') ? 'staa-lines' : undefined);
+        map.addLayer({ id: 'nv-' + id + '-tap', type: 'line', source: 'nv', minzoom: zoom, filter: filter, paint: { 'line-width': 20, 'line-opacity': 0 } });
+        tapLayers.push({ id: 'nv-' + id + '-tap', info: nvInfo });
+      };
+      const kind = (key, value) => ['==', ['get', key], value], city = kind('k', 'city');
+      line('ban', kind('h', 'ban'), 7, '#d7191c', 5);
+      line('no', ['all', city, kind('r', 'no')], 11, '#d7191c', 4);
+      line('long', kind('h', 'long'), 6, '#8000ff', 5, [3, 1.5], true);
+      line('city', ['all', city, kind('r', 'route')], 10, '#1f6fd1', 5, null, true);
     }
 
     // ---------- Wyoming (WYDOT posted bridges and road limits, Casper and Gillette truck routes) ----------

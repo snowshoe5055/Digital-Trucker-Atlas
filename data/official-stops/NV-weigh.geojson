@@ -1,0 +1,10 @@
+{"type":"FeatureCollection","features":[
+{"type":"Feature","properties":{"n":"Verdi (Garson) truck inspection site","d":"I-80 eastbound, mile 4. Open only when officers are there","src":"Nevada size and weight enforcement plan"},"geometry":{"type":"Point","coordinates":[-119.9795,39.514]}},
+{"type":"Feature","properties":{"n":"Wadsworth truck inspection site","d":"I-80 eastbound, mile 42. Open only when officers are there","src":"Nevada size and weight enforcement plan"},"geometry":{"type":"Point","coordinates":[-119.3345,39.6025]}},
+{"type":"Feature","properties":{"n":"Osino truck inspection site, eastbound","d":"I-80 eastbound, Elko County mile 34. Open only when officers are there","src":"Nevada size and weight enforcement plan"},"geometry":{"type":"Point","coordinates":[-115.6455,40.9418]}},
+{"type":"Feature","properties":{"n":"Osino truck inspection site, westbound","d":"I-80 westbound, Elko County mile 34. Open only when officers are there","src":"Nevada size and weight enforcement plan"},"geometry":{"type":"Point","coordinates":[-115.646,40.9428]}},
+{"type":"Feature","properties":{"n":"Sloan truck inspection site","d":"I-15 northbound, mile 25. Open only when officers are there","src":"Nevada size and weight enforcement plan"},"geometry":{"type":"Point","coordinates":[-115.1945,35.9275]}},
+{"type":"Feature","properties":{"n":"Apex truck inspection site","d":"I-15 southbound, mile 61. Open only when officers are there","src":"Nevada size and weight enforcement plan"},"geometry":{"type":"Point","coordinates":[-114.9187,36.3361]}},
+{"type":"Feature","properties":{"n":"Bordertown truck inspection site, northbound","d":"US 395 northbound, near mile 40. Open only when officers are there","src":"Nevada size and weight enforcement plan"},"geometry":{"type":"Point","coordinates":[-119.98357,39.65408]}},
+{"type":"Feature","properties":{"n":"Bordertown truck inspection site, southbound","d":"US 395 southbound, near mile 40. Open only when officers are there","src":"Nevada size and weight enforcement plan"},"geometry":{"type":"Point","coordinates":[-119.98438,39.6536]}}
+]}

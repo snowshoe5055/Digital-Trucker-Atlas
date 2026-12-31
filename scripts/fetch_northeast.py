@@ -51,6 +51,7 @@ OSM_STATES = {'new-hampshire': 'NH', 'vermont': 'VT', 'maine': 'ME', 'delaware':
               'idaho': 'ID',         # town bans; ITD data are in data/id-truck
               'arizona': 'AZ',       # town bans; ADOT data are in data/az-truck
               'wyoming': 'WY',       # Yellowstone; WYDOT data are in data/wy-truck
+              'nevada': 'NV',        # NDOT data are in data/nv-truck
               'nebraska': 'NE',      # town bans; NDOT data are in data/neb-truck
               'colorado': 'CO',      # town bans; CDOT data are in data/co-truck
               'kansas': 'KS',      # town bans; KDOT and Topeka data are in data/ks-truck
