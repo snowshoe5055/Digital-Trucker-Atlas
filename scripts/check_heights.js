@@ -49,7 +49,8 @@ for (const file of fs.readdirSync(process.argv[2]).filter(f => /^osm_..\.json$/.
 const out = {}, count = {};
 // Signs read in Street View (December 2026) that the names can't match: SR-53 is Broadway in Gary, one 12' 5" sign for both railroad bridges
 // K-147 under I-70 westbound at Ogallah, KS: 13' 9"
-const SIGNS = { 'coE16DI': 169, 'ks0098-B0017': 165, 'in90002-North': 149, 'in90002-South': 149, 'in90003-South': 149 };
+// East Mountain Road under I-90, Westfield, MA: 10' 6"; Main Street under I-91, Springfield, MA: 14' 2"
+const SIGNS = { 'maW25049-4JQ': 126, 'maW25049-4JP': 126, 'maS24054-10F': 170, 'coE16DI': 169, 'ks0098-B0017': 165, 'in90002-North': 149, 'in90002-South': 149, 'in90003-South': 149 };
 for (const source of map.STATE_CLEARANCE_FILES) {
   const code = /data\/(\w+)-clearances/.exec(source.file)[1];
   if (SKIP.has(code)) continue;
