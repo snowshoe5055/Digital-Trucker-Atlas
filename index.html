@@ -2215,12 +2215,13 @@
     }
 
     // ---------- DeKalb County, GA truck routes (county code 17-361, from the City of Stonecrest's layer) ----------
-    // scripts/fetch_dekalb.py -> data/ga-dekalb.geojson. n road, w 1 = Chamblee has planned truck limits on this road, 2 = no-truck signs mapped on part of it
+    // scripts/fetch_dekalb.py -> data/ga-dekalb.geojson. n road, w 1 = Chamblee has planned truck limits on this road, 2 = volunteers mapped signs, none seen, 3 = no-truck sign farther south
     function dekalbInfo(p) {
       return {
         kind: 'va', badge: 'TRUCK', title: 'DeKalb County truck route', name: p.n,
         desc: 'Over 30 ft long and over 18 tons: stay on the truck routes. To leave them, have proof of where you are going.' +
-              (p.w ? '\n' + (p.w === 2 ? 'Part of this road has signs against long trucks, as mapped by volunteers. Go by the signs.' : 'Chamblee has planned truck limits on part of this road. Read the signs.') : '') + '\nCities in the county can have their own rules.',
+              (p.w ? '\n' + (p.w === 3 ? 'No trucks south of here: a "no trucks" sign stands near 33.65218, -84.28502 (Street View, December 2026).'
+                : p.w === 2 ? 'Volunteers mapped signs against long trucks near Little Five Points. None was seen there in Street View, December 2026, so go by the signs.' : 'Chamblee has planned truck limits on part of this road. Read the signs.') : '') + '\nCities in the county can have their own rules.',
         note: 'Source: DeKalb County code 17-361, mapped by the City of Stonecrest (2022). Obey posted signs.'
       };
     }

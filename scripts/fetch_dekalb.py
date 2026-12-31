@@ -1,4 +1,4 @@
-"""DeKalb County, Georgia truck routes -> data/ga-dekalb.geojson (n road; w = 1 where Chamblee has planned truck limits, 2 where no-truck signs are mapped).
+"""DeKalb County, Georgia truck routes -> data/ga-dekalb.geojson (n road; w = 1 where Chamblee has planned truck limits, 2 Moreland Avenue, 3 Bouldercrest Road: see below).
 
 City of Stonecrest's "Truck Routes" layer (CC BY 4.0, February 2022), drawn from the county code, section 17-361.
 Run by hand: the layer has not changed since 2022. Offline: python scripts/fetch_dekalb.py FILE.geojson
@@ -26,8 +26,10 @@ def slim(line, tol=0.00003):
     return slim(line[:at + 1])[:-1] + slim(line[at:]) if far > tol else [line[0], line[-1]]
 
 
-# volunteers mapped no-truck signs on part of these roads (OpenStreetMap, December 2026)
-SIGNED = {'Moreland Avenue', 'Bouldercrest Road'}
+# Bouldercrest Road: a "no trucks" sign stands at 33.65218, -84.28502 (Street View, December 2026), so the route stops where the limit starts.
+# Moreland Avenue: volunteers mapped signs against long trucks, none seen at 33.76027, -84.34917 in Street View
+BOULDERCREST = 33.6581
+NOTES = {'Moreland Avenue': 2, 'Bouldercrest Road': 3}
 
 rows = json.load(open(sys.argv[1]) if len(sys.argv) > 1 else urllib.request.urlopen(URL, timeout=120))['features']
 if len(rows) < 80:
@@ -37,7 +39,9 @@ for f in rows:
     name = ' '.join(FULL.get(w, w) for w in re.sub(r' (NE|SE)$', '', f['properties']['FULLNAME']).split())
     g = f['geometry']
     lines = [g['coordinates']] if g['type'] == 'LineString' else g['coordinates']
-    out.append({'type': 'Feature', 'properties': dict(n=name, **({'w': 1} if name in CHAMBLEE else {'w': 2} if name in SIGNED else {})),
+    if name == 'Bouldercrest Road':
+        lines = [[p for p in line if p[1] >= BOULDERCREST] for line in lines]
+    out.append({'type': 'Feature', 'properties': dict(n=name, **({'w': 1} if name in CHAMBLEE else {'w': NOTES[name]} if name in NOTES else {})),
                 'geometry': {'type': 'MultiLineString', 'coordinates': [slim([[round(x, 5), round(y, 5)] for x, y, *_ in line]) for line in lines]}})
 out.sort(key=lambda f: (f['properties']['n'], f['geometry']['coordinates'][0][0]))
 json.dump({'type': 'FeatureCollection', 'features': out}, open('data/ga-dekalb.geojson', 'w'), separators=(',', ':'))
