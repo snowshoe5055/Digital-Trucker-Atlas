@@ -39,6 +39,7 @@ on:
       - scripts/fetch_colorado.py
       - scripts/fetch_nebraska.py
       - scripts/fetch_massachusetts.py
+      - scripts/fetch_seminole.py
       - scripts/fetch_new_mexico.py
       - scripts/fetch_florida.py
       - scripts/fetch_california.py
@@ -367,6 +368,10 @@ jobs:
         id: massachusetts
         continue-on-error: true
         run: python scripts/fetch_massachusetts.py | tee data/raw/ma-report.txt
+      - name: Seminole County FL truck signs
+        id: seminole
+        continue-on-error: true
+        run: python scripts/fetch_seminole.py | tee data/raw/sem-report.txt
       - name: DC truck routes, posted heights and bridge weights (DDOT)
         id: dc
         continue-on-error: true

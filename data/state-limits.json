@@ -739,7 +739,7 @@
     "Florida's posted axle weights include the 10% scale tolerance: do not add more.",
     "Car and boat haulers: 50 ft trailer not counting the load, up to 6 ft rear overhang; stinger-steered car carriers up to 80 ft overall.",
     "Natural gas and electric trucks may run up to 82,000 lb gross.",
-    "On the map: FDOT truck lane rules (teal dots), FDOT weigh stations and rest areas, Tampa truck routes and no-truck streets, and OpenStreetMap no-truck streets."
+    "On the map: FDOT truck lane rules (teal dots), FDOT weigh stations and rest areas, Tampa truck routes and no-truck streets, Seminole County truck signs (red rings), and OpenStreetMap no-truck streets."
    ],
    "sources": [
     [
@@ -801,6 +801,7 @@
    "credit": [
     "FDOT",
     "City of Tampa",
+    "Seminole County",
     "OpenStreetMap contributors"
    ],
    "weighpark": "Florida DOT counts its 20 main weigh stations as truck parking, including for hours-of-service breaks."

@@ -846,6 +846,7 @@
         { file: 'data/pa-posted.geojson', zoom: 7, box: [-80.7, 39.6, -74.6, 42.4], load: loadPaPosted },
         { file: 'data/dc-truck.geojson', zoom: 8, box: [-77.2, 38.7, -76.8, 39.1], load: loadDcTruck },
         { file: 'data/dc-routes.geojson', zoom: 8, box: [-77.2, 38.7, -76.8, 39.1], load: loadDcRoutes },
+        { file: 'data/fl-seminole.geojson', zoom: 11, box: [-81.6, 28.5, -80.9, 28.95], load: loadSeminole },
         { file: 'data/fl-truck.geojson', zoom: 5, box: [-87.8, 24.3, -79.8, 31.2], load: loadFlTruck },
         { file: 'data/ny-posted-bridges.geojson', zoom: 8, box: [-79.9, 40.4, -71.7, 45.2], load: loadStateBridges },
         { file: 'data/ga-dekalb.geojson', zoom: 10, box: [-84.36, 33.62, -84.04, 33.98], load: loadDekalb },
@@ -5205,6 +5206,36 @@
         paint: { 'text-color': '#3e2723', 'text-halo-color': 'white', 'text-halo-width': 1.5 } });
       tapLayers.push({ id: 'dc-routes-tap', info: dcRouteInfo });
       tapLayers.unshift({ id: 'dc-bridges', info: dcRouteInfo });
+    }
+
+    // ---------- Seminole County, FL truck signs (the county's sign inventory) ----------
+    // scripts/fetch_seminole.py -> data/fl-seminole.geojson. r what the sign says, g pounds, d direction of the traffic it faces, a roads next to it, c = points to a rule elsewhere
+    function seminoleInfo(p) {
+      return {
+        kind: p.c ? 'va' : 'restrict', badge: p.c ? 'SIGN' : p.g ? (p.g === 10000 ? '5 T' : p.g / 1000 + 'K') : 'NO', title: p.r, name: p.a ? 'Near ' + p.a : 'Seminole County, Florida',
+        desc: [p.d ? 'Faces ' + p.d + ' traffic.' : '', p.c || / on /.test(p.r) ? '' : 'This is where the sign stands. The county\'s list does not name the street it is for, so look for it at the corner.'].filter(x => x).join('\n'),
+        note: 'Source: Seminole County sign inventory, December 2026 (as is). Obey posted signs.'
+      };
+    }
+
+    async function loadSeminole() {
+      let data;
+      try {
+        data = await loadFile('data/fl-seminole.geojson', 'Seminole County truck signs', loadSeminole);
+      } catch (err) {
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      map.addSource('seminole', { type: 'geojson', data: data, attribution: 'Seminole County, FL' });
+      map.addLayer({ id: 'seminole-signs', type: 'circle', source: 'seminole', minzoom: 11,
+        paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 11, 3, 15, 9], 'circle-color': 'white',
+                 'circle-stroke-color': ['case', ['has', 'c'], '#1f6fd1', '#d7191c'], 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 11, 1.5, 15, 3.5] } });
+      map.addLayer({ id: 'seminole-labels', type: 'symbol', source: 'seminole', minzoom: 13.5,
+        layout: { 'text-font': ['Noto Sans Bold'], 'text-field': ['case', ['has', 'c'], 'SIGN', ['==', ['get', 'g'], 10000], 'OVER 5 T', ['has', 'g'], ['concat', 'OVER ', ['to-string', ['/', ['get', 'g'], 1000]], 'K'], 'NO TRUCKS'],
+                  'text-size': 11, 'text-offset': [0, 1.3], 'text-anchor': 'top' },
+        paint: { 'text-color': '#8b0000', 'text-halo-color': 'white', 'text-halo-width': 1.5 } });
+      map.addLayer({ id: 'seminole-tap', type: 'circle', source: 'seminole', minzoom: 11, paint: { 'circle-radius': 15, 'circle-opacity': 0 } });
+      tapLayers.unshift({ id: 'seminole-tap', info: seminoleInfo });   // a tapped sign beats the road under it
     }
 
     // ---------- Florida: FDOT truck lane restrictions and Tampa truck routes (scripts/fetch_florida.py) ----------
