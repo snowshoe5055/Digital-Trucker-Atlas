@@ -60,6 +60,7 @@
     #search-results .credit { cursor: default; color: #777; font-size: 11px; padding: 6px 12px; background: #fafafa; }
 
     /* Popup box */
+    .maplibregl-popup { z-index: 3; }   /* over the side buttons, under the search box and the bottom panel */
     .maplibregl-popup-content {
       border-radius: 12px; padding: 12px 34px 12px 12px;
       box-shadow: 0 4px 16px rgba(0,0,0,0.25);
@@ -1589,6 +1590,11 @@
       };
     }
 
+    // Kenosha's railroad bridges: the city measured lower than most of the signs
+    function kenosha(p) {
+      return (p.sgn ? 'On the sign: ' + feetLabel(Number(p.sgn)) + '\n' : '') + 'The city measured: ' + feetLabel(Number(p.city)) + ' (July 2017, approximate because trucks have hit it)\nGo by the lower number.';
+    }
+
     const STATE_CLEARANCE_FILES = [
       { file: 'data/in-clearances.geojson', box: [-88.1, 37.7, -84.7, 41.8], name: 'Indiana low clearances', spot: p => {
           const lines = [], real = x => x && !/^0' ?0"$/.test(x);   // INDOT writes 0' 0" for lanes that don't exist
@@ -1697,16 +1703,18 @@
       { file: 'data/wi-clearances.geojson', box: [-92.9, 42.4, -86.7, 47.1], name: 'Wisconsin low clearances', spot: p => p.local ? {
           id: 'wi' + p.id,
           inches: Number(p.inches),
-          where: 'On ' + p.road + ', Milwaukee area',
-          detail: 'City street. The height is from the sign, as mapped by volunteers.',
-          source: 'OpenStreetMap, December 2026'
+          where: 'On ' + p.road + (p.local === 2 ? ', Kenosha, under the railroad' : ', Milwaukee area'),
+          detail: p.nosign ? 'City street. Volunteers mapped this height, but we saw no height sign here in Street View. Measure or go around if you are close to it.'
+                : p.local === 2 ? kenosha(p)
+                : 'City street. The height is from the sign, as mapped by volunteers.',
+          source: p.local === 2 ? 'City of Kenosha viaduct map (2017); sign read in Street View, December 2026' : 'OpenStreetMap, December 2026'
         } : ({
           id: 'wi' + p.id,
           inches: Number(p.inches),   // the lower of the two directions on WisDOT's list, or the sign when it's lower
           where: 'On ' + p.road + (p.deck ? (p.over ? ', over ' + p.over : '') + ' (overhead part of the bridge)' : p.over ? ', under ' + p.over : ''),
-          detail: [p.sign ? 'On the sign: ' + feetLabel(Number(p.sign)) : '', 'WisDOT\'s list: ' + p.feet + ' ft. ' + (p.sign ? 'Go by the sign.' : 'One direction or lane can be higher, and the sign can be lower.'), p.w ? 'Weight limit: ' + p.w + '.' : '',
+          detail: [p.city ? kenosha(p) : '', p.sign ? 'On the sign: ' + feetLabel(Number(p.sign)) : '', 'WisDOT\'s list: ' + p.feet + ' ft. ' + (p.sign ? 'Go by the sign.' : 'One direction or lane can be higher, and the sign can be lower.'), p.w ? 'Weight limit: ' + p.w + '.' : '',
                    p.z ? 'I-94 is being rebuilt here until about 2033. Heights and lanes can change, so go by the signs.' : ''].filter(x => x).join('\n'),
-          source: 'WisDOT height list, state highways only' + (p.date ? ' (' + p.date + ')' : '')
+          source: 'WisDOT height list, state highways only' + (p.date ? ' (' + p.date + ')' : '') + (p.city ? '; City of Kenosha viaduct map (2017)' : '')
         }) },
       { file: 'data/ut-clearances.geojson', box: [-114.1, 36.9, -109.0, 42.1], name: 'Utah low clearances', spot: p => ({
           id: 'ut' + p.id,
@@ -3312,8 +3320,8 @@
       tapLayers.unshift({ id: 'ut-signs', info: utInfo });   // a point beats the line under it
     }
 
-    // ---------- Wisconsin (WisDOT 65 ft routes, posted bridges, spring limits; Madison truck routes) ----------
-    // scripts/fetch_wisconsin.py -> data/wi-truck.geojson. k: len65, spring, route (Madison, t = 1 city street, 2 county, 3 state),
+    // ---------- Wisconsin (WisDOT 65 ft routes, posted bridges, spring limits; Madison and Kenosha truck routes) ----------
+    // scripts/fetch_wisconsin.py -> data/wi-truck.geojson. k: len65, spring, route (Madison, t = 1 city street, 2 county, 3 state; Kenosha, t = k, low = lowest bridge on it),
     // bridge (as in Iowa, plus all = tons for every truck)
     function wiInfo(p) {
       if (p.k === 'len65') {
@@ -3328,6 +3336,13 @@
           kind: 'weight', badge: 'SPRING', title: 'Spring weight limit', name: p.n,
           desc: 'When posted: 6 tons an axle, 10 tons a tandem, 24 tons gross.\nUsually from the second week of March to late April or early May.\n' + p.d,
           note: 'Source: WisDOT posted roads. Look for the signs or call 608-266-8417.'
+        };
+      }
+      if (p.k === 'route' && p.t === 'k') {
+        return {
+          kind: 'va', badge: 'TRUCK', title: 'Kenosha truck route', name: p.n,
+          desc: 'Trucks over 26,000 lb GVWR (class 7 and 8) must use the city\'s truck routes.' + (p.low ? '\nLow railroad bridge on this street: ' + feetLabel(p.low) + ', measured by the city.' : ''),
+          note: 'Source: City of Kenosha map, August 2017. Follow the signs. Questions: 262-653-4050.'
         };
       }
       if (p.k === 'route') {
@@ -3364,7 +3379,7 @@
         ownSpots.add(spotKey(...f.geometry.coordinates));
       });
       if (bridgesReady) drawBridges(cellsInView(BRIDGE_CELL));
-      map.addSource('wi', { type: 'geojson', data: data, attribution: 'WisDOT, City of Madison' });
+      map.addSource('wi', { type: 'geojson', data: data, attribution: 'WisDOT, City of Madison, City of Kenosha' });
       const kind = k => ['==', ['get', 'k'], k];
       const line = (id, zoom, k, color, width, dash, before) => {
         map.addLayer({ id: id, type: 'line', source: 'wi', minzoom: zoom, filter: kind(k), layout: { 'line-cap': dash ? 'butt' : 'round' },
