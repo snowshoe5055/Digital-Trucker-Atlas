@@ -9,7 +9,7 @@ Sources
   City of Madison truck routes: TruckRoute 1 city street, 2 county highway, 3 state or US highway
 
 Writes data/wi-truck.geojson: lines k=len65 | spring | route; points k=bridge (as in Iowa: n, x, s P|K, one = tons for every truck)
-Writes data/wi-clearances.geojson: points id, inches, road, over, deck, w (weight limit on the same bridge), z (inside the I-94 rebuild), local (Milwaukee area city street)
+Writes data/wi-clearances.geojson: points id, inches, road, over, deck, w (weight limit on the same bridge), z (inside the I-94 rebuild), local (city street: 1 Milwaukee area, 2 Kenosha), nosign (no sign seen in Street View)
 Writes data/official-stops/WI-rest.geojson and WI-weigh.geojson
 """
 import collections
@@ -64,6 +64,20 @@ LOCAL = [
     (170, -87.91293, 43.13252, 'N Port Washington Road'),
     (171, -87.91366, 43.13231, 'N Jean Nicolet Road'),
     (172, -88.04960, 43.05956, 'W North Avenue'),
+]
+NO_SIGN = {'S 43rd Street'}       # the owner looked in Street View, December 2026, and saw no height sign
+# Kenosha: the railroad bridges over city streets. Every sign was mapped in OpenStreetMap and read again in Street View, December 2026
+# (56th St's picture is from 2017, 57th and 60th St 2023, Washington Rd 2024, the others July 2026).
+KENOSHA = [
+    (149, -87.82582, 42.59893, 'Washington Road'),
+    (152, -87.82606, 42.58079, '60th Street'),
+    (153, -87.82587, 42.59707, '43rd Street'),
+    (154, -87.82603, 42.59083, '50th Street'),
+    (158, -87.82612, 42.58321, '57th Street'),
+    (162, -87.82628, 42.58413, '56th Street'),
+    (164, -87.82376, 42.56583, '75th Street'),
+    (164, -87.82581, 42.57540, '65th Street'),
+    (166, -87.82534, 42.57149, '68th Street'),
 ]
 # I-94 is being rebuilt between 16th and 70th Street in Milwaukee, Stadium Interchange included, until about 2033 (94eastwest.wisconsindot.gov)
 REBUILD = (-87.9995, 43.0290, -87.9330, 43.0352)
@@ -199,14 +213,15 @@ def heights(limits):
     return out
 
 
-def milwaukee(spots):
+def streets(spots):
     """Mark the spots inside the I-94 work (z), and add the city streets (local)."""
     west, south, east, north = REBUILD
     for f in spots:
         x, y = f['geometry']['coordinates']
         if west < x < east and south < y < north:
             f['properties']['z'] = 1
-    return spots + [point(x, y, {'id': 'mke%d' % (i + 1), 'inches': h, 'road': n, 'local': 1}) for i, (h, x, y, n) in enumerate(LOCAL)]
+    out = [point(x, y, {'id': 'mke%d' % (i + 1), 'inches': h, 'road': n, 'local': 1, **({'nosign': 1} if n in NO_SIGN else {})}) for i, (h, x, y, n) in enumerate(LOCAL)]
+    return spots + out + [point(x, y, {'id': 'ken%d' % (i + 1), 'inches': h, 'road': n, 'local': 2}) for i, (h, x, y, n) in enumerate(KENOSHA)]
 
 
 def lines():
@@ -259,7 +274,7 @@ def save(path, feats):
 def main():
     limits, tons = bridges()
     truck = lines() + limits
-    clear = milwaukee(heights(tons))
+    clear = streets(heights(tons))
     rest, weigh = stops()
     counts = collections.Counter(f['properties']['k'] for f in truck)
     counts.update({'clear': len(clear), 'rest': len(rest), 'weigh': len(weigh)})

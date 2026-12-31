@@ -1697,9 +1697,11 @@
       { file: 'data/wi-clearances.geojson', box: [-92.9, 42.4, -86.7, 47.1], name: 'Wisconsin low clearances', spot: p => p.local ? {
           id: 'wi' + p.id,
           inches: Number(p.inches),
-          where: 'On ' + p.road + ', Milwaukee area',
-          detail: 'City street. The height is from the sign, as mapped by volunteers.',
-          source: 'OpenStreetMap, December 2026'
+          where: 'On ' + p.road + (p.local === 2 ? ', Kenosha, under the railroad' : ', Milwaukee area'),
+          detail: p.nosign ? 'City street. Volunteers mapped this height, but we saw no height sign here in Street View. Measure or go around if you are close to it.'
+                : p.local === 2 ? 'City street. The height is from the sign on the bridge.'
+                : 'City street. The height is from the sign, as mapped by volunteers.',
+          source: p.local === 2 ? 'OpenStreetMap, checked in Street View, December 2026' : 'OpenStreetMap, December 2026'
         } : ({
           id: 'wi' + p.id,
           inches: Number(p.inches),   // the lower of the two directions on WisDOT's list, or the sign when it's lower
