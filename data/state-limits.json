@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-31",
  "federal": {
   "title": "Federal rules on Interstates and the National Network",
   "lines": [
@@ -3439,19 +3439,72 @@
    "width": "102 in",
    "height": "14 ft",
    "trailer": "60 ft",
-   "kpra": "Not checked yet",
-   "doubles": "Not checked yet",
-   "overall": "Not checked yet",
-   "gross": "80,000 lb on Interstates (GAO lists 117,000 lb as the state maximum for longer combinations)",
-   "single": "20,000 lb on Interstates (federal)",
-   "tandem": "34,000 lb on Interstates (federal)",
-   "notes": [],
-   "basic": 1,
+   "kpra": "Not set",
+   "doubles": "81 ft for both trailers together, with the hitch. First trailer up to 48 ft, second up to 40 ft. Heavier trailer in front if they differ by more than 5,000 lb",
+   "overall": "No overall limit for a tractor with one semitrailer up to 60 ft. Other combinations: 85 ft",
+   "gross": "Up to 117,000 lb if your axles fit the state's bridge table",
+   "single": "20,000 lb",
+   "tandem": "36,000 lb (triple axle 42,000 lb)",
+   "notes": [
+    "WY 22 Teton Pass: no vehicle over 60,000 lb at any time, and no trailers from November 15 to April 1. Over 10,000 lb or pulling a trailer, you must certify with the WY 22 Safe Pass program first.",
+    "US 191 from Rock Springs to the Utah line: November 15 to April 1, no vehicles rated over 40,000 lb (GVWR) without the state's permission.",
+    "Closed every winter: US 14A west of Burgess Junction and WY 130 over the Snowy Range (blue dashes).",
+    "Violet dashes: roads with their own weight limit. White dots with tons are posted bridges. Bridges posted only for emergency vehicles are left out.",
+    "Low spots: 77 places under 15 ft, nearly all on ranch and service roads under the interstates. The signs are often 5 to 8 in lower than the state's measurements. Lowest roads: N Center Street in Casper (railroad) and an I-25 service road south of Kaycee, both signed 13 ft 0 in.",
+    "Wind River Canyon (US 20): three tunnels, 14 ft 2 in on the state's list. Shoshone Canyon (US 14, 16 and 20): three tunnels, 14 ft 6 in.",
+    "Wind: signs can close a road to light, high-profile vehicles and give a weight. What counts is your weight on the scale (gross), not the rating.",
+    "Ports of entry: all commercial trucks must stop when the white sign says so. A green PrePass light lets you by, but not with livestock, oversize or overweight loads.",
+    "Tire limit: 750 lb per inch of width on steer tires, 600 lb on the others.",
+    "The state asks for no overnight camping in roadside rest areas.",
+    "We found no truck route map for Cheyenne. Casper and Gillette routes are on the map."
+   ],
    "sources": [
     [
-     "GAO-15-235SP (Feb 2015): Wyoming",
+     "Wyoming Highway Patrol: commercial carriers",
+     "https://whp.wyo.gov/commercial-carrier"
+    ],
+    [
+     "W.S. 31-18-802 (size and weight)",
+     "https://law.justia.com/codes/wyoming/title-31/chapter-18/article-8/section-31-18-802/"
+    ],
+    [
+     "WYDOT size and weight rules, chapter 5",
+     "https://regulations.justia.com/states/wyoming/agency-045/sub-agency-0004/chapter-5"
+    ],
+    [
+     "W.S. 31-5-301 (speed)",
+     "https://law.justia.com/codes/wyoming/title-31/chapter-5/article-3/section-31-5-301/"
+    ],
+    [
+     "Mountain roads (Teton Pass, US 14A)",
+     "https://whp.wyo.gov/commercial-carrier/mountain-road-information"
+    ],
+    [
+     "Ports of entry",
+     "https://whp.wyo.gov/commercial-carrier/ports-of-entry"
+    ],
+    [
+     "WYDOT clearances and restrictions map",
+     "https://webapp.dot.state.wy.us/ao/f?p=ClearancesandRestrictions"
+    ],
+    [
+     "GAO-15-235SP: Wyoming",
      "https://files.gao.gov/special.pubs/gao-15-235sp/wy.htm"
     ]
+   ],
+   "apu": {
+    "amount": "550 lb",
+    "rule": "You must be able to certify the unit's weight.",
+    "cite": "WYDOT rules, chapter 5, section 5(m)",
+    "url": "https://regulations.justia.com/states/wyoming/agency-045/sub-agency-0004/chapter-5/section-5-5"
+   },
+   "speed": "Go by the signs. Same as cars: up to 80 on some interstate stretches, 75 on others, 70 on state highways, 55 on unpaved roads. Parts of I-80 have changing speed limit signs",
+   "lanes": "No truck-only rule found",
+   "idle": "No statewide limit found. Check city rules",
+   "chain": "Level 1: everyone needs chains, good snow tires or all-wheel drive. Level 2: commercial trucks must chain at least two drive wheels, at opposite ends of the same drive axle. Fine $250, or $750 if you block the road",
+   "frost": "WY 130 (Snowy Range): 80,000 lb from April 1 to June 30. No statewide season found. Follow posted limits",
+   "credit": [
+    "WYDOT"
    ]
   }
  }

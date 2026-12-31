@@ -55,7 +55,8 @@ for f in sorted(rows, key=lambda f: f['geometry']['coordinates']):
         left += 1
         continue
     way = re.match(r'(NB|SB|EB|WB)\b', p['Notes']) or re.search(r'\b(sb)$', p['Notes'])
-    q = {'r': r[0], 'g': r[1], 'c': r[2], 'd': WAY[way[1].upper()] if way else '', 'a': ' and '.join(ROADS.get(p['AssetID'], []))}
+    seen_none = [round(x, 4), round(y, 4)] == [-81.4441, 28.7078]      # Hunt Club Boulevard: no sign in Street View, December 2026
+    q = {'r': r[0], 'g': r[1], 'c': r[2], 'x': int(seen_none), 'd': WAY[way[1].upper()] if way else '', 'a': ' and '.join(ROADS.get(p['AssetID'], []))}
     twin = next((o for o in out if o[1]['r'] == q['r'] and abs(o[0][0] - x) < .0003 and abs(o[0][1] - y) < .00027), None)
     if twin:                                  # two signs with the same words at one corner
         if twin[1]['d'] != q['d']:

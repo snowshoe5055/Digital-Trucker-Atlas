@@ -648,5 +648,19 @@
 {"type":"Feature","properties":{"s":"WV","n":"Fairmont weigh station","d":"I-79 Southbound, mile 141","src":"Truck scale lists, checked on USGS aerial photos"},"geometry":{"type":"Point","coordinates":[-80.0663,39.51252]}},
 {"type":"Feature","properties":{"s":"WV","n":"Cheat Lake Weigh Station WB","r":"I-68W","m":"15","c":"Cheat Lake","p":9,"src":"fhwa"},"geometry":{"type":"Point","coordinates":[-79.77643,39.65725]}},
 {"type":"Feature","properties":{"s":"WV","n":"Wheeling weigh station","d":"I-70 Westbound, near mile 4","src":"Truck scale lists, confirmed by the atlas owner"},"geometry":{"type":"Point","coordinates":[-80.6776,40.05546]}},
-{"type":"Feature","properties":{"s":"WV","n":"Wheeling weigh station","d":"I-70 Eastbound, near mile 4","src":"Truck scale lists, checked on USGS aerial photos"},"geometry":{"type":"Point","coordinates":[-80.67988,40.05633]}}
+{"type":"Feature","properties":{"s":"WV","n":"Wheeling weigh station","d":"I-70 Eastbound, near mile 4","src":"Truck scale lists, checked on USGS aerial photos"},"geometry":{"type":"Point","coordinates":[-80.67988,40.05633]}},
+{"type":"Feature","properties":{"n":"Cheyenne US 85 port of entry","d":"US 85, south of Cheyenne","src":"Wyoming Highway Patrol","s":"WY"},"geometry":{"type":"Point","coordinates":[-104.79508,41.057612]}},
+{"type":"Feature","properties":{"n":"Cheyenne I-25 port of entry","d":"I-25, south of Cheyenne","src":"Wyoming Highway Patrol","s":"WY"},"geometry":{"type":"Point","coordinates":[-104.85372,41.081903]}},
+{"type":"Feature","properties":{"n":"Cheyenne I-80 port of entry","d":"I-80, east of Cheyenne","src":"Wyoming Highway Patrol","s":"WY"},"geometry":{"type":"Point","coordinates":[-104.63295,41.159055]}},
+{"type":"Feature","properties":{"n":"Evanston port of entry","d":"I-80, at the Utah line","src":"Wyoming Highway Patrol","s":"WY"},"geometry":{"type":"Point","coordinates":[-111.03927,41.245771]}},
+{"type":"Feature","properties":{"n":"Laramie port of entry","d":"US 287, south of Laramie","src":"Wyoming Highway Patrol","s":"WY"},"geometry":{"type":"Point","coordinates":[-105.59102,41.28341]}},
+{"type":"Feature","properties":{"n":"Kemmerer port of entry","d":"US 30 and US 189","src":"Wyoming Highway Patrol","s":"WY"},"geometry":{"type":"Point","coordinates":[-110.57693,41.791368]}},
+{"type":"Feature","properties":{"n":"Torrington port of entry","d":"US 26 and US 85","src":"Wyoming Highway Patrol","s":"WY"},"geometry":{"type":"Point","coordinates":[-104.21852,42.077837]}},
+{"type":"Feature","properties":{"n":"Lusk port of entry","d":"US 18, US 20 and US 85","src":"Wyoming Highway Patrol","s":"WY"},"geometry":{"type":"Point","coordinates":[-104.45371,42.755472]}},
+{"type":"Feature","properties":{"n":"Casper port of entry","d":"US 20 and US 26 bypass, off I-25","src":"Wyoming Highway Patrol","s":"WY"},"geometry":{"type":"Point","coordinates":[-106.35783,42.868017]}},
+{"type":"Feature","properties":{"n":"Alpine port of entry","d":"US 26 and US 89","src":"Wyoming Highway Patrol","s":"WY"},"geometry":{"type":"Point","coordinates":[-111.02464,43.179396]}},
+{"type":"Feature","properties":{"n":"Gillette port of entry","d":"I-90, exit 128","src":"Wyoming Highway Patrol","s":"WY"},"geometry":{"type":"Point","coordinates":[-105.47093,44.289372]}},
+{"type":"Feature","properties":{"n":"Sundance port of entry","d":"I-90, exit 189","src":"Wyoming Highway Patrol","s":"WY"},"geometry":{"type":"Point","coordinates":[-104.34122,44.412756]}},
+{"type":"Feature","properties":{"n":"Sheridan (Dietz) port of entry","d":"I-90, exit 16","src":"Wyoming Highway Patrol","s":"WY"},"geometry":{"type":"Point","coordinates":[-107.00928,44.88712]}},
+{"type":"Feature","properties":{"n":"Frannie port of entry","d":"US 310","src":"Wyoming Highway Patrol","s":"WY"},"geometry":{"type":"Point","coordinates":[-108.62208,44.967739]}}
 ]}
