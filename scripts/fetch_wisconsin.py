@@ -9,7 +9,7 @@ Sources
   City of Madison truck routes: TruckRoute 1 city street, 2 county highway, 3 state or US highway
 
 Writes data/wi-truck.geojson: lines k=len65 | spring | route; points k=bridge (as in Iowa: n, x, s P|K, one = tons for every truck)
-Writes data/wi-clearances.geojson: points id, inches, road, over, deck, w (weight limit on the same bridge), z (inside the I-94 rebuild), local (city street: 1 Milwaukee area, 2 Kenosha), nosign (no sign seen in Street View)
+Writes data/wi-clearances.geojson: points id, inches, road, over, deck, w (weight limit on the same bridge), z (inside the I-94 rebuild), local (city street: 1 Milwaukee area, 2 Kenosha), nosign (no sign seen in Street View), city (Kenosha's own measurement), sgn (the sign there)
 Writes data/official-stops/WI-rest.geojson and WI-weigh.geojson
 """
 import collections
@@ -66,19 +66,22 @@ LOCAL = [
     (172, -88.04960, 43.05956, 'W North Avenue'),
 ]
 NO_SIGN = {'S 43rd Street'}       # the owner looked in Street View, December 2026, and saw no height sign
-# Kenosha: the railroad bridges over city streets. Every sign was mapped in OpenStreetMap and read again in Street View, December 2026
-# (56th St's picture is from 2017, 57th and 60th St 2023, Washington Rd 2024, the others July 2026).
+# Kenosha: the railroad bridges over city streets: sign, city's own measurement, spot, street. Every sign was mapped in OpenStreetMap and read again
+# in Street View, December 2026. The measurements (July 2017, approximate because trucks have hit the bridges) are from the city's
+# "Heavy Vehicle Routes & Viaduct Locations" map of 08.23.2017, which also has the truck routes (data/raw/wi-kenosha.geojson, matched to OpenStreetMap's streets).
 KENOSHA = [
-    (149, -87.82582, 42.59893, 'Washington Road'),
-    (152, -87.82606, 42.58079, '60th Street'),
-    (153, -87.82587, 42.59707, '43rd Street'),
-    (154, -87.82603, 42.59083, '50th Street'),
-    (158, -87.82612, 42.58321, '57th Street'),
-    (162, -87.82628, 42.58413, '56th Street'),
-    (164, -87.82376, 42.56583, '75th Street'),
-    (164, -87.82581, 42.57540, '65th Street'),
-    (166, -87.82534, 42.57149, '68th Street'),
+    (149, 147, -87.82582, 42.59893, 'Washington Road'),
+    (152, 149, -87.82606, 42.58079, '60th Street'),
+    (153, 150, -87.82587, 42.59707, '43rd Street'),
+    (154, 149, -87.82603, 42.59083, '50th Street'),
+    (158, 158, -87.82612, 42.58321, '57th Street'),
+    (162, 159, -87.82628, 42.58413, '56th Street'),
+    (164, 164, -87.82376, 42.56583, '75th Street'),
+    (164, 162, -87.82581, 42.57540, '65th Street'),
+    (166, 162, -87.82534, 42.57149, '68th Street'),
 ]
+# The same map's measurements on state highways, with the sign read in Street View where we saw one: WIS 50, WIS 32, WIS 158
+KENOSHA_STATE = {'P300708-50': (160, 162), 'B300442-32': (162, 163), 'B300664-158': (170, None)}
 # I-94 is being rebuilt between 16th and 70th Street in Milwaukee, Stadium Interchange included, until about 2033 (94eastwest.wisconsindot.gov)
 REBUILD = (-87.9995, 43.0290, -87.9330, 43.0352)
 # On the height list but not on the structure list, and the row's columns run together: (road on top, road below)
@@ -220,12 +223,15 @@ def streets(spots):
         x, y = f['geometry']['coordinates']
         if west < x < east and south < y < north:
             f['properties']['z'] = 1
+        if f['properties']['id'] in KENOSHA_STATE:
+            city, sign = KENOSHA_STATE[f['properties']['id']]
+            f['properties'].update({'inches': min(city, f['properties']['inches']), 'city': city}, **({'sgn': sign} if sign else {}))
     out = [point(x, y, {'id': 'mke%d' % (i + 1), 'inches': h, 'road': n, 'local': 1, **({'nosign': 1} if n in NO_SIGN else {})}) for i, (h, x, y, n) in enumerate(LOCAL)]
-    return spots + out + [point(x, y, {'id': 'ken%d' % (i + 1), 'inches': h, 'road': n, 'local': 2}) for i, (h, x, y, n) in enumerate(KENOSHA)]
+    return spots + out + [point(x, y, {'id': 'ken%d' % (i + 1), 'inches': min(h, c), 'road': n, 'local': 2, 'city': c, 'sgn': h}) for i, (h, c, x, y, n) in enumerate(KENOSHA)]
 
 
 def lines():
-    out = json.load(open('data/raw/wi-65ft.geojson'))['features']
+    out = json.load(open('data/raw/wi-65ft.geojson'))['features'] + json.load(open('data/raw/wi-kenosha.geojson'))['features']
     for a, g in rows(SPRING, shapes='true'):
         if g.get('paths'):
             out.append(line(g['paths'], {'k': 'spring', 'n': 'WIS %s' % a['Highway'], 'd': '%s to %s' % (neat(a['From_']), neat(a['To_']))}))
