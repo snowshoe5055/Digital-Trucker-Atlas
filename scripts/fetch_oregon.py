@@ -120,7 +120,9 @@ def heights():
         elif h['on'] == 'Grahams Ferry Road':
             t += ' The sign on the north side says 12 ft 6 in (Street View, June 2025).'
         elif h['on'] == 'Wheeler Road':
-            t = 'The bridge is an arch, so the edges are lower than the middle. No sign was seen on it in Street View, July 2024.'
+            t = 'The sign says 13 ft 6 in (Street View, about 2024), but Lane County lists 12 ft 3 in. The bridge is an arch, so the edges are lower than the middle.'
+        elif h['on'] == 'Love Lake Road':
+            t = 'The sign says 7 ft 3 in (Street View), but Lane County lists 6 ft 9 in.'
         both = 'UPRR' in h['over'] and h['on'] in ('US 20', 'OR 99E')
         out.append(feature('Point', h['xy'], {'id': i + 1, 'inches': h['n'], 'road': words(h['on']), 'over': words(h['over']), 'where': h['w'], 'dir': '' if both else h['dr'], 't': note(t), 'src': h['src']}))
     return out
