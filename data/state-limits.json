@@ -1995,17 +1995,58 @@
    "width": "102 in",
    "height": "14 ft",
    "trailer": "53 ft",
-   "kpra": "Not checked yet",
-   "doubles": "Not checked yet",
-   "overall": "Not checked yet",
-   "gross": "80,000 lb",
-   "single": "20,000 lb on Interstates (federal)",
-   "tandem": "34,000 lb on Interstates (federal)",
-   "notes": [],
-   "basic": 1,
+   "kpra": "No rule found",
+   "doubles": "28 ft 6 in each",
+   "overall": "No overall limit for a tractor with a 53 ft semitrailer or two 28 ft 6 in trailers. Other combinations: 70 ft, or 75 ft with the load. Straight truck: 40 ft",
+   "gross": "80,000 lb. Heavier needs a permit",
+   "single": "20,000 lb",
+   "tandem": "34,000 lb. Two tandems: 34,000 lb each if 36 ft or more apart",
+   "notes": [
+    "SR 342 (Silver City, Gold Hill, Virginia City): no trucks, because of steep grades. Use SR 341, the signed truck route.",
+    "Violet dashes: roads the state keeps combinations over 70 ft off, such as Mt. Rose (SR 431), Kingsbury Grade (SR 207), SR 28 at Lake Tahoe and Geiger Grade (SR 341). The list is from 2009.",
+    "Las Vegas and Reno have truck routes too (Las Vegas: over 8,000 lb empty; Reno: over 10,000 lb), but the City Clerks keep the lists and they are not online. In Reno, no trucks off the routes in residence districts from 10 pm to 6 am.",
+    "The Strip (Las Vegas Boulevard South, Sahara to Tropicana): commercial vehicles only for a stop there.",
+    "Low spots: the state's list covers Clark County only, 20 under 15 ft. Charleston Boulevard under the railroad in Las Vegas is signed 14 ft 0 in and measured 13 ft 11 in. Elsewhere the heights are from the federal bridge data.",
+    "No permanent weigh stations. Officers open roadside sites on I-80, I-15 and US 395. If you're signaled in, you must stop.",
+    "Combinations over 70 ft, up to 105 ft, need a DMV permit.",
+    "Tire limit: 600 lb per inch of width on steer tires, 500 lb on the others.",
+    "Electric and natural gas trucks: up to 2,000 lb extra."
+   ],
    "sources": [
     [
-     "GAO-15-235SP (Feb 2015): Nevada",
+     "NRS 484D.605 (height)",
+     "https://nevada.public.law/statutes/nrs_484d.605"
+    ],
+    [
+     "NRS 484D.615 (length)",
+     "https://nevada.public.law/statutes/nrs_484d.615"
+    ],
+    [
+     "NRS 484D.635 (weight)",
+     "https://nevada.public.law/statutes/nrs_484d.635"
+    ],
+    [
+     "NRS 484D.520 (chains)",
+     "https://nevada.public.law/statutes/nrs_484d.520"
+    ],
+    [
+     "NRS 484B.613 (speed)",
+     "https://law.justia.com/codes/nevada/chapter-484b/statute-484b-613"
+    ],
+    [
+     "NAC 445B.576 (idling)",
+     "https://www.law.cornell.edu/regulations/nevada/NAC-445B-576"
+    ],
+    [
+     "Size and weight enforcement plan 2021-2022",
+     "http://epubs.nsla.nv.gov/statepubs/epubs/491971-2021-2022.pdf"
+    ],
+    [
+     "Clark County code 14.46",
+     "https://clarkcounty-nv.elaws.us/code/coor_title14_ch14.46"
+    ],
+    [
+     "GAO-15-235SP: Nevada",
      "https://files.gao.gov/special.pubs/gao-15-235sp/nv.htm"
     ]
    ],
@@ -2013,8 +2054,16 @@
     "amount": "550 lb",
     "rule": "APU or other qualified idle reduction technology.",
     "cite": "NRS 484D.635",
-    "url": "https://afdc.energy.gov/fuels/laws/IR?state=nv"
-   }
+    "url": "https://nevada.public.law/statutes/nrs_484d.635"
+   },
+   "speed": "Go by the signs, up to 80 on some rural interstates. No separate truck limit in the law, but the state may post one",
+   "lanes": "No statewide truck rule found. In Clark County outside the cities: on roads with three lanes each way, keep out of the lane next to the median except to pass or turn left",
+   "idle": "15 minutes in a row, statewide",
+   "chain": "When signs say chains or snow tires are required, over 10,000 lb must use chains on the drive wheels and on the trailer's braking wheels. Snow tires alone don't count",
+   "frost": "No set season. The state can lower limits on a road for up to 180 days. Fines double February 1 to May 1 on roads with lowered limits",
+   "credit": [
+    "NDOT"
+   ]
   },
   "NH": {
    "name": "New Hampshire",

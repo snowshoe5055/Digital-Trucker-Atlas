@@ -1,0 +1,22 @@
+[
+{"id": "I-1109S-NORTH", "ft": 13.76, "low": false, "lat": 36.776537, "lon": -114.279768, "under": "FRCL14 / EAST MESA RD", "over": "IR15", "near": "West of Mesquite", "date": 1518480000000},
+{"id": "I-973S-SOUTH", "ft": 13.78, "low": false, "lat": 36.735142, "lon": -114.437241, "under": "FRCL12", "over": "IR15", "near": "North of Glendale", "date": 1513209600000},
+{"id": "I-840N-NORTH", "ft": 13.81, "low": false, "lat": 36.590875, "lon": -114.646957, "under": "FRCL18", "over": "IR15", "near": "South of Glendale", "date": 1518566400000},
+{"id": "I-1109N-NORTH", "ft": 13.81, "low": false, "lat": 36.775707, "lon": -114.27954, "under": "FRCL14 / EAST MESA RD", "over": "IR15", "near": "West of Mesquite", "date": 1518480000000},
+{"id": "I-973N-SOUTH", "ft": 13.89, "low": false, "lat": 36.734469, "lon": -114.436602, "under": "FRCL12", "over": "IR15", "near": "North of Glendale", "date": 1513209600000},
+{"id": "I-838S-SOUTH", "ft": 13.93, "low": false, "lat": 36.554049, "lon": -114.695907, "under": "IR15", "over": "FRCL09", "near": "South of Glendale", "date": 1518566400000},
+{"id": "I-838N-SOUTH", "ft": 13.97, "low": false, "lat": 36.552705, "lon": -114.695366, "under": "IR15", "over": "FRCL09", "near": "South of Glendale", "date": 1518566400000},
+{"id": "G-470-WEST", "ft": 13.98, "low": true, "lat": 36.158953, "lon": -115.156256, "under": "SR159 / CHARLESTON BLVD", "over": "RAILROAD", "near": "Las Vegas", "date": 1517788800000},
+{"id": "I-840S-NORTH", "ft": 13.99, "low": false, "lat": 36.591081, "lon": -114.647364, "under": "FRCL18", "over": "IR15", "near": "South of Glendale", "date": 1518566400000},
+{"id": "G-470-EAST", "ft": 14.29, "low": true, "lat": 36.158772, "lon": -115.156599, "under": "SR159 / CHARLESTON BLVD", "over": "RAILROAD", "near": "Las Vegas", "date": 1517788800000},
+{"id": "I-780N-NORTH", "ft": 14.35, "low": false, "lat": 36.660558, "lon": -114.573983, "under": "IR15N TO SR168E INT90 SEG 2", "over": "IR15", "near": "Glendale", "date": 1522108800000},
+{"id": "I-666N-SOUTH", "ft": 14.54, "low": false, "lat": 36.502147, "lon": -114.761576, "under": "FRCL17", "over": "IR15", "near": "South of Glendale", "date": 1518566400000},
+{"id": "I-667S-SOUTH", "ft": 14.55, "low": false, "lat": 36.502411, "lon": -114.761782, "under": "FRCL17", "over": "IR15", "near": "South of Glendale", "date": 1518566400000},
+{"id": "I-708S-EAST", "ft": 14.64, "low": false, "lat": 35.61232, "lon": -115.389438, "under": "FRCL02 / PRIMM BLVD", "over": "IR15", "near": "Primm", "date": 1522627200000},
+{"id": "I-708S-WEST", "ft": 14.68, "low": true, "lat": 35.612497, "lon": -115.389179, "under": "FRCL02 / PRIMM BLVD", "over": "IR15", "near": "Primm", "date": 1522627200000},
+{"id": "I-974S-NORTH", "ft": 14.7, "low": false, "lat": 36.77101, "lon": -114.234548, "under": "SR170 / RIVERSIDE RD", "over": "IR15", "near": "South of Mesquite", "date": 1518480000000},
+{"id": "I-782N-NORTH", "ft": 14.75, "low": false, "lat": 36.665164, "lon": -114.561846, "under": "SR168 / GLENDALE BLVD", "over": "IR15", "near": "Glendale", "date": 1518652800000},
+{"id": "I-782S-NORTH", "ft": 14.86, "low": false, "lat": 36.665479, "lon": -114.56187, "under": "SR168 / GLENDALE BLVD", "over": "IR15", "near": "Glendale", "date": 1518652800000},
+{"id": "I-969S-SOUTH", "ft": 14.91, "low": false, "lat": 36.310478, "lon": -114.952597, "under": "SR604 / LAS VEGAS BLVD", "over": "IR15", "near": "North of Las Vegas", "date": 1518566400000},
+{"id": "I-707N-WEST", "ft": 14.98, "low": true, "lat": 35.612492, "lon": -115.388673, "under": "FRCL02 / PRIMM BLVD", "over": "IR15", "near": "Primm", "date": 1522627200000}
+]
