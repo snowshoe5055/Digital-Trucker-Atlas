@@ -1,35 +1,33 @@
-"""Look only: Wyoming map servers."""
+"""Look only: Wyoming pages, road lines, city truck routes."""
 import json, urllib.request, urllib.parse, os, re, time
 UA = {'User-Agent': 'DigitalTruckerAtlas/1.0 (https://github.com/snowshoe5055/Digital-Trucker-Atlas)', 'Accept': '*/*'}
 D = 'data/raw/wy/'
-def get(u, q=None, t=90):
-    return urllib.request.urlopen(urllib.request.Request(u + ('?' + urllib.parse.urlencode(q) if q else ''), headers=UA), timeout=t).read()
-R = 'https://gisservices.wyoroad.info/arcgis/rest/services'
-def walk(u, d=0):
-    try: j = json.loads(get(u, {'f': 'json'}))
-    except Exception as e: print(u, e); return
-    for s in j.get('services', []):
-        su = '%s/%s/%s' % (R, s['name'], s['type'])
-        try:
-            k = json.loads(get(su, {'f': 'json'})); print(su, '|', (k.get('copyrightText') or '')[:80], '|', [(l['id'], l['name']) for l in k.get('layers', [])][:70])
-        except Exception as e: print(su, e)
-    for f in j.get('folders', []): walk(R + '/' + f if d == 0 else u + '/' + f, d + 1)
-walk(R)
-for n, u in {'vc': 'https://services8.arcgis.com/Ov7Z3QudJMJ4Qfq6/arcgis/rest/services/WYDOT_VerticalClearances/FeatureServer', 'casper': 'https://services.arcgis.com/sF6mYFdZFl3Y1kjj/arcgis/rest/services/Casper_Truck_Routes/FeatureServer', 'gil': 'https://gisportal.gillettewy.gov/arcgisserver/rest/services/TRTransportationInformationMS/MapServer', 'sites': 'https://services3.arcgis.com/vldsFscHxBjhK9SI/arcgis/rest/services/WYDOT_Sites/FeatureServer'}.items():
-    try:
-        k = json.loads(get(u, {'f': 'json'})); print(n, [(l['id'], l['name']) for l in k['layers']])
-        for l in k['layers'][:12]:
-            if n == 'gil' and 'ruck' not in l['name']: continue
-            g = get('%s/%s/query' % (u, l['id']), {'f': 'geojson', 'where': '1=1', 'outFields': '*', 'outSR': 4326}); open(D + '%s_%s.geojson' % (n, l['id']), 'wb').write(g); f = json.loads(g)['features']; print('  ', l['name'], len(f), f[:1] and f[0]['properties'])
-    except Exception as e: print(n, e)
-for i in ('87f7a43ed73f4e9f9e5dcfeca220ad91', 'cc7184f0960c417396223e2f8823cb94'):
-    r = json.loads(get('https://www.arcgis.com/sharing/rest/content/items/' + i, {'f': 'json'})); print(r['title'], r['snippet'], r['description'], r['licenseInfo'], r['accessInformation'], time.ctime(r['modified'] / 1000))
-for n, u in {'disc': 'https://dot.state.wy.us/home/administration/disclaimer.html', 'tcv': 'https://dot.state.wy.us/home/trucking_commercial_vehicles.html', 'travel': 'https://dot.state.wy.us/home/travel.html', 'faq': 'https://www.wyoroad.info/highway/faq.html', 'wy': 'https://www.wyoroad.info/', 'site': 'https://dot.state.wy.us/home/sitemap.html'}.items():
+def get(u, q=None, t=90, post=None):
+    return urllib.request.urlopen(urllib.request.Request(u + ('?' + urllib.parse.urlencode(q) if q else ''), urllib.parse.urlencode(post).encode() if post else None, UA), timeout=t).read()
+S = 'https://dot.state.wy.us'
+for n, u in {'rest': S + '/restareas', 'rest2': S + '/home/travel/rest_areas.html', 'chain': S + '/home/travel/winter/chain_law.html', 'mount': S + '/home/travel/mountain-driving.html', 'maps': S + '/home/travel/travel_maps.html', 'winter': S + '/home/travel/winter.html', 'trans': S + '/home/trucking_commercial_vehicles/car_transporters.html', 'catch': S + '/home/news_info/district_news_info/district_4/runaway-catchnet-system.html', 'load': S + '/home/engineering_technical_programs/bridge/bridge-load-information.html'}.items():
     try: t = get(u).decode('utf-8', 'replace'); open(D + n + '.html', 'w').write(t); print('PAGE', n, len(t))
     except Exception as e: print('PAGE', n, e)
-for n, u in {'vc2021.pdf': 'https://www.dot.state.wy.us/files/live/sites/wydot/files/shared/Planning/Vertical%20Clearance/Limited-Vertical-Clearance2021.pdf'}.items():
-    try: t = get(u); open(D + n, 'wb').write(t); print(n, len(t))
+R = 'https://gisservices.wyoroad.info/arcgis/rest/services/HaulHub/'
+for n, l in {'names': 'Roadway_Names/FeatureServer/0', 'mp': 'Mileposts/FeatureServer/0'}.items():
+    try:
+        d = json.loads(get(R + l, {'f': 'json'})); print(n, d.get('maxRecordCount'), [f['name'] for f in d['fields']], d.get('description'), d.get('copyrightText'))
+        ids = json.loads(get(R + l + '/query', {'f': 'json', 'where': '1=1', 'returnIdsOnly': 'true'}))['objectIds']; print(len(ids)); out = []
+        for i in range(0, len(ids), 500):
+            out += json.loads(get(R + l + '/query', post={'f': 'geojson', 'objectIds': ','.join(map(str, ids[i:i + 500])), 'outFields': '*', 'outSR': 4326, 'geometryPrecision': 6, 'maxAllowableOffset': 0.00003}))['features']
+        json.dump(out, open(D + n + '.json', 'w'), separators=(',', ':')); print(out[0]['properties'])
     except Exception as e: print(n, e)
-for n in ('vc/v1/clearances', 'lpb/v1/load_posted_structures', 'sizeandweight/v1/restrictions'):
-    try: t = get('https://webapp.dot.state.wy.us/ao/vertical_clearances/' + n); open(D + n.split('/')[-1] + '.json', 'wb').write(t); print(n, len(t))
-    except Exception as e: print(n, e)
+G = 'https://gisportal.gillettewy.gov/arcgisserver/rest/services/TRTransportationInformationMS/MapServer'
+try:
+    print(json.loads(get(G, {'f': 'json'})).get('copyrightText'), json.loads(get(G + '/5', {'f': 'json'})).get('definitionExpression'))
+    g = json.loads(get(G + '/5/query', {'f': 'geojson', 'where': "TRUCK_RTE='YES'", 'outFields': 'FULLNAME,TRUCK_RTE,COMMENT', 'outSR': 4326})); print('gillette', len(g['features'])); json.dump(g, open(D + 'gil.json', 'w'))
+    r = json.loads(get('https://www.arcgis.com/sharing/rest/content/items/4cd584ca078b44c189aef71ef3d9c174', {'f': 'json'})); print(r.get('licenseInfo'), r.get('description'), r.get('accessInformation'))
+except Exception as e: print('gil', e)
+for u in ('https://maps.cheyennecity.org/arcgis/rest/services', 'https://gis.laramiecounty.com/arcgis/rest/services', 'https://maps.laramiecounty.com/arcgis/rest/services', 'https://gis.cityoflaramie.org/arcgis/rest/services'):
+    try: j = json.loads(get(u, {'f': 'json'}, 25)); print(u, j.get('folders'), [s['name'] for s in j.get('services', [])][:80])
+    except Exception as e: print(u, e)
+seen = {}
+for t in ('Cheyenne truck', 'Laramie truck route', 'Rock Springs truck', 'Sheridan Wyoming truck', 'Riverton truck', 'Evanston truck', 'Cheyenne MPO freight', 'Laramie County truck'):
+    for r in json.loads(get('https://www.arcgis.com/sharing/rest/search', {'f': 'json', 'num': 50, 'bbox': '-111.1,40.9,-104,45.05', 'q': t}))['results']: seen[r['id']] = r
+for i, r in seen.items():
+    if 'truck' in (r['title'] + str(r['snippet'])).lower() or 'freight' in r['title'].lower(): print(i, r['title'], r['type'], r['owner'], r['url'])
