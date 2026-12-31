@@ -1,25 +1,22 @@
-"""Look only: DeKalb County GA truck route layers and Municode section 17-361."""
-import json, urllib.request, urllib.parse, os, subprocess
+"""Look only: Seminole County FL truck signs, and roads around them."""
+import json, urllib.request, urllib.parse, os, time
 UA = {'User-Agent': 'DigitalTruckerAtlas/1.0 (https://github.com/snowshoe5055/Digital-Trucker-Atlas)', 'Accept': '*/*'}
-os.makedirs('data/raw/dek', exist_ok=True)
-def get(u, q=None):
-    return urllib.request.urlopen(urllib.request.Request(u + ('?' + urllib.parse.urlencode(q) if q else ''), headers=UA), timeout=90).read()
-seen = {}
-for t in ('dekalb truck route', 'dekalb county truck', 'stonecrest truck', 'stonecrest freight', 'dekalb truck restriction', 'tucker truck route'):
+os.makedirs('data/raw/sem', exist_ok=True)
+def get(u, q=None, post=None, t=170):
+    return json.loads(urllib.request.urlopen(urllib.request.Request(u + ('?' + urllib.parse.urlencode(q) if q else ''), urllib.parse.urlencode(post).encode() if post else None, UA), timeout=t).read())
+U = 'https://services3.arcgis.com/n4VF6lyYfB5kizho/arcgis/rest/services/'
+json.dump(get('https://www.arcgis.com/sharing/rest/content/items/315c4f539b2f40e18accdfbb64780ffb', {'f': 'json'}), open('data/raw/sem/item.json', 'w'))
+d = get(U + 'truck_restrictions/FeatureServer/0', {'f': 'json'}); json.dump(d, open('data/raw/sem/layer.json', 'w'))
+g = get(U + 'truck_restrictions/FeatureServer/0/query', {'f': 'geojson', 'where': '1=1', 'outFields': '*', 'outSR': 4326}); json.dump(g, open('data/raw/sem/signs.geojson', 'w')); print(len(g['features']))
+for s in get(U, {'f': 'json'})['services']:
+    if any(w in s['name'].lower() for w in ('sign', 'truck', 'traffic', 'bridge', 'clear', 'freight', 'weight')): print(s['name'], s['type'])
+P = [f['geometry']['coordinates'] for f in g['features'] if f['geometry']]
+H = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter']
+q = '[out:json][timeout:150];(' + ''.join('way(around:45,%.6f,%.6f)[highway][highway!~"^(footway|path|cycleway|steps|pedestrian|proposed|construction)$"];' % (p[1], p[0]) for p in P) + ');out tags geom;'
+for k in range(12):
     try:
-        for r in json.loads(get('https://www.arcgis.com/sharing/rest/search', {'f': 'json', 'num': 60, 'q': t + ' (type:"Feature Service" OR type:"Map Service")'}))['results']:
-            seen[r['id']] = r
-    except Exception as e: print(t, e)
-n = 0
-for i, r in seen.items():
-    print(i, '|', r['title'], '|', r['owner'], '|', r.get('extent'), '|', (r.get('licenseInfo') or '')[:200].replace('\n', ' '), '|', r.get('url'))
-    e = r.get('extent') or [[0, 0], [0, 0]]
-    if r.get('url') and (-84.6 < e[0][0] < -83.8 or 'dekalb' in (r['title'] + r['owner']).lower() or 'stonecrest' in (r['title'] + r['owner']).lower()):
-        try:
-            for l in json.loads(get(r['url'], {'f': 'json'})).get('layers', []):
-                if 'truck' in l['name'].lower() or 'freight' in l['name'].lower() or 'truck' in r['title'].lower():
-                    d = json.loads(get('%s/%s' % (r['url'], l['id']), {'f': 'json'}))
-                    g = get('%s/%s/query' % (r['url'], l['id']), {'f': 'geojson', 'where': '1=1', 'outFields': '*', 'outSR': 4326})
-                    open('data/raw/dek/%s_%s.geojson' % (i[:8], l['id']), 'wb').write(g); json.dump(r, open('data/raw/dek/%s_item.json' % i[:8], 'w'))
-                    print('   LAYER', l['name'], d.get('geometryType'), len(g), [f['name'] for f in d.get('fields', [])], d.get('editingInfo'), d.get('copyrightText'))
-        except Exception as x: print('   ', x)
+        j = get(H[k % 3], post={'data': q})
+        if j.get('remark') or not j['elements']: raise RuntimeError(j.get('remark'))
+        break
+    except Exception as e: print(H[k % 3], str(e)[:90]); time.sleep(8)
+json.dump([{'id': e['id'], 't': e['tags'], 'g': [(z['lon'], z['lat']) for z in e['geometry']]} for e in j['elements']], open('data/raw/sem/roads.json', 'w')); print(len(j['elements']))
