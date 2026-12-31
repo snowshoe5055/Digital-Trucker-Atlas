@@ -1590,6 +1590,11 @@
       };
     }
 
+    // Kenosha's railroad bridges: the city measured lower than most of the signs
+    function kenosha(p) {
+      return (p.sgn ? 'On the sign: ' + feetLabel(Number(p.sgn)) + '\n' : '') + 'The city measured: ' + feetLabel(Number(p.city)) + ' (July 2017, approximate because trucks have hit it)\nGo by the lower number.';
+    }
+
     const STATE_CLEARANCE_FILES = [
       { file: 'data/in-clearances.geojson', box: [-88.1, 37.7, -84.7, 41.8], name: 'Indiana low clearances', spot: p => {
           const lines = [], real = x => x && !/^0' ?0"$/.test(x);   // INDOT writes 0' 0" for lanes that don't exist
@@ -1825,11 +1830,6 @@
                  spot.detail].filter(x => x).join('\n'),
         source: spot.source + (check.read ? '; the sign, checked December 2026' : '; sign from OpenStreetMap, December 2026')
       });
-    }
-
-    // Kenosha's railroad bridges: the city measured lower than most of the signs
-    function kenosha(p) {
-      return (p.sgn ? 'On the sign: ' + feetLabel(Number(p.sgn)) + '\n' : '') + 'The city measured: ' + feetLabel(Number(p.city)) + ' (July 2017, approximate because trucks have hit it)\nGo by the lower number.';
     }
 
     async function loadStateClearances(source) {
