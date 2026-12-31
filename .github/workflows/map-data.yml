@@ -38,6 +38,7 @@ on:
       - scripts/fetch_kansas.py
       - scripts/fetch_colorado.py
       - scripts/fetch_nebraska.py
+      - scripts/fetch_massachusetts.py
       - scripts/fetch_new_mexico.py
       - scripts/fetch_florida.py
       - scripts/fetch_california.py
@@ -362,6 +363,10 @@ jobs:
         id: nebraska
         continue-on-error: true
         run: python scripts/fetch_nebraska.py | tee data/raw/neb-report.txt
+      - name: Massachusetts low bridges, posted and closed bridges (MassDOT)
+        id: massachusetts
+        continue-on-error: true
+        run: python scripts/fetch_massachusetts.py | tee data/raw/ma-report.txt
       - name: DC truck routes, posted heights and bridge weights (DDOT)
         id: dc
         continue-on-error: true

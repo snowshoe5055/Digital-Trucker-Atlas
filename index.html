@@ -865,6 +865,7 @@
         { file: 'data/id-truck.geojson', zoom: 6, box: [-117.3, 41.9, -111.0, 49.1], load: loadIdaho },
         { file: 'data/az-truck.geojson', zoom: 6, box: [-114.9, 31.2, -109.0, 37.1], load: loadArizona },
         { file: 'data/tx-truck.geojson', zoom: 7, box: [-106.7, 25.8, -93.5, 36.6], load: loadTexas },
+        { file: 'data/ma-truck.geojson', zoom: 7, box: [-73.55, 41.2, -69.85, 42.9], load: loadMassachusetts },
         { file: 'data/neb-truck.geojson', zoom: 7, box: [-104.1, 39.95, -95.25, 43.05], load: loadNebraska },
         { file: 'data/co-truck.geojson', zoom: 6, box: [-109.1, 36.95, -102.0, 41.05], load: loadColorado },
         { file: 'data/al-truck.geojson', zoom: 7, box: [-88.6, 30.1, -84.8, 35.1], load: loadAlabama },
@@ -1771,6 +1772,16 @@
             : p.at === 'sign' ? 'ARDOT\'s warning sign with this height stands here; the low spot is nearby.'
             : 'Posted height on ARDOT\'s overhead low clearance sign.',
           source: 'ARDOT sign inventory (2019 and later)'
+        }) },
+      { file: 'data/ma-clearances.geojson', box: [-73.6, 41.2, -69.8, 42.95], name: 'Massachusetts low clearances', spot: p => ({
+          id: 'ma' + p.id,
+          inches: Number(p.sgn || p.inches),
+          where: 'On ' + p.road + (p.deck ? ', over ' + p.over + ' (the bridge itself is low)' : ', under ' + p.over) + ', ' + p.town,
+          detail: (p.sgn ? 'On the sign: ' + feetLabel(p.sgn) + ' (picture from July 2025). MassDOT measured ' + feetLabel(p.inches) + '.'
+            : 'Measured by MassDOT: ' + feetLabel(p.inches) + '. The sign is often 3 to 4 inches lower. Go by the sign.') +
+            (p.w ? '\n' + (p.deck ? 'This bridge ' : 'The bridge on top ') + (p.w === 'closed' ? 'is also on the closed list.'
+              : p.w === 'check' ? 'also has a weight limit. Read the sign for the tons.' : 'also has a weight limit: ' + p.w + '.') : ''),
+          source: 'MassDOT bridge list'
         }) },
       // San Francisco (SFMTA): bridges, underpasses, tunnels and railroad crossings, the height on the city's list
       { file: 'data/sf-clearances.geojson', box: [-122.6, 37.6, -122.3, 37.9], name: 'San Francisco low clearances', spot: p => ({
@@ -3555,6 +3566,49 @@
                   'text-size': 11, 'text-offset': [0, 1.3], 'text-anchor': 'top' },
         paint: { 'text-color': '#3e2723', 'text-halo-color': 'white', 'text-halo-width': 1.5 } });
       tapLayers.unshift({ id: 'tx-bridges', info: txInfo });
+    }
+
+    // ---------- Massachusetts (MassDOT posted and closed bridges) ----------
+    // scripts/fetch_massachusetts.py -> data/ma-truck.geojson. n road, o over, y town, a 2 axles, t 3 axles, b 5 axles (tons), g one number for every truck;
+    // x = no tons on the list, c = closed, s = numbered route
+    function maInfo(p) {
+      const name = p.n.charAt(0).toUpperCase() + p.n.slice(1) + ' over ' + p.o, note = 'Source: MassDOT bridge list.';
+      if (p.c) {
+        return { kind: 'restrict', badge: 'CLOSED', title: 'Bridge listed as closed', name: name,
+          desc: p.y + '.\nIt may have opened again since the list was made. Check mass511.com or call the town.', note: note };
+      }
+      return {
+        kind: 'weight', badge: p.x ? 'CHECK' : (p.g || p.b || p.t || p.a) + ' T', title: p.x ? 'Bridge weight limit, no tons listed' : 'Bridge weight limit', name: name,
+        desc: (p.x ? ['MassDOT lists a limit here with no number. Read the sign.'] : p.g ? ['Every truck: ' + p.g + ' tons.']
+          : [p.a ? '2 axles: ' + p.a + ' tons.' : '', p.t ? '3 axles: ' + p.t + ' tons.' : '', p.b ? '5 axles: ' + p.b + ' tons.' : '']).concat(p.y + '.').filter(x => x).join('\n'),
+        note: note + ' Go by the sign.'
+      };
+    }
+
+    async function loadMassachusetts() {
+      let data;
+      try {
+        data = await loadFile('data/ma-truck.geojson', 'Massachusetts truck limits', loadMassachusetts);
+      } catch (err) {
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      data.features.forEach(f => ownSpots.add(spotKey(...f.geometry.coordinates)));
+      if (bridgesReady) drawBridges(cellsInView(BRIDGE_CELL));
+      map.addSource('ma', { type: 'geojson', data: data, attribution: 'MassDOT' });
+      const closed = ['has', 'c'];
+      // bridges on numbered routes show earlier and bigger
+      [['ma-local', ['!', ['has', 's']], 9, 12, 2], ['ma-route', ['has', 's'], 7, 10, 3]].forEach(([id, filter, from, words, size]) => {
+        map.addLayer({ id: id, type: 'circle', source: 'ma', minzoom: from, filter: filter,
+          paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], from, size, 14, 8], 'circle-color': 'white',
+                   'circle-stroke-color': ['case', closed, '#d7191c', '#5d4037'], 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], from, 1.2, 12, 2] } });
+        map.addLayer({ id: id + '-labels', type: 'symbol', source: 'ma', minzoom: words, filter: filter,
+          layout: { 'text-font': ['Noto Sans Bold'],
+                    'text-field': ['case', closed, 'CLOSED', ['has', 'x'], 'CHECK', ['concat', ['to-string', ['coalesce', ['get', 'g'], ['get', 'b'], ['get', 't'], ['get', 'a']]], ' T']],
+                    'text-size': 11, 'text-offset': [0, 1.3], 'text-anchor': 'top' },
+          paint: { 'text-color': '#3e2723', 'text-halo-color': 'white', 'text-halo-width': 1.5 } });
+        tapLayers.unshift({ id: id, info: maInfo });
+      });
     }
 
     // ---------- Nebraska (NDOT posted and closed bridges) ----------
