@@ -49,6 +49,7 @@ baltimore: 3944 features
   ID OpenStreetMap truck-tagged roads: {"limit": 70, "no": 39, "destination": 3, "delivery": 11}
   AZ OpenStreetMap truck-tagged roads: {"limit": 326, "time": 4, "delivery": 1213, "destination": 2110, "no": 498}
   WY OpenStreetMap truck-tagged roads: {"limit": 70, "no": 292, "destination": 9}
+  NV OpenStreetMap truck-tagged roads: {"limit": 64, "time": 1, "no": 1539, "destination": 1, "delivery": 6}
   NE OpenStreetMap truck-tagged roads: {"limit": 145, "no": 91, "destination": 66}
   CO OpenStreetMap truck-tagged roads: {"time": 79, "limit": 435, "no": 546, "destination": 41, "delivery": 13}
   KS OpenStreetMap truck-tagged roads: {"limit": 66, "no": 981, "destination": 567, "delivery": 1}
