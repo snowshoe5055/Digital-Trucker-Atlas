@@ -39,7 +39,6 @@ NYC_URLS = [
     'https://data.cityofnewyork.us/api/v3/views/jjja-shxy/query.geojson?accessType=DOWNLOAD',
 ]
 OVERPASS_SERVERS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter',
-                    'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
                     'https://overpass.private.coffee/api/interpreter']
 TYPE_CODES = {'Through': 'T', 'Local': 'L', 'Limited Local': 'X'}   # short codes keep the file small
 

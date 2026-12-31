@@ -21,7 +21,7 @@ jobs:
           mkdir out
           curl -fsSL --retry 3 -A 'DigitalTruckerAtlas/1.0 (+https://github.com/snowshoe5055/Digital-Trucker-Atlas)' -o "out/$(basename "${URL%%\?*}" | sed 's/%20/ /g')" "$URL"
           ls -la out
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: document
           path: out/

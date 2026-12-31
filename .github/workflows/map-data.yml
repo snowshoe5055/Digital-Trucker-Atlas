@@ -60,8 +60,8 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: '3.12'
       - name: Download FMCSA hazmat maps
@@ -92,7 +92,7 @@ jobs:
         id: month
         run: echo "m=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
       - name: Saved OpenStreetMap results (this month)
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
         with:
           path: osm-results
           key: osm-results-${{ steps.month.outputs.m }}-none
@@ -101,7 +101,7 @@ jobs:
       # this month. These old copies expire on their own; remove these two steps in January 2027.
       - name: Old saved state files (Dec 2026 only)
         if: steps.month.outputs.m == '2026-12'
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
         with:
           path: osm-cache-ne
           # osm-states-2026-12 is the copy that exists (9 states, NH to NC); osm-states-10 was never saved
@@ -109,7 +109,7 @@ jobs:
           restore-keys: osm-east-wv-2026-12
       - name: Old saved New York file (Dec 2026 only)
         if: steps.month.outputs.m == '2026-12'
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
         with:
           path: osm-cache
           key: osm-new-york-2026-12
@@ -204,7 +204,7 @@ jobs:
       - name: Save the OpenStreetMap results
         if: steps.osm.outputs.new == '1'
         continue-on-error: true
-        uses: actions/cache/save@v5
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
         with:
           path: osm-results
           key: osm-results-${{ steps.month.outputs.m }}-${{ github.run_id }}
@@ -247,7 +247,7 @@ jobs:
         run: python scripts/fetch_illinois.py | tee data/raw/il-report.txt
       # North Carolina: NCDOT's Road Characteristics file (published quarterly), saved between runs for a month
       - name: Saved NCDOT road file
-        uses: actions/cache@v5
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
         with:
           path: nc-cache
           key: ncdot-routechar-${{ steps.month.outputs.m }}
@@ -296,7 +296,7 @@ jobs:
         id: osm_tolls
         continue-on-error: true
         run: |
-          pip install -q shapely
+          pip install -q shapely==2.2.0
           python scripts/osm_tolls.py
       - name: Louisiana posted bridges (DOTD), New Orleans truck routes, Baton Rouge truck signs
         id: louisiana

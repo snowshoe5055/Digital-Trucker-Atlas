@@ -35,19 +35,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-python@v6
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: '3.12'
       - name: Tools
         run: |
           which ogr2ogr || (sudo apt-get update -qq > /dev/null && sudo apt-get install -y -qq gdal-bin > /dev/null)
-          pip install -q shapely
+          pip install -q shapely==2.2.0
           df -h / | tail -1
       - name: Toll roads from HPMS
+        env:
+          FORCE_INPUT: ${{ github.event.inputs.force }}
+          EVENT: ${{ github.event_name }}
         run: |
           FORCE=""
-          if [ "${{ github.event.inputs.force }}" = "yes" ] || [ "${{ github.event_name }}" = "push" ]; then FORCE="--force"; fi
+          if [ "$FORCE_INPUT" = "yes" ] || [ "$EVENT" = "push" ]; then FORCE="--force"; fi
           python -u scripts/fetch_tolls.py $FORCE
       - name: State and regional toll data (Bay Area express lanes, MTC)
         continue-on-error: true
@@ -57,10 +60,13 @@ jobs:
         run: python -u scripts/fetch_nyc_mta_tolls.py
       - name: OpenStreetMap toll roads for states HPMS leaves out (by hand only)
         if: github.event.inputs.osm != ''
+        env:
+          STATES: ${{ github.event.inputs.osm }}
         run: |
           which osmium || (sudo apt-get update -qq > /dev/null && sudo apt-get install -y -qq osmium-tool > /dev/null)
           mkdir -p /tmp/osm
-          for st in ${{ github.event.inputs.osm }}; do
+          for st in $STATES; do
+            case "$st" in *[!a-z-]*) echo "Not a state name: $st"; exit 1 ;; esac
             scripts/osm/get-osm.sh north-america/us/$st /tmp/osm/$st.osm.pbf
             osmium tags-filter --overwrite /tmp/osm/$st.osm.pbf 'w/toll=yes' 'w/toll:hgv=yes' -o /tmp/osm/tolls-$st.osm.pbf
             osmium export --overwrite -f geojsonseq -x print_record_separator=false --geometry-types=linestring \

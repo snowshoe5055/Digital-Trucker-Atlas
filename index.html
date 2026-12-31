@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Truck Atlas</title>
   <meta name="theme-color" content="#12304f">
+  <!-- Which places this page may load from. Anything else is blocked by the browser, so add a new map server here too.
+       Code inside HTML attributes (onclick="") never runs: use addEventListener. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://geocoding.geo.census.gov; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.openfreemap.org https://basemap.nationalmap.gov; font-src 'self' data:; connect-src 'self' blob: data: https://tiles.openfreemap.org https://basemap.nationalmap.gov https://services.arcgis.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://photon.komoot.io https://script.google.com https://script.googleusercontent.com; worker-src 'self' blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon-192.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -13,8 +16,8 @@
   <meta name="apple-mobile-web-app-title" content="Truck Atlas">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="application-name" content="Truck Atlas">
-  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <link rel="stylesheet" href="maplibre/maplibre-gl.css">
+  <script src="maplibre/maplibre-gl.js"></script>
   <script src="night.js"></script>
   <script src="themes/themes.js"></script>
   <script>document.documentElement.classList.toggle('night', Themes.now ? Themes.now.dark : Night.isOn());   // before anything is drawn, so no white flash</script>
@@ -454,7 +457,7 @@
         panel.querySelector('.text').scrollTop = 0;
         check.focus();
       }
-      window.showTerms = show;
+      window.addEventListener('DOMContentLoaded', () => document.getElementById('terms-open').addEventListener('click', show));
 
       if (accepted === TERMS_VERSION) box.hidden = true;
       else show();
@@ -545,7 +548,7 @@
     <div class="row"><span class="sign" style="color:#263238;font-size:20px;line-height:1">&#9679;</span>NYC river crossing: tap for height, width, truck and hazmat rules (red = no trucks)</div>
     <div class="row"><span class="sign" style="color:#2e5d1f;font-weight:bold">Limits</span>Tap the button, then a state, for its size and weight limits</div>
     <div class="when" id="data-date">Saved map data: date unknown</div>
-    <div class="when">Not for navigation. Always obey posted signs. <button type="button" class="terms-link" onclick="showTerms()">Terms of Use</button> &middot; <button type="button" class="terms-link" id="theme-open" aria-expanded="false" aria-controls="theme-list">Themes</button></div>
+    <div class="when">Not for navigation. Always obey posted signs. <button type="button" class="terms-link" id="terms-open">Terms of Use</button> &middot; <button type="button" class="terms-link" id="theme-open" aria-expanded="false" aria-controls="theme-list">Themes</button></div>
     <div id="theme-list" hidden></div>
     <div id="install-box" hidden>
       <button type="button" id="install-button" hidden>Install Truck Atlas on this device</button>
@@ -558,7 +561,6 @@
     const OVERPASS_SERVERS = [
       'https://overpass-api.de/api/interpreter',
       'https://overpass.kumi.systems/api/interpreter',
-      'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
       'https://overpass.private.coffee/api/interpreter'
     ];
     const MIN_ZOOM = 8;
@@ -572,7 +574,7 @@
     let clearanceMarkers = new Map();   // spot id -> sign on the map
     const statusLines = {};
 
-    // The map software comes from unpkg.com. Without it nothing below can run, so say so.
+    // The map software is in the maplibre folder. Without it nothing below can run, so say so.
     if (!window.maplibregl) {
       document.getElementById('status').textContent = '\u26a0 The map could not load. Check your signal, then reload the page.';
     }

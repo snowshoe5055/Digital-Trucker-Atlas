@@ -23,7 +23,6 @@ IL_CELL = 1   # degrees; must match IL_CELL in index.html
 CHICAGO_LIMITS = 'https://data.cityofchicago.org/resource/nc38-56x2.json'
 CHICAGO_BOX = '(41.64,-87.95,42.03,-87.52)'
 OVERPASS_SERVERS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter',
-                    'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
                     'https://overpass.private.coffee/api/interpreter']
 
 
