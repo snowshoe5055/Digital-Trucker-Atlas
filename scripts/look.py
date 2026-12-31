@@ -1,41 +1,24 @@
-"""Look only: terms, fields and data of the official city layers found."""
-import json, re, urllib.request, urllib.parse, os, time, html
-from concurrent.futures import ThreadPoolExecutor
+"""Look only: is NYC's open truck route file newer than the October 2026 change; SCDOT and MassDOT low bridges."""
+import json, urllib.request, urllib.parse, time, re
 UA = {'User-Agent': 'DigitalTruckerAtlas/1.0 (https://github.com/snowshoe5055/Digital-Trucker-Atlas)', 'Accept': '*/*'}
-ids = json.load(open('scripts/ids.json'))
-def get(u, t=30, **p):
+def get(u, t=60, raw=False, **p):
     if p: u += '?' + urllib.parse.urlencode(p)
     for i in range(3):
         try:
-            with urllib.request.urlopen(urllib.request.Request(u.replace(' ', '%20'), headers=UA), timeout=t) as r: return json.loads(r.read())
-        except Exception as e: err = str(e)[:90]; time.sleep(2)
-    return {'err': err}
-clean = lambda s: re.sub(r'\s+', ' ', html.unescape(re.sub('<[^>]+>', ' ', s or ''))).strip()
-def one(i):
-    it = get('https://www.arcgis.com/sharing/rest/content/items/' + i, f='json'); o = {'where': ids[i][0], 'title': it.get('title'), 'owner': it.get('owner'), 'type': it.get('type'), 'license': clean(it.get('licenseInfo'))[:1800], 'desc': clean(it.get('description'))[:700], 'snippet': it.get('snippet'), 'credit': it.get('accessInformation'), 'mod': time.strftime('%Y-%m', time.gmtime((it.get('modified') or 0)/1000)), 'url': it.get('url'), 'layers': []}
-    urls = []
-    if it.get('type') == 'Web Map':
-        d = get('https://www.arcgis.com/sharing/rest/content/items/%s/data' % i, f='json')
-        urls = [l['url'] for l in d.get('operationalLayers', []) if l.get('url')]
-        for l in d.get('operationalLayers', []): urls += [l['url'] + '/%s' % s['id'] for s in l.get('layers', []) if l.get('url') and 'id' in s and False]
-    elif it.get('url'): urls = [it['url']]
-    for u in urls[:8]:
-        m = get(u, f='json')
-        subs = [u] if re.search(r'/\d+$', u) else [u + '/%d' % l['id'] for l in m.get('layers', [])][:8]
-        for s in subs:
-            m = get(s, f='json'); n = get(s + '/query', where='1=1', returnCountOnly='true', f='json').get('count')
-            L = {'url': s, 'name': m.get('name'), 'geom': m.get('geometryType'), 'n': n, 'copyright': m.get('copyrightText'), 'fields': [f['name'] for f in m.get('fields') or []], 'rend': [x.get('label') for x in ((m.get('drawingInfo') or {}).get('renderer') or {}).get('uniqueValueInfos', [])][:12], 'edit': time.strftime('%Y-%m', time.gmtime(((m.get('editingInfo') or {}).get('lastEditDate') or 0)/1000))}
-            if n and n < 6000:
-                F = []
-                for off in range(0, n, 1000):
-                    g = get(s + '/query', 60, where='1=1', outFields='*', outSR=4326, f='geojson', resultOffset=off, resultRecordCount=1000, geometryPrecision=6)
-                    F += g.get('features') or []
-                L['got'] = len(F); L['sample'] = [f['properties'] for f in F[:3]]
-                json.dump({'type': 'FeatureCollection', 'features': F}, open('data/raw/keno/l_%s_%s.geojson' % (i[:8], s.rsplit('/', 1)[1]), 'w'), separators=(',', ':'))
-                L['file'] = 'l_%s_%s' % (i[:8], s.rsplit('/', 1)[1])
-            o['layers'].append(L)
-    return i, o
-os.makedirs('data/raw/keno', exist_ok=True)
-with ThreadPoolExecutor(8) as ex: R = dict(ex.map(one, ids))
-json.dump(R, open('data/raw/keno/detail.json', 'w'), indent=0)
-print(len(R), sum(len(o['layers']) for o in R.values()))
+            with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=t) as r: b = r.read(); return b if raw else json.loads(b)
+        except Exception as e: err = str(e)[:120]; time.sleep(2)
+    return b'' if raw else {'err': err}
+day = lambda s: time.strftime('%Y-%m-%d', time.gmtime(s or 0))
+m = get('https://data.cityofnewyork.us/api/views/jjja-shxy.json')
+print('NYC', m.get('name'), 'rows', day(m.get('rowsUpdatedAt')), 'view', day(m.get('viewLastModified')), 'pub', day(m.get('publicationDate')), m.get('err'))
+print(json.dumps(m.get('metadata', {}).get('custom_fields', {}))[:700]); print((m.get('description') or '')[:500])
+n = get('https://data.cityofnewyork.us/resource/jjja-shxy.geojson', 120, **{'$limit': 100000}); F = n.get('features', []); print('features now', len(F)); print(F[0]['properties'] if F else n)
+json.dump(n, open('data/raw/keno/nyc.geojson', 'w'))
+open('data/raw/keno/nyc-changes.pdf', 'wb').write(get('https://www.nyc.gov/html/dot/downloads/pdf/truck-route-network-redesign-changes-2026.pdf', raw=True))
+for name, q in (('SC', 'BRI_LOW_CLEARANCE owner:gallowayra_SCDOT'), ('MA', '(title:"Bridges" OR title:"MassDOT Bridges") AND (owner:MassDOT* OR orgid:hGdibHYSPO59RG1h)'), ('MA2', 'massdot bridges type:"Feature Service"')):
+    for r in get('https://www.arcgis.com/sharing/rest/search', q=q, num=12, f='json').get('results', []): print(name, r['title'], '|', r['owner'], '|', r['type'], '|', day(r['modified'] / 1000), '|', re.sub('<[^>]+>', ' ', r.get('licenseInfo') or '')[:160], '|', r.get('url'))
+u = 'https://services1.arcgis.com/VaY7cY9pvUYUP1Lf/arcgis/rest/services/BRI_LOW_CLEARANCE/FeatureServer'
+m = get(u, f='json'); print('SC layers', m.get('layers'), m.get('copyrightText'), m.get('serviceDescription'))
+for l in m.get('layers', []):
+    g = get(u + '/%d/query' % l['id'], where='1=1', outFields='*', outSR=4326, f='geojson'); f = g.get('features', []); print(l['name'], len(f), f[0]['properties'] if f else g); json.dump(g, open('data/raw/keno/sc_%d.geojson' % l['id'], 'w'))
+for u in ('https://gis.atlantaga.gov/dpcd/rest/services/OpenData/MapServer/6', 'http://gis.atlantaga.gov/dpcd/rest/services/OpenData/MapServer?f=json'): print(u, str(get(u, 20, f='json'))[:300])
