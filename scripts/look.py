@@ -1,34 +1,24 @@
-import time,concurrent.futures as cf
-import functools
+import json,urllib.request,urllib.parse,os,re,time,functools
 print=functools.partial(print,flush=True)
-import json,urllib.request,urllib.parse,os,re,ssl
-os.makedirs('data/raw/keno',exist_ok=True)
-C=ssl.create_default_context()
-def J(u,q=None,t=12,raw=False):
-    try:
-        r=urllib.request.urlopen(urllib.request.Request(u,urllib.parse.urlencode(q).encode() if q else None,{'User-Agent':'Mozilla/5.0 Digital Trucker Atlas'}),timeout=t,context=C).read()
-        return r if raw else json.loads(r)
-    except Exception as e: print('ERR',u[:110],str(e)[:90]); return b'' if raw else {}
-K=re.compile(r'truck|heavy|weight|clearance|height|bridge|freight|haul|restrict|structure',re.I)
-for base in ('https://mapping.kenoshacountywi.gov/arcgis/rest/services','https://gis.kenoshacounty.org/arcgis/rest/services','https://mapping.kenoshacounty.org/arcgis/rest/services','https://gis.kenosha.org/arcgis/rest/services','https://maps.kenosha.org/arcgis/rest/services'):
-    d=J(base+'?f=json'); S=d.get('services',[]); 
-    for f in d.get('folders',[]): S+=J(base+'/'+f+'?f=json').get('services',[])
-    print('SERVICES',[s['name'] for s in S]); T0=time.time(); print('SERVER',base,len(S),d.get('folders'))
-    for s in S:
-        u=s.get('url') or base+'/'+s['name']+'/'+s['type']
-        if s['type'] not in('MapServer','FeatureServer'): continue
-        if time.time()-T0>240 or not (K.search(s['name']) or re.search('transp|dpw|traffic|street|road|public',s['name'],re.I)): continue
-        L=J(u+'?f=json').get('layers',[])
-        for l in L:
-            if K.search(l['name']) or K.search(s['name']): print('  LAYER',u.replace(base,''),l['id'],l['name'])
-for q in ('Kenosha truck routes','Kenosha heavy traffic','Kenosha truck restrictions','Kenosha bridge clearance','Kenosha freight'):
-    for r in J('https://www.arcgis.com/sharing/rest/search?'+urllib.parse.urlencode({'q':q+' AND (type:"Feature Service" OR type:"Map Service")','num':25,'f':'json'})).get('results',[]): print('AGOL',q,'|',r['title'],'|',r['owner'],'|',r.get('url'),'|',(r.get('licenseInfo') or '')[:80])
-Q={'h':'way["highway"]["maxheight"](42.49,-88.31,42.67,-87.75);','hs':'node["maxheight"](42.49,-88.31,42.67,-87.75);','w':'way["highway"][~"^maxweight"~"."](42.49,-88.31,42.67,-87.75);','t':'way["highway"][~"^(hgv|goods|truck)"~"."](42.49,-88.31,42.67,-87.75);'}
+D='data/raw/keno/'; os.makedirs(D,exist_ok=True)
+UA={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) Chrome/140 Safari/537.36'}
+def G(u,q=None,t=40,ua=UA):
+    try: return urllib.request.urlopen(urllib.request.Request(u,urllib.parse.urlencode(q).encode() if q else None,ua),timeout=t).read()
+    except Exception as e: print('ERR',u[:120],str(e)[:90]); return b''
+b=G('https://www.kenosha.org/departments/public_works/transportation.php'); h=b.decode('utf8','ignore'); print('PAGE',len(h))
+from html import unescape
+L=[(unescape(a),re.sub('<[^>]+>|\s+',' ',t).strip()) for a,t in re.findall(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>',h,re.S)]
+for a,t in L:
+    if re.search(r'heavy|viaduct|7\.?16|map|truck|ordinance|mailto|municode|pdf',a+t,re.I): print('LINK',a,'|',t[:80])
+n=0
+for a,t in L:
+    if re.search(r'heavy|viaduct|truck|map',a+t,re.I) and re.search(r'\.(pdf|jpg|png)',a,re.I):
+        u=urllib.parse.urljoin('https://www.kenosha.org/departments/public_works/transportation.php',a); f=G(urllib.parse.quote(u,safe=':/?=&%')); n+=1; print('FILE',n,u,len(f),f[:5]); open(D+'file%d.%s'%(n,'pdf' if f[:4]==b'%PDF' else 'bin'),'wb').write(f)
+B='https://services1.arcgis.com/dEWY7aW7h9zHrSP9/arcgis/rest/services'
+S=json.loads(G(B+'?f=json') or b'{}').get('services',[]); print('KEN',len(S),[s['name'] for s in S])
+Q={'h':'way["highway"]["maxheight"](42.49,-88.31,42.67,-87.75);','hs':'node["maxheight"](42.49,-88.31,42.67,-87.75);','w':'way["highway"][~"^maxweight"~"."](42.49,-88.31,42.67,-87.75);','t':'way["highway"][~"^(hgv|goods)"~"."](42.49,-88.31,42.67,-87.75);','s':'way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential)"]["name"](42.53,-87.96,42.65,-87.79);','r':'way["railway"="rail"]["bridge"](42.49,-88.31,42.67,-87.75);'}
 for k,q in Q.items():
-    for h in ('https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'):
-        r=J(h,{'data':'[out:json][timeout:90];(%s);out geom tags;'%q},t=100)
-        if r.get('elements') is not None: json.dump(r['elements'],open('data/raw/keno/osm_%s.json'%k,'w')); print('OSM',k,len(r['elements'])); break
-B='https://geo.dot.gov/server/rest/services'
-u='https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0/query'
-r=J(u,{'where':"STATE_CODE_001='55' AND COUNTY_CODE_003='059'",'outFields':'*','returnGeometry':'true','outSR':4326,'f':'geojson','resultRecordCount':2000},t=90)
-json.dump(r.get('features',[]),open('data/raw/keno/nbi.json','w')); print('NBI',len(r.get('features',[])),str(r)[:200] if not r.get('features') else '')
+    for i in range(5):
+        r=G(['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'][i%2],{'data':'[out:json][timeout:90];(%s);out geom tags;'%q},110,{'User-Agent':'DigitalTruckerAtlas/1.0 (github.com/snowshoe5055/Digital-Trucker-Atlas)','Accept':'*/*'})
+        try: e=json.loads(r)['elements']; json.dump(e,open(D+'osm_%s.json'%k,'w')); print('OSM',k,len(e)); break
+        except Exception: time.sleep(12)
