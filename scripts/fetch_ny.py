@@ -2,6 +2,10 @@
 
 - NYC truck routes: data.cityofnewyork.us dataset jjja-shxy (Through, Local and
   Limited Local truck routes). Trucks in NYC must stay on these routes.
+  NYC DOT changed the network on October 4, 2026, but this dataset is still from March 2, 2026 (checked Dec 30, 2026).
+  data/raw/nyc-changes-2026.geojson has the changes: stretches from NYC DOT's published list
+  (nyc.gov/html/dot/downloads/pdf/truck-route-network-redesign-changes-2026.pdf), placed with NYC DOT's map layer, shapes from
+  the city's street centerline (NYC Open Data inkn-q76z). They are used until the dataset itself has the new routes.
 - Parkways: New York bans trucks, buses, tractor-trailers and anything towing a
   trailer from its parkways (NYSDOT, dot.ny.gov/node/1601; NYC DOT parkway list).
   There's no parkway map data, so the road shapes come from OpenStreetMap by name.
@@ -77,6 +81,26 @@ def round_coords(geometry, places=6):
     return {'type': geometry['type'], 'coordinates': r(geometry['coordinates'])}
 
 
+def nyc_changes(features):
+    """The October 4, 2026 changes, while NYC's dataset doesn't have them: drop the removed stretches, add the new ones (n = 1)."""
+    # Lewis Avenue and Marcus Garvey Boulevard became truck routes in October 2026, so they show whether the dataset is new
+    streets = {f['properties'].get('s') for f in features}
+    if {'Lewis Avenue', 'Marcus Garvey Boulevard'} <= streets:
+        print('NYC: the dataset has the October 2026 changes, so ours are not needed any more')
+        return features
+    with open('data/raw/nyc-changes-2026.geojson') as f:
+        changes = json.load(f)['features']
+    middle = lambda g: str(g['coordinates'])
+    gone = {(c['properties']['s'], middle(c['geometry'])) for c in changes if c['properties']['k'] == 'rem'}
+    keep = [f for f in features if (f['properties'].get('s'), middle(f['geometry'])) not in gone]
+    print('NYC October 2026 changes: %d of %d removed stretches taken off' % (len(features) - len(keep), len(gone)))
+    if len(features) - len(keep) < len(gone) * 0.8:
+        raise RuntimeError('NYC changed its street pieces: match data/raw/nyc-changes-2026.geojson again')
+    return keep + [{'type': 'Feature', 'geometry': c['geometry'], 'properties': {
+        's': c['properties']['s'], 't': 'N', 'b': c['properties']['b'], **({'c': 1} if c['properties']['k'] == 'class' else {})}}
+        for c in changes if c['properties']['k'] != 'rem']
+
+
 def nyc_truck_routes():
     data, last_error = None, None
     for url in NYC_URLS:
@@ -99,6 +123,7 @@ def nyc_truck_routes():
         features.append({'type': 'Feature', 'geometry': round_coords(f['geometry'], 5), 'properties': props})
     if not features:
         raise RuntimeError('NYC sent no routes')
+    features = nyc_changes(features)
     write('data/nyc-truck-routes.geojson', features)
     types = {}
     for f in features:
