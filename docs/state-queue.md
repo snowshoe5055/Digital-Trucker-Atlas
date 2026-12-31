@@ -51,7 +51,7 @@ for "kingpin", "king pin", "wheelbase" AND "bridge law" (many states and drivers
 read the state DOT's motor carrier or truck size handbook, not just the statute. Maryland's 41 ft rule is only
 in its SHA handbook (Ch. XII C.3), not in the length statute.
 
-**Big cities checked again (Dec 30, 2026):** 88 cities in the finished states, on ArcGIS Online and Socrata, plus the city codes of a few.
+**Big cities checked again (Dec 30, 2026):** 92 cities in the finished states, on ArcGIS Online and Socrata, plus the city codes of a few.
 - Fixed: New York City's October 4, 2026 truck route changes (NYC's open file is still from March 2, 2026; see scripts/fetch_ny.py).
 - Official city or county layers with no license, so ask first: Atlanta (Freight Routes, ATLDOT, 2026), Grand Rapids (Truck Routes 2024), Greensboro (Schedule 8), Newark NJ (Designated Truck Routes), Pittsburgh (171 weight limit signs, 6 truck routes), South Fulton GA, Independence MO, Elk Grove and West Sacramento CA, Doral FL, Chesapeake VA, Hampton Roads bridge limits (HRTPO).
 - Licensed, but read the terms first: Aurora CO (download agreement), Charlotte (CC BY-NC-SA, no commercial use).
