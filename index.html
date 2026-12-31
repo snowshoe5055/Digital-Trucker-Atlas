@@ -2162,11 +2162,13 @@
     // ---------- New York: NYC truck routes and the parkway truck ban ----------
     // NYC (NYC Open Data): trucks must stay on Through routes, and use Local routes only to reach
     // a stop in that borough. Parkways statewide: no trucks, buses, tractor-trailers or trailers.
-    // The file uses short keys: s = street, t = T / L / X, b = borough, r = posted restriction
+    // The file uses short keys: s = street, t = T / L / X, b = borough, r = posted restriction,
+    // N = new in October 2026 (scripts/fetch_ny.py), c = changed class then
     const NYC_TYPES = {
       T: { name: 'Through', text: 'Through truck routes are for trucks with no stop in the borough.' },
       L: { name: 'Local', text: 'Local truck routes are for trucks with a stop in this borough. Leave by the shortest way back to a truck route.' },
-      X: { name: 'Limited Local', text: 'Limited local route: extra limits apply, so check the signs.' }
+      X: { name: 'Limited Local', text: 'Limited local route: extra limits apply, so check the signs.' },
+      N: { name: '', text: 'New truck route since October 4, 2026. The city\'s list doesn\'t say if it is Through or Local, so check the signs.' }
     };
 
     function nycInfo(p) {
@@ -2174,10 +2176,10 @@
       return {
         kind: 'va',
         badge: 'NYC',
-        title: 'NYC ' + type.name + ' truck route',
+        title: ('NYC ' + type.name + ' truck route').replace('  ', ' '),
         name: [p.s, p.b].filter(x => x).join(', '),
-        desc: [type.text, p.r ? 'Posted: ' + p.r : ''].filter(x => x).join('\n'),
-        note: 'Source: NYC DOT truck route network (NYC Open Data). Off truck routes, trucks need a stop there. Obey posted signs.'
+        desc: [p.c ? 'The city changed this stretch between Through and Local on October 4, 2026. Check the signs.' : type.text, p.r ? 'Posted: ' + p.r : ''].filter(x => x).join('\n'),
+        note: 'Source: NYC DOT truck route network (NYC Open Data), with the October 2026 changes. Off truck routes, trucks need a stop there. Obey posted signs.'
       };
     }
 

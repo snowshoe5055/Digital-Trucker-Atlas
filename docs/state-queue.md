@@ -51,6 +51,13 @@ for "kingpin", "king pin", "wheelbase" AND "bridge law" (many states and drivers
 read the state DOT's motor carrier or truck size handbook, not just the statute. Maryland's 41 ft rule is only
 in its SHA handbook (Ch. XII C.3), not in the length statute.
 
+**Big cities checked again (Dec 30, 2026):** 92 cities in the finished states, on ArcGIS Online and Socrata, plus the city codes of a few.
+- Fixed: New York City's October 4, 2026 truck route changes (NYC's open file is still from March 2, 2026; see scripts/fetch_ny.py).
+- Official city or county layers with no license, so ask first: Atlanta (Freight Routes, ATLDOT, 2026), Grand Rapids (Truck Routes 2024), Greensboro (Schedule 8), Newark NJ (Designated Truck Routes), Pittsburgh (171 weight limit signs, 6 truck routes), South Fulton GA, Independence MO, Elk Grove and West Sacramento CA, Doral FL, Chesapeake VA, Hampton Roads bridge limits (HRTPO).
+- Licensed, but read the terms first: Aurora CO (download agreement), Charlotte (CC BY-NC-SA, no commercial use).
+- Open: DeKalb County GA through Stonecrest (CC BY 4.0, 2022), Seminole County FL truck signs (no restrictions), MassDOT bridges with clearances (public domain).
+- PDF or ordinance only: St. Louis (streets closed to semis are in separate ordinances), Buffalo (code points to a city list), Louisville (preferred routes in the October 2026 freight plan), Rochester MN, San Diego (south of downtown).
+
 - [x] Ohio: OpenStreetMap no-truck streets; recheck ODOT for truck bans; Columbus, Cleveland, Cincinnati (OKI freight map); APU rule. Done 2026-12-12: OpenStreetMap no-truck streets (map squares); ODOT and the cities have no truck restriction layers; OKI freight layers have no license; no APU allowance in Ohio law; Limits panel weights, chains, thaw cuts
 - [x] Pennsylvania: OpenStreetMap no-truck streets (local town bans); Pittsburgh. Done 2026-12-12: OpenStreetMap no-truck streets (map squares); Pittsburgh/WPRDC has no truck data; Limits panel axle weights, chains (winter tiers), spring postings
 - [x] Kentucky: KYTC truck data; Louisville, Lexington; APU rule. Done 2026-12-13: KYTC truck network (designated routes, no-truck roads) and weight classes in map squares; OpenStreetMap no-truck streets; Louisville and Lexington have no truck data; Limits panel complete incl. 400 lb APU, speed, lanes, idling
