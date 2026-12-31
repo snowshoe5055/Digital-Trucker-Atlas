@@ -19,6 +19,7 @@
   <script src="themes/themes.js"></script>
   <script>document.documentElement.classList.toggle('night', Themes.now ? Themes.now.dark : Night.isOn());   // before anything is drawn, so no white flash</script>
   <style>
+    .maplibregl-canvas-container { isolation: isolate; }   /* the signs' own order stays inside the map, under the buttons and popups */
     html, body { margin: 0; height: 100%; }
     #map { height: 100%; }
     #status {
@@ -1497,6 +1498,7 @@
         box.querySelector('.route-words').append(coordsLine(spot));
         openPopup([spot.lon, spot.lat], box);
       });
+      sign.style.zIndex = Math.max(1, 300 - Math.round(spot.inches));   // where signs pile up, the lowest is on top
       clearanceMarkers.set(spot.id + '@' + spot.inches, new maplibregl.Marker({ element: sign }).setLngLat([spot.lon, spot.lat]).addTo(map));
     }
 
