@@ -13,37 +13,15 @@ def grab(name, u, where='1=1'):
         json.dump(out, open(D + name + '.json', 'w'), separators=(',', ':')); print('   ', len(ids), len(out), json.dumps(out[0]['p'])[:700] if out else '')
     except Exception as e: print('##', name, u, e)
 A = 'https://gis.odot.state.or.us/arcgis1006/rest/services/'
-P = 'https://www.portlandmaps.com/arcgis/rest/services/Public/'
-for i in (100, 104, 208, 210): grab('pbot_%d' % i, P + 'PBOT_Assets/MapServer/%d' % i)
-grab('pbot_31', P + 'PBOT_Planning/MapServer/31')
-M = 'https://www3.multco.us/gisagspublic/rest/services/RoadServices/TruckRoutes/MapServer'
-try: print([(l['id'], l['name']) for l in json.loads(get(M, {'f': 'json'}))['layers']])
-except Exception as e: print(e)
-grab('multco_14', M + '/14')
-for s in ('PBOT_Assets', 'PBOT_Planning', 'Transportation_System_Plan'):
-    try: print(s, [(l['id'], l['name']) for l in json.loads(get(P + s + '/MapServer', {'f': 'json'}))['layers'] if re.search('freight|truck|weight|height|clear|bridge|restrict', l['name'], re.I)])
-    except Exception as e: print(s, e)
-try:
-    d = json.loads(get('https://www.arcgis.com/sharing/rest/content/items/47d7710be1a94862b795bb598a6f39dc/data', {'f': 'json'}))
-    def w(L, k=0):
-        for l in L: print('  ' * k, l.get('title'), l.get('url'), (l.get('layerDefinition') or {}).get('definitionExpression')); w(l.get('layers') or [], k + 1)
-    w(d['operationalLayers'])
-except Exception as e: print(e)
-C = json.loads(get(A + 'agol/covered_bridges/MapServer', {'f': 'json'})); print([(l['id'], l['name']) for l in C['layers']]); grab('covered', A + 'agol/covered_bridges/MapServer/%d' % C['layers'][0]['id'])
-grab('tenths', A + 'transgis/catalog/MapServer/161')
-grab('odotfac', A + 'transgis/catalog/MapServer/209')
-j = json.loads(get('https://services.arcgis.com/uUvqNMGPm7axC2dD/arcgis/rest/services/Rest_Areas/FeatureServer/0/query', {'f': 'json', 'where': '1=1', 'outFields': '*', 'outSR': 4326}))
-for f in j['features']: print(f['attributes'], f.get('geometry'))
-# roads by name for the county height list, and where railroads or highways cross over them
-H = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter']
-N = 'Anderson|Briarwood|Grahams Ferry|Lark St|Laurie|Mulino|Stamphe?re?|Telford|Dike R|Swedetown|Brownsboro|Jackson R|Upper River|Austa|Deadwood|Goodpasture|King R|Layng|Love Lake|Nelson Mountain|Parvin|Paschelke|Penn R|Riverview|Thompson Creek|Wendling|Wheeler|Chitwood|Trapp Creek|Elk City|Jacobson|Clem R|Yachats River|Crab Creek|Riverdale|River R|Riverside|Arndt|Hells Canyon|Helvetia|Neal L|Cavitt'
-ar = 'area["ISO3166-2"="US-OR"]["admin_level"="4"]->.a;'
-Q = {'osmcty': ar + 'way(area.a)["highway"]["name"~"^((North|South|East|West|Northwest|Northeast|Southwest|Southeast) )?(' + N + ')"];out tags geom;',
-     'osmrail': ar + 'way(area.a)["railway"~"rail|abandoned|disused|narrow_gauge"]["bridge"];out tags geom;'}
-for n, q in Q.items():
-    for k in range(9):
-        try:
-            j = json.loads(get(H[k % 3], t=240, post={'data': '[out:json][timeout:220];' + q}))
-            if j.get('remark') or not j['elements']: raise RuntimeError(j.get('remark'))
-            json.dump(j['elements'], open(D + n + '.json', 'w'), separators=(',', ':')); print(n, len(j['elements'])); break
-        except Exception as e: print(H[k % 3], str(e)[:90]); time.sleep(8)
+codes = "R6100 R6100A R6105 R6130 R6135 R6140 R6150 R6154 R6156L R6156R R6157 R6160 R6161 R6162A R6164V R6165 R6300 R6302 R6320 R6325 R6326 R6327 R6333 R6337 R6338 R6339 R6340 R6343 R6344 R6345 R6346 R6347 R6348 R6349 R6350 R6352 R6354 R6355 R6356 R6357 R6360 R6361 R6362 R6363 R6364 R6365 R6366 R6620 R6640 R6660 R6720 RS6327 G4496 G4497 G6130".split()
+os.makedirs(D + 'signs', exist_ok=True)
+for c in codes:
+    try:
+        r = urllib.request.urlopen(urllib.request.Request('https://pbotapps.portland.gov/sign-library/' + c, None, UA), timeout=30); b = r.read(); t = r.headers.get('Content-Type'); print(c, t, len(b), r.geturl())
+        if 'html' in t:
+            h = b.decode('utf8', 'replace'); print('   ', re.sub(r'\s+', ' ', re.sub('<[^>]+>', ' ', h))[:300], re.findall(r'(?:src|href)="([^"]+(?:png|jpg|svg|pdf)[^"]*)"', h)[:4])
+        else: open(D + 'signs/' + c + ('.png' if 'png' in t else '.jpg' if 'jp' in t else '.bin'), 'wb').write(b)
+    except Exception as e: print(c, str(e)[:80])
+for n, u in {'scales': 'https://www.oregon.gov/odot/MCT/Documents/MotorCarrierEnforcementTruckScales.pdf', 'sherwood': 'https://www.sherwoodoregon.gov/sites/default/files/fileattachments/Code%20Compliance/page/1741/truck_route_brochure.pdf'}.items():
+    try: b = get(u); open(D + n + '.pdf', 'wb').write(b); print(n, len(b), b[:4])
+    except Exception as e: print(n, e)
