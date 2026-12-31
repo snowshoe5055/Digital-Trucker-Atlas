@@ -1,0 +1,44 @@
+"""DeKalb County, Georgia truck routes -> data/ga-dekalb.geojson (n road; w = 1 where Chamblee has planned truck limits, 2 where no-truck signs are mapped).
+
+City of Stonecrest's "Truck Routes" layer (CC BY 4.0, February 2022), drawn from the county code, section 17-361.
+Run by hand: the layer has not changed since 2022. Offline: python scripts/fetch_dekalb.py FILE.geojson
+"""
+import json
+import re
+import sys
+import urllib.request
+
+URL = ('https://services8.arcgis.com/2Oj4p0oK7rnTYNHA/arcgis/rest/services/Truck_Routes_view/FeatureServer/0/query'
+       '?where=1%3D1&outFields=FULLNAME&outSR=4326&f=geojson')
+FULL = {'Rd': 'Road', 'Dr': 'Drive', 'Hwy': 'Highway', 'Ave': 'Avenue', 'St': 'Street', 'Blvd': 'Boulevard', 'Pkwy': 'Parkway', 'Ctr': 'Center', 'Pl': 'Place', 'Xing': 'Crossing',
+        'N': 'North', 'S': 'South', 'E': 'East', 'W': 'West', 'Dekalb': 'DeKalb', 'Lavista': 'LaVista', 'Ponce': 'Ponce'}
+# Chamblee's transportation plan, in the county's 2022 needs report (Peachtree Road only in part, so not marked)
+CHAMBLEE = {'Chamblee Dunwoody Road', 'Malone Drive', 'Miller Drive', 'Pierce Drive'}
+
+
+def slim(line, tol=0.00003):
+    """Leave out points that don't change the line by more than about 10 ft"""
+    if len(line) < 3:
+        return line
+    (ax, ay), (bx, by) = line[0], line[-1]
+    size = ((bx - ax) ** 2 + (by - ay) ** 2) ** .5 or 1e-12
+    far, at = max((abs((bx - ax) * (ay - y) - (ax - x) * (by - ay)) / size if size > 1e-9 else abs(x - ax) + abs(y - ay), i) for i, (x, y) in enumerate(line[1:-1], 1))
+    return slim(line[:at + 1])[:-1] + slim(line[at:]) if far > tol else [line[0], line[-1]]
+
+
+# volunteers mapped no-truck signs on part of these roads (OpenStreetMap, December 2026)
+SIGNED = {'Moreland Avenue', 'Bouldercrest Road'}
+
+rows = json.load(open(sys.argv[1]) if len(sys.argv) > 1 else urllib.request.urlopen(URL, timeout=120))['features']
+if len(rows) < 80:
+    raise SystemExit('only %d roads' % len(rows))
+out = []
+for f in rows:
+    name = ' '.join(FULL.get(w, w) for w in re.sub(r' (NE|SE)$', '', f['properties']['FULLNAME']).split())
+    g = f['geometry']
+    lines = [g['coordinates']] if g['type'] == 'LineString' else g['coordinates']
+    out.append({'type': 'Feature', 'properties': dict(n=name, **({'w': 1} if name in CHAMBLEE else {'w': 2} if name in SIGNED else {})),
+                'geometry': {'type': 'MultiLineString', 'coordinates': [slim([[round(x, 5), round(y, 5)] for x, y, *_ in line]) for line in lines]}})
+out.sort(key=lambda f: (f['properties']['n'], f['geometry']['coordinates'][0][0]))
+json.dump({'type': 'FeatureCollection', 'features': out}, open('data/ga-dekalb.geojson', 'w'), separators=(',', ':'))
+print(len(out), 'roads;', ', '.join(sorted({f['properties']['n'] for f in out})))

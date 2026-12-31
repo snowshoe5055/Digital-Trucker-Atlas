@@ -848,6 +848,7 @@
         { file: 'data/dc-routes.geojson', zoom: 8, box: [-77.2, 38.7, -76.8, 39.1], load: loadDcRoutes },
         { file: 'data/fl-truck.geojson', zoom: 5, box: [-87.8, 24.3, -79.8, 31.2], load: loadFlTruck },
         { file: 'data/ny-posted-bridges.geojson', zoom: 8, box: [-79.9, 40.4, -71.7, 45.2], load: loadStateBridges },
+        { file: 'data/ga-dekalb.geojson', zoom: 10, box: [-84.36, 33.62, -84.04, 33.98], load: loadDekalb },
         { file: 'data/nj-newark.geojson', zoom: 10, box: [-74.24, 40.68, -74.1, 40.77], load: loadNewark },
         { file: 'data/nj-truck-network.geojson', zoom: 6, box: [-75.7, 38.8, -73.8, 41.5], load: loadNjNetwork },
         { file: 'data/in-heavy-duty.geojson', zoom: 7, box: [-88.2, 37.7, -84.7, 41.9], load: loadInHeavyDuty },
@@ -2189,7 +2190,8 @@
       return {
         kind: 'va', badge: 'TRUCK', title: 'Newark truck route', name: p.n,
         desc: [where, p.d ? p.d + '.' : '', 'Over 4 tons: stay on the truck routes, except to pick up or deliver. State and county roads are not on the city\'s list.',
-               p.o ? 'Also the city\'s route for loads from 80,000 to 128,000 lb.' : ''].filter(x => x).join('\n'),
+               p.o ? 'Also the city\'s route for loads from 80,000 to 128,000 lb.' : '',
+               p.n === 'East Peddie Street' ? 'The city\'s own map leaves this one off, and no truck route sign was seen here in Street View, December 2026.' : ''].filter(x => x).join('\n'),
         note: 'Source: Newark city code 23:4-1' + (p.o ? ' and 23:4-1.2' : '') + '. Obey posted signs.'
       };
     }
@@ -2210,6 +2212,32 @@
         paint: { 'line-color': '#d7191c', 'line-width': width, 'line-dasharray': [2, 1.5] } });
       map.addLayer({ id: 'newark-tap', type: 'line', source: 'newark', minzoom: 10, paint: { 'line-width': 22, 'line-opacity': 0 } });
       tapLayers.push({ id: 'newark-tap', info: newarkInfo });
+    }
+
+    // ---------- DeKalb County, GA truck routes (county code 17-361, from the City of Stonecrest's layer) ----------
+    // scripts/fetch_dekalb.py -> data/ga-dekalb.geojson. n road, w 1 = Chamblee has planned truck limits on this road, 2 = no-truck signs mapped on part of it
+    function dekalbInfo(p) {
+      return {
+        kind: 'va', badge: 'TRUCK', title: 'DeKalb County truck route', name: p.n,
+        desc: 'Over 30 ft long and over 18 tons: stay on the truck routes. To leave them, have proof of where you are going.' +
+              (p.w ? '\n' + (p.w === 2 ? 'Part of this road has signs against long trucks, as mapped by volunteers. Go by the signs.' : 'Chamblee has planned truck limits on part of this road. Read the signs.') : '') + '\nCities in the county can have their own rules.',
+        note: 'Source: DeKalb County code 17-361, mapped by the City of Stonecrest (2022). Obey posted signs.'
+      };
+    }
+
+    async function loadDekalb() {
+      let data;
+      try {
+        data = await loadFile('data/ga-dekalb.geojson', 'DeKalb County truck routes', loadDekalb);
+      } catch (err) {
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      map.addSource('dekalb', { type: 'geojson', data: data, attribution: 'City of Stonecrest, GA (CC BY 4.0)' });
+      map.addLayer({ id: 'dekalb-route', type: 'line', source: 'dekalb', minzoom: 10, layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': '#1f6fd1', 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 1.5, 14, 5], 'line-opacity': 0.85 } }, map.getLayer('staa-lines') ? 'staa-lines' : undefined);
+      map.addLayer({ id: 'dekalb-tap', type: 'line', source: 'dekalb', minzoom: 10, paint: { 'line-width': 22, 'line-opacity': 0 } });
+      tapLayers.push({ id: 'dekalb-tap', info: dekalbInfo });
     }
 
     // ---------- New York: NYC truck routes and the parkway truck ban ----------
