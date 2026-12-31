@@ -1,46 +1,33 @@
-"""Look only: Nevada, what map data exists."""
+"""Look only: Nevada layers and lists."""
 import json, urllib.request, urllib.parse, re, time, os
 UA = {'User-Agent': 'DigitalTruckerAtlas/1.0 (https://github.com/snowshoe5055/Digital-Trucker-Atlas)', 'Accept': '*/*'}
-D = 'data/raw/nv/'; os.makedirs(D, exist_ok=True)
-def get(u, q=None, t=60, post=None):
+D = 'data/raw/nv/'
+def get(u, q=None, t=90, post=None):
     return urllib.request.urlopen(urllib.request.Request(u + ('?' + urllib.parse.urlencode(q) if q else ''), urllib.parse.urlencode(post).encode() if post else None, UA), timeout=t).read()
-seen = {}
-for q in ('Nevada truck route', 'NDOT vertical clearance', 'NDOT bridge', 'Nevada bridge clearance', 'Las Vegas truck routes', 'Henderson Nevada truck routes', 'North Las Vegas truck routes', 'Clark County truck routes', 'Reno truck routes', 'Sparks truck routes', 'Washoe truck routes', 'NDOT truck parking', 'NDOT rest areas', 'NDOT freight', 'NDOT load rating', 'NDOT truck restriction', 'Nevada check station', 'Nevada chain law', 'NDOT mileposts', 'NDOT routes LRS', 'Carson City truck routes', 'Elko truck route', 'RTC Southern Nevada truck', 'NDOT weigh in motion', 'NDOT low clearance'):
+def grab(name, u, where='1=1', cap=12000):
     try:
-        for r in json.loads(get('https://www.arcgis.com/sharing/rest/search', {'f': 'json', 'num': 40, 'q': q + ' (type:"Feature Service" OR type:"Map Service")', 'bbox': '-120.1,35,-114,42.1'}))['results']:
-            if r['id'] not in seen and r.get('url'):
-                seen[r['id']] = r; print(r['title'][:70], '|', r['owner'], '|', r['url'][:140], '|', r['modified'] // 1000)
-    except Exception as e: print(q, e)
-json.dump(list(seen.values()), open(D + 'agol.json', 'w'))
-for root in ('https://gis.dot.nv.gov/agsphs/rest/services', 'https://gis.dot.nv.gov/rhgis/rest/services', 'https://gis.dot.nv.gov/arcgis/rest/services', 'https://mapdata.lasvegasnevada.gov/clvgis/rest/services', 'https://maps.clarkcountynv.gov/arcgis/rest/services', 'https://gisgate.co.clark.nv.us/arcgis/rest/services', 'https://maps.cityofhenderson.com/arcgis/rest/services', 'https://wcgisweb.washoecounty.us/arcgis/rest/services', 'https://gis.reno.gov/arcgis/rest/services'):
+        m = json.loads(get(u, {'f': 'json'})); print('##', name, m.get('name'), m.get('geometryType'), m.get('copyrightText'), '|', re.sub('<[^>]+>', ' ', str(m.get('description')))[:300]); print('   ', [f['name'] + (':' + f['alias'] if f['alias'] != f['name'] else '') for f in m.get('fields') or []])
+        out = []
+        while len(out) < cap:
+            f = json.loads(get(u + '/query', {'f': 'geojson', 'where': where, 'outFields': '*', 'outSR': 4326, 'resultOffset': len(out)}))['features']
+            out += f
+            if len(f) < 500: break
+        json.dump(out, open(D + name + '.json', 'w'), separators=(',', ':')); print('   ', len(out), json.dumps(out[0]['properties'])[:1500] if out else '')
+    except Exception as e: print('##', name, u, e)
+A = 'https://services1.arcgis.com/F1v0ufATbBQScMtY/arcgis/rest/services/'
+for n, u in {'vc_clark': A + 'NDOT_VerticalClearanceMeasureClarkCounty/FeatureServer', 'st_clark': A + 'NDOT_StructuresClarkCounty/FeatureServer', 'tpas': 'https://services1.arcgis.com/9Y4hSlLf13E9S0Eo/arcgis/rest/services/TPAS/FeatureServer', 'restworks': 'https://services1.arcgis.com/9Y4hSlLf13E9S0Eo/arcgis/rest/services/NDOTRestAreasworks/FeatureServer', 'maint': 'https://services1.arcgis.com/9Y4hSlLf13E9S0Eo/arcgis/rest/services/MaintenanceFacilities/FeatureServer'}.items():
     try:
-        j = json.loads(get(root, {'f': 'json'}, 30)); S = j.get('services', [])
-        for f in j.get('folders', []):
-            try: S += json.loads(get(root + '/' + f, {'f': 'json'}, 30)).get('services', [])
-            except Exception as e: print(f, e)
-        print('##', root, len(S))
-        for s in S:
-            if s['type'] not in ('MapServer', 'FeatureServer'): continue
-            hot = re.search('truck|freight|bridge|clear|restrict|rest|park|route|street|centerline|structure|weigh', s['name'], re.I)
-            print('  ', s['name'], s['type'])
-            if hot:
-                try:
-                    for l in json.loads(get(root + '/' + s['name'] + '/' + s['type'], {'f': 'json'}, 30)).get('layers', []): print('       ', l['id'], l['name'])
-                except Exception as e: print('       ', e)
-    except Exception as e: print('##', root, e)
-for n, u in {'permits': 'https://www.dot.nv.gov/doing-business/commercial-vehicles/commercial-vehicle-permits', 'maps': 'https://www.dot.nv.gov/doing-business/commercial-vehicles', 'freight': 'https://www.dot.nv.gov/mobility/freight', 'chain': 'https://www.dot.nv.gov/safety/chain-requirements'}.items():
-    try:
-        b = get(u); open(D + n + '.html', 'wb').write(b); h = b.decode('utf8', 'ignore'); print('##', n, len(b))
-        for a, t in re.findall(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', h, re.S):
-            t = re.sub('<[^>]+>|\s+', ' ', t).strip()
-            if re.search('clear|restrict|map|bridge|rest|truck|thaw|route|weight|freight|chain|length', t + a, re.I): print('  ', t[:70], '|', a[:170])
+        for l in json.loads(get(u, {'f': 'json'})).get('layers', [])[:6]: grab('%s_%s' % (n, l['id']), '%s/%s' % (u, l['id']))
     except Exception as e: print(n, e)
-H = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter']
-Q = {'osmsigns': 'area["ISO3166-2"="US-NV"]["admin_level"="4"]->.a;(way(area.a)["highway"]["maxheight"];way(area.a)["highway"]["maxweight"];way(area.a)["highway"]["maxlength"];way(area.a)["highway"]["hgv"];nwr(area.a)["highway"~"^(rest_area|services)$"];nwr(area.a)["amenity"="weighbridge"];way(area.a)["highway"="escape"];nwr(area.a)["name"~"Check Station|Weigh Station|Chain|Inspection Station",i];);out tags geom;'}
-for n, q in Q.items():
-    for k in range(9):
+grab('struct', 'https://gis.dot.nv.gov/arcgis/rest/services/view_StructureAssets/MapServer/0')
+grab('struct2', 'https://gis.dot.nv.gov/arcgis/rest/services/Authoritative/STRUCTURES/MapServer/0')
+grab('bridgeloc', 'https://gis.dot.nv.gov/rhgis/rest/services/MasterWorks/Bridge_Locations/MapServer/0')
+grab('fy25', 'https://services9.arcgis.com/eNX73FDxjlKFtCtH/arcgis/rest/services/NDOT_FY2025_Bridges/FeatureServer/0')
+for f in ('permits', 'maps', 'freight', 'chain'):
+    if not os.path.exists(D + f + '.html'): continue
+    h = open(D + f + '.html', errors='ignore').read()
+    for a in sorted({a for a in re.findall(r'href="([^"]+)"', h) if re.search('showpublisheddocument|\.pdf|showdocument', a, re.I)}):
+        u = urllib.parse.urljoin('https://www.dot.nv.gov/', a.replace('&amp;', '&'))
         try:
-            j = json.loads(get(H[k % 3], t=200, post={'data': '[out:json][timeout:180];' + q}))
-            if j.get('remark') or not j['elements']: raise RuntimeError(j.get('remark'))
-            json.dump(j['elements'], open(D + n + '.json', 'w'), separators=(',', ':')); print(n, len(j['elements'])); break
-        except Exception as e: print(H[k % 3], str(e)[:90]); time.sleep(8)
+            b = get(u); k = f + '_' + re.sub(r'\W+', '_', a)[-24:] + '.pdf'; open(D + k, 'wb').write(b); print(k, len(b), u, b[:5])
+        except Exception as e: print(u, e)
