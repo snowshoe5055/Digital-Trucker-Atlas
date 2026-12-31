@@ -19,6 +19,7 @@
   <script src="themes/themes.js"></script>
   <script>document.documentElement.classList.toggle('night', Themes.now ? Themes.now.dark : Night.isOn());   // before anything is drawn, so no white flash</script>
   <style>
+    .maplibregl-canvas-container { isolation: isolate; }   /* the signs' own order stays inside the map, under the buttons and popups */
     html, body { margin: 0; height: 100%; }
     #map { height: 100%; }
     #status {
@@ -1497,6 +1498,7 @@
         box.querySelector('.route-words').append(coordsLine(spot));
         openPopup([spot.lon, spot.lat], box);
       });
+      sign.style.zIndex = Math.max(1, 300 - Math.round(spot.inches));   // where signs pile up, the lowest is on top
       clearanceMarkers.set(spot.id + '@' + spot.inches, new maplibregl.Marker({ element: sign }).setLngLat([spot.lon, spot.lat]).addTo(map));
     }
 
@@ -1692,11 +1694,18 @@
           detail: ['Posted by DDOT: ' + p.posted, p.note || '', p.meas ? 'Measured: ' + feetLabel(Number(p.meas)) + '. Go by the sign.' : ''].filter(x => x).join('\n'),
           source: 'DDOT bridge list (CC BY 4.0)'
         }) },
-      { file: 'data/wi-clearances.geojson', box: [-92.9, 42.4, -86.7, 47.1], name: 'Wisconsin low clearances', spot: p => ({
+      { file: 'data/wi-clearances.geojson', box: [-92.9, 42.4, -86.7, 47.1], name: 'Wisconsin low clearances', spot: p => p.local ? {
+          id: 'wi' + p.id,
+          inches: Number(p.inches),
+          where: 'On ' + p.road + ', Milwaukee area',
+          detail: 'City street. The height is from the sign, as mapped by volunteers.',
+          source: 'OpenStreetMap, December 2026'
+        } : ({
           id: 'wi' + p.id,
           inches: Number(p.inches),   // the lower of the two directions on WisDOT's list, or the sign when it's lower
           where: 'On ' + p.road + (p.deck ? (p.over ? ', over ' + p.over : '') + ' (overhead part of the bridge)' : p.over ? ', under ' + p.over : ''),
-          detail: [p.sign ? 'On the sign: ' + feetLabel(Number(p.sign)) : '', 'WisDOT\'s list: ' + p.feet + ' ft. ' + (p.sign ? 'Go by the sign.' : 'One direction or lane can be higher, and the sign can be lower.'), p.w ? 'Weight limit: ' + p.w + '.' : ''].filter(x => x).join('\n'),
+          detail: [p.sign ? 'On the sign: ' + feetLabel(Number(p.sign)) : '', 'WisDOT\'s list: ' + p.feet + ' ft. ' + (p.sign ? 'Go by the sign.' : 'One direction or lane can be higher, and the sign can be lower.'), p.w ? 'Weight limit: ' + p.w + '.' : '',
+                   p.z ? 'I-94 is being rebuilt here until about 2033. Heights and lanes can change, so go by the signs.' : ''].filter(x => x).join('\n'),
           source: 'WisDOT height list, state highways only' + (p.date ? ' (' + p.date + ')' : '')
         }) },
       { file: 'data/ut-clearances.geojson', box: [-114.1, 36.9, -109.0, 42.1], name: 'Utah low clearances', spot: p => ({
