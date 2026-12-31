@@ -13,8 +13,8 @@ height lists dated ['10/27/2026', '10/30/2026']
    scale 61: Closed until October 2026
    scale 63: Open
    scale 72: Open
-{'len65': 100, 'spring': 19, 'route': 18, 'bridge': 485, 'clear': 157, 'rest': 28, 'weigh': 13}
-wrote data/wi-truck.geojson: 622
-wrote data/wi-clearances.geojson: 157
+{'len65': 100, 'route': 33, 'spring': 19, 'bridge': 485, 'clear': 166, 'rest': 28, 'weigh': 13}
+wrote data/wi-truck.geojson: 637
+wrote data/wi-clearances.geojson: 166
 wrote data/official-stops/WI-rest.geojson: 28
 wrote data/official-stops/WI-weigh.geojson: 13
