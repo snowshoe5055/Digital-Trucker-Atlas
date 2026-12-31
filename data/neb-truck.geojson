@@ -1172,7 +1172,7 @@
 {"type":"Feature","properties":{"k":"bridge","n":"Ks Stateline","o":"Mission Creek","w":"6 mi west of Summerfield Ks","y":"Gage","x":2},"geometry":{"type":"Point","coordinates":[-96.4664,40.001]}},
 {"type":"Feature","properties":{"k":"bridge","n":"Township road","o":"Clatonia Creek","w":"0.5 mi east, 0.2 mi north of Clatonia","y":"Gage","g":25},"geometry":{"type":"Point","coordinates":[-96.8367,40.47]}},
 {"type":"Feature","properties":{"k":"bridge","n":"Township road","o":"Indian Creek","w":"4 mi south of Cortland","y":"Gage","g":28},"geometry":{"type":"Point","coordinates":[-96.7033,40.4433]}},
-{"type":"Feature","properties":{"k":"bridge","n":"Township road","o":"Middle Branch Big Nemaha River","w":"0.5 mi north, 0.5 mi west of Adams","y":"Gage","g":33},"geometry":{"type":"Point","coordinates":[-96.52,40.4733]}},
+{"type":"Feature","properties":{"k":"bridge","n":"Township road","o":"Middle Branch Big Nemaha River","w":"0.5 mi north, 0.5 mi west of Adams","y":"Gage","g":33},"geometry":{"type":"Point","coordinates":[-96.52059,40.4729]}},
 {"type":"Feature","properties":{"k":"bridge","n":"East Sycamore Road","o":"Plum Creek","w":"2 mi east, 1 mi north of Barneston","y":"Gage","a":14,"b":23,"d":30},"geometry":{"type":"Point","coordinates":[-96.5251,40.0592]}},
 {"type":"Feature","properties":{"k":"bridge","n":"East Sycamore Road","o":"Plum Creek","w":"1.5 mi south, 2.2 mi west of Liberty","y":"Gage","a":11,"b":19,"d":25},"geometry":{"type":"Point","coordinates":[-96.5234,40.0597]}},
 {"type":"Feature","properties":{"k":"bridge","n":"SW 100 Road","o":"Clatonia Creek","w":"6 mi west, 0.6 mi south of the US 77 and NE 41 junction","y":"Gage","a":10,"b":14,"d":19},"geometry":{"type":"Point","coordinates":[-96.8556,40.457]}},
