@@ -1,16 +1,25 @@
-"""Look only: Newark NJ streets, and East Mountain Road in Westfield MA (OpenStreetMap)."""
-import json, urllib.request, urllib.parse, time
+"""Look only: DeKalb County GA truck route layers and Municode section 17-361."""
+import json, urllib.request, urllib.parse, os, subprocess
 UA = {'User-Agent': 'DigitalTruckerAtlas/1.0 (https://github.com/snowshoe5055/Digital-Trucker-Atlas)', 'Accept': '*/*'}
-H = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://overpass.kumi.systems/api/interpreter']
-Q = {'newark': 'way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|service|living_street)(_link)?$"](40.67,-74.26,40.80,-74.10);',
-     'westfield': '(way["highway"](42.130,-72.705,42.142,-72.694);way["railway"](42.130,-72.705,42.142,-72.694););'}
-import os; os.makedirs('data/raw/nwk', exist_ok=True)
-for n, q in Q.items():
-    for k in range(12):
+os.makedirs('data/raw/dek', exist_ok=True)
+def get(u, q=None):
+    return urllib.request.urlopen(urllib.request.Request(u + ('?' + urllib.parse.urlencode(q) if q else ''), headers=UA), timeout=90).read()
+seen = {}
+for t in ('dekalb truck route', 'dekalb county truck', 'stonecrest truck', 'stonecrest freight', 'dekalb truck restriction', 'tucker truck route'):
+    try:
+        for r in json.loads(get('https://www.arcgis.com/sharing/rest/search', {'f': 'json', 'num': 60, 'q': t + ' (type:"Feature Service" OR type:"Map Service")'}))['results']:
+            seen[r['id']] = r
+    except Exception as e: print(t, e)
+n = 0
+for i, r in seen.items():
+    print(i, '|', r['title'], '|', r['owner'], '|', r.get('extent'), '|', (r.get('licenseInfo') or '')[:200].replace('\n', ' '), '|', r.get('url'))
+    e = r.get('extent') or [[0, 0], [0, 0]]
+    if r.get('url') and (-84.6 < e[0][0] < -83.8 or 'dekalb' in (r['title'] + r['owner']).lower() or 'stonecrest' in (r['title'] + r['owner']).lower()):
         try:
-            j = json.loads(urllib.request.urlopen(urllib.request.Request(H[k % 4], urllib.parse.urlencode({'data': '[out:json][timeout:150];' + q + 'out tags geom;'}).encode(), UA), timeout=170).read())
-            if j.get('remark') or not j['elements']: raise RuntimeError(str(j.get('remark'))[:80])
-            break
-        except Exception as e: print(n, H[k % 4], str(e)[:80]); time.sleep(8)
-    out = [{'id': e['id'], 't': e['tags'], 'g': [(round(z['lon'], 6), round(z['lat'], 6)) for z in e['geometry']]} for e in j['elements']]
-    print(n, len(out)); json.dump(out, open('data/raw/nwk/%s.json' % n, 'w'), separators=(',', ':')); time.sleep(3)
+            for l in json.loads(get(r['url'], {'f': 'json'})).get('layers', []):
+                if 'truck' in l['name'].lower() or 'freight' in l['name'].lower() or 'truck' in r['title'].lower():
+                    d = json.loads(get('%s/%s' % (r['url'], l['id']), {'f': 'json'}))
+                    g = get('%s/%s/query' % (r['url'], l['id']), {'f': 'geojson', 'where': '1=1', 'outFields': '*', 'outSR': 4326})
+                    open('data/raw/dek/%s_%s.geojson' % (i[:8], l['id']), 'wb').write(g); json.dump(r, open('data/raw/dek/%s_item.json' % i[:8], 'w'))
+                    print('   LAYER', l['name'], d.get('geometryType'), len(g), [f['name'] for f in d.get('fields', [])], d.get('editingInfo'), d.get('copyrightText'))
+        except Exception as x: print('   ', x)
