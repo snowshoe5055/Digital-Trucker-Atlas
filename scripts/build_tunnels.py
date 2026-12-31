@@ -10,7 +10,7 @@ which have their own dots with full rules, are left out. No downloads.
 Properties: n name, s state, f road, l length ft, h measured inches (g = 1: New York's legal height, 1 ft under measured),
 ph posted inches, t extra rules, hz hazmat text, rg 1 = that text is from FMCSA's registry,
 z 1 = hazmat limits (pink ring on the sign), c 1 = listed as closed,
-w posted tons, src and url of the posted limit, i sign height in inches (only when safe to show).
+w posted tons, src and url of the posted limit, i sign height in inches (posted, or the state's own measured height, mh in the limits file) (only when safe to show).
 """
 import collections
 import json
@@ -100,6 +100,8 @@ def main():
                 used[i] += 1
                 if x.get('h'):
                     q['ph'] = x['h'][0] * 12 + x['h'][1]
+                if x.get('mh'):
+                    q['h'] = q['i'] = x['mh'][0] * 12 + x['mh'][1]
                 for k in ('t', 'hz', 'src', 'url'):
                     if x.get(k):
                         q[k] = x[k]

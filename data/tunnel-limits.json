@@ -1,5 +1,5 @@
 {
- "about": "Posted tunnel limits checked by hand. The federal tunnel inventory only has heights inspectors MEASURED, often above the posted limit (Fort McHenry: measured 16 ft, posted 14 ft 6 in), so apart from measured heights under 13 ft 6 in, a height sign is only drawn from this list. h = posted feet, inches; left out when no posted height could be confirmed. m = words in the tunnel's name. Used by scripts/build_tunnels.py.",
+ "about": "Posted tunnel limits checked by hand. The federal tunnel inventory only has heights inspectors MEASURED, often above the posted limit (Fort McHenry: measured 16 ft, posted 14 ft 6 in), so apart from measured heights under 13 ft 6 in, a height sign is only drawn from this list. h = posted feet, inches; left out when no posted height could be confirmed. m = words in the tunnel's name. mh = height measured by the state, used in place of the federal one. Used by scripts/build_tunnels.py.",
  "checked": "2026-12-29",
  "limits": [
   {"s": "MD", "m": "Baltimore Harbor Tunnel", "h": [13, 6], "t": "Max width 8 ft (96 in). No tandem trailers.", "src": "Maryland Transportation Authority", "url": "https://mdta.maryland.gov/blog-category/mdta-traffic-advisories/reminder-i-95-i-895-tunnel-restrictions", "hz": "Most hazmat is banned, including explosives, bulk gasoline and radioactive loads. Diesel (placard 1993) is allowed. Go around on the west side of I-695."},
@@ -37,6 +37,8 @@
   {"s": "DC", "m": "Washington Circle Tunnel", "h": [13, 9], "t": "", "src": "DDOT 2026 truck map and bridge list", "url": "https://freight.ddot.dc.gov/pages/commercial-vehicle-routing"},
   {"s": "DC", "m": "I-395 SW Ramp Tunnel", "h": [13, 0], "t": "", "src": "DDOT 2026 truck map and bridge list", "url": "https://freight.ddot.dc.gov/pages/commercial-vehicle-routing"},
   {"s": "DC", "m": "12th Street SW Tunnel", "h": [14, 0], "t": "14' 0\" westbound, 14' 6\" eastbound.", "src": "DDOT 2026 truck map and bridge list", "url": "https://freight.ddot.dc.gov/pages/commercial-vehicle-routing"},
-  {"s": "DC", "m": "E St NW Expressway Tunnel", "h": [14, 0], "t": "The 14' 0\" is for eastbound.", "src": "DDOT 2026 truck map and bridge list", "url": "https://freight.ddot.dc.gov/pages/commercial-vehicle-routing"}
+  {"s": "DC", "m": "E St NW Expressway Tunnel", "h": [14, 0], "t": "The 14' 0\" is for eastbound.", "src": "DDOT 2026 truck map and bridge list", "url": "https://freight.ddot.dc.gov/pages/commercial-vehicle-routing"},
+  {"s": "WY", "m": "Wind River Canyon Tunnel", "mh": [14, 2], "t": "Three short rock tunnels in a row. The height is WYDOT's own number, measured in February 2025. The federal inventory has 12' 0\" for tunnel No. 2 and 13' 4\" for No. 1, so stay in your lane, away from the edges.", "src": "WYDOT vertical clearance list", "url": "https://webapp.dot.state.wy.us/ao/vertical_clearances/"},
+  {"s": "WY", "m": "Buffalo Bill Tunnel", "mh": [14, 6], "t": "Three tunnels in Shoshone Canyon. The height is WYDOT's own number, measured in February 2025. The federal inventory has 14' 3\" for tunnel No. 3.", "src": "WYDOT vertical clearance list", "url": "https://webapp.dot.state.wy.us/ao/vertical_clearances/"}
  ]
 }
