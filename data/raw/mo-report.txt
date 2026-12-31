@@ -1,6 +1,20 @@
-  signs only for commercial zone loads or fire trucks, left out: 286; unknown codes: {}
-bridge: 447
-zone: 11
-clear: 207
+  try 1 failed: {'code': 400, 'message': 'Invalid or missing input parameters.', 'details': []}
+  try 2 failed: {'code': 400, 'message': 'Invalid or missing input parameters.', 'details': []}
+  try 3 failed: {'code': 400, 'message': 'Invalid or missing input parameters.', 'details': []}
+bridge download failed: no answer from https://mapping.modot.mo.gov/arcgis/rest/services/BaseMap/StateBridges/MapServer/1/query
+bridge: 0
+  too few; keeping the old 447
+  try 1 failed: {'code': 400, 'message': 'Invalid or missing input parameters.', 'details': []}
+  try 2 failed: {'code': 400, 'message': 'Invalid or missing input parameters.', 'details': []}
+  try 3 failed: {'code': 400, 'message': 'Invalid or missing input parameters.', 'details': []}
+zone download failed: no answer from https://mapping.modot.mo.gov/arcgis/rest/services/BaseMap/StateBridges/MapServer/6/query
+zone: 0
+  too few; keeping the old 11
+  try 1 failed: {'code': 400, 'message': 'Invalid or missing input parameters.', 'details': []}
+  try 2 failed: {'code': 400, 'message': 'Invalid or missing input parameters.', 'details': []}
+  try 3 failed: {'code': 400, 'message': 'Invalid or missing input parameters.', 'details': []}
+clear download failed: no answer from https://mapping.modot.mo.gov/arcgis/rest/services/BaseMap/StateBridges/MapServer/4/query
+clear: 0
+  too few; keeping the old 207
 wrote data/mo-truck.geojson (458 features)
 wrote data/mo-clearances.geojson (207 features)
