@@ -3705,7 +3705,7 @@
         const casper = p.c === 'Casper';
         return {
           kind: p.r === 'restrict' ? 'restrict' : 'va', badge: p.r === 'restrict' ? 'LIMIT' : 'TRUCK', title: p.c + (p.r === 'restrict' ? ' restricted truck route' : ' truck route'), name: p.n,
-          desc: casper ? WY_CASPER[p.r] : 'Over 26,000 lb, or 33,000 lb with a trailer (GVWR): use the truck routes. Leave them only by the shortest way to your stop. No truck parking over 5 minutes on city streets.',
+          desc: casper ? WY_CASPER[p.r] + (p.x ? '\nNo truck sign was seen here in Street View, December 2026.' : '') : 'Over 26,000 lb, or 33,000 lb with a trailer (GVWR): use the truck routes. Leave them only by the shortest way to your stop. No truck parking over 5 minutes on city streets.',
           note: casper ? 'Source: City of Casper truck route map (2023, no warranty). Obey posted signs.' : 'Source: Gillette city code 11-47 to 11-55, drawn on WYDOT roads. Obey posted signs.'
         };
       }

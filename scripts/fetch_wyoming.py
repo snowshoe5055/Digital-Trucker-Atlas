@@ -142,7 +142,7 @@ def truck():
             s = street if city == 'gillette' else ' '.join(STREET.get(w, w if len(w) < 3 and w.isalpha() else w.lower() if w[0].isdigit() else w.capitalize()) for w in street.split())
             s = {'US Interstate I-25': 'I-25'}.get(s, s).replace('Mckinley', 'McKinley')
             groups.setdefault((kind, s), []).extend(paths)
-        out += [line(p, {'k': 'city', 'c': city.capitalize(), 'r': kind, 'n': s}) for (kind, s), p in sorted(groups.items(), key=lambda g: ({'route': 0, 'city': 0, 'bypass': 1, 'restrict': 2}[g[0][0]], g[0][1]))]
+        out += [line(p, dict({'k': 'city', 'c': city.capitalize(), 'r': kind, 'n': s}, **({'x': 1} if (kind, s) == ('restrict', 'E 13th Street') else {}))) for (kind, s), p in sorted(groups.items(), key=lambda g: ({'route': 0, 'city': 0, 'bypass': 1, 'restrict': 2}[g[0][0]], g[0][1]))]
     return out
 
 
