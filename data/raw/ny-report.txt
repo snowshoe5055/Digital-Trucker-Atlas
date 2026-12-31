@@ -1,4 +1,5 @@
-NYC truck routes: 32939 pieces {'L': 19411, 'T': 13305, 'X': 223}
+NYC October 2026 changes: 172 of 172 removed stretches taken off
+NYC truck routes: 33436 pieces {'L': 19250, 'T': 13294, 'X': 223, 'N': 669}
   sample: {"s": "Jerome Avenue", "t": "L", "b": "Bronx"}
 NY parkways (from the OpenStreetMap file): 4831 road pieces
   Bear Mountain State Parkway: 42
