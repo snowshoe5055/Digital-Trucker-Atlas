@@ -141,161 +141,161 @@ Low spots left out, no public road named underneath: 95
 Routes under state bridges, under 15 ft: 43
 SR 123: 2 pieces, from [-121.55341282732067, 46.78252276697238] to [-121.53994700884677, 46.86689717060985]
 SR 410: 6 pieces, from [-121.53994700884677, 46.86689717060985] to [-121.53653332015995, 46.977121564594356]
-   sign not used: THRU TRUCKS [RIGHT ARROW]
-   sign not used: LOW CLEARANCE
    sign not used: THRU TRUCKS [RT ARROW]
-   sign not used: TRUCKS 30
-   sign not used: THRU TRUCKS [LT-RT ARROW]/FORT LAWTON [RT ARROW]
+   sign not used: LOW CLEARANCE
    sign not used: [DW ARROW] TRUCKS OVER 30 FT CARS WITH TRAILERS BUSES
-   sign not used: [TRUCK GOING DOWNHILL]19%
-   sign not used: [TRUCK GOING DOWNHILL]
-   sign not used: [TRUCK GOING DOWNHILL]
-   sign not used: [TRUCK GOING DOWNHILL]
    sign not used: [TRUCK GOING DOWNHILL]
    sign not used: LOW CLEARANCE
    sign not used: [TRUCK GOING DOWNHILL]
-   sign not used: SUSPENDED= (TOW TRUCK WITH CAR) NO EXCEPTIONS
+   sign not used: THRU TRUCKS [RIGHT ARROW]
+   sign not used: [TRUCK GOING DOWNHILL]
+   sign not used: THRU TRUCKS [LT-RT ARROW]/FORT LAWTON [RT ARROW]
+   sign not used: [TRUCK GOING DOWNHILL]
    sign not used: [TRUCK GOING DOWNHILL]
    sign not used: SUSPENDED= (TOW TRUCK WITH CAR) NO EXCEPTIONS
+   sign not used: [TRUCK GOING DOWNHILL]19%
+   sign not used: TRUCKS 30
    sign not used: [TRUCK GOING DOWNHILL]
    sign not used: [TRUCK GOING DOWNHILL]
-   sign not used: THRU TRUCKS [RT-LT ARROW]
+   sign not used: SUSPENDED= (TOW TRUCK WITH CAR) NO EXCEPTIONS
+   sign not used: [TRUCK GOING DOWNHILL]
    sign not used: CLOSED TO TRUCKS 1500 FT
    sign not used: SUSPENDED= (TOW TRUCK WITH CAR) NO EXCEPTIONS
    sign not used: SUSPENDED= (TOW TRUCK WITH CAR) NO EXCEPTIONS
+   sign not used: THRU TRUCKS [RT-LT ARROW]
+   sign not used: SUSPENDED= (TOW TRUCK WITH CAR) NO EXCEPTIONS
+   sign not used: SUSPENDED= (TOW TRUCK WITH CAR) NO EXCEPTIONS
+   sign not used: [TRUCK GOING DOWNHILL]
    sign not used: SUSPENDED= (TOW TRUCK WITH CAR) NO EXCEPTIONS
    sign not used: [TRUCK GOING DOWNHILL]
    sign not used: [TRUCK GOING DOWNHILL]
-   sign not used: [TRUCK GOING DOWNHILL]
-   sign not used: SUSPENDED= (TOW TRUCK WITH CAR) NO EXCEPTIONS
-   sign not used: SUSPENDED= (TOW TRUCK WITH CAR) NO EXCEPTIONS
-   sign not used: SUSPENDED= (TOW TRUCK WITH CAR) NO EXCEPTIONS
    sign not used: TRUCKS VANS-CAMPERS OVER 9'6" MUST TURN NEXT LEFT
    sign not used: SUSPENDED= (TOW TRUCK WITH CAR) NO EXCEPTIONS
-   sign not used: THRU TRUCKS [UP ARROW]
+   sign not used: SUSPENDED= (TOW TRUCK WITH CAR) NO EXCEPTIONS
    sign not used: [TRUCK GOING DOWNHILL]
+   sign not used: THRU TRUCKS [UP ARROW]
    sign not used: BALLARD INDUSTRIAL AREA(TRUCK)
    sign not used: SUSPENDED= (TOW TRUCK WITH CAR) NO EXCEPTIONS
    sign not used: SUSPENDED= (TOW TRUCK WITH CAR) NO EXCEPTIONS
-   sign not used: TRUCKSEXITING DRIVEWAY
-   sign not used: ALL VEHICLES OVER 10000 GVW KEEP RIGHT
    sign not used: SUSPENDED= (TOW TRUCK WITH CAR) NO EXCEPTIONS
    sign not used: [INT STATE SHEILD] THRU TRUCK RTE [DW ARROW]
+   sign not used: ALL VEHICLES OVER 10000 GVW KEEP RIGHT
    sign not used: [TRUCK GOING DOWNHILL]
    sign not used: LOW CLEARANCE
+   sign not used: TRUCKSEXITING DRIVEWAY
    sign not used: LOW CLEARANCE
    sign not used: FLAMMABLE TRUCKS PROHIBITED
-   sign not used: [TRUCK GOING DOWNHILL]
-   sign not used: [TRUCK GOING DOWNHILL]
    sign not used: [TRUCK]
-   sign not used: TRUCKS OVER 10000 GVW/OBEY TRUCK SIGNS
    sign not used: [TRUCK GOING DOWNHILL]
    sign not used: THRU TRUCKS [UP ARROW]
+   sign not used: THRU TRUCKS [UP-45R ARROW]
    sign not used: THRU TRUCKS [UP ARROW]
    sign not used: SUSPENDED= (TOW TRUCK WITH CAR) NO EXCEPTIONS
-   sign not used: THRU TRUCKS [UP-45R ARROW]
+   sign not used: [TRUCK GOING DOWNHILL]
+   sign not used: TRUCKS OVER 10000 GVW/OBEY TRUCK SIGNS
    sign not used: THRU TRUCKS [RT-LT ARROW]
    sign not used: TRUCK CROSSING
    sign not used: [TRUCK GOING DOWNHILL]
-   sign not used: [Truck Being Loaded] TRUCK ONLY 30M 7A-6P EXC SUN-HOL [Rt Arrow] [Circle P] [Rt Arrow] ALL OTHER TIMES
-   sign not used: [Truck being loaded] TRUCK ONLY 30 M LIMIT EVERYDAY [Rt Arrow]
-   sign not used: [Truck being loaded] TRUCK ONLY 30 M LIMIT EVERYDAY [Rt Arrow]
-   sign not used: [Truck being loaded] TRUCK ONLY 30 M LIMIT EVERYDAY [Lt Arrow]
-   sign not used: [Truck Being Loaded] TRUCK ONLY 30M 7A-6P EXC SUN-HOL [Lt Arrow] [Circle P] [Lt Arrow] ALL OTHER TIMES
-   sign not used: [Truck being loaded] TRUCK ONLY 30 M LIMIT EVERYDAY [Lt Arrow]
-   sign not used: [Truck being loaded] TRUCK ONLY 30 M LIMIT EVERYDAY [Rt Arrow]
+   sign not used: [TRUCK GOING DOWNHILL]
    sign not used: [Truck being loaded] TRUCK ONLY 30 M LIMIT EVERYDAY [Lt Arrow]
    sign not used: [Truck Being Loaded] TRUCK ONLY 30M 7A-6P EXC SUN-HOL [Lt Arrow] [Circle P] [Lt Arrow] ALL OTHER TIMES
    sign not used: [Truck Being Loaded] TRUCK ONLY 30M 7A-6P EXC SUN-HOL [Rt Arrow] [Circle P] [Rt Arrow] ALL OTHER TIMES
+   sign not used: [Truck being loaded] TRUCK ONLY 30 M LIMIT EVERYDAY [Rt Arrow]
    sign not used: [Truck being loaded] TRUCK ONLY 30 M LIMIT EVERYDAY [Lt Arrow]
    sign not used: [Truck Being Loaded] TRUCK ONLY 30M 7A-6P EXC SUN-HOL [Lt Arrow] [Circle P] [Lt Arrow] ALL OTHER TIMES
+   sign not used: [Truck Being Loaded] TRUCK ONLY 30M 7A-6P EXC SUN-HOL [Lt Arrow] [Circle P] [Lt Arrow] ALL OTHER TIMES
+   sign not used: [Truck being loaded] TRUCK ONLY 30 M LIMIT EVERYDAY [Lt Arrow]
+   sign not used: [Truck being loaded] TRUCK ONLY 30 M LIMIT EVERYDAY [Lt Arrow]
+   sign not used: [Truck being loaded] TRUCK ONLY 30 M LIMIT EVERYDAY [Rt Arrow]
+   sign not used: [Truck Being Loaded] TRUCK ONLY 30M 7A-6P EXC SUN-HOL [Rt Arrow] [Circle P] [Rt Arrow] ALL OTHER TIMES
+   sign not used: [Truck being loaded] TRUCK ONLY 30 M LIMIT EVERYDAY [Rt Arrow]
    sign not used: [Truck Being Loaded] TRUCK ONLY 30M 7A-6P EXC SUN-HOL [Rt Arrow] [Circle P] [Rt Arrow] ALL OTHER TIMES
    sign not used: [Truck Being Loaded] TRUCK ONLY 30M 7A-6P EXC SUN-HOL [Rt Arrow] [Circle P] [Rt Arrow] ALL OTHER TIMES
    sign not used: LOW CLEARANCE height
    sign not used: LOW CLEARANCE height
    sign not used: [TRUCK GOING UPHILL] [PERCENT GRADE]
+   sign not used: TRUCKS 15
    sign not used: VEHICLES OVER 10,000 GVW MUST TURN
-   sign not used: TRUCKS 15
    sign not used: [UP ARROW] Clearance Height [DW ARROW]
-   sign not used: TRUCKS 15
    sign not used: TRUCKS 40
    sign not used: TRUCKS 15
    sign not used: TRUCKS 15
-   sign not used: [UP ARROW] Clearance Height [DW ARROW]
    sign not used: TRUCKS 15
    sign not used: TRUCKS 40
+   sign not used: [UP ARROW] Clearance Height [DW ARROW]
+   sign not used: TRUCKS 15
    sign not used: TRUCKS OK
    sign not used: LOW CLEARANCE height
    sign not used: SUSPENDED= (TOW TRUCK WITH CAR) NO EXCEPTIONS
    sign not used: [TRUCK GOING DOWNHILL]
-   sign not used: [ALL TRUCKS MUST TURN RT]
-   sign not used: TRUCKS 40
    sign not used: [TRUCK GOING DOWNHILL]
-   sign not used: . TRUCKS . . OVER CARS WITH TRAILERS . 30 FT [LT ARROW] 7AM TO 7PM
    sign not used: THRU TRUCKS [LT ARROW]
+   sign not used: [ALL TRUCKS MUST TURN RT]
+   sign not used: . TRUCKS . . OVER CARS WITH TRAILERS . 30 FT [LT ARROW] 7AM TO 7PM
+   sign not used: TRUCKS 40
    sign not used: PIER 91 TRUCK ENTRANCE ONLY [UP ARROW]
    sign not used: 30"X30" TRUCKS ENTERING ROADWAY
    sign not used: TRUCKS 40
    sign not used: [TRUCK GOING DOWNHILL]
-   sign not used: TRUCK CROSSING
    sign not used: PIERS 86-91 TRUCKS BUSES TAXIS AMGEN CT W [45L UP ARROW]
+   sign not used: TRUCK CROSSING
    sign not used: SUSPENDED= (TOW TRUCK WITH CAR) NO EXCEPTIONS
    sign not used: TRUCKS 30
    sign not used: [Truck Being Loaded] TRUCK ONLY 30M 7A-6P EXC SUN-HOL [Lt Arrow] [Circle P] [Lt Arrow] ALL OTHER TIMES
    sign not used: SUSPENDED= (TOW TRUCK WITH CAR) NO EXCEPTIONS
    sign not used: TRUCKS 15
    sign not used: 180° RIGHT CURVE [TRUCK ROLLOVER SYMBOL]
+   sign not used: SUSPENDED= (TOW TRUCK WITH CAR) NO EXCEPTIONS
    sign not used: ALL VEHICLES OVER 10000 GVW MUST EXIT
    sign not used: [TRUCK GOING DOWNHILL]
-   sign not used: SUSPENDED= (TOW TRUCK WITH CAR) NO EXCEPTIONS
    sign not used: [45L CRV ARROW] TRUCKS OVER 30' CARS WITH TRAILERS BUSES
    sign not used: [Truck Being Loaded] TRUCK ONLY 30M 7A-6P EXC SUN-HOL [Lt Arrow] [Circle P] [Lt Arrow] ALL OTHER TIMES
    sign not used: [Truck being loaded] TRUCK ONLY 30 M LIMIT EVERYDAY [Lt Arrow]
-   sign not used: [TRUCK GOING DOWNHILL]
-   sign not used: THRU TRUCKS [UP ARROW]
    sign not used: [Truck being loaded] TRUCK ONLY 30 M LIMIT EVERYDAY [Rt Arrow]
    sign not used: [TRUCK GOING DOWNHILL]
+   sign not used: [TRUCK GOING DOWNHILL]
+   sign not used: THRU TRUCKS [UP ARROW]
+   sign not used: TRUCKS 15
    sign not used: THRU TRUCKS [LT-UP ARROW]
    sign not used: TRUCKS 40
-   sign not used: TRUCKS 15
    sign not used: [Truck being loaded] TRUCK ONLY 30 M LIMIT EVERYDAY [Rt Arrow]
    sign not used: [TRUCK GOING DOWNHILL]
    sign not used: [Truck being loaded] TRUCK ONLY 30 M LIMIT EVERYDAY [Rt Arrow]
    sign not used: 3'X4' "TRUCKS VANS-CAMPERS OVER 9'-0" MUST TURN NEXT LEFT
    sign not used: [Truck Being Loaded] TRUCK ONLY 30M 7A-6P EXC SUN-HOL [Rt Arrow] [Circle P] [Rt Arrow] ALL OTHER TIMES
    sign not used: [Truck being loaded] TRUCK ONLY 30 M LIMIT EVERYDAY [Lt Arrow]
-   sign not used: BALLARD INDUSTRIAL AREA(TRUCK)
    sign not used: [TRUCK GOING DOWNHILL]
-   sign not used: [Truck being loaded] TRUCK ONLY 30 M LIMIT EVERYDAY [Lt Arrow]
-   sign not used: THRU TRUCKS [RT-LT ARROW]
+   sign not used: BALLARD INDUSTRIAL AREA(TRUCK)
    sign not used: SUSPENDED= (TOW TRUCK WITH CAR) NO EXCEPTIONS
+   sign not used: THRU TRUCKS [RT-LT ARROW]
+   sign not used: [Truck being loaded] TRUCK ONLY 30 M LIMIT EVERYDAY [Lt Arrow]
    sign not used: [TRUCK GOING UPHILL] [PERCENT GRADE]
    sign not used: THRU TRUCKS [UP ARROW]
+   sign not used: [Truck Being Loaded] TRUCK ONLY 30M 7A-6P EXC SUN-HOL [Lt Arrow] [Circle P] [Lt Arrow] ALL OTHER TIMES
    sign not used: SUSPENDED= (TOW TRUCK WITH CAR) NO EXCEPTIONS
    sign not used: [135R CRV ARROW] LOW Clearance NE 40 ST
-   sign not used: [Truck Being Loaded] TRUCK ONLY 30M 7A-6P EXC SUN-HOL [Lt Arrow] [Circle P] [Lt Arrow] ALL OTHER TIMES
    sign not used: [Truck being loaded] TRUCK ONLY 30 M LIMIT EVERYDAY [Rt Arrow]
-   sign not used: [TRUCK GOING DOWNHILL]
    sign not used: PIER 89-91 TRUCKS [LT ARROW]
+   sign not used: [TRUCK GOING DOWNHILL]
    sign not used: [Truck Being Loaded] TRUCK ONLY 30M 7A-6P EXC SUN-HOL [Rt Arrow] [Circle P] [Rt Arrow] ALL OTHER TIMES
+   sign not used: TRUCKS 15
    sign not used: SUSPENDED= (TOW TRUCK WITH CAR) NO EXCEPTIONS
    sign not used: [TRUCK GOING DOWNHILL]
-   sign not used: TRUCKS 15
-   sign not used: TRUCKS OVER 10000 GVW OBEY TRUCK SIGNS
    sign not used: TRUCKS OK
+   sign not used: TRUCKS OVER 10000 GVW OBEY TRUCK SIGNS
    sign not used: THRU TRUCKS [UP ARROW]
-   sign not used: THRU TRUCKS [UP ARROW]
-   sign not used: [Truck being loaded] TRUCK ONLY 30 M LIMIT EVERYDAY [Rt Arrow]
-   sign not used: TRUCK CROSSING
+   sign not used: [TRUCK GOING DOWNHILL]
    sign not used: [TRUCK GOING DOWNHILL]
    sign not used: [Truck being loaded] TRUCK ONLY 30 M LIMIT EVERYDAY [Lt Arrow]
    sign not used: THRU TRUCKS [LT ARROW]
    sign not used: [TRUCK GOING DOWNHILL]
-   sign not used: EXCEPT BUSES TRUCKS
+   sign not used: [TRUCK GOING DOWNHILL]
    sign not used: THRU TRUCKS ROUTE
-   sign not used: [TRUCK GOING DOWNHILL]
-   sign not used: [TRUCK GOING DOWNHILL]
-Seattle signs: {'left out': 554, 'other': 154, 'no': 258, 'weight': 21, 'clearance': 5, 'turn': 29}
+   sign not used: EXCEPT BUSES TRUCKS
+   sign not used: [Truck being loaded] TRUCK ONLY 30 M LIMIT EVERYDAY [Rt Arrow]
+   sign not used: TRUCK CROSSING
+   sign not used: THRU TRUCKS [UP ARROW]
+Seattle signs: {'left out': 554, 'no': 258, 'turn': 29, 'other': 154, 'weight': 21, 'clearance': 5}
 WSDOT truck parking list: Counter({('Private', 'Truck Stop'): 74, ('Public', 'Safety Rest Area'): 38, ('Public', 'Weigh Station'): 13})
    rest: BOW HILL SRA NB | I 5, MP 235.14, East side | Bow Hill NB 0.0 11
    rest: BOW HILL SRA SB | I 5, MP 235.14, West side | Bow Hill SB 0.0 13

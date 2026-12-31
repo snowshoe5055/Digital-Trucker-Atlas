@@ -1,5 +1,6 @@
   signs only for commercial zone loads or fire trucks, left out: 286; unknown codes: {}
 bridge: 447
+  try 1 failed: {'code': 400, 'message': 'Invalid or missing input parameters.', 'details': []}
 zone: 11
 clear: 207
 wrote data/mo-truck.geojson (458 features)

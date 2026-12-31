@@ -12,10 +12,8 @@
    UT 190, Big Cottonwood Canyon: 197 points, miles 0 to 19.8 of 19.7
    UT 210, Little Cottonwood Canyon: 133 points, miles 0 to 13.5 of 13.4
    UT 31, Fairview Canyon: 85 points, miles 0 to 8.5 of 47.6
-  try 1 failed: {'code': 429, 'message': 'Unable to perform query. Too many requests.', 'details': ['API calls quota exceeded (6018 request units)! maximum allowed request units (6000) per Minute. Retry after 60 sec.
    Salt Lake City 200 S: 25 pieces, not used: []
    Salt Lake City 400 W: 13 pieces, not used: []
-  try 1 failed: {'code': 429, 'message': 'Unable to perform query. Too many requests.', 'details': ['API calls quota exceeded (6008 request units)! maximum allowed request units (6000) per Minute. Retry after 60 sec.
    Salt Lake City 600 N: 15 pieces, not used: ['I-15 NB X309 OFF 600 N EB RAMP', 'I-15 NB X309 OFF 600 N WB RAMP', 'I-15 NB X309 ON 600 N EB RAMP', 'I-15 NB X309 ON 600 N RAMP', 'I-15 NB X309 ON 600 N WB RAMP', 'I-15 SB X309 OFF 600 N EB RAMP', 'I-15 SB X309 OFF 600 N RAMP', 'I-15 SB X309 OFF 600 N WB RAMP', 'I-15 SB X309 ON 600 N EB RAMP', 'I-15 SB X309 ON 600 N RAMP', 'I-15 SB X309 ON 600 N WB RAMP']
    Salt Lake City 700 E: 7 pieces, not used: []
    Salt Lake City 700 W: 7 pieces, not used: []
@@ -25,7 +23,6 @@
    Salt Lake City 1300 E: 6 pieces, not used: []
    Salt Lake City 1300 S: 8 pieces, not used: ['I-15 NB X305C OFF 1300 S RAMP', 'I-15 NB X305C ON 1300 S RAMP', 'I-15 SB X305C OFF 1300 S RAMP']
    Salt Lake City 2100 S: 59 pieces, not used: []
-  try 1 failed: {'code': 429, 'message': 'Unable to perform query. Too many requests.', 'details': ['API calls quota exceeded (6003 request units)! maximum allowed request units (6000) per Minute. Retry after 60 sec.
    Salt Lake City PARLEYS WAY: 11 pieces, not used: []
    Salt Lake City MAIN ST: 6 pieces, not used: []
    Salt Lake City NORTH TEMPLE: 34 pieces, not used: []
