@@ -739,7 +739,7 @@
     "Florida's posted axle weights include the 10% scale tolerance: do not add more.",
     "Car and boat haulers: 50 ft trailer not counting the load, up to 6 ft rear overhang; stinger-steered car carriers up to 80 ft overall.",
     "Natural gas and electric trucks may run up to 82,000 lb gross.",
-    "On the map: FDOT truck lane rules (teal dots), FDOT weigh stations and rest areas, Tampa truck routes and no-truck streets, and OpenStreetMap no-truck streets."
+    "On the map: FDOT truck lane rules (teal dots), FDOT weigh stations and rest areas, Tampa truck routes and no-truck streets, Seminole County truck signs (red rings), and OpenStreetMap no-truck streets."
    ],
    "sources": [
     [
@@ -801,6 +801,7 @@
    "credit": [
     "FDOT",
     "City of Tampa",
+    "Seminole County",
     "OpenStreetMap contributors"
    ],
    "weighpark": "Florida DOT counts its 20 main weigh stations as truck parking, including for hours-of-service breaks."
@@ -820,7 +821,8 @@
     "Access off the State Designated System: 1 mile or less unless signed (GDOT permit pages).",
     "Forest products, poultry, feed, aggregates and other listed loads may carry 23,000 lb single / 46,000 lb tandem on non-Interstate roads (O.C.G.A. 32-6-26(g)); some farm and certified hauls get a 5 to 10% tolerance within set distances.",
     "No through trucks inside I-285 on I-75, I-85, I-20 or GA 400, except to pick up or deliver, or to reach a terminal, repair shop or home inside the Perimeter. Fine $150 ($1,000 in a declared winter weather emergency).",
-    "On the map: no-truck streets from OpenStreetMap (red / orange dashes) and the I-285 through-truck ban (orange dashes). GDOT's posted bridge and clearance maps are not used: GDOT's terms forbid altering the data without written consent."
+    "On the map: no-truck streets from OpenStreetMap (red / orange dashes) and the I-285 through-truck ban (orange dashes). GDOT's posted bridge and clearance maps are not used: GDOT's terms forbid altering the data without written consent.",
+    "DeKalb County (Atlanta area): trucks over 30 ft long and over 18 tons must stay on the county's truck routes (blue on the map), unless they have proof of where they are going."
    ],
    "sources": [
     [
@@ -888,7 +890,8 @@
    "chain": "When a state highway is closed or limited during a declared winter weather emergency and signs are posted, trucks with 4 or more drive wheels must chain the outside drive tires (or use approved traction devices) (O.C.G.A. 32-6-5).",
    "frost": "None found: no seasonal or spring weight cuts in Georgia law.",
    "credit": [
-    "OpenStreetMap contributors"
+    "OpenStreetMap contributors",
+    "City of Stonecrest, GA (truck routes, CC BY 4.0)"
    ],
    "weighpark": "Georgia DOT says it lifted the restrictions on trucks parking at weigh stations (2023). No station list found: check the signs."
   },

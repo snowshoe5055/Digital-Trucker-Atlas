@@ -1,0 +1,729 @@
+{
+"500000000002": [
+"Sunland Drive",
+"Ronald Reagan Boulevard"
+],
+"400000000001": [
+"Lake Way Road",
+"Longwood Lake Mary Road"
+],
+"400000000006": [
+"Lake Way Road",
+"Greenwood Boulevard"
+],
+"500000000060": [
+"Fairmont Drive",
+"US 17;US 92"
+],
+"500000000066": [
+"Collins Drive",
+"US 17;US 92"
+],
+"100000001836": [
+"Brumley Road",
+"Granite Circle"
+],
+"500000000658": [
+"West 22nd Street",
+"Southwest Road"
+],
+"500000000662": [
+"West 20th Street",
+"Strickland Avenue"
+],
+"200000000451": [
+"De Leon Street"
+],
+"200000000461": [
+"Oklahoma Street",
+"North County Road 426"
+],
+"400000000450": [
+"Seminole Avenue",
+"Charlotte Street"
+],
+"400000000482": [
+"Raymond Avenue",
+"West State Road 434"
+],
+"200000000739": [
+"Sunset Drive",
+"Ronald Reagan Boulevard"
+],
+"200000000741": [
+"Sunset Drive",
+"US 17;US 92"
+],
+"100000001618": [
+"Tangerine Avenue",
+"Citrus Avenue"
+],
+"100000000795": [
+"Lockwood Boulevard"
+],
+"100000001156": [
+"Eastbrook Boulevard",
+"Seagrape Drive"
+],
+"100000001311": [
+"Dike Road"
+],
+"100000001312": [
+"Dike Road"
+],
+"100000001313": [
+"Dike Road"
+],
+"200000000402": [
+"Snow Hill Road"
+],
+"400000000444": [
+"Lyman Road",
+"Ronald Reagan Boulevard"
+],
+"400000000318": [
+"Palm Springs Drive",
+"SR 434"
+],
+"400000000242": [
+"Tollgate Trail",
+"E.E. Williamson Road"
+],
+"400000000378": [
+"Palm Springs Drive"
+],
+"100000000182": [
+"East Broadway Street"
+],
+"200000000436": [
+"Snow Hill Road"
+],
+"100000001794": [
+"McCulloch Road"
+],
+"400000000026": [
+"Lake Park Drive",
+"Green Way Boulevard"
+],
+"500000000089": [
+"Gardens Drive",
+"Ronald Reagan Boulevard"
+],
+"400000000143": [
+"Green Way Boulevard",
+"Longwood Lake Mary Road"
+],
+"400000000162": [
+"Green Way Boulevard",
+"Lake Emma Road"
+],
+"400000000208": [
+"Greenwood Boulevard",
+"West Lake Mary Boulevard"
+],
+"400000000220": [
+"Greenwood Boulevard"
+],
+"500000000163": [
+"Nolan Road",
+"Ronald Reagan Boulevard"
+],
+"400000000339": [
+"Palm Springs Drive",
+"Adair Avenue"
+],
+"200000000392": [
+"Oklahoma Street",
+"Florida Avenue"
+],
+"200000000553": [
+"Geneva Heights Road",
+"Old Geneva Road"
+],
+"400000000476": [
+"Raymond Avenue",
+"Boothe Circle"
+],
+"200000000480": [
+"Van Arsdale Street",
+"North County Road 426"
+],
+"200000000661": [
+"Laura Street",
+"US 17;US 92"
+],
+"400000000186": [
+"Greenwood Boulevard",
+"Lake Emma Road"
+],
+"100000000871": [
+"Lockwood Boulevard"
+],
+"400000000013": [
+"Lake Park Drive",
+"Lake Way Road"
+],
+"200000000368": [
+"Florida Avenue",
+"De Leon Street"
+],
+"200000000905": [
+"Avenue C",
+"Old Geneva Road"
+],
+"200000000179": [
+"Osceola Road"
+],
+"100000002012": [
+"Tropical Avenue",
+"Lake Mills Road"
+],
+"200000000439": [
+"Hammock Lane"
+],
+"100000001118": [
+"Eastbrook Boulevard",
+"Howell Branch Road"
+],
+"100000001801": [
+"McCulloch Road"
+],
+"100000002039": [
+"8th Street",
+"South County Road 419"
+],
+"300000000106": [
+"Wekiva Springs Road"
+],
+"100000002365": [
+"Ave E",
+"Center Street"
+],
+"100000001829": [
+"Avenue H"
+],
+"200000001083": [
+"1st Street",
+"West State Road 46"
+],
+"500000000816": [
+"Lake Markham Road"
+],
+"500000000869": [
+"Lake Markham Road",
+"Markham Road"
+],
+"400000000641": [
+"North Street",
+"Forest Avenue"
+],
+"400000000647": [
+"North Street",
+"Bennett Drive"
+],
+"400000000649": [
+"North Street"
+],
+"100000002673": [
+"Village Green Drive",
+"Old Howell Branch Road"
+],
+"100000002685": [
+"Oak Hill Drive",
+"Citrus Avenue"
+],
+"100000002758": [
+"Avenue H",
+"2nd Street"
+],
+"100000002761": [
+"Avenue H",
+"2nd Street"
+],
+"100000002763": [
+"2nd Street",
+"Avenue H"
+],
+"100000002767": [
+"Avenue G",
+"2nd Street"
+],
+"400000000685": [
+"North Street",
+"Palm Springs Drive"
+],
+"400000000686": [
+"North Street"
+],
+"500000000924": [
+"West Crystal Drive",
+"Country Club Road"
+],
+"500000000952": [
+"Country Club Road",
+"Hugh Ellis Thomas Junior Parkway"
+],
+"400000000715": [
+"North Street",
+"Palm Springs Drive"
+],
+"100000002771": [
+"Avenue F",
+"2nd Street"
+],
+"100000002777": [
+"2nd Street",
+"Avenue E"
+],
+"100000002783": [
+"2nd Street",
+"Avenue C"
+],
+"100000002793": [
+"Jacobs Trail",
+"2nd Street"
+],
+"100000002797": [
+"2nd Street",
+"South County Road 419"
+],
+"200000001445": [
+"Seminola Boulevard"
+],
+"200000001446": [
+"Seminola Boulevard"
+],
+"200000001491": [
+"Sterling Oaks Drive",
+"Lake Drive"
+],
+"200000001503": [
+"Redwing Way",
+"Sandpiper Drive"
+],
+"200000001515": [
+"Bluebird Trail",
+"Eagle Circle"
+],
+"400000000843": [
+"Derbyshire Road",
+"Kewannee Trail"
+],
+"400000000846": [
+"Thunder Trail"
+],
+"400000000851": [
+"Derbyshire Road",
+"Thunder Trail"
+],
+"300000000472": [
+"Oranole Road",
+"Maitland Avenue"
+],
+"500000001106": [
+"Riverview Avenue",
+"Narcissus Avenue"
+],
+"500000001117": [
+"Oak Drive",
+"West Seminole Boulevard"
+],
+"200000002008": [
+"Bryant Avenue",
+"South Lane"
+],
+"100000003424": [
+"Old Lockwood Road"
+],
+"200000002092": [
+"Eagle Boulevard",
+"Saxony Court"
+],
+"200000002098": [
+"Eagle Boulevard",
+"Tuskawilla Road"
+],
+"200000002141": [
+"North County Road 426"
+],
+"200000002186": [
+"North County Road 426"
+],
+"200000002314": [
+"Myrtle Street",
+"Nolan Road"
+],
+"200000002316": [
+"Myrtle Street",
+"Nolan Road"
+],
+"500000001422": [
+"State Road 46",
+"Orange Boulevard"
+],
+"300000000946": [
+"Gum Street",
+"SR 434"
+],
+"300000000950": [
+"Gum Street",
+"North Street"
+],
+"300000000952": [
+"North Street",
+"Oak Street"
+],
+"300000000956": [
+"Oak Street",
+"North Street"
+],
+"300000000959": [
+"Oak Street",
+"SR 434"
+],
+"300000000961": [
+"North Street",
+"Gum Street"
+],
+"500000001745": [
+"West 20th Street",
+"Airport Boulevard"
+],
+"500000001777": [
+"West 18th Street",
+"Airport Boulevard"
+],
+"500000001815": [
+"5th Street",
+"Airport Boulevard"
+],
+"300000001453": [
+"Balmy Beach Drive",
+"SR 436"
+],
+"300000001040": [
+"Camden Road",
+"Sand Lake Road"
+],
+"300000000873": [
+"Sand Lake Road"
+],
+"300000000421": [
+"Sand Lake Road"
+],
+"300000000603": [
+"Oranole Road",
+"Wymore Road"
+],
+"300000000677": [
+"Academy Drive",
+"Pisgah Drive"
+],
+"300000000685": [
+"Academy Drive",
+"West Lakeview Circle"
+],
+"300000000695": [
+"Pisgah Drive",
+"North Pearl Lake Causeway"
+],
+"300000000102": [
+"Wekiva Springs Road"
+],
+"300000000158": [
+"Hunt Club Boulevard",
+"Wekiva Springs Road"
+],
+"300000000239": [
+"Hunt Club Boulevard",
+"Foxwood Drive"
+],
+"300000000157": [
+"Hunt Club Boulevard",
+"Wekiva Springs Road"
+],
+"300000001894": [
+"Bear Lake Circle",
+"Bear Lake Road"
+],
+"300000001898": [
+"Bear Lake Circle",
+"Linneal Beach Drive"
+],
+"300000001928": [
+"Via Palma Ceia",
+"Linneal Beach Drive"
+],
+"300000001935": [
+"Bear Lake Terrace",
+"Playa Way"
+],
+"300000001987": [
+"Oranole Way"
+],
+"500000002208": [
+"Orange Boulevard",
+"State Road 46"
+],
+"500000002242": [
+"Orange Boulevard"
+],
+"300000002018": [
+"Center Street",
+"North Orange Blossom Trail"
+],
+"300000002064": [
+"Lynchfield Avenue",
+"SR 436"
+],
+"300000002098": [
+"Northwestern Avenue",
+"Dunn Drive"
+],
+"300000002126": [
+"Jamison Drive"
+],
+"300000002127": [
+"Holliday Avenue",
+"Bear Lake Road"
+],
+"300000002143": [
+"Holliday Avenue",
+"Palm Drive"
+],
+"300000002195": [
+"Trailwood Drive",
+"Oaklando Drive"
+],
+"300000002231": [
+"Hillview Drive",
+"SR 434"
+],
+"300000002238": [
+"Hillview Drive"
+],
+"300000002246": [
+"Hillview Drive",
+"Mathews Road"
+],
+"500000002573": [
+"West 20th Street",
+"Airport Boulevard"
+],
+"500000002574": [
+"West 20th Street",
+"Martin Luther King Jr Boulevard"
+],
+"300000002467": [
+"Cutler Road",
+"Wekiva Springs Road"
+],
+"400000002193": [
+"Roxboro Road",
+"Palm Springs Drive"
+],
+"400000002613": [
+"Obrien Road",
+"Hamlin Drive"
+],
+"400000002646": [
+"Derbyshire Road",
+"Cedarwood Drive"
+],
+"400000002672": [
+"Derbyshire Road"
+],
+"400000002706": [
+"Oxford Road",
+"Derbyshire Road"
+],
+"400000002943": [
+"Lake of the Woods Boulevard",
+"US 17;US 92"
+],
+"400000003005": [
+"Oxford Road",
+"Fernwood Boulevard"
+],
+"400000003035": [
+"Prairie Lake Drive",
+"US 17;US 92"
+],
+"400000003170": [
+"Wells Avenue",
+"Prairie Lake Drive"
+],
+"400000003187": [
+"Prairie Lake Drive",
+"South Street"
+],
+"400000003195": [
+"South Street"
+],
+"400000003197": [
+"South Street",
+"US 17;US 92"
+],
+"400000003271": [
+"Lake Howell Lane",
+"Lake Howell Road"
+],
+"400000003285": [
+"Lake Howell Road"
+],
+"400000003292": [
+"Lake Howell Road",
+"Howell Branch Road"
+],
+"400000003298": [
+"Lake Howell Road"
+],
+"400000003338": [
+"Lake Howell Road",
+"Briarcliff Road"
+],
+"400000003405": [
+"Lake Howell Lane",
+"State Road 436"
+],
+"500000003076": [
+"Palm Terrace",
+"Monroe Road"
+],
+"500000003143": [
+"Meisch Road",
+"West 1st Street"
+],
+"500000003187": [
+"Mellonville Avenue",
+"East Lake Mary Boulevard"
+],
+"500000003193": [
+"Mellonville Avenue",
+"Airport Boulevard"
+],
+"500000003229": [
+"1st Street",
+"West 1st Street"
+],
+"500000003366": [
+"1st Street",
+"West 1st Street"
+],
+"500000003416": [
+"Bungalow Boulevard",
+"Airport Boulevard"
+],
+"500000003417": [
+"Bungalow Boulevard",
+"Southwest Road"
+],
+"100000003793": [
+"Clayton Crossing Way"
+],
+"100000003916": [
+"4th Street",
+"South County Road 419"
+],
+"100000003966": [
+"Tropical Avenue",
+"Lake Mills Road"
+],
+"400000003984": [
+"Lake of the Woods Boulevard",
+"US 17;US 92"
+],
+"500000004047": [
+"Wayside Drive",
+"State Road 46"
+],
+"500000004046": [
+"Wayside Drive",
+"State Road 46"
+],
+"500000004058": [
+"Elder Road",
+"Church Street"
+],
+"500000004059": [
+"Wayside Drive",
+"International Parkway"
+],
+"500000004060": [
+"Wayside Drive",
+"Orange Boulevard"
+],
+"100000004189": [
+"East Broadway Street"
+],
+"500000004076": [
+"Orange Boulevard"
+],
+"500000005221": [
+"South Sylvan Lake Drive",
+"Orange Boulevard"
+],
+"500000005222": [
+"South Sylvan Lake Drive",
+"Lake Markham Road"
+],
+"200000005230": [
+"Ohio Avenue",
+"East Lake Mary Boulevard"
+],
+"500000005231": [
+"Marquette Avenue",
+"Ohio Avenue"
+],
+"500000005232": [
+"Marquette Avenue",
+"Red Cleveland Boulevard"
+],
+"500000005233": [
+"Onora Street",
+"Mellonville Avenue"
+],
+"500000005448": [
+"Markham Road",
+"Orange Boulevard"
+],
+"500000005449": [
+"Longwood Markham Road"
+],
+"500000005490": [
+"Markham Woods Road"
+],
+"500000005491": [
+"Markham Road",
+"Markham Woods Road"
+],
+"400000005564": [
+"Ronald Reagan Boulevard"
+],
+"400000005565": [
+"Ronald Reagan Boulevard"
+],
+"500000005639": [
+"Longwood Markham Road"
+],
+"500000005914": [
+"Wekiva Parkway",
+"River Oaks Circle"
+],
+"400000005867": [
+"Lake Boulevard",
+"Hugh Ellis Thomas Junior Parkway"
+],
+"400000005866": [
+"Forrest Drive",
+"Hugh Ellis Thomas Junior Parkway"
+],
+"400000005865": [
+"Lake Boulevard",
+"Country Club Road"
+],
+"500000005916": [
+"Wekiva Parkway",
+"River Oaks Circle"
+]
+}

@@ -846,8 +846,10 @@
         { file: 'data/pa-posted.geojson', zoom: 7, box: [-80.7, 39.6, -74.6, 42.4], load: loadPaPosted },
         { file: 'data/dc-truck.geojson', zoom: 8, box: [-77.2, 38.7, -76.8, 39.1], load: loadDcTruck },
         { file: 'data/dc-routes.geojson', zoom: 8, box: [-77.2, 38.7, -76.8, 39.1], load: loadDcRoutes },
+        { file: 'data/fl-seminole.geojson', zoom: 11, box: [-81.6, 28.5, -80.9, 28.95], load: loadSeminole },
         { file: 'data/fl-truck.geojson', zoom: 5, box: [-87.8, 24.3, -79.8, 31.2], load: loadFlTruck },
         { file: 'data/ny-posted-bridges.geojson', zoom: 8, box: [-79.9, 40.4, -71.7, 45.2], load: loadStateBridges },
+        { file: 'data/ga-dekalb.geojson', zoom: 10, box: [-84.36, 33.62, -84.04, 33.98], load: loadDekalb },
         { file: 'data/nj-newark.geojson', zoom: 10, box: [-74.24, 40.68, -74.1, 40.77], load: loadNewark },
         { file: 'data/nj-truck-network.geojson', zoom: 6, box: [-75.7, 38.8, -73.8, 41.5], load: loadNjNetwork },
         { file: 'data/in-heavy-duty.geojson', zoom: 7, box: [-88.2, 37.7, -84.7, 41.9], load: loadInHeavyDuty },
@@ -2189,7 +2191,8 @@
       return {
         kind: 'va', badge: 'TRUCK', title: 'Newark truck route', name: p.n,
         desc: [where, p.d ? p.d + '.' : '', 'Over 4 tons: stay on the truck routes, except to pick up or deliver. State and county roads are not on the city\'s list.',
-               p.o ? 'Also the city\'s route for loads from 80,000 to 128,000 lb.' : ''].filter(x => x).join('\n'),
+               p.o ? 'Also the city\'s route for loads from 80,000 to 128,000 lb.' : '',
+               p.n === 'East Peddie Street' ? 'The city\'s own map leaves this one off, and no truck route sign was seen here in Street View, December 2026.' : ''].filter(x => x).join('\n'),
         note: 'Source: Newark city code 23:4-1' + (p.o ? ' and 23:4-1.2' : '') + '. Obey posted signs.'
       };
     }
@@ -2210,6 +2213,33 @@
         paint: { 'line-color': '#d7191c', 'line-width': width, 'line-dasharray': [2, 1.5] } });
       map.addLayer({ id: 'newark-tap', type: 'line', source: 'newark', minzoom: 10, paint: { 'line-width': 22, 'line-opacity': 0 } });
       tapLayers.push({ id: 'newark-tap', info: newarkInfo });
+    }
+
+    // ---------- DeKalb County, GA truck routes (county code 17-361, from the City of Stonecrest's layer) ----------
+    // scripts/fetch_dekalb.py -> data/ga-dekalb.geojson. n road, w 1 = Chamblee has planned truck limits on this road, 2 = volunteers mapped signs, none seen, 3 = no-truck sign farther south
+    function dekalbInfo(p) {
+      return {
+        kind: 'va', badge: 'TRUCK', title: 'DeKalb County truck route', name: p.n,
+        desc: 'Over 30 ft long and over 18 tons: stay on the truck routes. To leave them, have proof of where you are going.' +
+              (p.w ? '\n' + (p.w === 3 ? 'No trucks south of here: a "no trucks" sign stands near 33.65218, -84.28502 (Street View, December 2026).'
+                : p.w === 2 ? 'Volunteers mapped signs against long trucks near Little Five Points. None was seen there in Street View, December 2026, so go by the signs.' : 'Chamblee has planned truck limits on part of this road. Read the signs.') : '') + '\nCities in the county can have their own rules.',
+        note: 'Source: DeKalb County code 17-361, mapped by the City of Stonecrest (2022). Obey posted signs.'
+      };
+    }
+
+    async function loadDekalb() {
+      let data;
+      try {
+        data = await loadFile('data/ga-dekalb.geojson', 'DeKalb County truck routes', loadDekalb);
+      } catch (err) {
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      map.addSource('dekalb', { type: 'geojson', data: data, attribution: 'City of Stonecrest, GA (CC BY 4.0)' });
+      map.addLayer({ id: 'dekalb-route', type: 'line', source: 'dekalb', minzoom: 10, layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': '#1f6fd1', 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 1.5, 14, 5], 'line-opacity': 0.85 } }, map.getLayer('staa-lines') ? 'staa-lines' : undefined);
+      map.addLayer({ id: 'dekalb-tap', type: 'line', source: 'dekalb', minzoom: 10, paint: { 'line-width': 22, 'line-opacity': 0 } });
+      tapLayers.push({ id: 'dekalb-tap', info: dekalbInfo });
     }
 
     // ---------- New York: NYC truck routes and the parkway truck ban ----------
@@ -5176,6 +5206,36 @@
         paint: { 'text-color': '#3e2723', 'text-halo-color': 'white', 'text-halo-width': 1.5 } });
       tapLayers.push({ id: 'dc-routes-tap', info: dcRouteInfo });
       tapLayers.unshift({ id: 'dc-bridges', info: dcRouteInfo });
+    }
+
+    // ---------- Seminole County, FL truck signs (the county's sign inventory) ----------
+    // scripts/fetch_seminole.py -> data/fl-seminole.geojson. r what the sign says, g pounds, d direction of the traffic it faces, a roads next to it, c = points to a rule elsewhere
+    function seminoleInfo(p) {
+      return {
+        kind: p.c ? 'va' : 'restrict', badge: p.c ? 'SIGN' : p.g ? (p.g === 10000 ? '5 T' : p.g / 1000 + 'K') : 'NO', title: p.r, name: p.a ? 'Near ' + p.a : 'Seminole County, Florida',
+        desc: [p.d ? 'Faces ' + p.d + ' traffic.' : '', p.c || / on /.test(p.r) ? '' : 'This is where the sign stands. The county\'s list does not name the street it is for, so look for it at the corner.'].filter(x => x).join('\n'),
+        note: 'Source: Seminole County sign inventory, December 2026 (as is). Obey posted signs.'
+      };
+    }
+
+    async function loadSeminole() {
+      let data;
+      try {
+        data = await loadFile('data/fl-seminole.geojson', 'Seminole County truck signs', loadSeminole);
+      } catch (err) {
+        return;
+      }
+      if (!data.features || !data.features.length) return;
+      map.addSource('seminole', { type: 'geojson', data: data, attribution: 'Seminole County, FL' });
+      map.addLayer({ id: 'seminole-signs', type: 'circle', source: 'seminole', minzoom: 11,
+        paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 11, 3, 15, 9], 'circle-color': 'white',
+                 'circle-stroke-color': ['case', ['has', 'c'], '#1f6fd1', '#d7191c'], 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 11, 1.5, 15, 3.5] } });
+      map.addLayer({ id: 'seminole-labels', type: 'symbol', source: 'seminole', minzoom: 13.5,
+        layout: { 'text-font': ['Noto Sans Bold'], 'text-field': ['case', ['has', 'c'], 'SIGN', ['==', ['get', 'g'], 10000], 'OVER 5 T', ['has', 'g'], ['concat', 'OVER ', ['to-string', ['/', ['get', 'g'], 1000]], 'K'], 'NO TRUCKS'],
+                  'text-size': 11, 'text-offset': [0, 1.3], 'text-anchor': 'top' },
+        paint: { 'text-color': '#8b0000', 'text-halo-color': 'white', 'text-halo-width': 1.5 } });
+      map.addLayer({ id: 'seminole-tap', type: 'circle', source: 'seminole', minzoom: 11, paint: { 'circle-radius': 15, 'circle-opacity': 0 } });
+      tapLayers.unshift({ id: 'seminole-tap', info: seminoleInfo });   // a tapped sign beats the road under it
     }
 
     // ---------- Florida: FDOT truck lane restrictions and Tampa truck routes (scripts/fetch_florida.py) ----------
