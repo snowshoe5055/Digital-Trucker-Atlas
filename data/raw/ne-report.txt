@@ -1,6 +1,4 @@
-ma-roads: 5543 features
-  fields: ['CITY', 'FM_ST_NAME', 'JURISDICTN', 'MGIS_TOWN', 'STREETNAME', 'STREET_NAME', 'TO_ST_NAME', 'TRUCK_RTE', 'T_EXC_TIME', 'T_EXC_TYPE']
-  sample: {"STREET_NAME": "SOUTH STREET", "STREETNAME": "SOUTH STREET", "FM_ST_NAME": "HARTFORD TURNPIKE ", "TO_ST_NAME": null, "CITY": 271, "MGIS_TOWN": "SHREWSBURY", "T_EXC_TYPE": 2, "T_EXC_TIME": 2, "TRUCK_RTE": 0, "JURISDICTN": "2"}
+ma-roads: download failed (query said {"code": 400, "message": "", "details": ["Unable to perform query. Please check your parameters."]}); using the last saved copy (5543 features)
   exclusion types: {"1": "Open to all vehicles", "2": "All vehicles over 2.5 tons excluded", "3": "All vehicles over 3 tons excluded", "4": "All vehicles over 5 tons excluded", "5": "All vehicles over 10 tons excluded", "6": "All vehicles over 2000 pounds excluded", "7": "All vehicles over 28 feet in length excluded", "8": "Gross vehicle weight over 18 tons and greater than 2 axles excluded", "9": "Gross vehicle weight over 30 tons and greater than 4 axles excluded", "10": "Commercial vehicles over 5 tons carry capacity excluded", "11": "All vehicles over 20 tons excluded", "12": "Hazardous Truck Route", "13": "Cambridge Overnight Exclusions"}
   exclusion times: {"4": "6AM to 6PM, 7 Days", "5": "6AM to 7PM, 7 Days", "6": "6AM to 10PM, 7 Days", "7": "7AM to 6PM, 7 Days", "8": "7AM to 11PM, 7 Days", "9": "4PM to 6PM", "10": "6PM to 6AM, 7 Days", "11": "7PM to 7AM, 7 Days", "12": "8PM to 6AM, 7 Days", "13": "8PM to 7AM, 7 Days", "14": "9PM to 6AM, 7 Days", "15": "9PM to 7AM, 7 Days", "16": "10PM to 6AM, 7 Days", "1": "None", "2": "24 Hours, 7 Days", "3": "5AM to 8PM, 7 Days", "17": "11PM to 6AM, 7 Days", "18": "11PM to 6AM, NB Only, 7 Days", "19": "11PM to 7AM, 7 Days", "20": "8AM to 930AM and 2PM to 330PM, School Days Only"}
   pieces by exclusion type: {"2": 4222, "10": 19, "13": 593, "7": 54, "4": 301, "6": 13, "12": 264, "3": 7, "11": 8, "8": 14, "5": 48}
@@ -20,26 +18,26 @@ baltimore: 3944 features
   sample: {"FULLNAME": "FRANCIS SCOTT KEY BR", "ROADNAME": "BALTIMORE BELTWAY", "BLOCKTEXT": " ", "CLASS_MAP": "Thru Ex"}
   Baltimore classes: {"Thru Ex": 287, "Thru": 2187, "Local": 884, "Thru Ramp": 295, "7am to 7pm": 244, "Rstrct-Lcl": 47}
   bal: 3944 pieces
-  NH OpenStreetMap truck-tagged roads: {"limit": 159, "time": 3, "no": 182, "destination": 187, "delivery": 5}
-  VT OpenStreetMap truck-tagged roads: {"limit": 406, "destination": 25, "no": 66, "delivery": 1}
-  ME OpenStreetMap truck-tagged roads: {"limit": 609, "destination": 41, "no": 23}
+  NH OpenStreetMap truck-tagged roads: {"limit": 159, "time": 3, "no": 184, "destination": 186, "delivery": 5}
+  VT OpenStreetMap truck-tagged roads: {"limit": 405, "destination": 25, "no": 67, "delivery": 1}
+  ME OpenStreetMap truck-tagged roads: {"limit": 612, "destination": 41, "no": 23}
   DE OpenStreetMap truck-tagged roads: {"time": 1, "limit": 15, "destination": 283, "no": 4, "delivery": 2}
   RI OpenStreetMap truck-tagged roads: {"limit": 67, "no": 488, "destination": 197, "delivery": 14}
   CT OpenStreetMap truck-tagged roads: {"limit": 90, "parkway": 393, "no": 537, "destination": 1043, "delivery": 20}
-  VA OpenStreetMap truck-tagged roads: {"limit": 1097, "time": 22, "no": 2285, "destination": 2412, "delivery": 18}
+  VA OpenStreetMap truck-tagged roads: {"limit": 1097, "time": 22, "no": 2305, "destination": 2415, "delivery": 18}
   WV OpenStreetMap truck-tagged roads: {"time": 12, "limit": 131, "no": 192, "destination": 42, "WV 61": 19, "delivery": 3, "WV 74": 22}
-  NC OpenStreetMap truck-tagged roads: {"limit": 855, "time": 39, "no": 1581, "destination": 1271, "delivery": 3}
-  SC OpenStreetMap truck-tagged roads: {"destination": 315, "no": 124, "delivery": 49}
-  OH OpenStreetMap truck-tagged roads: {"no": 2170, "destination": 1720, "delivery": 5}
-  PA OpenStreetMap truck-tagged roads: {"destination": 3062, "delivery": 214, "no": 1244}
-  KY OpenStreetMap truck-tagged roads: {"limit": 15076, "destination": 178, "no": 156}
-  MI OpenStreetMap truck-tagged roads: {"limit": 261, "time": 21, "no": 4514, "destination": 383, "delivery": 19}
-  GA OpenStreetMap truck-tagged roads: {"limit": 1932, "time": 163, "no": 1283, "destination": 1255, "delivery": 11}
-  TN OpenStreetMap truck-tagged roads: {"limit": 960, "time": 23, "no": 1529, "destination": 170, "delivery": 36}
-  FL OpenStreetMap truck-tagged roads: {"limit": 955, "time": 1260, "no": 7098, "destination": 5630, "delivery": 756}
+  NC OpenStreetMap truck-tagged roads: {"limit": 855, "time": 39, "no": 1582, "destination": 1271, "delivery": 3}
+  SC OpenStreetMap truck-tagged roads: {"limit": 38, "destination": 316, "no": 124, "delivery": 49}
+  OH OpenStreetMap truck-tagged roads: {"limit": 2705, "time": 7, "no": 2172, "destination": 1720, "delivery": 5}
+  PA OpenStreetMap truck-tagged roads: {"limit": 4605, "time": 4998, "destination": 3062, "delivery": 214, "no": 1245}
+  KY OpenStreetMap truck-tagged roads: {"limit": 15096, "destination": 178, "no": 156}
+  MI OpenStreetMap truck-tagged roads: {"limit": 261, "time": 21, "no": 4516, "destination": 383, "delivery": 19}
+  GA OpenStreetMap truck-tagged roads: {"limit": 1932, "time": 163, "no": 1287, "destination": 1261, "delivery": 11}
+  TN OpenStreetMap truck-tagged roads: {"limit": 961, "time": 23, "no": 1529, "destination": 170, "delivery": 36}
+  FL OpenStreetMap truck-tagged roads: {"limit": 956, "time": 1263, "no": 7122, "destination": 5655, "delivery": 756}
   AL OpenStreetMap truck-tagged roads: {"limit": 96, "time": 3, "no": 598, "destination": 192, "delivery": 73}
-  CA OpenStreetMap truck-tagged roads: {"limit": 14480, "time": 195, "no": 2905, "destination": 3179, "delivery": 652}
-  IN OpenStreetMap truck-tagged roads: {"limit": 2512, "time": 1, "destination": 1157, "no": 886, "delivery": 20}
+  CA OpenStreetMap truck-tagged roads: {"limit": 14509, "time": 195, "no": 2915, "destination": 3214, "delivery": 652}
+  IN OpenStreetMap truck-tagged roads: {"limit": 2512, "time": 1, "destination": 1159, "no": 890, "delivery": 20}
   AK OpenStreetMap truck-tagged roads: {"limit": 5, "destination": 22, "no": 1}
   PR OpenStreetMap truck-tagged roads: {"limit": 9, "no": 2}
   AR OpenStreetMap truck-tagged roads: {"limit": 39, "no": 101, "destination": 46}
@@ -47,7 +45,7 @@ baltimore: 3944 features
   IA OpenStreetMap truck-tagged roads: {"limit": 223, "no": 193, "destination": 61, "delivery": 1}
   MN OpenStreetMap truck-tagged roads: {"limit": 409, "time": 2, "no": 793, "delivery": 4, "destination": 29}
   ID OpenStreetMap truck-tagged roads: {"limit": 70, "no": 39, "destination": 3, "delivery": 11}
-  AZ OpenStreetMap truck-tagged roads: {"limit": 326, "time": 4, "delivery": 1213, "destination": 2110, "no": 498}
+  AZ OpenStreetMap truck-tagged roads: {"limit": 327, "time": 4, "delivery": 1213, "destination": 2110, "no": 498}
   WY OpenStreetMap truck-tagged roads: {"limit": 70, "no": 292, "destination": 9}
   NV OpenStreetMap truck-tagged roads: {"limit": 64, "time": 1, "no": 1539, "destination": 1, "delivery": 6}
   OR OpenStreetMap truck-tagged roads: {"limit": 295, "time": 19, "no": 1066, "destination": 1040, "delivery": 231}
@@ -55,34 +53,34 @@ baltimore: 3944 features
   CO OpenStreetMap truck-tagged roads: {"time": 79, "limit": 435, "no": 546, "destination": 41, "delivery": 13}
   KS OpenStreetMap truck-tagged roads: {"limit": 66, "no": 981, "destination": 567, "delivery": 1}
   OK OpenStreetMap truck-tagged roads: {"limit": 493, "time": 4, "destination": 1458, "no": 318, "delivery": 29}
-  NM OpenStreetMap truck-tagged roads: {"limit": 442, "no": 116, "destination": 67, "delivery": 7}
-  TX OpenStreetMap truck-tagged roads: {"limit": 2254, "time": 272, "no": 5753, "destination": 5033, "delivery": 113}
-  WI OpenStreetMap truck-tagged roads: {"limit": 4548, "time": 32, "destination": 735, "no": 984, "delivery": 5}
-  UT OpenStreetMap truck-tagged roads: {"limit": 271, "no": 172, "destination": 11}
+  NM OpenStreetMap truck-tagged roads: {"limit": 443, "no": 116, "destination": 67, "delivery": 7}
+  TX OpenStreetMap truck-tagged roads: {"limit": 2254, "time": 272, "no": 5750, "destination": 5033, "delivery": 113}
+  WI OpenStreetMap truck-tagged roads: {"limit": 4549, "time": 32, "destination": 735, "no": 984, "delivery": 5}
+  UT OpenStreetMap truck-tagged roads: {"limit": 275, "no": 172, "destination": 11}
   WA OpenStreetMap truck-tagged roads: {"limit": 475, "no": 350, "destination": 165, "delivery": 210}
   MS OpenStreetMap truck-tagged roads: {"limit": 231, "no": 781, "destination": 48, "delivery": 1}
-  LA OpenStreetMap truck-tagged roads: {"limit": 1061, "time": 12, "no": 454, "destination": 1059}
-  NY: no OpenStreetMap no-truck file; posted limits: {"limit": 2099, "time": 46}
-  osm-NH: 536 pieces (map squares)
+  LA OpenStreetMap truck-tagged roads: {"limit": 1066, "time": 12, "no": 454, "destination": 1059}
+  NY: no OpenStreetMap no-truck file; posted limits: {"limit": 2102, "time": 46}
+  osm-NH: 537 pieces (map squares)
   osm-VT: 498 pieces (map squares)
-  osm-ME: 673 pieces (map squares)
+  osm-ME: 676 pieces (map squares)
   osm-DE: 305 pieces (map squares)
   osm-RI: 766 pieces (map squares)
   osm-CT: 1690 pieces (map squares)
-  osm-VA: 5834 pieces (map squares)
+  osm-VA: 5857 pieces (map squares)
   osm-WV: 380 pieces (map squares)
-  osm-NC: 3749 pieces (map squares)
-  osm-SC: 488 pieces (map squares)
-  osm-OH: 3895 pieces (map squares)
-  osm-PA: 4520 pieces (map squares)
-  osm-KY: 15410 pieces (map squares)
-  osm-MI: 5198 pieces (map squares)
-  osm-GA: 4644 pieces (map squares)
-  osm-TN: 2718 pieces (map squares)
-  osm-FL: 15699 pieces (map squares)
+  osm-NC: 3750 pieces (map squares)
+  osm-SC: 527 pieces (map squares)
+  osm-OH: 6609 pieces (map squares)
+  osm-PA: 14124 pieces (map squares)
+  osm-KY: 15430 pieces (map squares)
+  osm-MI: 5200 pieces (map squares)
+  osm-GA: 4654 pieces (map squares)
+  osm-TN: 2719 pieces (map squares)
+  osm-FL: 15752 pieces (map squares)
   osm-AL: 962 pieces (map squares)
-  osm-CA: 21411 pieces (map squares)
-  osm-IN: 4576 pieces (map squares)
+  osm-CA: 21485 pieces (map squares)
+  osm-IN: 4582 pieces (map squares)
   osm-AK: 28 pieces (map squares)
   osm-PR: 11 pieces (map squares)
   osm-AR: 186 pieces (map squares)
@@ -90,4 +88,4 @@ baltimore: 3944 features
   osm-IA: 478 pieces (map squares)
   osm-MN: 1237 pieces (map squares)
   osm-ID: 123 pieces (map squares)
-  osm-AZ: 4151 pieces (map squares)
+  osm-AZ: 4152 pieces (map squares)

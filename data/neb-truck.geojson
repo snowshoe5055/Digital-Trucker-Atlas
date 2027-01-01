@@ -1145,7 +1145,7 @@
 {"type":"Feature","properties":{"k":"bridge","n":"Township road","o":"Wolf Creek","w":"2 mi north of Liberty","y":"Gage","g":32},"geometry":{"type":"Point","coordinates":[-96.4817,40.1133]}},
 {"type":"Feature","properties":{"k":"bridge","n":"S 176th","o":"a stream","w":"1.5 mi east, 4 mi south of Adams","y":"Gage","a":15,"b":22,"d":30},"geometry":{"type":"Point","coordinates":[-96.4827,40.3997]}},
 {"type":"Feature","properties":{"k":"bridge","n":"Township road","o":"Middle Branch Big Nemaha River","w":"1 mi east of Adams","y":"Gage","g":34},"geometry":{"type":"Point","coordinates":[-96.4817,40.4533]}},
-{"type":"Feature","properties":{"k":"bridge","n":"Township road","o":"a stream","w":"3.5 mi north, 1 mi east of Adams","y":"Gage","g":38},"geometry":{"type":"Point","coordinates":[-96.4817,40.5133]}},
+{"type":"Feature","properties":{"k":"bridge","n":"Township road","o":"a stream","w":"3.5 mi north, 1 mi east of Adams","y":"Gage","g":38},"geometry":{"type":"Point","coordinates":[-96.4829,40.51425]}},
 {"type":"Feature","properties":{"k":"bridge","n":"South 190th Road","o":"Wolf Creek","y":"Gage","a":14,"b":24,"d":30},"geometry":{"type":"Point","coordinates":[-96.4637,40.1414]}},
 {"type":"Feature","properties":{"k":"bridge","n":"B Line Road","o":"a stream","y":"Gage","a":17,"b":27,"d":27},"geometry":{"type":"Point","coordinates":[-96.5314,40.1467]}},
 {"type":"Feature","properties":{"k":"bridge","n":"County road","o":"Squaw Creek","w":"2 mi south, 1.5 mi west of Wymore","y":"Gage","g":24},"geometry":{"type":"Point","coordinates":[-96.6994,40.0885]}},
